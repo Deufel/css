@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════════════
-   mike.css v3.5.46 — one file, thirteen cascade positions, four engines.
-   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.46/mike.css
+   mike.css v3.5.47 — one file, thirteen cascade positions, four engines.
+   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.47/mike.css
 
    THE SPINE (declared once, below; the only place layer order is set)
      reset          the modern reset — no sizes, no colours
@@ -4434,9 +4434,9 @@
     :where(.hud) > :where(.br.toasts) { padding-block-end: 1lh; }
     :where(.pg-main-footer) { padding-block-end: 0.25lh; }
     :where(.pg-main-footer) > :where(.nav-version) { min-block-size: 0; }
-    /* THE APP'S HEADER (v3.5.44, EventOS gf-1252; the tabs beside the tools, v3.5.45, gf-1259, #1790): where the dock stands a main header may draw its one line inside itself — under its opening rows, an hr, or the foot of the row that holds its tabs in a scroller — and then draws none at its foot. Asked here because those rows show where the dock does (their gate); every row is a primitive of its own. THE TABS' ROW is a .flank-end: the scroller of tabs, then the tools; the rule runs the row's whole foot, the tabs standing on it and the tools centred over it. */
-    :where(.pg-main-header:has(> hr, > .flank-end > nav > .tabs-underline)) { border-block-end: 0; }
-    :where(.pg-main-header) > :where(.flank-end:has(> nav > .tabs-underline)) {
+    /* THE APP'S HEADER (v3.5.44, EventOS gf-1252; the tabs beside the tools, v3.5.45, gf-1259, #1790): where the dock stands a main header may draw its one line inside itself — under its opening rows, an hr, or the foot of the row that holds its tabs in a scroller — and then draws none at its foot. Asked here because those rows show where the dock does (their gate); every row is a primitive of its own. THE TABS' ROW is a .flank-end: the scroller of tabs, then the tools; the rule runs the row's whole foot, the tabs standing on it and the tools centred over it. The scroller may stand in a .column under the trail (v3.5.47, EventOS gf-1269): the tools are then centred over both lines. */
+    :where(.pg-main-header:has(> hr, > .flank-end nav > .tabs-underline)) { border-block-end: 0; }
+    :where(.pg-main-header) > :where(.flank-end:has(nav > .tabs-underline)) {
       align-items: end; background: linear-gradient(var(--border), var(--border)) bottom / 100% 1px no-repeat;
       & > :where(:last-child) { align-self: center; }
     }
