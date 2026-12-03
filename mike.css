@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════════════
-   mike.css v3.5.49 — one file, thirteen cascade positions, four engines.
-   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.49/mike.css
+   mike.css v3.5.50 — one file, thirteen cascade positions, four engines.
+   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.50/mike.css
 
    THE SPINE (declared once, below; the only place layer order is set)
      reset          the modern reset — no sizes, no colours
@@ -2127,6 +2127,14 @@
       }
       &[open]::details-content { opacity: 1; translate: 0 0; @starting-style { opacity: 0; translate: 0 -0.25lh; } }
     }
+  }
+  /* A DISCLOSURE IN A CARD (v3.5.50, EventOS #1849 on #1768: no border in a
+     border): the card is the frame, so its disclosures draw no line — each a
+     lift step off the card, as .surface is, its open summary no rule under it. */
+  :where(.card) :where(details) {
+    border: 0; --lift: 0.08;
+    & > :where(summary) { --lift: 0.08; }
+    &[open] > :where(summary) { border-block-end: 0; }
   }
 
   /* ── .otable — THE OUTLINE TABLE (gf-386): one grid for a tree with
