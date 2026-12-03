@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════════════
-   mike.css v3.5.48 — one file, thirteen cascade positions, four engines.
-   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.48/mike.css
+   mike.css v3.5.49 — one file, thirteen cascade positions, four engines.
+   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.49/mike.css
 
    THE SPINE (declared once, below; the only place layer order is set)
      reset          the modern reset — no sizes, no colours
@@ -89,6 +89,8 @@
 /* .rise's cqb share (style API); must not leak into nested sized canvases */
 @property --area { syntax: "*";        inherits: false }
 /* the area an .areas child names (style API); must not leak into what the child holds — a frame nested in a card places its own */
+@property --_slide { syntax: "<number>"; inherits: false; initial-value: 0 }
+/* animated (a pocket's slide, 1 shut → 0 open): the one clock its translate and its cut both read (v3.5.49) */
 @property --c-wide { syntax: "*";      inherits: false }
 @property --c-desktop { syntax: "*";   inherits: false }
 @property --c-tablet { syntax: "*";    inherits: false }
@@ -2822,14 +2824,17 @@
     }
   }
   /* ── .pocket (v3.5.41; a word of the engine since v3.5.43, EventOS gf-1250) — a popover that slides
-     out of its opener's edge whole: translate and clip-path run together,
-     so the cut stays on the opener's edge and nothing inside resizes. The
+     out of its opener's edge whole: translate and clip-path are both read
+     off one animated number, --_slide, so the cut stays on the opener's
+     edge on every frame and nothing inside resizes (v3.5.49, EventOS #1844:
+     two transitions, one composited and one painted, drifted apart on a
+     phone and the pocket's foot left its opener). The
      side is declared (the opener's foot, or .top .left .right) and never
      flips: a fallback can move the box but not turn its slide. It is at
      least the opener's width (its height, out of a side). ── */
   :where(.pocket) {
     --_dur: calc(var(--cfg-motion) * 0.2s);
-    --_shut: 0 -100%; --_clip-shut: 100% -1lh -1lh; --_clip-open: 0 -1lh -1lh;
+    --_sx: 0; --_sy: -1; --_cut: calc(var(--_slide) * 100%); --_clip: var(--_cut) -1lh -1lh;
     position: fixed; inset: auto; margin: 0.2lh; padding: 0; list-style: none;   /* a slot of its own, a step off the opener: a straight cut never meets the opener's corners (v3.5.42) */
     position-area: bottom; position-visibility: always;
     min-inline-size: anchor-size(width);
@@ -2837,15 +2842,17 @@
     border-radius: var(--cfg-radius);
     --bg: 0.12; background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
     border: 1px solid var(--border);
-    transition: translate var(--_dur) ease-out, clip-path var(--_dur) ease-out,
+    transition: --_slide var(--_dur) ease-out,
                 display var(--_dur) allow-discrete, overlay var(--_dur) allow-discrete;
-    translate: 0 0; clip-path: inset(var(--_clip-open));
-    &:where(.top)   { position-area: top;   --_shut: 0 100%;  --_clip-shut: -1lh -1lh 100%;      --_clip-open: -1lh -1lh 0; }
-    &:where(.right) { position-area: right; --_shut: -100% 0; --_clip-shut: -1lh -1lh -1lh 100%; --_clip-open: -1lh -1lh -1lh 0; }
-    &:where(.left)  { position-area: left;  --_shut: 100% 0;  --_clip-shut: -1lh 100% -1lh -1lh; --_clip-open: -1lh 0 -1lh -1lh; }
+    --_slide: 0;
+    translate: calc(var(--_sx) * var(--_slide) * 100%) calc(var(--_sy) * var(--_slide) * 100%);
+    clip-path: inset(var(--_clip));
+    &:where(.top)   { position-area: top;   --_sy: 1;            --_clip: -1lh -1lh var(--_cut); }
+    &:where(.right) { position-area: right; --_sx: -1; --_sy: 0; --_clip: -1lh -1lh -1lh var(--_cut); }
+    &:where(.left)  { position-area: left;  --_sx: 1;  --_sy: 0; --_clip: -1lh var(--_cut) -1lh -1lh; }
     &:where(.left, .right) { flex-direction: row; min-inline-size: 0; min-block-size: anchor-size(height); }
-    &:not(:popover-open) { translate: var(--_shut); clip-path: inset(var(--_clip-shut)); display: none; }
-    @starting-style { &:popover-open { translate: var(--_shut); clip-path: inset(var(--_clip-shut)); } }
+    &:not(:popover-open) { --_slide: 1; display: none; }
+    @starting-style { &:popover-open { --_slide: 1; } }
     /* a pocket of tiles (v3.5.43, EventOS gf-1250): a .nav-icon in a pocket is a touch square tall and the pocket's width, its word one line under its glyph — the dock's tile with its name shown (v3.5.44) */
     & > :where(.nav-icon) {
       aspect-ratio: auto; flex: none; block-size: var(--cfg-touch); min-block-size: 0; min-inline-size: 0;
