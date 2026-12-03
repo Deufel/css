@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════════════
-   mike.css v3.5.47 — one file, thirteen cascade positions, four engines.
-   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.47/mike.css
+   mike.css v3.5.48 — one file, thirteen cascade positions, four engines.
+   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.48/mike.css
 
    THE SPINE (declared once, below; the only place layer order is set)
      reset          the modern reset — no sizes, no colours
@@ -48,7 +48,7 @@
                       scrolls · footer; what it holds measures the card
      gates            .mobile .tablet .desktop .ultrawide · .small .medium .large ·
                       .c-* · .fine .coarse (visibility) · .show-app .show-browser · .docked .undocked (mode)
-     helpers          .suc .inf .wrn .dgr · .num · .bg · .bw · .glass …
+     helpers          .suc .inf .wrn .dgr .ant · .num · .bg · .bw · .glass …
                       (utility — the closed list)
      state            data-ui-state="…" tokens, matched ~= ; native and
                       ARIA state first (disabled, aria-pressed, :open)
@@ -741,8 +741,10 @@
     --flip: var(--lt-flip); --st-neut: var(--lt-st-neut);
     --anchor-neg: var(--lt-neg); --anchor-zero: var(--lt-zero); --anchor-pos: var(--lt-pos);
 
-    /* semantic hues — .suc/.inf/.wrn/.dgr consume these */
-    --hue-suc: 145; --hue-inf: 255; --hue-wrn: 75; --hue-dgr: 25;
+    /* semantic hues — .suc/.inf/.wrn/.dgr consume these; .ant the Anthropic
+       identity (v3.5.48, EventOS #1838 #1839): the brand's orange is oklch 39°,
+       painted at the engine's own lightness and chroma */
+    --hue-suc: 145; --hue-inf: 255; --hue-wrn: 75; --hue-dgr: 25; --hue-ant: 40;
 
     color-scheme: light-dark;
   }
@@ -3587,6 +3589,7 @@
   :where(.inf) { --hue-lock: var(--hue-inf); --_sem-ink: 1 }
   :where(.wrn) { --hue-lock: var(--hue-wrn); --_sem-ink: 1 }
   :where(.dgr) { --hue-lock: var(--hue-dgr); --_sem-ink: 1 }
+  :where(.ant) { --hue-lock: var(--hue-ant); --_sem-ink: 1 }
 
 	/* Kind identity: events and activations are the same base hue, offset
 	   ±30 so they read as related-but-distinct everywhere. The engine does
@@ -3932,7 +3935,7 @@
       calc(l + (var(--cfg-dark) * 2 - 1) * 0.14) 0.12 var(--_h)
       / clamp(0.25, calc(0.45 + var(--state) * 0.45), 0.85));
   }
-  /* semantic .sec (.suc/.inf/.wrn/.dgr): the GLYPH keeps the hue-locked
+  /* semantic .sec (.suc/.inf/.wrn/.dgr/.ant): the GLYPH keeps the hue-locked
      ink, the LABEL returns to neutral (Mike, 2026-08-31 — hue on both
      reads loud; neutral text is the premium read). The span re-runs the
      resolver at -0.9, which walks the NEUTRAL pole regardless of the
