@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════════════
-   mike.css v3.5.51 — one file, thirteen cascade positions, four engines.
-   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.51/mike.css
+   mike.css v3.5.52 — one file, thirteen cascade positions, four engines.
+   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.52/mike.css
 
    THE SPINE (declared once, below; the only place layer order is set)
      reset          the modern reset — no sizes, no colours
@@ -3403,9 +3403,11 @@
 	.gmap-pop-close { flex: 0 0 auto; --fg: -0.6; }
 	/* the map's OWN control cluster (2026-09-01, per Mike): engine
 	   buttons over Google's canvas — stock widgets are disabled. Painted
-	   surfaces (the anti-tile ring doctrine above applies). */
-	.gmap-ctl { position: absolute; inset-block-start: 0.5em; inset-inline-end: 0.5em; }
-	.gmap-ctl > button { --bg: 0.25; background-color: var(--_bg); border: 1px solid var(--border); box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); }
+	   surfaces (the anti-tile ring doctrine above applies).
+	   v3.5.52: at the BOTTOM RIGHT, above Google's own attribution strip
+	   (which no option removes; 1.5em clears it) and the phone's safe area. */
+	:where(.gmap-ctl) { position: absolute; inset-block-end: calc(1.5em + env(safe-area-inset-bottom, 0px)); inset-inline-end: 0.5em; }
+	:where(.gmap-ctl > button) { --bg: 0.25; background-color: var(--_bg); border: 1px solid var(--border); box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); }
 
 	.gmap-err { position: absolute; inset: 0; align-items: center; justify-content: center;
 	  --gap: 0.3lh; --fg: -0.6; }
