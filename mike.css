@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════════════
-   mike.css v3.5.50 — one file, thirteen cascade positions, four engines.
-   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.50/mike.css
+   mike.css v3.5.51 — one file, thirteen cascade positions, four engines.
+   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.51/mike.css
 
    THE SPINE (declared once, below; the only place layer order is set)
      reset          the modern reset — no sizes, no colours
@@ -1943,6 +1943,59 @@
   :where(table.num-table) :where(td, th) {
     font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
   }
+  /* THE COLUMN UNDER THE POINTER (v3.5.51, EventOS #1870, Mike: "column
+     hover — add to system css canon … a --lift on the column"). In a
+     .num-table, a table read down its columns, the column of the cell a
+     mouse is over wears a quiet lift, its head too. A roster's row hover
+     comes later and wins where the two cross; a selected row carries the
+     column a step over its own tone (a lift is relative). A cell is
+     matched by its index, so the rule reaches only where the index is the
+     column: a cell that spans, and every cell after one in its row,
+     neither lights nor is lit, and a table with a rowspan or a table
+     inside it has none. One selector an index, 32: the widest real table
+     (EventOS: the Dev portal's database browse of sys_org, 31 columns and
+     the select box). PAST 20 BODY ROWS IT STANDS DOWN: a :has() holding a
+     :hover restyles the whole table, cells and what they hold, at every
+     crossing (Chromium: about 3 ms for 10 rows of 8, 7 ms for 20 of 14,
+     over a second for a 1,400-row roster), so a longer table, a roster to
+     search rather than a sheet to read across, fails the guard written
+     first and its pointer costs what it did before. */
+  @media (hover: hover) {
+    :where(td, th):where(:not([colspan], [colspan] ~ *)):where(
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(1):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(1),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(2):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(2),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(3):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(3),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(4):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(4),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(5):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(5),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(6):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(6),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(7):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(7),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(8):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(8),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(9):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(9),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(10):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(10),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(11):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(11),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(12):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(12),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(13):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(13),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(14):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(14),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(15):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(15),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(16):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(16),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(17):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(17),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(18):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(18),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(19):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(19),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(20):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(20),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(21):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(21),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(22):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(22),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(23):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(23),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(24):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(24),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(25):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(25),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(26):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(26),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(27):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(27),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(28):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(28),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(29):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(29),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(30):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(30),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(31):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(31),
+      table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(32):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(32)
+    ) { --lift: 0.04; background-color: var(--_bg); --surf: var(--_bg); }
+  }
   :where(.table-scroll) {
     --bg: 0;
     overflow: auto; overscroll-behavior: none;   /* it scrolls both axes: it stops at its edge on both, the scroll primitives' rule (v3.2.17, #1359) */
@@ -2582,11 +2635,9 @@
       margin-block-start: 0.25lh;
       padding: 0.2lh;
       --_dur: calc(var(--cfg-motion) * 0.14s);
-      transition: opacity var(--_dur) ease-out, translate var(--_dur) ease-out,
-                  display var(--_dur) allow-discrete, overlay var(--_dur) allow-discrete;
       opacity: 1; translate: 0 0;
     }
-    :where(select):not(:open)::picker(select) { opacity: 0; translate: 0 -0.3lh; }
+    :where(select):open::picker(select) { transition: opacity var(--_dur) ease-out, translate var(--_dur) ease-out; }   /* in, then gone at once: an anchored box that can flip closes where it stood (v3.5.51, the menu's rule) */
     @starting-style { :where(select):open::picker(select) { opacity: 0; translate: 0 -0.3lh; } }
     :where(select) option {
       display: flex; align-items: center; gap: 0.5em;
@@ -2783,6 +2834,7 @@
     position-area: block-end span-inline-start;
     position-try-fallbacks: flip-block, flip-inline;
     min-inline-size: min(16rem, 90vi);
+    &:not(:is([open], :popover-open)) { transition: none; }   /* it closes where it stood (v3.5.51): the menu's rule, below */
   }
   /* backdrops — literal black scrim: SANCTIONED (scrims/shadows are
      achromatic by design, like the fab shadows) */
@@ -2813,14 +2865,25 @@
     border-radius: var(--cfg-radius);
     --bg: 0.12; background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
     border: 1px solid var(--border);
-    transition: opacity var(--_dur) ease-out, translate var(--_dur) ease-out,
-                display var(--_dur) allow-discrete, overlay var(--_dur) allow-discrete;
     opacity: 1; translate: 0 0;
+    /* AN ANCHORED BOX CLOSES WHERE IT STOOD (v3.5.51, EventOS #1856, an
+       iPhone: the More menu at the screen's right edge opened in place and
+       closed hanging off that edge). It rises in and is gone at once: the
+       transition is the open state's alone. Open near an edge, the box
+       stands in a fallback (flip-inline here). Nothing about its position
+       changes on close, but the exit holds a display: none box on screen
+       for its frames and the fallback must be found again for them:
+       Chromium keeps it (measured at 402px), WebKit's resolver answers an
+       animation frame without trying fallbacks (as its source reads, not
+       run), and on iOS the exit stood at the unflipped place. With no exit
+       there is no frame to misplace. The same holds for every anchored box
+       that can flip (.modal.anchored, the select's picker); a .pocket
+       never flips and keeps its slide. */
+    &:popover-open { transition: opacity var(--_dur) ease-out, translate var(--_dur) ease-out; }
     /* display: none is LOAD-BEARING (gf-79): the unconditional flex above
        out-ranks the UA's closed-popover display:none, and opacity alone
-       leaves the hidden menu's buttons in the TAB ORDER. allow-discrete
-       (already in the transition) keeps the exit animation whole. */
-    &:not(:popover-open) { opacity: 0; translate: 0 -0.3lh; display: none; }
+       leaves the hidden menu's buttons in the TAB ORDER. */
+    &:not(:popover-open) { display: none; }
     @starting-style { &:popover-open { opacity: 0; translate: 0 -0.3lh; } }
   }
   @supports (top: anchor(bottom)) {
@@ -3870,7 +3933,6 @@
   /* .menu plumbing — must out-rank the button paint in components.
      ⚠ display/align/padding are set HERE, not assumed: a bare <a> row has no
      button recipe behind it, and without flex its icon and label stack. */
-  :where(.menu):not(:popover-open) { pointer-events: none; }
   :where(.menu) > :where(button, a) {
     display: flex; align-items: center;
     /* a menu row is a ROW whatever its anatomy (gf-191): svg + small
