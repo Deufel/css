@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════════════
-   mike.css v3.5.52 — one file, thirteen cascade positions, four engines.
-   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.52/mike.css
+   mike.css v3.5.53 — one file, thirteen cascade positions, four engines.
+   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.53/mike.css
 
    THE SPINE (declared once, below; the only place layer order is set)
      reset          the modern reset — no sizes, no colours
@@ -48,7 +48,7 @@
                       scrolls · footer; what it holds measures the card
      gates            .mobile .tablet .desktop .ultrawide · .small .medium .large ·
                       .c-* · .fine .coarse (visibility) · .show-app .show-browser · .docked .undocked (mode)
-     helpers          .suc .inf .wrn .dgr .ant · .num · .bg · .bw · .glass …
+     helpers          .suc .inf .wrn .dgr .ant · .is-event .is-activation · .num · .bg · .bw · .glass …
                       (utility — the closed list)
      state            data-ui-state="…" tokens, matched ~= ; native and
                       ARIA state first (disabled, aria-pressed, :open)
@@ -3671,11 +3671,12 @@
   :where(.dgr) { --hue-lock: var(--hue-dgr); --_sem-ink: 1 }
   :where(.ant) { --hue-lock: var(--hue-ant); --_sem-ink: 1 }
 
-	/* Kind identity: events and activations are the same base hue, offset
-	   ±30 so they read as related-but-distinct everywhere. The engine does
-	   the rest; semantic --hue-lock pills (status) still override. */
-	.is-event { --hue-shift: -30; }
-	.is-activation { --hue-shift: 30; }
+	/* Kind identity (EventOS #1947, 2026-12-04): a kind is a hue shift, never a
+	   lock — an event +30, an activation +60, the page hue under both; one
+	   word each, so it can be taken out whole. Worn by the element itself or
+	   a wrapper (--hue-shift inherits); a lock (status) still overrides. */
+	:where(.is-event) { --hue-shift: 30; }
+	:where(.is-activation) { --hue-shift: 60; }
 
   /* black & white — the one mono mechanism */
   :where(.bw) { --chroma: 0; }
