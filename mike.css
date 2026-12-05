@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════════════
-   mike.css v3.5.53 — one file, thirteen cascade positions, four engines.
-   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.53/mike.css
+   mike.css v3.5.54 — one file, thirteen cascade positions, four engines.
+   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.54/mike.css
 
    THE SPINE (declared once, below; the only place layer order is set)
      reset          the modern reset — no sizes, no colours
@@ -91,6 +91,11 @@
 /* the area an .areas child names (style API); must not leak into what the child holds — a frame nested in a card places its own */
 @property --_slide { syntax: "<number>"; inherits: false; initial-value: 0 }
 /* animated (a pocket's slide, 1 shut → 0 open): the one clock its translate and its cut both read (v3.5.49) */
+@property --_fade-inline-start { syntax: "<number>"; inherits: false; initial-value: 0 }
+@property --_fade-inline-end { syntax: "<number>"; inherits: false; initial-value: 0 }
+@property --_fade-block-start { syntax: "<number>"; inherits: false; initial-value: 0 }
+@property --_fade-block-end { syntax: "<number>"; inherits: false; initial-value: 0 }
+/* animated (THE SCROLL FADE, v3.5.54): an edge's fade, 0 none → 1 whole, lit by the scroller's own scroll timeline */
 @property --c-wide { syntax: "*";      inherits: false }
 @property --c-desktop { syntax: "*";   inherits: false }
 @property --c-tablet { syntax: "*";    inherits: false }
@@ -1815,9 +1820,11 @@
     text-decoration: none; color: inherit;
     & :where(a:not(.btn)) { font-weight: 600; text-decoration: none; }
     /* the words shrink before they push a neighbour out (v3.1.13, EventOS
-       #796); a control at the row's end keeps its size (v3.1.14, #797) */
+       #796); a control at the row's end keeps its size (v3.1.14, #797), and
+       so does a holder of one control alone — a two-tap delete stands in
+       the span that posts its confirm (v3.5.54, EventOS #2011) */
     & > :where(*) { min-inline-size: 0; }
-    & > :where(button, .btn, fieldset, hold-confirm, .tag) { flex: none; }
+    & > :where(button, .btn, fieldset, hold-confirm, rk-confirm, .tag, :has(> :is(button, .btn, hold-confirm, rk-confirm):only-child)) { flex: none; }
   }
 
   /* ── .kicker — a tiny uppercase group label above a run of items ── */
@@ -1882,9 +1889,9 @@
      the SCROLL CONTAINER — the table's own frame scrolled away with its
      content. Generic: any table directly inside a scroll box is framed
      by it; tables outside scrollers keep their own border. The
-     "this extends" signal is the scrollbar itself, brightened — native,
-     universal, zero markup (the fade experiment is retired: it took a
-     mask, two scroll timelines and a repaint kick to almost work). ── */
+     "this extends" signal is the scrollbar itself, brightened, and THE
+     SCROLL FADE (utility), which cuts the edges from the padding box and
+     leaves this frame whole. ── */
   :where(.scroll-x, .scroll-y):has(> table) {
     border: 1px solid var(--border); border-radius: var(--cfg-radius);
     scrollbar-width: thin;
@@ -2425,6 +2432,10 @@
       background: linear-gradient(var(--border), var(--border)) bottom / 100% 1px no-repeat;
       & > :where(a, button, [role="tab"]) { margin-block-end: 0; }
     }
+    /* A STRIP IN A SCROLLER is as wide as its tabs, so its rule runs under
+       every one; a wider box it fills (v3.5.54: the one-child grid the fade
+       made of its scroller is gone) */
+    :where(.scroll-x) > & { min-inline-size: max-content; }
   }
 
   /* icon-only tabs-underline (labels gated away): the item collapses to its
@@ -2861,11 +2872,16 @@
     position: fixed; inset: auto; margin: 0;
     position-visibility: always; /* an open menu never follows its anchor into hiding (feedback #100) */
     display: flex; flex-direction: column;
-    min-inline-size: 11rem; padding: 0.25lh; list-style: none;
+    min-inline-size: var(--menu-min, 22ch); padding: 0.25lh; list-style: none;
     border-radius: var(--cfg-radius);
     --bg: 0.12; background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
     border: 1px solid var(--border);
     opacity: 1; translate: 0 0;
+    /* A MENU HOLDS ITS WIDTH (v3.5.54, EventOS #2016): --menu-min is its
+       floor, the knob a page sets for a menu that needs more; a select
+       is as wide as its choice (base-select), so a menu of selects starts
+       wider and does not breathe with every pick */
+    &:where(:has(select)) { --menu-min: 36ch; }
     /* AN ANCHORED BOX CLOSES WHERE IT STOOD (v3.5.51, EventOS #1856, an
        iPhone: the More menu at the screen's right edge opened in place and
        closed hanging off that edge). It rises in and is gone at once: the
@@ -2886,12 +2902,18 @@
     &:not(:popover-open) { display: none; }
     @starting-style { &:popover-open { opacity: 0; translate: 0 -0.3lh; } }
   }
+  /* A MENU OPENS DOWN, TOWARD THE MIDDLE (v3.5.54, EventOS #2016): below
+     its opener, from the opener's start edge onward — or, where the other
+     side has more room, back from its end edge; so an opener in the right
+     half of the page opens leftward and one in the left half rightward. It
+     goes up only where there is no room below. */
   @supports (top: anchor(bottom)) {
     :where(.menu) {
       top: anchor(bottom); left: anchor(left);
       margin-block: 0.3lh;
-      min-inline-size: max(11rem, anchor-size(width));
+      min-inline-size: max(var(--menu-min, 22ch), anchor-size(width));
       position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      position-try-order: most-inline-size;
     }
   }
   /* ── .pocket (v3.5.41; a word of the engine since v3.5.43, EventOS gf-1250) — a popover that slides
@@ -3815,52 +3837,50 @@
   :where(.scroll-x) { overflow-x: auto; overscroll-behavior-inline: none; min-inline-size: 0; }
   :where(.scroll-y) { overflow-y: auto; overscroll-behavior-block: none; min-block-size: 0; scrollbar-gutter: stable; }
 
-  /* ── THE SCROLL FADE (v3.5.19, EventOS #1643) — "more this way": the
-     content fades into the scroller's own surface at an edge exactly while
-     something hides beyond it. Two veils ride ABOVE the content (a hovered
-     row's wash cannot cover them, as it covered the old background
-     shadows), each lit by the scroller's own scroll timeline: opacity
-     alone, no mask, no registered property, no script. A scroller that
-     does not overflow has no active timeline and so no veil. Where scroll
-     timelines are missing the roster keeps its background shadows.
-       .fade on a .scroll-y  — the block edges, any content.
-       .fade on a .scroll-x  — the inline edges; it holds ONE child (a
-                               table, a row), since the veils share its cell.
-     A roster's scroller fades its inline edges with no word. --fade is the
-     veil's reach. ── */
+  /* ── THE SCROLL FADE (v3.5.19, EventOS #1643; every scroller's since
+     v3.5.54, EventOS #2013) — "more this way": a scroller's content fades
+     out at an edge exactly while something hides beyond it, on each axis
+     it scrolls and at no other edge. No word: every scroller of the engine
+     wears it — .scroll-x .scroll-y .track .table-scroll pre, a card's body,
+     the reading section, a rail's middle, the palette's results — and
+     .fade puts it on a block's own scroller. ONE MECHANISM, a mask on the
+     scroller itself: an edge's number runs 0 → 1 over the first (or back
+     over the last) --fade of the scroller's own travel on that axis, and a
+     scroller that does not overflow on an axis has no active timeline
+     there, so no fade. The mask is the box less those edges, cut from the
+     padding box alone: nothing joins the layout (any display, any number
+     of children) and a border stays whole. Under a pinned table head the
+     start edge does not fade. The content fades into whatever lies under
+     the scroller; a scroller that paints a surface of its own fades that
+     too, so a REGION never wears it — a
+     region paints the shell's surface, and its scrolling child fades (the
+     navigation rail's middle; a tab strip in the subheader). Where scroll
+     timelines are missing nothing fades and the roster keeps its shadows.
+     --fade is the reach. (v3.5.19's two veils painted --surf over a
+     one-child grid.) ── */
   @supports (animation-timeline: scroll()) {
-    :where(.fade):where(.scroll-x), :where(.fade):where(.scroll-y), :where(.roster) :where(.scroll-x:has(> table:only-child)) {
-      --fade: 1.5lh;   /* the veil is the painted surface the scroller stands on (--surf), never its own --_bg: a scroller rarely paints */
-      &::before, &::after {
-        content: ""; position: sticky; z-index: 3; pointer-events: none; opacity: 0;
-        animation: linear both; animation-timeline: scroll(nearest inline); animation-range: 0 var(--fade);
-      }
-      &::before { animation-name: fade-veil-in; }
-      &::after { animation-name: fade-veil-out; animation-range: calc(100% - var(--fade)) 100%; }
+    :where(.scroll-x, .scroll-y, .track, .table-scroll, pre, .fade, .p-results, .roster .bulk-list,
+           .pg-main:not(.scroll-y) > section:not(.owns-scroll),
+           .areas > .card > :not(header, nav, footer, dialog, figure, :has(> figure:only-child)),
+           .pg-navigation > header + :not(footer), .drawer > nav > header + :not(footer),
+           .hero > :is(.left, .main, .right)):where(:not(.page > *)) {
+      --fade: 1.5lh;
+      animation: fade-inline-start linear both, fade-inline-end linear both, fade-block-start linear both, fade-block-end linear both;
+      animation-timeline: scroll(self inline), scroll(self inline), scroll(self block), scroll(self block);
+      animation-range: 0 var(--fade), calc(100% - var(--fade)) 100%, 0 var(--fade), calc(100% - var(--fade)) 100%;
+      mask-image:
+        linear-gradient(oklch(0 0 0) 0 0),
+        linear-gradient(to right, oklch(0 0 0 / var(--_fade-inline-start)), transparent var(--fade) calc(100% - var(--fade)), oklch(0 0 0 / var(--_fade-inline-end))),
+        linear-gradient(to bottom, oklch(0 0 0 / var(--_fade-block-start)), transparent var(--fade) calc(100% - var(--fade)), oklch(0 0 0 / var(--_fade-block-end)));
+      mask-clip: border-box, padding-box, padding-box;
+      mask-origin: border-box, padding-box, padding-box;
+      mask-repeat: no-repeat;
+      mask-composite: exclude, add;   /* the two edge bands, joined, cut out of the whole box */
+      /* a pinned table head is its start edge's own sign — the rows go under
+         it — and no blur lies under it (EventOS #1767) */
+      &:where(:has(> table > thead)) { animation-name: fade-inline-start, fade-inline-end, none, fade-block-end; }
     }
-    :where(.fade):where(.scroll-x), :where(.roster) :where(.scroll-x:has(> table:only-child)) {
-      display: grid; grid-template-columns: minmax(min-content, 1fr); align-content: start; background-image: none;
-      & > *, &::before, &::after { grid-area: 1 / 1; }
-      /* the track is the content's own width or the box's, whichever is more
-         (a track whose MINIMUM is the box's stays the box's and strands the
-         veils mid-table); a table sizes to it, not to a percentage of it */
-      & > :where(table) { inline-size: auto; }
-      &::before, &::after { inline-size: var(--fade); }
-      &::before { inset-inline-start: 0; justify-self: start; background-image: linear-gradient(to right, var(--surf), transparent); }
-      &::after { inset-inline-end: 0; justify-self: end; background-image: linear-gradient(to left, var(--surf), transparent); }
-    }
-    :where(.fade):where(.scroll-y):where(:not(.scroll-x)) {
-      &::before, &::after { display: block; block-size: var(--fade); animation-timeline: scroll(nearest block); }
-      &::before { inset-block-start: 0; margin-block-end: calc(-1 * var(--fade)); background-image: linear-gradient(to bottom, var(--surf), transparent); }
-      &::after { inset-block-end: 0; margin-block-start: calc(-1 * var(--fade)); background-image: linear-gradient(to top, var(--surf), transparent); }
-    }
-    /* a table under a pinned head (v3.5.26, EventOS #1693): the start veil
-       stands BEHIND the head (the head is z 2) and begins under it — the
-       head's height is a cell's line and its padding */
-    :where(.fade):where(.scroll-y):where(:not(.scroll-x)):has(> table > thead) {
-      --head: calc(1.36lh + 1px);
-      &::before { z-index: 1; block-size: calc(var(--head) + var(--fade)); margin-block-end: calc(-1 * (var(--head) + var(--fade))); background-image: linear-gradient(to bottom, var(--surf) var(--head), transparent); }
-    }
+    :where(.roster) :where(.scroll-x) { background-image: none; }
   }
 }
 
@@ -4078,11 +4098,10 @@
      header under the title, the tabs' underline under the tabs */
   @media (width >= 576px) and (height < 576px) {
     .pg-main-header:has(+ .pg-main-subheader) { border-block-end: 1px solid var(--border); }
-    /* the tabs' strip as a fading scroller (v3.5.29, EventOS #1702) is a grid: its tabs keep the foot of the shared row, where the flex line had them */
-    :where(.pg-main-subheader):where(.fade.scroll-x) { align-content: end; }
   }
   .pg-main-subheader { --bg: var(--cfg-main-bg); padding: 0 0.25lh; border-block-end: 1px solid var(--border); }
-  .pg-main-subheader:has(> .tabs-underline) { border-block-end: 0; }
+  /* its tabs, or its tabs in the scroller that fades them (v3.5.54): a region paints, its child scrolls */
+  .pg-main-subheader:has(> .tabs-underline, > .scroll-x > .tabs-underline) { border-block-end: 0; }
   .pg-main-aside     { --bg: -0.6; padding: 0.25lh; border-inline-start: 1px solid var(--border); }
   /* TITLE ROW HEIGHT IS CONSTANT. Without this the row collapses to the title's
      line box when a screen carries no verbs and no filters, and grows to a
@@ -4628,8 +4647,10 @@
 
 
 /* Keyframes are global by name — outside @layer, like the engine's own. */
-@keyframes fade-veil-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes fade-veil-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes fade-inline-start { to { --_fade-inline-start: 1; } }
+@keyframes fade-inline-end { from { --_fade-inline-end: 1; } to { --_fade-inline-end: 0; } }
+@keyframes fade-block-start { to { --_fade-block-start: 1; } }
+@keyframes fade-block-end { from { --_fade-block-end: 1; } to { --_fade-block-end: 0; } }
 @keyframes vt-blur-out { to   { opacity: 0; filter: blur(6px); } }
 
 @keyframes vt-blur-in { from { opacity: 0; filter: blur(6px); } }

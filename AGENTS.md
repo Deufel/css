@@ -453,7 +453,16 @@ full-height roster is built on). `.scroll-x` / `.scroll-y` (and
 `.table-scroll`) STOP AT THEIR EDGE on the axis they scroll —
 `overscroll-behavior: none` on that axis only: no bounce, no hand-off to
 the page, the other axis free (v3.2.17, EventOS #1359; `contain` on both
-axes had held a page's vertical scroll over every `.scroll-x` table). `--gap` takes ONLY the ladder's rungs:
+axes had held a page's vertical scroll over every `.scroll-x` table).
+EVERY SCROLLER FADES (v3.5.54, EventOS #2013): an edge with more beyond
+it fades, on each axis the box scrolls and at no other edge — `.scroll-x`
+`.scroll-y` `.track` `.table-scroll` `pre`, a card's body, the reading
+section, a rail's middle — with no word; `.fade` puts it on a block's own
+scroller. It is a mask on the scroller lit by its own scroll timelines, so
+nothing joins the layout and a border stays whole; no fade
+lies under a pinned table head (#1767). A region never wears it: a region
+paints, its scrolling child fades (a tab strip in the subheader is
+`.pg-main-subheader > .scroll-x > .tabs-underline`). `--gap` takes ONLY the ladder's rungs:
 block `0 · 0.25lh · 0.5lh · 1lh`, inline `0.25em · 0.5em · 1em`. THE
 CONTENT LADDER: `.content-1` (a column, 40ch) · `.content-2` (reading,
 70ch) · `.content-3` (working, 100ch), in the wearer's own ch; rosters
@@ -495,10 +504,13 @@ stamps; the page keeps the low below the high, v3.2.6; v3.2.7 the legend at zero
 .top/.bottom, `.glass`; its padding on the edge it hangs from is the
 device's inset where that is more, v3.5.10; a side drawer's `<nav>` is
 the navigation rail's three parts, v3.5.9), `.modal` (a `.content-*` rung; `.content-1` the confirm,
-`.content-3` the workbench), `.menu` (popover), `.search-box`, `.icon`
+`.content-3` the workbench), `.menu` (popover; it opens below its opener
+and toward the middle of the page, up only where no room is below, and
+holds its width — `--menu-min`, 22ch, 36ch for a menu of selects, v3.5.54),
+`.search-box`, `.icon`
 (THE icon-only square — explicit, aria-label required), `.roster` (THE
 SERVER-DRIVEN TABLE: truncating cells, the hugging column model, tonal
-head, `.scroll-x` — the roster's horizontal scroller fades its edges; a table inside any scroller is transparent so the fade shows, v3.2.1), `.glass` (the surface at `--glass-alpha` over a
+head, `.scroll-x` — its scroller fades its edges, as every scroller does; a table inside any scroller is transparent, v3.2.1), `.glass` (the surface at `--glass-alpha` over a
 `--glass-blur`; 0.65 a dialog, 0.88 an overlay that must read over
 anything), `.veil` (a glass card over its `.stack` sibling), `.hud`
 (viewport overlay slots t/c/b × l/c/r; a slot word only places — a
