@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════════════
-   mike.css v3.5.54 — one file, thirteen cascade positions, four engines.
-   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.54/mike.css
+   mike.css v3.5.55 — one file, thirteen cascade positions, four engines.
+   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.55/mike.css
 
    THE SPINE (declared once, below; the only place layer order is set)
      reset          the modern reset — no sizes, no colours
@@ -1485,13 +1485,13 @@
   }
   :where(.Surface) { --lift: 0.16; }
 
-  /* ── tag ── */
-  /* a TAG that is a BUTTON (the lens pills) keeps tag geometry — the
-     control-height floor made every pill a full button tall (gf-105) */
-  :where(button):where(.tag) { min-block-size: 0; padding: 0.1em 0.4em; }
+  /* ── tag · pill ── */
+  /* a TAG or a PILL that is a BUTTON (the lens pills) keeps its geometry —
+     the control-height floor made every pill a full button tall (gf-105) */
+  :where(button):where(.tag, .pill) { min-block-size: 0; padding: 0.1em 0.4em; }
 
 
-  :where(.tag) {
+  :where(.tag, .pill) {
     --bg: 0.16; --fg: var(--_sem-ink, -0.85); --type: -2;
     display: inline-flex; align-items: center; gap: 0.3em;
     padding: 0.1em 0.4em;
@@ -1502,6 +1502,18 @@
     & > svg { inline-size: 1em; block-size: 1em; flex: 0 0 auto; }
   }
   :where(.tag[data-ui-state="off"], .tag[aria-disabled="true"]) { --bg: 0.1; --fg: -0.4; --chroma: 0.15; }
+  /* ── .pill (v3.5.55, EventOS #2023) — a HELD VALUE: its word, the value
+     strong, a trailing glyph (the remove ×) on one line, the ends fully
+     round; the tag's ink and size. A link or a button where it removes
+     what it holds, one surface and weight on either (the button recipe's
+     lift and weight stand down) — the pointer's state and the ring are the
+     engine's, the ring round its ends. The trailing glyph's box has its
+     own air. */
+  :where(.pill) {
+    --lift: initial; font-weight: inherit;
+    padding-inline: 0.7em; border-radius: 999px;
+    &:where(:has(> svg:last-child)) { padding-inline-end: 0.45em; }
+  }
 
   /* ── nav items — two shapes, consumer-painters, state rides ARIA.
      [2026-08-12 trim] margin:0 / background:none / text-decoration:none
@@ -1824,7 +1836,7 @@
        so does a holder of one control alone — a two-tap delete stands in
        the span that posts its confirm (v3.5.54, EventOS #2011) */
     & > :where(*) { min-inline-size: 0; }
-    & > :where(button, .btn, fieldset, hold-confirm, rk-confirm, .tag, :has(> :is(button, .btn, hold-confirm, rk-confirm):only-child)) { flex: none; }
+    & > :where(button, .btn, fieldset, hold-confirm, rk-confirm, .tag, .pill, :has(> :is(button, .btn, hold-confirm, rk-confirm):only-child)) { flex: none; }
   }
 
   /* ── .kicker — a tiny uppercase group label above a run of items ── */
@@ -4412,7 +4424,7 @@
       & > :where(:first-child) > :where(hgroup) { flex: 0 1 auto; max-inline-size: none; }
       & > :where(:first-child) > :where(hgroup) > :where(h1, h2, h3) { --type: 1; font-weight: 700; }
       & > :where(:first-child) > :where(.icon.mobile),
-      & > :where(:last-child) :where(button:not(.tag, .avatar), a.btn):not(:where(menu, dialog, [popover]) *) {
+      & > :where(:last-child) :where(button:not(.tag, .pill, .avatar), a.btn):not(:where(menu, dialog, [popover]) *) {
         inline-size: var(--cfg-touch); block-size: var(--cfg-touch); padding: 0; border-radius: calc(var(--cfg-radius) * 1.25); flex: none;
         &:where(:not(.fab-1)) { border-color: transparent; background-color: transparent; box-shadow: none; }
       }

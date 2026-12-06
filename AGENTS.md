@@ -493,7 +493,10 @@ cell keeps the one sheet.
 `.card` (lifted panel; `.Card` the voiced edge; as an `.areas` frame's
 child it is THE CARD — the block's chrome and a size container, v3.4.0,
 see THE PAGE ARRANGES), `.surface` (a lift step
-with no line), `.tag` (pill; pair a hue helper), `.avatar`, `.crumbs`
+with no line), `.tag` (a label; pair a hue helper), `.pill` (a held
+value — its word, the value strong, a trailing glyph, on one line, the
+ends fully round; a link or a button where it removes what it holds; the
+tag's ink and size, v3.5.55, EventOS #2023), `.avatar`, `.crumbs`
 (a crumb `<a>` is a bare link), `.tree`, `.tabs` / `.tabs-underline`,
 `.button-group` (a member is a button with aria-pressed OR `<label
 class="btn"><input type="radio"> word</label>` — the dot hidden, the
