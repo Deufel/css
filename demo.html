@@ -71,7 +71,8 @@
 
   <!-- ── banner: the one full-width band ── -->
   <div class="pg-banner row" style="--bg: 0.2;">
-    <small>A preview of the <strong>framework</strong> branch. Class names are today's; each card says what it becomes.</small>
+    <small style="flex: 1;">A preview of the <strong>framework</strong> branch. Class names are today's; each card says what it becomes.</small>
+    <button type="button" class="icon" aria-label="Dismiss" id="banner-dismiss"><svg><use href="#i-x"/></svg></button>
   </div>
 
   <!-- ── navigation rail: a head, a middle that scrolls, a foot ── -->
@@ -690,6 +691,7 @@
 <!-- The hue slider and the theme switch on the Gates and knobs card. (Datastar, loaded in the head, runs the veil tabs.) -->
 <script>
   const root = document.documentElement;
+  document.getElementById('banner-dismiss').addEventListener('click', e => e.currentTarget.closest('.pg-banner').remove());
   document.getElementById('hue').addEventListener('input', e => root.style.setProperty('--hue', e.target.value));
   document.getElementById('theme').addEventListener('change', e => {
     if (e.target.value) root.dataset.uiTheme = e.target.value; else delete root.dataset.uiTheme;
