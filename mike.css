@@ -217,19 +217,19 @@
     --_h: var(--hue-lock, calc(var(--hue) + var(--hue-shift)));
 
     /* anchors, re-hued live; --chroma is the mono multiplier */
-    --_a-neg:  oklch(from var(--anchor-neg)  l calc(c * var(--chroma)) var(--_h));
-    --_a-zero: oklch(from var(--anchor-zero) l calc(c * var(--chroma)) var(--_h));
-    --_a-pos:  oklch(from var(--anchor-pos)  l calc(c * var(--chroma)) var(--_h));
+    --_a-neg:  oklch(from var(--_anchor-neg)  l calc(c * var(--chroma)) var(--_h));
+    --_a-zero: oklch(from var(--_anchor-zero) l calc(c * var(--chroma)) var(--_h));
+    --_a-pos:  oklch(from var(--_anchor-pos)  l calc(c * var(--chroma)) var(--_h));
 
     /* position — absolute --bg, or --lift above the host's published
        position. --lift unset → --_rel guaranteed-invalid → fall back. */
-    --_rel: calc(var(--surf-bg) + var(--lift));
+    --_rel: calc(var(--_surf-bg) + var(--lift));
     --_pos: var(--_rel, var(--bg));
 
     /* state modulation in position space (v1 math, unchanged) */
     --_sp: clamp(0, var(--_pos), 1);
     --_sn: clamp(0, calc(0 - var(--_pos)), 1);
-    --_bgs: calc( var(--_sp)*(1 - var(--state)) - var(--_sn)*(1 - var(--state)*var(--st-neut)) + var(--state)*var(--st-hover) );
+    --_bgs: calc( var(--_sp)*(1 - var(--state)) - var(--_sn)*(1 - var(--state)*var(--_st-neut)) + var(--state)*var(--cfg-st-hover) );
 
     /* THE SURFACE: a linear walk through the three anchors */
     --_p: clamp(0, var(--_bgs), 1);
@@ -238,42 +238,42 @@
              color-mix(in oklch, var(--_a-zero), var(--_a-pos) calc(var(--_p) * 100%)),
              var(--_a-neg) calc(var(--_n) * 100%));
 
-    /* INK POLES — lightness derived from the host colour (--surf).
+    /* INK POLES — lightness derived from the host colour (--_surf).
        Inside oklch(from …), l is the host's own lightness 0–1; the clamp
        is a step function on the flip: light host → the -d pole (dark
        ink), dark host → the -l pole (light ink). */
-    --_ink-n: oklch(from var(--surf)
-                calc(var(--fg-ink-d) + clamp(0, (var(--flip) - l) * 100, 1) * (var(--fg-ink-l) - var(--fg-ink-d)))
+    --_ink-n: oklch(from var(--_surf)
+                calc(var(--cfg-fg-ink-d) + clamp(0, (var(--_flip) - l) * 100, 1) * (var(--cfg-fg-ink-l) - var(--cfg-fg-ink-d)))
                 calc(0.01 * var(--chroma)) var(--_h));
-    --_ink-c: oklch(from var(--surf)
-                calc(var(--fg-chr-d) + clamp(0, (var(--flip) - l) * 100, 1) * (var(--fg-chr-l) - var(--fg-chr-d)))
-                calc(var(--fg-chroma) * var(--chroma)) var(--_h));
+    --_ink-c: oklch(from var(--_surf)
+                calc(var(--cfg-fg-chr-d) + clamp(0, (var(--_flip) - l) * 100, 1) * (var(--cfg-fg-chr-l) - var(--cfg-fg-chr-d)))
+                calc(var(--cfg-fg-chroma) * var(--chroma)) var(--_h));
 
     /* THE INK: the same walk, from the host out to a pole */
-    --_fgs: calc( var(--fg) * (1 + var(--state) * var(--st-fg-gain)) );
+    --_fgs: calc( var(--fg) * (1 + var(--state) * var(--cfg-st-fg-gain)) );
     --_fp: clamp(0, var(--_fgs), 1);
     --_fn: clamp(0, calc(0 - var(--_fgs)), 1);
     color: color-mix(in oklch,
-             color-mix(in oklch, var(--surf), var(--_ink-n) calc(var(--_fn) * 100%)),
+             color-mix(in oklch, var(--_surf), var(--_ink-n) calc(var(--_fn) * 100%)),
              var(--_ink-c) calc(var(--_fp) * 100%));
 
     /* derived tokens — one more application of the idea each. The border
        mixes toward the ink pole, so it flips lighter-in-dark for free. */
-    --border: color-mix(in oklch, var(--surf), var(--_ink-n) var(--border-mix));
-    --focus:  oklch(from var(--_a-pos) l calc(c * var(--focus-boost)) h);
+    --border: color-mix(in oklch, var(--_surf), var(--_ink-n) var(--cfg-border-mix));
+    --focus:  oklch(from var(--_a-pos) l calc(c * var(--cfg-focus-boost)) h);
   }
 
   /* the painter contract as a class — publish a surface on ad-hoc markup */
-  :where(.bg) { background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg); }
+  :where(.bg) { background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg); }
 
   /* a themed element establishes its own surface, so its subtree re-themes */
-  :where([data-ui-theme], .light, .dark) { background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg); }
+  :where([data-ui-theme], .light, .dark) { background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg); }
 
   /* interactive elements are state islands; reset, then own pointer state */
   :where(button, a, [role="button"], summary, .clickable, .btn):where(:not([disabled], [aria-disabled="true"])) {
     --state: 0;
-    &:where(:hover)  { --state: var(--st-hover); }
-    &:where(:active) { --state: calc(-2 * var(--st-hover)); }
+    &:where(:hover)  { --state: var(--cfg-st-hover); }
+    &:where(:active) { --state: calc(-2 * var(--cfg-st-hover)); }
   }
 
   /* disabled — drain ink toward the surface + wash the chroma */
@@ -342,7 +342,7 @@
    way: layout reads lh; type reads nothing back).
 
    Colour appears in exactly one form: the painter contract from
-   color.css (pg-* regions are surface publishers: --surf + --surf-bg). No colour math,
+   color.css (pg-* regions are surface publishers: --_surf + --_surf-bg). No colour math,
    no literals, no other --_* reads.
 
    NOT here (they are components, not layout): .drawer, .modal, .menu —
@@ -430,8 +430,8 @@
        form) — the one sanctioned colour reference in this file. */
     & > :where([class^="pg-"], [class*=" pg-"]) {
       background-color: var(--_bg);
-      --surf: var(--_bg);
-      --surf-bg: var(--bg);
+      --_surf: var(--_bg);
+      --_surf-bg: var(--bg);
     }
 
     & > :where(.pg-banner)      { grid-area: b;  container-type: inline-size; }
@@ -449,7 +449,7 @@
        and mid-animation the labels are wider than the rail. The
        transition rides the motion config like every other one here.
        Collapse is an EXPLICIT WIDTH: the server stamps
-       --rail-w (var(--rail-w-icon) when collapsed); labels drop out
+       --rail-w (var(--cfg-rail-w-icon) when collapsed); labels drop out
        through the container-tier gates. No density attribute. */
     /* Rails are QUERY CONTAINERS too: their widths are DECLARED
        (--rail-w / the icon anatomy), never content-derived, so inline-size
@@ -469,8 +469,8 @@
        need, --pg-navigation-w-icon (v3.5.44); a
        second rail the same, --pg-toolbar-w-icon (v3.5.46). */
     @media (width < 768px), (height < 576px) {
-      & > :where(.pg-navigation) { min-inline-size: var(--pg-navigation-w-icon, var(--rail-w-icon)); max-inline-size: var(--pg-navigation-w-icon, var(--rail-w-icon)); }
-      & > :where(.pg-toolbar) { min-inline-size: var(--pg-toolbar-w-icon, var(--rail-w-icon)); max-inline-size: var(--pg-toolbar-w-icon, var(--rail-w-icon)); }
+      & > :where(.pg-navigation) { min-inline-size: var(--pg-navigation-w-icon, var(--cfg-rail-w-icon)); max-inline-size: var(--pg-navigation-w-icon, var(--cfg-rail-w-icon)); }
+      & > :where(.pg-toolbar) { min-inline-size: var(--pg-toolbar-w-icon, var(--cfg-rail-w-icon)); max-inline-size: var(--pg-toolbar-w-icon, var(--cfg-rail-w-icon)); }
     }
     /* THE NAVIGATION RAIL IS THREE PARTS (v3.5.3, "make this
        bottom always here and the main part the scrollable area; same for the
@@ -501,7 +501,7 @@
        labels drop through the tier gates, the item stays left-aligned
        with unchanged padding, so the glyph never moves — and sits
        centered because the width wraps it exactly, at every type size. */
-    --rail-w-icon: calc(1.15em + 1.2em + 0.5lh);
+    --cfg-rail-w-icon: calc(1.15em + 1.2em + 0.5lh);
     & > :where(.pg-main-header) { grid-area: mh; container-type: inline-size; }
     /* ms — a band under the main header: tabs, crumbs, filter strips
        that belong to main but must not scroll with it. */
@@ -742,7 +742,7 @@
     overflow: hidden;
     /* the sheet is a surface (the painter contract, publisher form) */
     --bg: 0;
-    background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     box-shadow: 0 0 calc(0.06in * var(--_scale)) oklch(0 0 0 / calc(0.15 * (1 - var(--cfg-dark))));
     print-color-adjust: exact;
   }
@@ -759,8 +759,8 @@
     --hue: 255;
     --state: 0;
     --chroma: 1;
-    --surf: var(--anchor-zero);        /* until something paints, contrast the paper */
-    --surf-bg: 0;
+    --_surf: var(--_anchor-zero);        /* until something paints, contrast the paper */
+    --_surf-bg: 0;
     --cfg-dark: 0;                     /* exported mode flag (downstream layers key on it) */
 
     /* ── THE CONTENT LADDER (2026-10-01, Mike: the Open Props spelling —
@@ -770,34 +770,34 @@
        off the viewport's edges. 1 a column (a wizard station, a confirm,
        a form alone) · 2 reading (a settings leaf, prose, the default
        dialog) · 3 working (a record page's grid, a workbench dialog). */
-    --content-1: min(40ch, 94vw);
-    --content-2: min(70ch, 94vw);
-    --content-3: min(100ch, 94vw);
-    --content-4: min(150ch, 96vw); /* THE WIDE BENCH (v3.2.10): a table of many columns — the held rows, a mapping of a sheet — reads at its width, not the reading rung's */
+    --cfg-content-1: min(40ch, 94vw);
+    --cfg-content-2: min(70ch, 94vw);
+    --cfg-content-3: min(100ch, 94vw);
+    --cfg-content-4: min(150ch, 96vw); /* THE WIDE BENCH (v3.2.10): a table of many columns — the held rows, a mapping of a sheet — reads at its width, not the reading rung's */
 
     /* ── engine tuning (plain numbers; ink-pole L pairs are 0–1) ── */
-    --fg-ink-d: 0.16; --fg-ink-l: 0.96;   /* neutral ink L on light / dark hosts */
-    --fg-chr-d: 0.45; --fg-chr-l: 0.80;   /* chroma  ink L on light / dark hosts */
-    --fg-chroma: 0.11;
-    --st-hover: 0.35; --st-fg-gain: 0.12;
-    --border-mix: 25%;
-    --focus-boost: 1.6;
+    --cfg-fg-ink-d: 0.16; --cfg-fg-ink-l: 0.96;   /* neutral ink L on light / dark hosts */
+    --cfg-fg-chr-d: 0.45; --cfg-fg-chr-l: 0.80;   /* chroma  ink L on light / dark hosts */
+    --cfg-fg-chroma: 0.11;
+    --cfg-st-hover: 0.35; --cfg-st-fg-gain: 0.12;
+    --cfg-border-mix: 25%;
+    --cfg-focus-boost: 1.6;
 
     /* ── the banks — sources; live values default to light ── */
-    --lt-flip: 0.66; --lt-st-neut: 1;
-    --lt-neg:  oklch(84% 0.006 0);
-    --lt-zero: oklch(99% 0.004 0);
-    --lt-pos:  oklch(52% 0.160 0);
-    --dk-flip: 0.90; --dk-st-neut: 3;
-    --dk-neg:  oklch(6%  0.012 0);
-    --dk-zero: oklch(22% 0.010 0);
-    --dk-pos:  oklch(68% 0.170 0);
+    --cfg-lt-flip: 0.66; --cfg-lt-st-neut: 1;
+    --cfg-lt-neg:  oklch(84% 0.006 0);
+    --cfg-lt-zero: oklch(99% 0.004 0);
+    --cfg-lt-pos:  oklch(52% 0.160 0);
+    --cfg-dk-flip: 0.90; --cfg-dk-st-neut: 3;
+    --cfg-dk-neg:  oklch(6%  0.012 0);
+    --cfg-dk-zero: oklch(22% 0.010 0);
+    --cfg-dk-pos:  oklch(68% 0.170 0);
 
-    --flip: var(--lt-flip); --st-neut: var(--lt-st-neut);
-    --anchor-neg: var(--lt-neg); --anchor-zero: var(--lt-zero); --anchor-pos: var(--lt-pos);
+    --_flip: var(--cfg-lt-flip); --_st-neut: var(--cfg-lt-st-neut);
+    --_anchor-neg: var(--cfg-lt-neg); --_anchor-zero: var(--cfg-lt-zero); --_anchor-pos: var(--cfg-lt-pos);
 
     /* semantic hues — .suc/.inf/.wrn/.dgr consume these */
-    --hue-suc: 145; --hue-inf: 255; --hue-wrn: 75; --hue-dgr: 25;
+    --cfg-hue-suc: 145; --cfg-hue-inf: 255; --cfg-hue-wrn: 75; --cfg-hue-dgr: 25;
 
     color-scheme: light-dark;
   }
@@ -809,8 +809,8 @@
   @media (prefers-color-scheme: dark) {
     :where(:root:not([data-ui-theme]):not(.light):not(.dark)) {
       color-scheme: dark; --cfg-dark: 1;
-      --flip: var(--dk-flip); --st-neut: var(--dk-st-neut);
-      --anchor-neg: var(--dk-neg); --anchor-zero: var(--dk-zero); --anchor-pos: var(--dk-pos);
+      --_flip: var(--cfg-dk-flip); --_st-neut: var(--cfg-dk-st-neut);
+      --_anchor-neg: var(--cfg-dk-neg); --_anchor-zero: var(--cfg-dk-zero); --_anchor-pos: var(--cfg-dk-pos);
     }
   }
   /* :root[…] (0,1,1) — MUST outrank the :root base block (0,1,0) AND the
@@ -819,13 +819,13 @@
      light; only System worked). Manual choice > OS > base, by specificity. */
   :where(:root[data-ui-theme="dark"]), :where(.dark) {
     color-scheme: dark; --cfg-dark: 1;
-    --flip: var(--dk-flip); --st-neut: var(--dk-st-neut);
-    --anchor-neg: var(--dk-neg); --anchor-zero: var(--dk-zero); --anchor-pos: var(--dk-pos);
+    --_flip: var(--cfg-dk-flip); --_st-neut: var(--cfg-dk-st-neut);
+    --_anchor-neg: var(--cfg-dk-neg); --_anchor-zero: var(--cfg-dk-zero); --_anchor-pos: var(--cfg-dk-pos);
   }
   :where(:root[data-ui-theme="light"]), :where(.light) {
     color-scheme: light; --cfg-dark: 0;
-    --flip: var(--lt-flip); --st-neut: var(--lt-st-neut);
-    --anchor-neg: var(--lt-neg); --anchor-zero: var(--lt-zero); --anchor-pos: var(--lt-pos);
+    --_flip: var(--cfg-lt-flip); --_st-neut: var(--cfg-lt-st-neut);
+    --_anchor-neg: var(--cfg-lt-neg); --_anchor-zero: var(--cfg-lt-zero); --_anchor-pos: var(--cfg-lt-pos);
   }
 }
 
@@ -862,9 +862,9 @@
     /* optical weight */
     --cfg-wght-base: 400; --cfg-wght-step: 90; --cfg-wght-max: 850;
 
-    --font-ui:      "Roboto", system-ui, sans-serif;
-    --font-mono:    "Roboto Mono", ui-monospace, monospace;
-    --font-display: "Roboto", system-ui, sans-serif;
+    --cfg-font-ui:      "Roboto", system-ui, sans-serif;
+    --cfg-font-mono:    "Roboto Mono", ui-monospace, monospace;
+    --cfg-font-display: "Roboto", system-ui, sans-serif;
   }
 
   /* ── THE SIZE SWITCH multiplies every step (v3.5.0; the sizes are
@@ -884,11 +884,11 @@
   :where(svg[viewBox]) > :where(*) { --cfg-type-screen: var(--cfg-type-mid-vw); --cfg-type-size: 1; }
 
   /* ── font switch — orthogonal to skin; consumers load the webfonts ── */
-  :where([data-ui-font="grotesk"])  { --font-ui:"Hanken Grotesk",system-ui,sans-serif; --font-display:"Hanken Grotesk",sans-serif; --font-mono:"Spline Sans Mono",ui-monospace,monospace; font-family:var(--font-ui); }
-  :where([data-ui-font="neo"])      { --font-ui:"Inter",system-ui,sans-serif; --font-display:"Inter",sans-serif; --font-mono:"JetBrains Mono",ui-monospace,monospace; font-family:var(--font-ui); }
-  :where([data-ui-font="serif"])    { --font-ui:"Newsreader",Georgia,serif; --font-display:"Newsreader",Georgia,serif; --font-mono:"Spline Sans Mono",ui-monospace,monospace; font-family:var(--font-ui); }
-  :where([data-ui-font="techno"])   { --font-ui:"Space Grotesk",system-ui,sans-serif; --font-display:"Space Grotesk",sans-serif; --font-mono:"Space Mono",ui-monospace,monospace; font-family:var(--font-ui); }
-  :where([data-ui-font="humanist"]) { --font-ui:"IBM Plex Sans",system-ui,sans-serif; --font-display:"IBM Plex Sans",sans-serif; --font-mono:"IBM Plex Mono",ui-monospace,monospace; font-family:var(--font-ui); }
+  :where([data-ui-font="grotesk"])  { --cfg-font-ui:"Hanken Grotesk",system-ui,sans-serif; --cfg-font-display:"Hanken Grotesk",sans-serif; --cfg-font-mono:"Spline Sans Mono",ui-monospace,monospace; font-family:var(--cfg-font-ui); }
+  :where([data-ui-font="neo"])      { --cfg-font-ui:"Inter",system-ui,sans-serif; --cfg-font-display:"Inter",sans-serif; --cfg-font-mono:"JetBrains Mono",ui-monospace,monospace; font-family:var(--cfg-font-ui); }
+  :where([data-ui-font="serif"])    { --cfg-font-ui:"Newsreader",Georgia,serif; --cfg-font-display:"Newsreader",Georgia,serif; --cfg-font-mono:"Spline Sans Mono",ui-monospace,monospace; font-family:var(--cfg-font-ui); }
+  :where([data-ui-font="techno"])   { --cfg-font-ui:"Space Grotesk",system-ui,sans-serif; --cfg-font-display:"Space Grotesk",sans-serif; --cfg-font-mono:"Space Mono",ui-monospace,monospace; font-family:var(--cfg-font-ui); }
+  :where([data-ui-font="humanist"]) { --cfg-font-ui:"IBM Plex Sans",system-ui,sans-serif; --cfg-font-display:"IBM Plex Sans",sans-serif; --cfg-font-mono:"IBM Plex Mono",ui-monospace,monospace; font-family:var(--cfg-font-ui); }
 }
 
 
@@ -978,7 +978,7 @@
 @layer base {
   /* PIN the root: the scale drives everything BELOW html; html stays a
      fixed 16px so `rem` never shifts and the scale applies ONCE. */
-  :where(html) { font-family: var(--font-ui); font-size: 100%; }
+  :where(html) { font-family: var(--cfg-font-ui); font-size: 100%; }
 
   /* THE ELEMENT'S STEP (v3.3.0, Mike 2026-11-12: "H1 should be type: 3,
      H2 should be 2 and h3 = 1, (h4, h5 and h6 = 0), P = -1, small = -2
@@ -988,7 +988,7 @@
   :where(h4, h5, h6) { --type: 0; font-weight: 600; }   /* step 0 = body weight; nudged so each reads as a heading */
   :where(p) { --type: -1 } :where(small) { --type: -2 } :where(sub, sup) { --type: -3 }
   :where(b, strong) { font-weight: 700; }
-  :where(code, kbd, samp, pre) { font-family: var(--font-mono); }
+  :where(code, kbd, samp, pre) { font-family: var(--cfg-font-mono); }
 }
 
 
@@ -997,7 +997,7 @@
    ════════════════════════════════════════════════════════════════════ */
 @layer base {
   /* the document surface — a publisher */
-  :where(body) { --bg: -0.5; background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg); min-block-size: 100svh; }
+  :where(body) { --bg: -0.5; background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg); min-block-size: 100svh; }
 
   :where(svg) { color: currentColor; }   /* the bridge: SVG ink = engine ink */
   /* half a CSS pixel: a constant hairline — one device
@@ -1026,12 +1026,12 @@
     padding: 0.1em 0.35em;
     border-radius: max(2px, calc(var(--cfg-radius) - 3px));
     border: 1px solid var(--border);
-    background-color: var(--_bg); --surf: var(--_bg);
+    background-color: var(--_bg); --_surf: var(--_bg);
   }
   :where(pre) {
     --bg: 0.08; --type: -0.5;
     padding: 0.5lh 0.7em; border-radius: var(--cfg-radius);
-    background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     overflow-x: auto;
     & > :where(code) { --type: inherit; padding: 0; border: 0; border-radius: 0; background: none; }
   }
@@ -1044,7 +1044,7 @@
      desktop controls now scale truly with their step, and touch keeps the
      zoom dodge. */
   :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) {
-    --bg: 0; background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    --bg: 0; background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     border: 1px solid var(--border); border-radius: var(--cfg-radius);
     font-size: var(--_font-size);
     padding-inline: 0.8em;
@@ -1121,14 +1121,14 @@
     & > :where(.delta) { margin-inline-start: 0.4em; }
   }
   :where(.delta) { --type: -1; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  :where(.num-good) { --hue-lock: var(--hue-suc); --fg: 0.85; }
-  :where(.num-bad)  { --hue-lock: var(--hue-dgr); --fg: 0.85; }
+  :where(.num-good) { --hue-lock: var(--cfg-hue-suc); --fg: 0.85; }
+  :where(.num-bad)  { --hue-lock: var(--cfg-hue-dgr); --fg: 0.85; }
   :where(.num-flat) { --fg: -0.6; }
   /* .number — a live numeric readout: mono, tabular, right-aligned, a fixed
      width of --digits characters (default 3). A value that changes never
      moves its neighbours. NOTHING SHIFTS is a law of the engine: a count,
      a clock, a slider's value wears .number. (2026-09-29) */
-  :where(.number) { display: inline-block; font-family: var(--font-mono); font-variant-numeric: tabular-nums; min-inline-size: calc(var(--digits, 3) * 1ch); text-align: end; white-space: nowrap; }
+  :where(.number) { display: inline-block; font-family: var(--cfg-font-mono); font-variant-numeric: tabular-nums; min-inline-size: calc(var(--digits, 3) * 1ch); text-align: end; white-space: nowrap; }
 
   /* .focus-fab — the expand/collapse control docked bottom-right of pg-main.
      Shows the expand icon normally; when focus mode is active (page has the
@@ -1139,7 +1139,7 @@
     display: inline-flex; align-items: center; justify-content: center;
     inline-size: var(--_control-h); block-size: var(--_control-h);
     border: 1px solid var(--border); border-radius: var(--cfg-radius);
-    --bg: -0.7; background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    --bg: -0.7; background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     --fg: -0.6;
     & > :where(svg) { inline-size: 1.1em; block-size: 1.1em; }
     &:where(:hover) { --fg: -1; --lift: 0.1; }
@@ -1192,7 +1192,7 @@
   :where(label, fieldset):where(:has(> input[autocomplete="one-time-code"])) { container-type: inline-size; }
   :where(input[autocomplete="one-time-code"]) {
     --_gap: 0.4em; --_cell: min(2.4em, (100cqi - 5 * var(--_gap)) / 6);
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums; --type: 2;
+    font-family: var(--cfg-font-mono); font-variant-numeric: tabular-nums; --type: 2;
     inline-size: calc(var(--_cell) * 6 + var(--_gap) * 6); max-inline-size: 100%;
     block-size: calc(var(--_cell) * 1.25); padding: 0;
     padding-inline-start: calc((var(--_cell) - 1ch) / 2);
@@ -1393,7 +1393,7 @@
   /* ── button — bare <button> is the component; .btn = same recipe on
      any element (an <a href> keeps real link semantics). Default carries
      ONLY a relative --lift; emphasis is the .pri/.sec family (skin).
-     Consumer-painter: publishes --surf, never --surf-bg. ─────────────── */
+     Consumer-painter: publishes --_surf, never --_surf-bg. ─────────────── */
   :where(button, .btn) {
     text-decoration: none;
     --lift: 0.2;
@@ -1411,7 +1411,7 @@
   /* paint at ZERO specificity so later 0-spec recipes (tabs-underline,
      .menu rows) can neutralize it; .sec repaints itself in skin, which
      outranks this layer regardless. */
-  :where(button:not(.sec), .btn:not(.sec)) { background-color: var(--_bg); --surf: var(--_bg); }
+  :where(button:not(.sec), .btn:not(.sec)) { background-color: var(--_bg); --_surf: var(--_bg); }
   :where(button[aria-pressed="true"], .btn[aria-pressed="true"]) { --lift: 0.55; --fg: 1; }
 
   /* ── .field — wear the native field's BOX on any element: a popover-trigger
@@ -1421,7 +1421,7 @@
      tint like real fields (see the form rules). Layout (full-width in a label)
      comes from the form label-grid, which now counts .field as a control. ── */
   :where(.field) {
-    --bg: 0; background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    --bg: 0; background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     --lift: initial;
     display: inline-flex; align-items: center; justify-content: flex-start; gap: 0.5em;
     inline-size: 100%; block-size: var(--_control-h);
@@ -1503,7 +1503,7 @@
     padding: 0.4lh 0.5em;
     border-radius: var(--cfg-radius);
     border: 1px solid var(--border);
-    background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
   }
   :where(.Card) { border-color: var(--focus); }
   /* .veil — a glass card laid over its .stack sibling (Mike, 2026-10-02:
@@ -1518,15 +1518,15 @@
     background-color: color-mix(in oklch, var(--_bg) calc(var(--glass-alpha, 0.65) * 100%), transparent);
     -webkit-backdrop-filter: blur(var(--glass-blur, 0.5lh));
     backdrop-filter: blur(var(--glass-blur, 0.5lh));
-    --surf: var(--_bg); --surf-bg: var(--bg);
+    --_surf: var(--_bg); --_surf-bg: var(--bg);
   }
   /* .surface — a lift step with no drawn line; consumer-painter (does NOT
-     republish --surf-bg — the cycle rule), so nested surfaces step off
+     republish --_surf-bg — the cycle rule), so nested surfaces step off
      the nearest absolute surface, not off each other. */
   :where(.surface, .Surface) {
     --lift: 0.08;
     padding: 0.4lh 0.5em; border-radius: var(--cfg-radius);
-    background-color: var(--_bg); --surf: var(--_bg);
+    background-color: var(--_bg); --_surf: var(--_bg);
   }
   :where(.Surface) { --lift: 0.16; }
 
@@ -1542,7 +1542,7 @@
     padding: 0.1em 0.4em;
     border: 1px solid var(--border);
     border-radius: calc(var(--cfg-radius) / 2);
-    background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     white-space: nowrap; user-select: none; -webkit-user-select: none;
     & > svg { inline-size: 1em; block-size: 1em; flex: 0 0 auto; }   /* law-exception: C1 */
   }
@@ -1573,7 +1573,7 @@
     border: 0;
     border-radius: var(--cfg-radius);
     font: inherit; cursor: pointer;
-    background-color: var(--_bg); --surf: var(--_bg);
+    background-color: var(--_bg); --_surf: var(--_bg);
     /* the glyph is a DECLARED box: flex-frozen AND exempt from
        the reset's fluid max-inline-size cap — a scrollbar or any other
        inline squeeze must never shrink it (the reset's cap is for
@@ -1627,7 +1627,7 @@
 
   /* ── form + field — the recessed panel; controls raised & borderless ── */
   :where(form, [role="form"]) {
-    --bg: -0.8; background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    --bg: -0.8; background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     padding: 0.4lh 0.5em;
     border: 1px solid var(--border);
     border-radius: var(--cfg-radius);
@@ -1718,7 +1718,7 @@
     }
     & > :where(input, select, textarea, .field, date-picker, day-picker, multi-select, single-select, combo-box, combo-select, group-pick) { grid-column: 1 / -1; inline-size: 100%; }
     &:where(:has(:where(input, select, textarea):required)) > :where(span)::after {
-      content: " *"; --hue-lock: var(--hue-dgr); --fg: 0.8;
+      content: " *"; --hue-lock: var(--cfg-hue-dgr); --fg: 0.8;
     }
     /* STATE RIDES THE OUTLINE, NOT THE SURFACE (per Mike):
        the locked hue colors the border via --focus, and the field's
@@ -1726,14 +1726,14 @@
        hue) — a stated field keeps the neutral raised surface; only
        the rim and the small say what's wrong. */
     &:where(:has([aria-invalid="true"])) {
-      & > :where(small) { --hue-lock: var(--hue-dgr); --fg: 1; }
+      & > :where(small) { --hue-lock: var(--cfg-hue-dgr); --fg: 1; }
       /* the invalid CONTROL wears the rim — directly, or nested inside a
          combobox host: same treatment either way, and ONLY the
          control — the lock sits on the element itself, so the host's
          menu and siblings inherit nothing. */
       & > :where([aria-invalid="true"]),
       & > :where(combo-box, combo-select) > :where([aria-invalid="true"]) {
-        --hue-lock: var(--hue-dgr); border-color: var(--focus);
+        --hue-lock: var(--cfg-hue-dgr); border-color: var(--focus);
         background-color: oklch(from var(--_bg) l c calc(var(--hue) + var(--hue-shift)));
       }
     }
@@ -1750,13 +1750,13 @@
 
   /* ── badge — corner count/dot; the parent anchors it automatically ── */
   :where(.badge) {
-    --hue: var(--hue-dgr); --bg: 0.5; --fg: -1; --type: -2;
+    --hue: var(--cfg-hue-dgr); --bg: 0.5; --fg: -1; --type: -2;
     position: absolute; inset-block-start: 0; inset-inline-end: 0;
     translate: 35% -35%;
     display: inline-flex; align-items: center; justify-content: center;
     min-inline-size: 1.6em; block-size: 1.6em; padding-inline: 0.35em;
     border-radius: 999px; font-weight: 600; font-style: normal; /* an <i>, not italics */
-    background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     user-select: none; -webkit-user-select: none;
     &:where(:empty) { min-inline-size: 0.7em; block-size: 0.7em; padding: 0; }
   }
@@ -1769,8 +1769,8 @@
     display: inline-flex; align-items: center; justify-content: center;
     block-size: var(--_control-h); aspect-ratio: 1; flex: 0 0 auto; min-inline-size: var(--_control-h);
     border: 1px solid var(--border); border-radius: var(--cfg-radius);
-    background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
-    font-family: var(--font-display); font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase;
+    background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
+    font-family: var(--cfg-font-display); font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase;
     user-select: none; -webkit-user-select: none;
     & > :where(img) { inline-size: 100%; block-size: 100%; object-fit: cover; }
     & > :where(svg) { inline-size: 70%; block-size: 70%; }
@@ -1812,7 +1812,7 @@
       /* the squircle is a .fab-2 (rev 15, Mike): the glass float's fill,
          rim, shadow and blur — hover lifts it 2px, it never reads pressed */
       background-color: oklch(from var(--_bg) l c h / clamp(0.24, calc(0.32 + var(--state) * 0.5), 0.62));
-      border: 1px solid oklch(from var(--surf) calc(l + (var(--cfg-dark) * 2 - 1) * 0.16) 0.12 var(--_h) / clamp(0.4, calc(0.5 + var(--state) * 0.4), 0.9));
+      border: 1px solid oklch(from var(--_surf) calc(l + (var(--cfg-dark) * 2 - 1) * 0.16) 0.12 var(--_h) / clamp(0.4, calc(0.5 + var(--state) * 0.4), 0.9));
       box-shadow: 0 0.3lh 1lh oklch(0 0 0 / calc(0.26 * (1 - var(--cfg-dark)))),
                   0 0.3lh 1.2lh oklch(0 0 0 / calc(0.3 * var(--cfg-dark))),
                   inset 0 1px 0 oklch(1 0 0 / calc(0.16 * var(--cfg-dark)));
@@ -1874,7 +1874,7 @@
     display: flex; align-items: center; justify-content: space-between; gap: var(--gap, 0.6em);
     padding: 0.3lh 0.55em;
     border-radius: var(--cfg-radius);
-    background-color: var(--_bg); --surf: var(--_bg);
+    background-color: var(--_bg); --_surf: var(--_bg);
     text-decoration: none; color: inherit;
     & :where(a:not(.btn)) { font-weight: 600; text-decoration: none; }
     /* the words shrink before they push a neighbour out (v3.1.13); a control at the row's end keeps its size (v3.1.14), and
@@ -1911,7 +1911,7 @@
     display: flex; align-items: flex-start; gap: 0.35lh;
     padding: 0.4lh 0.6em;
     border-radius: var(--cfg-radius); border: 1px solid var(--border);
-    background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     & > :where(svg:first-child) {
       inline-size: 1.15em; block-size: 1.15em; flex: 0 0 auto;
       margin-block-start: 0.1em; --fg: 0.8;
@@ -1924,7 +1924,7 @@
     --bg: 0.1; --fg: 0.9; --type: -1;
     max-inline-size: 65ch;
     padding: 0.5lh 0.7em; border-radius: var(--cfg-radius);
-    background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     font-style: italic;
     & > :where(p) { --type: inherit; --fg: 1; margin: 0; display: inline; }
     & > :where(p) ~ :where(p) { display: block; margin-block-start: 0.5lh; }
@@ -1963,7 +1963,7 @@
     inline-size: 100%;
     border-collapse: separate; border-spacing: 0;
     border: 1px solid var(--border); border-radius: var(--cfg-radius);
-    background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     /* in a .scroll-x / .scroll-y the scroller is the frame (above): the
        table drops its own border and surface */
     &:where(:is(.scroll-x, .scroll-y) > *) { border: 0; border-radius: 0; background-color: transparent; }
@@ -1981,7 +1981,7 @@
       border-block-end: 1px solid var(--focus);
       /* the head sticks and paints with the FRAME's surface (a bare table's own --_bg let the rows show through) */
       position: sticky; inset-block-start: 0; z-index: 2;
-      background-color: var(--surf);
+      background-color: var(--_surf);
     }
     & :where(thead tr:first-child th:first-child) { border-start-start-radius: var(--cfg-radius); }
     & :where(thead tr:first-child th:last-child)  { border-start-end-radius:   var(--cfg-radius); }
@@ -2057,14 +2057,14 @@
       table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(30):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(30),
       table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(31):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(31),
       table.num-table:not(:has(> tbody > tr:nth-child(21), [rowspan], table)):has(:is(td, th):hover:nth-child(32):not([colspan], [colspan] ~ *)) > * > tr > :nth-child(32)
-    ) { --lift: 0.04; background-color: var(--_bg); --surf: var(--_bg); }
+    ) { --lift: 0.04; background-color: var(--_bg); --_surf: var(--_bg); }
   }
   :where(.table-scroll) {
     --bg: 0;
     overflow: auto; overscroll-behavior: none;   /* it scrolls both axes: it stops at its edge on both, the scroll primitives' rule (v3.2.17) */
     max-block-size: 24lh;
     border: 1px solid var(--border); border-radius: var(--cfg-radius);
-    background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     & > :where(table) { border: 0; border-radius: 0; }
   }
 
@@ -2124,7 +2124,7 @@
     :where(.pg-main-header) > :where(.spread) > :where(:first-child) > :where(h1, h2, h3):where([title]:hover)::before {
       content: attr(title); position: absolute; inset-inline-start: auto; inset-block-start: 50%; translate: 0 -50%; z-index: 4;
       max-inline-size: 100cqi; padding-inline-end: 0.5em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      background-color: var(--surf); pointer-events: none;
+      background-color: var(--_surf); pointer-events: none;
     }
   }
 
@@ -2149,7 +2149,7 @@
      hover: fighting itself); the current crumb (any truthy aria-current) wears the nav's active ink at rest, no weight change,
      and hovers like its siblings. ── */
   :where(.crumbs) {
-    --crumb-sep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+    --_crumb-sep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
     --type: -3;
     display: flex; flex-wrap: wrap; align-items: center; gap: 0.45em;
     & > :where(a, span, button) { display: inline-flex; align-items: center; gap: 0.35em; }
@@ -2162,8 +2162,8 @@
       content: "";
       inline-size: 1lh; block-size: 1lh;
       background-color: var(--border);
-      mask: var(--crumb-sep) center / contain no-repeat;
-      -webkit-mask: var(--crumb-sep) center / contain no-repeat;
+      mask: var(--_crumb-sep) center / contain no-repeat;
+      -webkit-mask: var(--_crumb-sep) center / contain no-repeat;
     }
   }
 
@@ -2192,7 +2192,7 @@
   :where(details) {
     --bg: 0;
     border: 1px solid var(--border); border-radius: var(--cfg-radius);
-    background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     & > :where(summary) {
       display: flex; align-items: center; gap: 0.5em;
       padding: 0.3lh 0.7em;
@@ -2200,7 +2200,7 @@
       transition: border-radius calc(var(--cfg-motion) * 0.2s) ease;
       font-weight: 600; list-style: none;
       user-select: none; -webkit-user-select: none;
-      background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+      background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
       &::-webkit-details-marker { display: none; }
       &::after {
         content: "";
@@ -2274,8 +2274,8 @@
      and every top-level node's row hold their place — a house stays in
      view while its brands scroll under it. Painted with the frame's own
      surface so nothing shows through. */
-  :where(.otable) > :where(.otable-head) { position: sticky; inset-block-start: 0; z-index: 2; background-color: var(--surf); }
-  :where(.otable) > :where(details.otable-node) > :where(summary.otable-row) { position: sticky; inset-block-start: 1.4lh; z-index: 1; background-color: var(--surf); }
+  :where(.otable) > :where(.otable-head) { position: sticky; inset-block-start: 0; z-index: 2; background-color: var(--_surf); }
+  :where(.otable) > :where(details.otable-node) > :where(summary.otable-row) { position: sticky; inset-block-start: 1.4lh; z-index: 1; background-color: var(--_surf); }
   :where(.otable-row) { min-block-size: 1.7lh; border-radius: max(0px, calc(var(--cfg-radius) - 3px)); }
   /* THE TYPE LADDER BY DEPTH (feedback 2026-09-21): the parent a step
      up, the child at body, the grandchild a step down — --type is a
@@ -2314,8 +2314,8 @@
       min-block-size: 1lh; display: inline-flex; align-items: flex-start; line-height: 1;
     }
     &:where(:has([aria-invalid="true"])) {
-      & > :where(small) { --hue-lock: var(--hue-dgr); }
-      & > :where([aria-invalid="true"]) { --hue-lock: var(--hue-dgr); }
+      & > :where(small) { --hue-lock: var(--cfg-hue-dgr); }
+      & > :where([aria-invalid="true"]) { --hue-lock: var(--cfg-hue-dgr); }
     }
     &:where(:is(.suc, .inf, .wrn, .dgr)) > :where(small),
     &:where(:has([aria-invalid="true"])) > :where(small) { --fg: 1; }
@@ -2352,7 +2352,7 @@
        danger hue is the LEGEND's alone (per Mike): locking the
        whole fieldset bled the hue into every sibling field. */
     :where(:scope:is(.suc, .inf, .wrn, .dgr), :scope:has([aria-invalid="true"])) > :where(legend) > :where(small) { --fg: 1; }
-    :where(:scope:has([aria-invalid="true"])) > :where(legend) { --hue-lock: var(--hue-dgr); }
+    :where(:scope:has([aria-invalid="true"])) > :where(legend) { --hue-lock: var(--cfg-hue-dgr); }
   }
 
   /* ── segmented radio (.tabs) — real radios in a recessed groove.
@@ -2360,7 +2360,7 @@
   :where(.tabs) {
     display: flex; flex-wrap: wrap;
     align-items: stretch; gap: 0.1lh;
-    --bg: 0.1; background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    --bg: 0.1; background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     border-radius: var(--cfg-radius);
     padding: 2px;
     min-block-size: var(--_control-h);
@@ -2398,7 +2398,7 @@
            same paint as [data-ui-state="active"]): full-blast accent,
            inverted ink. */
         --bg: 1;
-        background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+        background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
         border-radius: var(--cfg-radius);
         & > :where(span) { --fg: -1; }
       }
@@ -2460,7 +2460,7 @@
       & > svg { flex: 0 0 auto; inline-size: 1.05em; block-size: 1.05em; opacity: 0.85; }   /* law-exception: C1 */
       &:where(:hover) {
         --fg: -0.9; --lift: 0.1;
-        background-color: var(--_bg); --surf: var(--_bg);
+        background-color: var(--_bg); --_surf: var(--_bg);
       }
       &:where([aria-selected="true"], [aria-current]:not([aria-current="false"])) {
         --fg: -1; font-weight: 600;
@@ -2469,7 +2469,7 @@
       &:where(:focus-visible) { outline: 2px solid var(--focus); outline-offset: -3px; }
     }
     & :where(.count) {
-      --type: -1; --lift: 0.14; background-color: var(--_bg); --surf: var(--_bg);
+      --type: -1; --lift: 0.14; background-color: var(--_bg); --_surf: var(--_bg);
       --fg: -0.65; font-weight: 400; padding: 0 0.5em; border-radius: 999px; align-self: center;
       min-inline-size: 1.5em; text-align: center;
     }
@@ -2527,7 +2527,7 @@
       margin-inline-start: -1px;
       &:where(:is([aria-pressed="true"], :has(> input:checked))) {
         --lift: initial; --bg: 1; --fg: var(--_sem-ink, -1);
-        background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+        background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
         position: relative; z-index: 1;
       }
     }
@@ -2570,7 +2570,7 @@
     appearance: none; -webkit-appearance: none;
     inline-size: 100%; block-size: 0.5lh;
     border: 0; border-radius: 999px;
-    background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     overflow: hidden;
   }
   :where(progress)::-webkit-progress-bar   { background: var(--_bg); border-radius: 999px; }
@@ -2602,9 +2602,9 @@
   /* .smart — the meter's own bands drive the hue: the ENGINE pole re-hued
      per semantic (was three hardcoded L/C literals) */
   :where(meter.smart) {
-    --_c-opt: oklch(from var(--_a-pos) l c var(--hue-suc));
-    --_c-sub: oklch(from var(--_a-pos) l c var(--hue-wrn));
-    --_c-bad: oklch(from var(--_a-pos) l c var(--hue-dgr));
+    --_c-opt: oklch(from var(--_a-pos) l c var(--cfg-hue-suc));
+    --_c-sub: oklch(from var(--_a-pos) l c var(--cfg-hue-wrn));
+    --_c-bad: oklch(from var(--_a-pos) l c var(--cfg-hue-dgr));
   }
   :where(meter.smart)::-webkit-meter-optimum-value        { background: var(--_c-opt); }
   :where(meter.smart)::-webkit-meter-suboptimum-value     { background: var(--_c-sub); }
@@ -2738,13 +2738,13 @@
   :where(.fab-1) {
     --fg: var(--_sem-ink, 1);
     background-color: oklch(from var(--_bg) l c h / calc(var(--state) * 0.5));
-    border: 1px solid oklch(from var(--surf) calc(l + (var(--cfg-dark) * 2 - 1) * 0.16) 0.12 var(--_h) / calc(var(--state) * 0.75));
+    border: 1px solid oklch(from var(--_surf) calc(l + (var(--cfg-dark) * 2 - 1) * 0.16) 0.12 var(--_h) / calc(var(--state) * 0.75));
     -webkit-backdrop-filter: blur(calc(var(--state) * 0.7lh));
     backdrop-filter: blur(calc(var(--state) * 0.7lh));
   }
   :where(.fab-2) {
     background-color: oklch(from var(--_bg) l c h / clamp(0.24, calc(0.32 + var(--state) * 0.5), 0.62));
-    border: 1px solid oklch(from var(--surf) calc(l + (var(--cfg-dark) * 2 - 1) * 0.16) 0.12 var(--_h) / clamp(0.4, calc(0.5 + var(--state) * 0.4), 0.9));
+    border: 1px solid oklch(from var(--_surf) calc(l + (var(--cfg-dark) * 2 - 1) * 0.16) 0.12 var(--_h) / clamp(0.4, calc(0.5 + var(--state) * 0.4), 0.9));
     box-shadow: 0 0.3lh 1lh oklch(0 0 0 / calc(0.26 * (1 - var(--cfg-dark)))),
                 0 0.3lh 1.2lh oklch(0 0 0 / calc(0.3 * var(--cfg-dark))),
                 inset 0 1px 0 oklch(1 0 0 / calc(0.16 * var(--cfg-dark)));
@@ -2806,7 +2806,7 @@
     --_dur: calc(var(--cfg-motion) * 0.25s);
     position: fixed; inset: auto; margin: 0; padding: 0.75lh 1em; border: 0;
     max-block-size: none; max-inline-size: none;
-    --bg: 0.08; background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    --bg: 0.08; background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     transition: translate var(--_dur) ease-out, opacity var(--_dur) ease-out,
                 display var(--_dur) allow-discrete, overlay var(--_dur) allow-discrete;
     translate: 0 0; opacity: 1;
@@ -2852,7 +2852,7 @@
   /* THE DIALOG, TOP-PINNED: its width is a rung of THE CONTENT
      LADDER — reading (.content-2) by default, .content-1 the focused
      confirm, .content-3 the workbench (the import wizard); the utility
-     classes set --content, the geometry is the same three declarations.
+     classes set --_content, the geometry is the same three declarations.
      Top-pinning means a growing dialog only grows downward, and a phone
      keeps its lower half free for the soft keyboard. */
   :where(.modal) {
@@ -2864,10 +2864,10 @@
        At a phone's height on its side (375px) the box is the viewport
        less its two margins, about 345px, and scrolls. */
     position: fixed; inset: 0 var(--cfg-dock-side) var(--cfg-dock-inset) env(safe-area-inset-left, 0px); margin: 4vh auto auto;
-    inline-size: 100%; max-inline-size: var(--content, var(--content-2)); max-block-size: calc(100svh - 8vh - var(--cfg-dock-inset));
+    inline-size: 100%; max-inline-size: var(--_content, var(--cfg-content-2)); max-block-size: calc(100svh - 8vh - var(--cfg-dock-inset));
     overflow: auto; overscroll-behavior: contain;
     padding: 0.5lh; border: 0; border-radius: var(--cfg-radius);
-    --bg: 0.1; background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    --bg: 0.1; background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     transition: opacity var(--_dur) ease-out, scale var(--_dur) ease-out,
                 display var(--_dur) allow-discrete, overlay var(--_dur) allow-discrete;
     opacity: 1; scale: 1;
@@ -2923,7 +2923,7 @@
     display: flex; flex-direction: column;
     min-inline-size: var(--menu-min, 22ch); padding: 0.25lh; list-style: none;
     border-radius: var(--cfg-radius);
-    --bg: 0.12; background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    --bg: 0.12; background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     border: 1px solid var(--border);
     opacity: 1; translate: 0 0;
     /* A MENU HOLDS ITS WIDTH (v3.5.54): --menu-min is its
@@ -2981,7 +2981,7 @@
     min-inline-size: anchor-size(width);
     display: flex; flex-direction: column;
     border-radius: var(--cfg-radius);
-    --bg: 0.12; background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    --bg: 0.12; background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     border: 1px solid var(--border);
     transition: --_slide var(--_dur) ease-out,
                 display var(--_dur) allow-discrete, overlay var(--_dur) allow-discrete;
@@ -3351,10 +3351,10 @@
   }
 
   /* semantic hue helpers — lock hue + flag components to commit ink */
-  :where(.suc) { --hue-lock: var(--hue-suc); --_sem-ink: 1 }
-  :where(.inf) { --hue-lock: var(--hue-inf); --_sem-ink: 1 }
-  :where(.wrn) { --hue-lock: var(--hue-wrn); --_sem-ink: 1 }
-  :where(.dgr) { --hue-lock: var(--hue-dgr); --_sem-ink: 1 }
+  :where(.suc) { --hue-lock: var(--cfg-hue-suc); --_sem-ink: 1 }
+  :where(.inf) { --hue-lock: var(--cfg-hue-inf); --_sem-ink: 1 }
+  :where(.wrn) { --hue-lock: var(--cfg-hue-wrn); --_sem-ink: 1 }
+  :where(.dgr) { --hue-lock: var(--cfg-hue-dgr); --_sem-ink: 1 }
 
 
   /* black & white — the one mono mechanism */
@@ -3376,7 +3376,7 @@
       var(--_bg) calc(var(--glass-alpha, 0.65) * 100%), transparent);
     -webkit-backdrop-filter: blur(var(--glass-blur, 0.5lh));
     backdrop-filter: blur(var(--glass-blur, 0.5lh));
-    --surf: var(--_bg); --surf-bg: var(--bg);
+    --_surf: var(--_bg); --_surf-bg: var(--bg);
   }
 }
 
@@ -3506,7 +3506,7 @@
      region paints the shell's surface, and its scrolling child fades (the
      navigation rail's middle; a tab strip in the subheader). Where scroll
      timelines are missing nothing fades.
-     --fade is the reach. (v3.5.19's two veils painted --surf over a
+     --fade is the reach. (v3.5.19's two veils painted --_surf over a
      one-child grid.) ── */
   @supports (animation-timeline: scroll()) {
     :where(.scroll-x, .scroll-y, .track, .table-scroll, pre, .fade,
@@ -3547,7 +3547,7 @@
      with the hyphen held off short words and short fragments, in a
      book serif. Meant for prose on an .s-sheet, fine anywhere. */
   :where(.u-latex) {
-    font-family: var(--font-latex, "Latin Modern Roman", "CMU Serif", "Computer Modern", "Times New Roman", Times, serif);
+    font-family: var(--cfg-font-latex, "Latin Modern Roman", "CMU Serif", "Computer Modern", "Times New Roman", Times, serif);
     text-align: justify; hyphens: auto; hyphenate-limit-chars: 6 3 3;
     font-kerning: normal; font-variant-ligatures: common-ligatures;
   }
@@ -3563,15 +3563,15 @@
      THE CONTENT LADDER (the tokens in theme; 2026-10-01, replacing
      .measure + --measure, which said the word twice): the class names the
      rung, the rule is one for all three. It fills anything narrower. The
-     dialog wears the same words — .modal reads --content with rung 2 as
+     dialog wears the same words — .modal reads --_content with rung 2 as
      its default, so a confirm is a .modal.content-1 and a workbench a
      .modal.content-3; one ladder, two kinds of surface. Rosters take no
      rung: they fill the canvas. */
-  :where(.content-1) { --content: var(--content-1); }
-  :where(.content-2) { --content: var(--content-2); }
-  :where(.content-3) { --content: var(--content-3); }
-  :where(.content-4) { --content: var(--content-4); }
-  :where(.content-1, .content-2, .content-3) { inline-size: 100%; max-inline-size: var(--content); margin-inline: auto; }
+  :where(.content-1) { --_content: var(--cfg-content-1); }
+  :where(.content-2) { --_content: var(--cfg-content-2); }
+  :where(.content-3) { --_content: var(--cfg-content-3); }
+  :where(.content-4) { --_content: var(--cfg-content-4); }
+  :where(.content-1, .content-2, .content-3) { inline-size: 100%; max-inline-size: var(--_content); margin-inline: auto; }
 
   /* (.type-flow is RETIRED, --type inherits natively now; the
      class was the opt-in workaround and its utility-layer rule squashed
@@ -3682,14 +3682,14 @@
 
   /* .sec — frosted glass: engine-resolved translucent fill (RCS off the
      element's own resolved surface — no channel intermediates), a
-     hue-tinted rim derived from the HOST surface, and NO --surf publish:
+     hue-tinted rim derived from the HOST surface, and NO --_surf publish:
      the label must contrast what shows through, not the faint fill. */
   :where(.sec) {
     --lift: initial; --bg: 0.4; --fg: var(--_sem-ink, -0.9);
     background-color: oklch(from var(--_bg) l c h / clamp(0.12, calc(0.2 + var(--state) * 0.55), 0.55));
     -webkit-backdrop-filter: blur(0.6lh) saturate(1.5) brightness(calc(1 + var(--state) * 0.1));
     backdrop-filter: blur(0.6lh) saturate(1.5) brightness(calc(1 + var(--state) * 0.1));
-    border: 1px solid oklch(from var(--surf)
+    border: 1px solid oklch(from var(--_surf)
       calc(l + (var(--cfg-dark) * 2 - 1) * 0.14) 0.12 var(--_h)
       / clamp(0.25, calc(0.45 + var(--state) * 0.45), 0.85));
   }
@@ -3702,7 +3702,7 @@
   /* a PRESSED .sec is solid: the skin's translucent fill
      was out-cascading the button-group's pressed rule, so a held toggle
      read the same as its neighbours */
-  :where(.sec[aria-pressed="true"]) { --bg: 1; --fg: var(--_sem-ink, -1); background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg); }
+  :where(.sec[aria-pressed="true"]) { --bg: 1; --fg: var(--_sem-ink, -1); background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg); }
   /* disabled rolls the label back WITH the glyph (2026-09-01, per Mike:
      the neutral-label rule was overriding the drained ink) — with no
      span-level --fg the button's disabled -0.3 inherits into both. */
@@ -3886,15 +3886,15 @@
      anchors per bank and the chromatic ink's poles (--fg: 1 lands on the
      skin's accent; the formula is the root's, unchanged) */
   :where([data-ui-skin="carbon"]) {
-    --lt-neg: oklch(89% 0 0); --lt-zero: oklch(99.5% 0 0); --lt-pos: oklch(55.7% 0.243 0); --lt-flip: 0.60;
-    --dk-neg: oklch(11% 0 0); --dk-zero: oklch(20% 0 0);   --dk-pos: oklch(64.7% 0.189 0); --dk-flip: 0.85;
-    --fg-chr-d: 0.557; --fg-chr-l: 0.647; --fg-chroma: 0.21;   /* the chromatic ink's extremes: the skin's own accent */
+    --cfg-lt-neg: oklch(89% 0 0); --cfg-lt-zero: oklch(99.5% 0 0); --cfg-lt-pos: oklch(55.7% 0.243 0); --cfg-lt-flip: 0.60;
+    --cfg-dk-neg: oklch(11% 0 0); --cfg-dk-zero: oklch(20% 0 0);   --cfg-dk-pos: oklch(64.7% 0.189 0); --cfg-dk-flip: 0.85;
+    --cfg-fg-chr-d: 0.557; --cfg-fg-chr-l: 0.647; --cfg-fg-chroma: 0.21;   /* the chromatic ink's extremes: the skin's own accent */
     --cfg-radius: 0px;
   }
   :where([data-ui-skin="material"]) {
-    --lt-neg: oklch(87% 0.022 0); --lt-zero: oklch(98.4% 0.013 0); --lt-pos: oklch(49.6% 0.130 0); --lt-flip: 0.62;
-    --dk-neg: oklch(9% 0.015 0);  --dk-zero: oklch(18.7% 0.012 0); --dk-pos: oklch(83.5% 0.095 0); --dk-flip: 0.70;
-    --fg-chr-d: 0.496; --fg-chr-l: 0.835; --fg-chroma: 0.11;   /* the chromatic ink's extremes: the skin's own accent */
+    --cfg-lt-neg: oklch(87% 0.022 0); --cfg-lt-zero: oklch(98.4% 0.013 0); --cfg-lt-pos: oklch(49.6% 0.130 0); --cfg-lt-flip: 0.62;
+    --cfg-dk-neg: oklch(9% 0.015 0);  --cfg-dk-zero: oklch(18.7% 0.012 0); --cfg-dk-pos: oklch(83.5% 0.095 0); --cfg-dk-flip: 0.70;
+    --cfg-fg-chr-d: 0.496; --cfg-fg-chr-l: 0.835; --cfg-fg-chroma: 0.11;   /* the chromatic ink's extremes: the skin's own accent */
     --cfg-radius: 16px;
   }
   /* AN EXPLICIT CORNERS CHOICE OUTRANKS A SKIN'S DEFAULT (2026-09-29): the
@@ -3914,7 +3914,7 @@
      is built for it. On the small map the hairline is the card's top
      edge, since a title there may not be shown. */
   :where([data-ui-card="lined"]) :where(.areas) > :where(.card) {
-    --bg: inherit; --surf: inherit; --surf-bg: inherit;
+    --bg: inherit; --_surf: inherit; --_surf-bg: inherit;
     background-color: transparent; border: 0; border-radius: 0; padding: 0;
     & > :where(header) {
       align-items: baseline; padding-block-end: 0.1lh; border-block-end: 1px solid var(--border);
@@ -4156,7 +4156,7 @@
     position: static; inset: auto; z-index: auto; grid-area: d;
     block-size: var(--cfg-dock-inset); grid-template-rows: minmax(0, 1fr);
     padding: 0.25lh max(0.25lh, env(safe-area-inset-right, 0px)) var(--cfg-dock-foot) max(0.25lh, env(safe-area-inset-left, 0px));
-    --bg: var(--cfg-main-bg); background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    --bg: var(--cfg-main-bg); background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     & > :where(.bl, .br) { margin: 0; padding: 0; gap: 0.25em; translate: none; visibility: visible; align-self: center; min-inline-size: 0; flex-wrap: nowrap; }
     & > :where(.bc) { display: none; }
     /* the dock's footnote (a version) hangs under the tiles' row, in the foot (v3.5.22) */

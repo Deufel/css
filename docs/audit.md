@@ -52,17 +52,36 @@ what's left. Judgment calls are in [conflicts.md](conflicts.md).
 | README's CDN pin is v3.1.0 | README.md | the file is at v3.5.55 |
 | empty file `mike` at the root | repo | stray |
 
-## Naming (PR B applies the approved rule)
+## Naming: the approved rule, applied
 
 Rule (Mike, 2026-12-10): public knobs stay bare, everything internal gets
 `--_`, all config gets `--cfg-`, and a component's parameter is named after its
-block. Known misses: internals without `--_` (`--surf`, `--surf-bg`, `--lt-*`,
-`--dk-*`, `--flip`, `--st-neut`, `--anchor-*`, `--state`, `--gc`, `--gr`);
-config without `--cfg-` (the colour anchors, `--font-*`, `--hue-suc` …,
-`--content-*`, `--rail-w`); EventOS shell knobs (`--cfg-dock-*`) in global
-config; component parameters not named after their block (`--c-*` on
-`.areas`, `--ratio` on `.frame`, `--digits` on `.number`, `--lo`/`--hi` on
-`.range-pair`, `--clip-at` on `.truncate-reveal`).
+block. Applied in this PR (computed styles identical before and after):
+
+| was | now |
+|---|---|
+| `--surf` `--surf-bg` `--flip` `--st-neut` `--anchor-neg/zero/pos` `--content` `--crumb-sep` | `--_surf` `--_surf-bg` `--_flip` `--_st-neut` `--_anchor-*` `--_content` `--_crumb-sep` |
+| `--lt-*` `--dk-*` (the colour anchors and their flip points) | `--cfg-lt-*` `--cfg-dk-*` |
+| `--fg-ink-d/-l` `--fg-chr-d/-l` `--fg-chroma` `--st-hover` `--st-fg-gain` `--border-mix` `--focus-boost` | the same with `--cfg-` in front |
+| `--font-ui` `--font-mono` `--font-display` `--font-latex` | `--cfg-font-*` |
+| `--hue-suc` `--hue-inf` `--hue-wrn` `--hue-dgr` (and eventos' `--hue-ant`) | `--cfg-hue-*` |
+| `--content-1` … `--content-4` | `--cfg-content-1` … |
+| `--rail-w-icon` | `--cfg-rail-w-icon` |
+
+A product that overrides any of these in its own sheet (EventOS sets fonts
+and hues) has to rename them too.
+
+Left for the class rename pass, because the block names are about to change
+(`.c-*`) and the parameters should be named once, after the new names: `--c-*`
+on `.areas`, `--area`, `--ratio` on `.frame`, `--digits` on `.number`,
+`--lo`/`--hi` on `.range-pair`, `--clip-at` on `.truncate-reveal`, `--cols`
+`--rows` on `.ngrid`/`.otable`, `--depth`, `--cell` on `.bento`, `--pair`,
+`--track-min`, `--measure`, `--dock`, `--canvas` `--canvas-gap`, `--fill`.
+Also left: `--state` (the ethos thread's state layer is about to redo it),
+`--focus` and `--border` (public read-only outputs, documented as such), and
+the calendar's `--gc` `--gr` `--lanes` (product code, set inline by the server).
+The EventOS shell knobs (`--cfg-dock-*`) are still in global config; they move
+with the s-app shell.
 
 ## Every component, by the layer that styles it
 
