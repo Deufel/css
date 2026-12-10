@@ -154,17 +154,16 @@
         </article>
 
         <article class="card column">
-          <hgroup><h3>Veil</h3><small>.veil → .c-veil</small></hgroup>
-          <p>A glass card laid over its <code>.stack</code> sibling. The tabs show and hide it with two Datastar attributes.</p>
-          <div class="tabs" role="radiogroup" aria-label="Veil" data-signals="{veil: 'show'}">
-            <label><input type="radio" name="veil" value="show" data-bind="veil"> Show</label>
-            <label><input type="radio" name="veil" value="hide" data-bind="veil"> Hide</label>
-          </div>
+          <header class="spread" data-signals="{veil: true}">
+            <hgroup><h3>Veil</h3><small>.veil → .c-veil</small></hgroup>
+            <label class="row"><small>Veil</small><input type="checkbox" role="switch" switch data-bind="veil"></label>
+          </header>
+          <p>A glass card laid over its <code>.stack</code> sibling. The switch shows and hides it with two Datastar attributes.</p>
           <div class="stack">
             <ul class="column" style="--gap: 0;">
               <li>Northwind — 42 orders</li><li>Contoso — 17 orders</li><li>Fabrikam — 9 orders</li><li>Tailspin — 3 orders</li>
             </ul>
-            <div class="veil" data-show="$veil == 'show'"><strong>Nothing here yet</strong><small>Connect a source to see orders.</small></div>
+            <div class="veil" data-show="$veil"><strong>Nothing here yet</strong><small>Connect a source to see orders.</small></div>
           </div>
         </article>
 
