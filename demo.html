@@ -558,11 +558,18 @@
             <label class="btn"><input type="radio" name="theme" value="light"> Light</label>
             <label class="btn"><input type="radio" name="theme" value="dark"> Dark</label>
           </div>
-          <div class="row start">
-            <span class="surface" style="--bg: 0.1;">0.1</span>
-            <span class="surface" style="--bg: 0.3;">0.3</span>
-            <span class="surface" style="--bg: 0.6; --fg: -1;">0.6</span>
-            <span class="surface" style="--bg: 1; --fg: -1;">1</span>
+          <div class="row start" style="flex-wrap: wrap;">
+            <span class="surface" style="--lift: initial; --bg: -0.6;">--bg −0.6</span>
+            <span class="surface" style="--lift: initial; --bg: 0;">0</span>
+            <span class="surface" style="--lift: initial; --bg: 0.3;">0.3</span>
+            <span class="surface" style="--lift: initial; --bg: 0.6; --fg: -1;">0.6</span>
+            <span class="surface" style="--lift: initial; --bg: 1; --fg: -1;">1</span>
+          </div>
+          <div class="row start" style="flex-wrap: wrap;">
+            <span style="--fg: -1;">--fg −1</span>
+            <span style="--fg: -0.55;">−0.55</span>
+            <span style="--fg: 0.5;">0.5</span>
+            <span style="--fg: 1;">1</span>
           </div>
         </article>
 
