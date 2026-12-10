@@ -39,7 +39,7 @@
   :where(.roster) :where(thead th.clip) { inline-size: 100%; }
   /* TONE, not lines (gf-24): the sticky head rides a small lift, the
      hovered row washes up one step. Borders stay retired. */
-  :where(.roster) :where(tbody tr:hover) :where(td) { --lift: 0.06; background-color: var(--_bg); --_surf: var(--_bg); }
+  @media (hover: hover) { :where(.roster) :where(tbody tr:hover) :where(td) { --lift: 0.06; background-color: var(--_bg); --_surf: var(--_bg); } }
   /* a cell that IS a checkbox lines its box up with the head's select-all
      (v2.1.1, EventOS feedback #563): at the start, never centred */
   :where(.roster) :where(td:has(> input[type="checkbox"]:only-child)) { text-align: start; }
@@ -50,8 +50,8 @@
      is on) stays lit. */
   :where(.roster) :where(thead th) > :where(.row) { display: flex; }
   :where(.roster) :where(thead th) > :where(.row) > :where(a, button) { min-block-size: 0; min-inline-size: 0; block-size: 1lh; inline-size: 1lh; padding: 0; --fg: -0.35; }
-  :where(.roster) :where(thead th:hover) > :where(.row) > :where(a, button) { --fg: -0.8; }
-  :where(.roster) :where(thead th) > :where(.row) > :where(a, button):where([aria-pressed="true"], [data-ui-state="active"]) { --fg: 1; }
+  @media (hover: hover) { :where(.roster) :where(thead th:hover) > :where(.row) > :where(a, button) { --fg: -0.8; } }
+  :where(.roster) :where(thead th) > :where(.row) > :where(a, button):where([aria-pressed="true"]) { --fg: 1; }
   /* the resting (off) sort glyph hides until its header is hovered —
      visibility, not display, so nothing shifts; the glyph holder never
      shrinks. */
@@ -63,7 +63,7 @@
      (position-visibility: anchors-visible, the default); the pointer
      leaving the th for the menu used to vanish the menu (feedback #100) */
   :where(.roster) :where(thead th) :where([data-ui-state="off"]:has(> svg)):where(:has(+ .menu:popover-open)) { visibility: visible; }
-  :where(.roster) :where(thead th:hover) :where([data-ui-state="off"]:has(> svg)) { visibility: visible; }
+  @media (hover: hover) { :where(.roster) :where(thead th:hover) :where([data-ui-state="off"]:has(> svg)) { visibility: visible; } }
   /* a screen with no hover cannot uncover them: there they stand, quiet
      (v3.5.19, EventOS #1646 — a first tap only woke the hover) */
   @media (hover: none) {
@@ -181,7 +181,7 @@
 	   any rendered size — without it the 0.7 SVG-unit stroke scaled with
 	   the map and went unusably wide (the .il-county recipe knew this). */
 	:where(.county-map) :where(path) { fill: currentColor; fill-opacity: 0.06; stroke: currentColor; stroke-opacity: 0.35; stroke-width: 0.7; vector-effect: non-scaling-stroke; cursor: pointer; }
-	:where(.county-map) :where(path:hover) { fill-opacity: 0.22; }
+	@media (hover: hover) { :where(.county-map) :where(path:hover) { fill-opacity: 0.22; } }
 	:where(.county-map) :where(path.on) { --fg: 1; fill-opacity: 0.6; stroke-opacity: 0.9; }
 	/* THE GLANCE (EventOS feedback #279, 2026-10-05): the same recipe read
 	   only, at a fixed share of the rhythm — 10 lines tall, as wide as
@@ -189,8 +189,8 @@
 	   by the theme, not by the map's own ratio; no pointer, no hover */
 	:where(.county-map[data-ui-state="glance"]) { block-size: 10lh; max-inline-size: none; }
 	:where(.county-map[data-ui-state="glance"]) :where(path) { cursor: default; }
-	:where(.county-map[data-ui-state="glance"]) :where(path:hover) { fill-opacity: 0.06; }
-	:where(.county-map[data-ui-state="glance"]) :where(path.on:hover) { fill-opacity: 0.6; }
+	@media (hover: hover) { :where(.county-map[data-ui-state="glance"]) :where(path:hover) { fill-opacity: 0.06; } }
+	@media (hover: hover) { :where(.county-map[data-ui-state="glance"]) :where(path.on:hover) { fill-opacity: 0.6; } }
 }
 
 @layer block {
@@ -224,7 +224,8 @@
   :where(.map-dot) { cursor: pointer; }
   :where(.map-dot:focus) { outline: none; }
   :where(.map-dot) :where(.dot-core) { fill: currentColor; }
-  :where(.map-dot:hover) :where(.dot-core), :where(.map-dot:focus-visible) :where(.dot-core) { --fg: 0.95; }
+  :where(.map-dot:focus-visible) :where(.dot-core) { --fg: 0.95; }
+  @media (hover: hover) { :where(.map-dot:hover) :where(.dot-core) { --fg: 0.95; } }
   /* Orientation layers — inked by the engine (--fg) with a --_bg halo
      (paint-order:stroke) so names read over any fill. Non-scaling stroke
      keeps the halo a hairline at every zoom. */
@@ -243,7 +244,8 @@
   /* County zoom links — the county IS the control: a cursor + a brighter
      hover fill say "click to move the camera here". */
   :where(a) > :where(.il-county) :where(path) { cursor: zoom-in; }
-  :where(a:hover) > :where(.il-county) :where(path), :where(a:focus-visible) > :where(.il-county) :where(path) { --bg: 0.26; }
+  :where(a:focus-visible) > :where(.il-county) :where(path) { --bg: 0.26; }
+  @media (hover: hover) { :where(a:hover) > :where(.il-county) :where(path) { --bg: 0.26; } }
 	
 
   /* (the billing calendar — .bill-cal and its cells — was CUT 2026-09-24,

@@ -15,6 +15,11 @@
 //   unlayered     every style rule sits inside an @layer block
 //   layer-name    a top-level @layer block names a layer the spine declares
 //                 (a typo silently makes a new layer at the end of the order)
+//   motion        a transition or animation takes its time from the motion
+//                 scale (var(--_dur-fast), var(--_dur), var(--_dur-slow)), never
+//                 a literal, so --cfg-motion: 0 stops everything
+//   hover         a :hover rule sits inside @media (hover: hover), so a touch
+//                 screen never keeps a stuck hover
 //
 // NOTES (printed with --report, never fail)
 //   undefined-var   var(--x) with no fallback, and --x is never set or registered
@@ -215,6 +220,8 @@ for (const file of files) {
         if (it.text.startsWith("@")) continue; // @layer a, b; @import …
         if (ctx.inKeyframes || ctx.inProperty) continue;
         if (/!\s*important/i.test(it.text)) problems.push(["important", where(it.at), it.text]);
+        if (/^(transition|animation)(-duration|-delay)?\s*:/.test(it.text) && /(^|[\s,(*:])\d*\.?\d+m?s\b/.test(it.text.replace(/^[^:]*:/, " ").replace(/(^|[\s,(*:])0m?s\b/g, " ")))
+          problems.push(["motion", where(it.at), `${short(it.text)}   (use var(--_dur-fast|--_dur|--_dur-slow))`]);
         const m = it.text.match(/^(--[\w-]+)\s*:/);
         if (m) push(sets, m[1], where(it.at));
         for (const v of it.text.matchAll(/var\(\s*(--[\w-]+)\s*(,)?/g)) {
@@ -237,7 +244,8 @@ for (const file of files) {
             problems.push(["layer-name", where(it.at), `@layer ${layer} is not in the spine`]);
           visit(it.items, { ...ctx, layer: ctx.layer ? ctx.layer + "." + layer : layer });
         } else {
-          visit(it.items, ctx); // @media @container @supports @scope @starting-style …
+          const hover = ctx.hover || (name === "media" && /\(\s*hover\s*:\s*hover\s*\)/.test(p));
+          visit(it.items, { ...ctx, hover }); // @media @container @supports @scope @starting-style …
         }
         continue;
       }
@@ -247,6 +255,8 @@ for (const file of files) {
       // a rule may carry a known, logged exception: a comment on its
       // first line naming it, e.g. /* law-exception: C1 */ (see docs/conflicts.md)
       const excused = /law-exception/.test(rawLines[lineOf(it.at) - 1] || "");
+      if (/:hover\b/.test(p) && !ctx.hover && !excused)
+        problems.push(["hover", where(it.at), `${short(p)}   (wrap it in @media (hover: hover))`]);
       for (const sel of splitList(p)) {
         const rest = leftover(sel);
         if (rest) (excused ? notes : problems).push(["specificity", where(it.at), `${short(sel)}   (left over: ${rest})${excused ? "  [logged exception]" : ""}`]);
@@ -270,7 +280,8 @@ for (const file of files) {
   const visitTop = (list, ctx) => {
     for (const it of list) {
       if (it.kind === "block" && /^@(media|container|supports)/.test(it.prelude)) {
-        visitTop(it.items, { ...ctx, cond: (ctx.cond || "") + it.prelude });
+        const hover = ctx.hover || /^@media/.test(it.prelude) && /\(\s*hover\s*:\s*hover\s*\)/.test(it.prelude);
+        visitTop(it.items, { ...ctx, hover, cond: (ctx.cond || "") + it.prelude });
       } else if (it.kind === "block" && /^@layer/.test(it.prelude)) {
         const layer = it.prelude.replace(/^@layer\s*/, "").trim();
         if (!ctx.layer && spine.size && !spine.has(layer.split(".")[0]))

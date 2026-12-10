@@ -30,8 +30,17 @@ unlayered position makes the file's twelfth):
   blocks live in the product's own sheets (a file per block, served as one `blocks.css`) in this
   same layer.
 - `utility` the CLOSED helper list, late so a helper beats a block.
-- `exception` what overrides from outside: skins, radius, standing states
-  (`data-ui-state`), modes (print, focus, view transitions).
+- `exception` what overrides from outside: skins, radius, modes (print,
+  focus, view transitions).
+- `state` THE STATE PAINT, once for everything (2026-12-10): native
+  pseudo-classes and ARIA states move the knobs (`--state`, `--bg`,
+  `--fg`, `--lift`, `--hue-lock`); a block keeps only its state GEOMETRY.
+  `data-ui-state` only where ARIA has no word (away, unread, read,
+  leaving, editing). Hover only inside `@media (hover: hover)`, and
+  nothing moves on hover. Every duration is `var(--_dur-fast)`,
+  `var(--_dur)` or `var(--_dur-slow)` (`--cfg-motion` times 0.12s, 0.2s,
+  0.3s); a loop is a whole multiple of `--_dur-slow`. `tools/check.mjs`
+  fails a literal duration or a bare `:hover`.
 - `visibility` the gates — `display: revert-layer` — last, so a gate
   outranks every display a block sets.
 
@@ -323,9 +332,10 @@ page (Mike, 2026-10-10):
   a block asks its own width in ch only when the person says a part
   must go — never lh, px or an aspect.
 - Knobs for colour and type, inline only where a value is DATA (an
-  avatar's hue); helpers only from the closed utility list; state as
-  `data-ui-state="a b"` tokens matched `~=`, after native and ARIA
-  state (disabled, aria-pressed, :open); nothing reaches outside the tag.
+  avatar's hue); helpers only from the closed utility list; state is
+  native and ARIA first (disabled, aria-pressed, :open), painted in
+  `@layer state`; a block's own `data-ui-state="a b"` tokens (matched
+  `~=`) only where ARIA has no word; nothing reaches outside the tag.
 - A block COMPOSES other blocks by giving each a `.cell` of its own in a
   definite track (never an auto one — containment collapses it).
 - FEWEST LINES: the engine's defaults first; a block rule restates
@@ -478,7 +488,7 @@ the tiers `< 8rem` · `8–20rem` · `≥ 20rem` on the nearest container
 on a wrapper that also carries a layout primitive — revert-layer
 restores the primitive's display, not a default.
 
-Focus mode is a stored pref (`data-ui-state="focus"` on `.page`). Print
+Focus mode is a stored pref (`data-ui-mode="focus"` on `.page`). Print
 strips every region but pg-main*, surfaces to white, ink to black, and
 no control prints (a `.button-group` with the buttons, v3.4.5). A FRAME
 ON PAPER (v3.4.5, EventOS #1424): an `.areas` keeps its map's areas and
@@ -613,10 +623,7 @@ THE FORM CANON (restored 2026-10-20 — the text gf-610 dropped):
   styles nothing): the browser's bubble is never the message.
 - A REFUSAL ABOUT A FIELD goes to that field's small, not a toast; a
   refusal about nothing in particular is the toast.
-- THE LOCKED FORM (DEPRECATED, EventOS #1350, 2026-11-11 — no new form
-  wears it; the lab shows it under Deprecated): `form[data-ui-state="locked"]`
-  + `readonly` on the fields — chrome stands down, the action row
-  collapses; the pencil unlocks. THE ACTION ROW is `.spread`, Cancel left (a native reset —
+- THE ACTION ROW is `.spread`, Cancel left (a native reset —
   the fields fall back to their stored values, no seed strings), the
   verb right. Datastar submits (`data-on:submit__prevent="@post(…,
   {contentType: 'form'})"`), handlers answer 204 and the morph re-lands.

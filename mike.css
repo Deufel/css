@@ -72,7 +72,7 @@
        core.color, core.type, core.shell,               /* the three cores — orthogonal, standalone */
        theme, base,                                      /* all config · bare-element defaults */
        composition, block, utility,                      /* layout primitives · components · call-site helpers */
-       exception, visibility, mode;                      /* states, variants, modes · the display gates · app or tab, last */
+       exception, state, visibility, mode;               /* variants, modes · the state paint · the display gates · app or tab, last */
 
 /* ── registrations — the only @property declarations; everything else is config in theme ── */
 @property --bg { syntax: "<number>"; inherits: false; initial-value: 0 }
@@ -269,12 +269,7 @@
   /* a themed element establishes its own surface, so its subtree re-themes */
   :where([data-ui-theme], .light, .dark) { background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg); }
 
-  /* interactive elements are state islands; reset, then own pointer state */
-  :where(button, a, [role="button"], summary, .clickable, .btn):where(:not([disabled], [aria-disabled="true"])) {
-    --state: 0;
-    &:where(:hover)  { --state: var(--cfg-st-hover); }
-    &:where(:active) { --state: calc(-2 * var(--cfg-st-hover)); }
-  }
+  /* (interactive elements' pointer state lives in @layer state) */
 
   /* disabled — drain ink toward the surface + wash the chroma */
   :where([disabled], [aria-disabled="true"]) { --fg: -0.3; --chroma: 0.15; }
@@ -412,11 +407,11 @@
        screen's page to a column its larger type no longer fitted. */
     &:where(.centered) { max-inline-size: 109em; margin-inline: auto; }
 
-    /* FOCUS MODE — the SERVER stamps data-ui-state="focus" on .page from
+    /* FOCUS MODE — the SERVER stamps data-ui-mode="focus" on .page from
        the stored pref (the hidden checkbox is retired): the chrome
        collapses and the grid becomes a single column of the main rows,
        the dock's row under them (v3.5.9). */
-    &:where([data-ui-state="focus"]) {
+    &:where([data-ui-mode="focus"]) {
       grid-template:
         "mh" auto
         "ms" auto
@@ -456,8 +451,8 @@
        containment is safe — and rail content can gate on the component
        tiers (.small at icon width, .medium/.large when labeled) instead of
        inferring density from attributes. */
-    & > :where(.pg-navigation)  { grid-area: n;  inline-size: max-content; min-inline-size: var(--pg-navigation-w, 8lh); max-inline-size: calc(2 * var(--pg-navigation-w, 8lh)); container-type: inline-size; overflow-x: clip; overflow-y: auto; min-height: 0; overscroll-behavior: contain; transition: min-inline-size calc(var(--cfg-motion) * 0.2s) ease; }
-    & > :where(.pg-toolbar)     { grid-area: t;  inline-size: max-content; min-inline-size: var(--pg-toolbar-w, 8lh); max-inline-size: calc(2 * var(--pg-toolbar-w, 8lh)); container-type: inline-size; overflow-x: clip; overflow-y: auto; min-height: 0; overscroll-behavior: contain; transition: min-inline-size calc(var(--cfg-motion) * 0.2s) ease; }
+    & > :where(.pg-navigation)  { grid-area: n;  inline-size: max-content; min-inline-size: var(--pg-navigation-w, 8lh); max-inline-size: calc(2 * var(--pg-navigation-w, 8lh)); container-type: inline-size; overflow-x: clip; overflow-y: auto; min-height: 0; overscroll-behavior: contain; transition: min-inline-size var(--_dur) ease; }
+    & > :where(.pg-toolbar)     { grid-area: t;  inline-size: max-content; min-inline-size: var(--pg-toolbar-w, 8lh); max-inline-size: calc(2 * var(--pg-toolbar-w, 8lh)); container-type: inline-size; overflow-x: clip; overflow-y: auto; min-height: 0; overscroll-behavior: contain; transition: min-inline-size var(--_dur) ease; }
     /* THE RAIL COLLAPSES ON A TABLET (v3.2.8, an installed app
        at 625 px kept the labelled rail, a third of the width): under 768px
        the rail is its icon width whatever the server stamped; the labels
@@ -969,6 +964,15 @@
   :where(:root:has([data-ui-motion="off"]))   { --cfg-motion: 0 }
   :where(:root:has([data-ui-motion="debug"])) { --cfg-motion: 10 }
   @media (prefers-reduced-motion: reduce) { :where(:root), :where([data-ui-motion]) { --cfg-motion: 0 } }
+  /* THE MOTION SCALE: every transition and animation takes its time from
+     these three, so --cfg-motion: 0 stops everything and 10 slows it all
+     for a look. Recomputed wherever the pref is set. A loop is a whole
+     multiple of --_dur-slow. tools/check.mjs fails a literal duration. */
+  :where(:root, [data-ui-motion]) {
+    --_dur-fast: calc(var(--cfg-motion) * 0.12s);
+    --_dur:      calc(var(--cfg-motion) * 0.2s);
+    --_dur-slow: calc(var(--cfg-motion) * 0.3s);
+  }
 }
 
 
@@ -1015,10 +1019,10 @@
   :where(a:not([class])) {
     --fg: 0.85; text-decoration: underline; text-underline-offset: 0.15em;
     transition:
-      --fg        calc(var(--cfg-motion) * 0.2s) ease-out,
-      --hue-shift calc(var(--cfg-motion) * 0.2s) ease-out;
+      --fg        var(--_dur) ease-out,
+      --hue-shift var(--_dur) ease-out;
   }
-  :where(a:not([class])):where(:hover) { --fg: 1; --hue-shift: 30; }
+  @media (hover: hover) { :where(a:not([class])):where(:hover) { --fg: 1; --hue-shift: 30; } }
 
   /* inline <code> — a quiet recessed chip (consumer-painter: reads --lift) */
   :where(code) {
@@ -1088,10 +1092,12 @@
       border: 0; border-radius: calc(var(--cfg-radius) - 0.15lh);
       background-color: color-mix(in oklch, currentColor 12%, transparent);
       color: inherit; cursor: pointer;
-      transition: background-color calc(var(--cfg-motion) * 0.12s) ease;
+      transition: background-color var(--_dur-fast) ease;
     }
-    &::file-selector-button:hover {
-      background-color: color-mix(in oklch, currentColor 20%, transparent);
+    @media (hover: hover) {
+      &::file-selector-button:hover {
+        background-color: color-mix(in oklch, currentColor 20%, transparent);
+      }
     }
   }
 
@@ -1142,10 +1148,10 @@
     --bg: -0.7; background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     --fg: -0.6;
     & > :where(svg) { inline-size: 1.1em; block-size: 1.1em; }
-    &:where(:hover) { --fg: -1; --lift: 0.1; }
+    @media (hover: hover) { &:where(:hover) { --fg: -1; --lift: 0.1; } }
     & > :where(.i-collapse) { display: none; }
   }
-  :where(.page[data-ui-state="focus"]) :where(.focus-fab) {
+  :where(.page[data-ui-mode="focus"]) :where(.focus-fab) {
     & > :where(.i-expand) { display: none; }
     & > :where(.i-collapse) { display: inline; }
   }
@@ -1412,7 +1418,6 @@
      .menu rows) can neutralize it; .sec repaints itself in skin, which
      outranks this layer regardless. */
   :where(button:not(.sec), .btn:not(.sec)) { background-color: var(--_bg); --_surf: var(--_bg); }
-  :where(button[aria-pressed="true"], .btn[aria-pressed="true"]) { --lift: 0.55; --fg: 1; }
 
   /* ── .field — wear the native field's BOX on any element: a popover-trigger
      <button>, a Rocket component's trigger, any custom control. Same surface,
@@ -1474,10 +1479,10 @@
     --fg: 0.85;
     text-decoration: underline; text-underline-offset: 0.15em;
     transition:
-      --fg        calc(var(--cfg-motion) * 0.2s) ease-out,
-      --hue-shift calc(var(--cfg-motion) * 0.2s) ease-out;
+      --fg        var(--_dur) ease-out,
+      --hue-shift var(--_dur) ease-out;
   }
-  :where(.link):where(:hover) { --fg: 1; --hue-shift: 30; }
+  @media (hover: hover) { :where(.link):where(:hover) { --fg: 1; --hue-shift: 30; } }
 
   :where(button, .btn):where(.icon) {
     min-block-size: var(--_control-h); min-inline-size: var(--_control-h); padding: 0; aspect-ratio: 1;
@@ -1490,7 +1495,7 @@
      d transitions where the browser can (Chromium, Firefox), the motion
      is --cfg-motion's. The glyph is lucide's lock, the open form its
      lock-open shackle. */
-  :where(button.lock, .btn.lock) > :where(svg) > :where(path:last-child) { transition: d calc(var(--cfg-motion) * 0.3s) ease; }
+  :where(button.lock, .btn.lock) > :where(svg) > :where(path:last-child) { transition: d var(--_dur-slow) ease; }
   :where(button.lock, .btn.lock):where([aria-pressed="true"]) > :where(svg) > :where(path:last-child) { d: path("M7 11V7a5 5 0 0 1 9.9-1"); }
   :where(.btn-touch):where(button, .btn) {
     min-block-size: max(44px, var(--_control-h)); min-inline-size: max(44px, var(--_control-h));
@@ -1670,31 +1675,13 @@
      form (.column) adds the seam to its gap, as it always did after a
      fieldset. */
   :where(form, [role="form"]) > :where(fieldset, .spread, .tabs, details):where(:not(:last-child)) { margin-block-end: 0.35lh; }
-  /* ── LOCKED (per Mike) — the READING state of a form. Not
-     disabled: ink stays full, the labels stay, but the field chrome
-     stands down (values read as text) and controls stop taking input.
-     Spelling: data-ui-state="locked" on the form (aria-readonly does
-     not apply to role=form; real readonly still belongs on the text
-     controls for AT) — client-side the state rides a signal +
-     data-attr so it SURVIVES fat-morphs, the orgEdit precedent. The
-     unlock/save/cancel buttons stay live: only controls sleep. ── */
-  :where(form, [role="form"]):where([data-ui-state="locked"]) {
-    & :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select, .field) {
-      --bg: 0; background: none; border-color: transparent; pointer-events: none;
-    }
-    & :where(select) { appearance: none; }
-    & :where(input:is([type="checkbox"], [type="radio"])) { pointer-events: none; }
-    /* the ACTION ROW (the form's last .spread — Cancel · Save) folds
-       away while locked and glides open on unlock: block-size
-       auto ↔ 0 through interpolate-size, timed by --cfg-motion. */
-    & > :where(.spread:last-child) { block-size: 0; opacity: 0; pointer-events: none; }
-  }
+  /* (the LOCKED form, data-ui-state="locked", is retired: no new form wore it since v3.2.15) */
   /* the row clips ITSELF in both states (a glide must never leak overflow
      into a scroll container — the scrollbar flash); the clip margin keeps
      the buttons' focus rings visible when open. */
   :where(form) > :where(.spread:last-child) {
     overflow: clip; overflow-clip-margin: 4px;
-    transition: block-size calc(var(--cfg-motion) * 0.25s) ease, opacity calc(var(--cfg-motion) * 0.2s) ease;
+    transition: block-size var(--_dur-slow) ease, opacity var(--_dur) ease;
   }
   /* (the frame-in-frame table rule moved to UTILITY, it lived
      here for months as a DEAD rule: the table recipe sits later in this
@@ -1819,9 +1806,9 @@
       -webkit-backdrop-filter: blur(0.7lh) saturate(1.5);
       backdrop-filter: blur(0.7lh) saturate(1.5);
       border-radius: calc(var(--cfg-radius) * 2.5); corner-shape: squircle;
-      transition: translate calc(var(--cfg-motion) * 0.12s) ease, background-color calc(var(--cfg-motion) * 0.12s) ease;
+      transition: background-color var(--_dur-fast) ease;
     }
-    @media (pointer: fine) { &:where(:hover) > :where(:is(svg, .avatar)) { translate: 0 -2px; } &:where(:active) > :where(:is(svg, .avatar)) { translate: 0 0; } }   /* the lift is a mouse's: a thumb never hovers */
+    /* nothing moves on hover (2026-12-10): the hover is the paint the state rules give */
     & > :where(small) { --type: -2; font-weight: 600; line-height: 1; text-align: center; }
     /* the badge rides the squircle's corner: the tile is the anchor, the
        squircle its full-width top */
@@ -2081,10 +2068,12 @@
      --clip-at (v3.2.12) is where the one line ends — a
      memo at 20ch beside its neighbours; the box's own width by default. ── */
   :where(.truncate-reveal) { display: block; max-inline-size: var(--clip-at, 100%); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  :where(.truncate-reveal):where(:is(:hover, :focus-within)) { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  :where(.truncate-reveal):where(:focus-within) { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  @media (hover: hover) { :where(.truncate-reveal):where(:hover) { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; } }
   :where(table.reveal) { table-layout: fixed; }
   :where(table.reveal) :where(th, td) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  :where(table.reveal) :where(td):where(:is(:hover, :focus-within)) { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  :where(table.reveal) :where(td):where(:focus-within) { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  @media (hover: hover) { :where(table.reveal) :where(td):where(:hover) { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; } }
   /* THE REVEAL LIES OVER (v3.2.15, 2026-11-11, Mike: "overflow
      its block but not cause layout shift on the other table rows"). A row
      is as tall as its tallest cell's in-flow content and bare text is
@@ -2097,12 +2086,22 @@
      sticky head; the cell keeps its line by a zero-width strut, so a row
      whose other cells are empty does not fold under the pointer. */
   :where(table.reveal) :where(td:has(> .truncate-reveal)) { position: relative; }
-  :where(table.reveal) :where(td:has(> .truncate-reveal):is(:hover, :focus-within))::before { content: "\200b"; }
-  :where(table.reveal) :where(td:has(> .truncate-reveal):is(:hover, :focus-within)) > :where(.truncate-reveal) {
+  /* focus reveals everywhere; hover only where the device hovers */
+  :where(table.reveal) :where(td:has(> .truncate-reveal):focus-within)::before { content: "\200b"; }
+  :where(table.reveal) :where(td:has(> .truncate-reveal):focus-within) > :where(.truncate-reveal) {
     position: absolute; inset-block-start: 0; inset-inline: 0; z-index: 1;
     padding: inherit; max-inline-size: none;
     white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere;
     --lift: 0.06; background-color: var(--_bg); outline: 1px solid var(--border); border-radius: var(--cfg-radius);
+  }
+  @media (hover: hover) {
+    :where(table.reveal) :where(td:has(> .truncate-reveal):hover)::before { content: "\200b"; }
+    :where(table.reveal) :where(td:has(> .truncate-reveal):hover) > :where(.truncate-reveal) {
+      position: absolute; inset-block-start: 0; inset-inline: 0; z-index: 1;
+      padding: inherit; max-inline-size: none;
+      white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere;
+      --lift: 0.06; background-color: var(--_bg); outline: 1px solid var(--border); border-radius: var(--cfg-radius);
+    }
   }
   /* THE PAGE'S TITLE (v3.5.1, Mike: "show on a hover
      reveal that does not cause layout shift"). The title row's heading is
@@ -2133,7 +2132,7 @@
      shifts; the pulse rides --cfg-motion (0 = a still ring). ── */
   :where([data-ui-state="guide"]) {
     outline: 2px solid var(--focus); outline-offset: 2px;
-    animation: guide-pulse calc(var(--cfg-motion) * 3s) ease-in-out infinite;
+    animation: guide-pulse calc(var(--_dur-slow) * 10) ease-in-out infinite;
   }
   /* a STILL ring; only the glow breathes, slowly and softly (2026-09-10,
      per Mike: the first cut flickered) */
@@ -2154,7 +2153,8 @@
     display: flex; flex-wrap: wrap; align-items: center; gap: 0.45em;
     & > :where(a, span, button) { display: inline-flex; align-items: center; gap: 0.35em; }
     & > :where(a, span, button) > :where(svg) { inline-size: 1em; block-size: 1em; flex: 0 0 auto; }
-    & > :where([aria-current]:not([aria-current="false"])):where(:not(:hover)) { --fg: -1; }
+    & > :where([aria-current]:not([aria-current="false"])) { --fg: -1; }
+    @media (hover: hover) { & > :where([aria-current]:not([aria-current="false"])):where(:hover) { --fg: revert-layer; } }
     /* the root crumb's aggregate count rides inline — the
        corner badge would sit on the label's tail at the trail's -3 step */
     & :where(.badge) { position: static; translate: none; }
@@ -2197,7 +2197,7 @@
       display: flex; align-items: center; gap: 0.5em;
       padding: 0.3lh 0.7em;
       border-radius: var(--cfg-radius);
-      transition: border-radius calc(var(--cfg-motion) * 0.2s) ease;
+      transition: border-radius var(--_dur) ease;
       font-weight: 600; list-style: none;
       user-select: none; -webkit-user-select: none;
       background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
@@ -2209,7 +2209,7 @@
         border: 0.12em solid currentColor;
         border-block-start: 0; border-inline-start: 0;
         rotate: -45deg; translate: 0 -0.1em;
-        transition: rotate calc(var(--cfg-motion) * 0.18s) ease;
+        transition: rotate var(--_dur) ease;
         opacity: 0.6;
       }
     }
@@ -2221,9 +2221,9 @@
     &::details-content {
       overflow: hidden; block-size: 0; padding: 0 0.7em;
       transition:
-        block-size    calc(var(--cfg-motion) * 0.2s) ease,
-        padding-block calc(var(--cfg-motion) * 0.2s) ease,
-        content-visibility calc(var(--cfg-motion) * 0.2s) allow-discrete;
+        block-size    var(--_dur) ease,
+        padding-block var(--_dur) ease,
+        content-visibility var(--_dur) allow-discrete;
     }
     &:where([open])::details-content { block-size: auto; padding-block: 0.3lh; }
     /* WHERE auto CANNOT BE INTERPOLATED (v3.5.18, Safari) the
@@ -2233,10 +2233,10 @@
       &::details-content {
         block-size: auto; opacity: 0; translate: 0 -0.25lh;
         transition:
-          opacity   calc(var(--cfg-motion) * 0.2s) ease,
-          translate calc(var(--cfg-motion) * 0.2s) ease,
-          padding-block calc(var(--cfg-motion) * 0.2s) ease,
-          content-visibility calc(var(--cfg-motion) * 0.2s) allow-discrete;
+          opacity   var(--_dur) ease,
+          translate var(--_dur) ease,
+          padding-block var(--_dur) ease,
+          content-visibility var(--_dur) allow-discrete;
       }
       &:where([open])::details-content { opacity: 1; translate: 0 0; @starting-style { opacity: 0; translate: 0 -0.25lh; } }
     }
@@ -2287,17 +2287,18 @@
   /* a tag in a cell keeps a tag's step below its row's text (the ladder
      above would otherwise lift it to the row's own size) */
   :where(.otable-row) > :where(.otable-cell) > :where(.tag) { --type: calc(-1 - var(--depth, 0)); }
-  :where(.otable-row:hover) { --bg: 0.08; background-color: var(--_bg); }
+  @media (hover: hover) { :where(.otable-row:hover) { --bg: 0.08; background-color: var(--_bg); } }
   :where(.otable-name) { display: flex; align-items: center; gap: 0.4em; min-inline-size: 0; padding-inline-start: calc(var(--depth, 0) * 1.5em + 0.4em); }
   :where(.otable-name) > :where(svg) { inline-size: 1.05em; block-size: 1.05em; flex: 0 0 auto; --fg: -0.5; }
   :where(.otable-fold) { display: inline-flex; inline-size: 1em; block-size: 1em; flex: 0 0 auto; --fg: -0.45; }
-  :where(.otable-fold) > :where(svg) { inline-size: 1em; block-size: 1em; transition: rotate calc(var(--cfg-motion) * 0.15s) ease; }
+  :where(.otable-fold) > :where(svg) { inline-size: 1em; block-size: 1em; transition: rotate var(--_dur-fast) ease; }
   :where(details.otable-node[open]) > :where(summary) :where(.otable-fold) > :where(svg) { rotate: 90deg; }
   :where(.otable-cell) { display: flex; align-items: center; min-inline-size: 0; padding-inline-end: 0.4em; }
   /* a fact as TEXT with the affordance on hover: a dotted underline
      that appears under the pointer (or focus), nothing else on the row */
   :where(.otable-text) { display: inline-flex; align-items: center; gap: 0.3em; padding: 0.05em 0.2em; border: 0; background: none; box-shadow: none; min-block-size: 0; --lift: initial; --bg: initial; text-decoration: underline dotted transparent; text-underline-offset: 0.2em; }
-  :where(.otable-text):where(:hover, :focus-visible) { text-decoration-color: currentColor; }
+  :where(.otable-text):where(:focus-visible) { text-decoration-color: currentColor; }
+  @media (hover: hover) { :where(.otable-text):where(:hover) { text-decoration-color: currentColor; } }
   :where(.otable-text) > :where(svg) { inline-size: 1em; block-size: 1em; }
 
   /* ── checkbox / radio field — horizontal, same no-shift feedback slot ── */
@@ -2387,7 +2388,7 @@
       padding-inline: 0.8em;
       border-radius: calc(var(--cfg-radius) - 0.15lh);
       user-select: none; -webkit-user-select: none;
-      transition: background-color calc(var(--cfg-motion) * 0.12s) ease;
+      transition: background-color var(--_dur-fast) ease;
       & > :where(span) { --type: inherit; --fg: -0.6; }
       /* THE DOT IS HIDDEN (v3.1.17): the radio is the state
          and the keyboard's target, the chip is the label — the engine
@@ -2395,7 +2396,7 @@
       & > :where(input:is([type="radio"], [type="checkbox"])) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; outline: none; }
       &:where(:has(:checked)) {
         /* the checked chip wears THE ACTIVE STATE (per Mike —
-           same paint as [data-ui-state="active"]): full-blast accent,
+           same paint as [aria-pressed="true"]): full-blast accent,
            inverted ink. */
         --bg: 1;
         background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
@@ -2422,9 +2423,9 @@
       inline-size: anchor-size(width); block-size: anchor-size(height);
       border-radius: var(--cfg-radius); background-color: var(--_a-pos);
       transition:
-        inset-inline-start calc(var(--cfg-motion) * 0.18s) ease,
-        inset-block-start  calc(var(--cfg-motion) * 0.18s) ease,
-        inline-size        calc(var(--cfg-motion) * 0.18s) ease;
+        inset-inline-start var(--_dur) ease,
+        inset-block-start  var(--_dur) ease,
+        inline-size        var(--_dur) ease;
     }
     :where(.tabs.slide):where(:not(:has(:checked)))::before { display: none; }
   }
@@ -2454,13 +2455,15 @@
       border-block-end: 2px solid transparent;
       margin-block-end: -1px;
       border-radius: calc(var(--cfg-radius) - 0.1lh) calc(var(--cfg-radius) - 0.1lh) 0 0;
-      transition: color            calc(var(--cfg-motion) * 0.12s) ease,
-                  border-color     calc(var(--cfg-motion) * 0.12s) ease,
-                  background-color calc(var(--cfg-motion) * 0.12s) ease;
+      transition: color            var(--_dur-fast) ease,
+                  border-color     var(--_dur-fast) ease,
+                  background-color var(--_dur-fast) ease;
       & > svg { flex: 0 0 auto; inline-size: 1.05em; block-size: 1.05em; opacity: 0.85; }   /* law-exception: C1 */
-      &:where(:hover) {
-        --fg: -0.9; --lift: 0.1;
-        background-color: var(--_bg); --_surf: var(--_bg);
+      @media (hover: hover) {
+        &:where(:hover) {
+          --fg: -0.9; --lift: 0.1;
+          background-color: var(--_bg); --_surf: var(--_bg);
+        }
       }
       &:where([aria-selected="true"], [aria-current]:not([aria-current="false"])) {
         --fg: -1; font-weight: 600;
@@ -2586,7 +2589,7 @@
       linear-gradient(var(--_fill-color), var(--_fill-color)) no-repeat,
       var(--_bg);
     background-size: 30% 100%;
-    animation: progress-slide calc(var(--cfg-motion) * 1.4s) ease-in-out infinite;
+    animation: progress-slide calc(var(--_dur-slow) * 5) ease-in-out infinite;
   }
   :where(progress:indeterminate)::-webkit-progress-bar { background: transparent; }
 
@@ -2684,7 +2687,7 @@
       min-inline-size: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       &::picker-icon {
         --fg: -0.5; margin-inline-start: auto;
-        transition: rotate calc(var(--cfg-motion) * 0.15s) ease;
+        transition: rotate var(--_dur-fast) ease;
       }
       &:where(:open)::picker-icon { rotate: 180deg; }
       &:where(:open) { border-color: var(--focus); }
@@ -2696,7 +2699,7 @@
       border-radius: var(--cfg-radius);
       margin-block-start: 0.25lh;
       padding: 0.2lh;
-      --_dur: calc(var(--cfg-motion) * 0.14s);
+      --_dur: var(--_dur-fast);
       opacity: 1; translate: 0 0;
     }
     :where(select):where(:open)::picker(select) { transition: opacity var(--_dur) ease-out, translate var(--_dur) ease-out; }   /* in, then gone at once: an anchored box that can flip closes where it stood (v3.5.51, the menu's rule) */
@@ -2706,7 +2709,8 @@
       padding: 0.2lh 0.6em;
       border-radius: max(0px, calc(var(--cfg-radius) - 0.2lh));
       --fg: -0.6;
-      &:where(:hover), &:where(:focus) { --bg: 0.28; background-color: var(--_bg); }
+      &:where(:focus) { --bg: 0.28; background-color: var(--_bg); }
+      @media (hover: hover) { &:where(:hover) { --bg: 0.28; background-color: var(--_bg); } }
       &:where(:focus-visible) { outline-offset: -2px; }
       &:where(:checked) { --fg: -1; font-weight: 600; }
       & svg { inline-size: 1.1em; block-size: 1.1em; flex: 0 0 auto; }   /* law-exception: C1 */
@@ -2725,15 +2729,15 @@
     margin: 1.1lh;
     position: relative;
     transition:
-      translate        calc(var(--cfg-motion) * 0.12s) ease,
-      background-color calc(var(--cfg-motion) * 0.12s) ease,
-      box-shadow       calc(var(--cfg-motion) * 0.12s) ease,
-      border-color     calc(var(--cfg-motion) * 0.12s) ease,
-      backdrop-filter  calc(var(--cfg-motion) * 0.12s) ease;
+      translate        var(--_dur-fast) ease,
+      background-color var(--_dur-fast) ease,
+      box-shadow       var(--_dur-fast) ease,
+      border-color     var(--_dur-fast) ease,
+      backdrop-filter  var(--_dur-fast) ease;
     & > svg { inline-size: 1.2em; block-size: 1.2em; }   /* law-exception: C1 */
     &::before { content: ""; position: absolute; inset: -4px; }   /* static hit-pad */
     /* the lift and its press are a mouse's (v3.5.23, on touch a press took translate from none to 0 0 — a transition, a promoted layer, the pill's neighbours re-rastered a fraction of a pixel off) */
-    @media (pointer: fine) { &:where(:hover) { translate: 0 -2px; } &:where(:active) { translate: 0 0; } }
+    /* nothing moves on hover (2026-12-10): no lift, no press offset */
   }
   :where(.fab-1) {
     --fg: var(--_sem-ink, 1);
@@ -2803,7 +2807,7 @@
 
   /* ── overlays — components, not layout (they paint + animate) ── */
   :where(.drawer) {
-    --_dur: calc(var(--cfg-motion) * 0.25s);
+    --_dur: var(--_dur-slow);
     position: fixed; inset: auto; margin: 0; padding: 0.75lh 1em; border: 0;
     max-block-size: none; max-inline-size: none;
     --bg: 0.08; background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
@@ -2856,8 +2860,7 @@
      Top-pinning means a growing dialog only grows downward, and a phone
      keeps its lower half free for the soft keyboard. */
   :where(.modal) {
-    --_dur: calc(var(--cfg-motion) * 0.2s);
-    /* (v3.4.2) the box ends on a permanent dock: its fit-content height
+        /* (v3.4.2) the box ends on a permanent dock: its fit-content height
        stops there; the backdrop is the whole viewport's. (v3.5.10) On a
        short-wide screen the dock is a column: the box ends on that, and
        stands inside the device's leading inset — both nothing elsewhere.
@@ -2899,8 +2902,7 @@
   /* backdrops — literal black scrim: SANCTIONED (scrims/shadows are
      achromatic by design, like the fab shadows) */
   :where(dialog.drawer, dialog.modal) {
-    --_dur: calc(var(--cfg-motion) * 0.2s);
-    &::backdrop { background: oklch(0% 0 0 / 0.5);
+        &::backdrop { background: oklch(0% 0 0 / 0.5);
       transition: background-color var(--_dur) ease-out, display var(--_dur) allow-discrete, overlay var(--_dur) allow-discrete; }
     &:where(:not([open]))::backdrop { background: oklch(0% 0 0 / 0); }
     @starting-style { &:where([open])::backdrop { background: oklch(0% 0 0 / 0); } }
@@ -2917,7 +2919,7 @@
     background: oklch(0% 0 0 / 0.35);
   }
   :where(.menu) {
-    --_dur: calc(var(--cfg-motion) * 0.14s);
+    --_dur: var(--_dur-fast);
     position: fixed; inset: auto; margin: 0;
     position-visibility: always; /* an open menu never follows its anchor into hiding */
     display: flex; flex-direction: column;
@@ -2974,8 +2976,7 @@
      flips: a fallback can move the box but not turn its slide. It is at
      least the opener's width (its height, out of a side). ── */
   :where(.pocket) {
-    --_dur: calc(var(--cfg-motion) * 0.2s);
-    --_sx: 0; --_sy: -1; --_cut: calc(var(--_slide) * 100%); --_clip: var(--_cut) -1lh -1lh;
+        --_sx: 0; --_sy: -1; --_cut: calc(var(--_slide) * 100%); --_clip: var(--_cut) -1lh -1lh;
     position: fixed; inset: auto; margin: 0.2lh; padding: 0; list-style: none;   /* a slot of its own, a step off the opener: a straight cut never meets the opener's corners (v3.5.42) */
     position-area: bottom; position-visibility: always;
     min-inline-size: anchor-size(width);
@@ -3019,8 +3020,7 @@
      display none (allow-discrete); the server renders a put-away card
      as leaving for a grace window so the morph never cuts the exit. ── */
   :where(.toast) {
-    --_dur: calc(var(--cfg-motion) * 0.2s);
-    --type: -1;
+        --type: -1;
     --glass-alpha: 0.75; /* a toast shows what is behind it, a little (Mike 2026-10-05: 0.88 read opaque over a dark map; 0.65 too thin) */
     display: flex; flex-direction: column; gap: var(--gap, 0.25lh);
     inline-size: 20rem; max-inline-size: calc(100vw - 2lh);
@@ -3341,14 +3341,7 @@
    beats a component's own hue/ink).
    ════════════════════════════════════════════════════════════════════ */
 @layer utility {
-  /* .active — THE transient-highlight utility (per Mike): the
-     standard active-row paint for CLIENT-owned, momentary emphasis (a
-     combobox's keyboard row, a rocket's "this one"). Global on purpose —
-     utilities are the layer for exactly this. Not for real current-ness:
-     aria-current keeps pages/steps, aria-pressed keeps toggles. */
-  :where(.active) {
-    --bg: 0.3; background-color: var(--_bg); --fg: var(--_sem-ink, -1); font-weight: 600;
-  }
+  /* (.active is retired: a highlighted option is [role="option"][aria-selected="true"], in @layer state) */
 
   /* semantic hue helpers — lock hue + flag components to commit ink */
   :where(.suc) { --hue-lock: var(--cfg-hue-suc); --_sem-ink: 1 }
@@ -3445,8 +3438,8 @@
       &::before { content: ""; position: absolute; inset: min(0px, calc((var(--_control-h) - var(--cfg-touch)) / 2)); } } }
   /* two three-control pills on the narrowest phone (v3.5.23, 341px asked of 320) give up half their margin and their gap */
   @media (width < 360px) { :where(.hud) > :where(.bl, .br):where(.glass) { margin-inline: 0.5lh; gap: 0; } }
-  :where(.hud) > :where(.bl, .br) { transition: translate calc(var(--cfg-motion) * 0.25s) ease; }
-  :where(.hud[data-ui-state="away"]) > :where(.bl, .br) { translate: 0 calc(100% + 1.5lh); visibility: hidden; transition: translate calc(var(--cfg-motion) * 0.25s) ease, visibility 0s calc(var(--cfg-motion) * 0.25s); }
+  :where(.hud) > :where(.bl, .br) { transition: translate var(--_dur-slow) ease; }
+  :where(.hud[data-ui-state="away"]) > :where(.bl, .br) { translate: 0 calc(100% + 1.5lh); visibility: hidden; transition: translate var(--_dur-slow) ease, visibility 0s var(--_dur-slow); }
   /* THE TOAST PILE'S CLEARANCE (2026-09-24): above the fab
      cluster where a phone hud is on, above the dock where a main footer
      is — HERE, in the slot's own layer: the components-layer copy had
@@ -3627,11 +3620,11 @@
     border-radius: max(0px, calc(var(--cfg-radius) - 3px));
   }
   :where(.menu) > :where(button, a) > :where(svg) { inline-size: 1.15em; block-size: 1.15em; flex: 0 0 auto; }
-  :where(.menu) > :where(button, a):where(:hover) { --bg: 0.16; background-color: var(--_bg); }
+  @media (hover: hover) { :where(.menu) > :where(button, a):where(:hover) { --bg: 0.16; background-color: var(--_bg); } }
   /* current/selected row — same grammar as .nav-item: state rides ARIA,
      and aria-selected joins it (per Mike: the correct key for a
      listbox's chosen row — generalized here like .tabs already does).
-     Transient client highlights wear the global .active utility instead. */
+     A highlighted option is [role="option"][aria-selected="true"] (@layer state). */
   :where(.menu) > :where(button, a):where([aria-current="page"], [aria-pressed="true"], [aria-selected="true"]) {
     --bg: 0.3; background-color: var(--_bg); --fg: var(--_sem-ink, -1); font-weight: 600;
   }
@@ -3662,12 +3655,59 @@
     & > :where([data-gp-rename]) { flex: 1 1 auto; min-inline-size: 0; inline-size: auto; min-block-size: 0; padding-block: 0.1em; margin-block: 0.15lh; }
     &:where([data-ui-state="editing"]) > :where([data-gp-pick], [data-gp-edit], [data-gp-del]) { display: none; }
     & > :where([hidden]) { display: none; }
-    &:where(:hover), &:where(.active, [aria-selected="true"]) { --bg: 0.16; background-color: var(--_bg); }
-    &:where(.active, [aria-selected="true"]) > :where([data-gp-pick]) { --fg: var(--_sem-ink, -1); font-weight: 600; }
+    &:where([aria-selected="true"]) { --bg: 0.16; background-color: var(--_bg); }
+    @media (hover: hover) { &:where(:hover) { --bg: 0.16; background-color: var(--_bg); } }
+    &:where([aria-selected="true"]) > :where([data-gp-pick]) { --fg: var(--_sem-ink, -1); font-weight: 600; }
     &:where([hidden]) { display: none; } /* the rocket filters by the hidden attribute; a declared display must not out-rank it */
   }
   :where(.menu) > :where([data-gp-empty]) { display: block; padding: 0.3lh 0.8em; }
   :where(.menu) > :where([data-gp-empty]):where([hidden]) { display: none; }
+}
+
+
+/* ════════════════════════════════════════════════════════════════════
+   state — what an element IS right now, painted once for everything.
+   THE HOOKS are native pseudo-classes (what the browser knows: :hover,
+   :active, :focus-visible, :checked, :disabled, :open) and ARIA states
+   (what the app knows: aria-pressed, aria-selected, aria-current,
+   aria-expanded, aria-invalid, aria-disabled, aria-busy). data-ui-state
+   is kept only for states with no ARIA word (away, unread, read,
+   leaving, editing). A state never paints: it moves the knobs the colour
+   engine reads (--state, --bg, --fg, --lift, --hue-lock), so every
+   component gets the same states with no rules of its own.
+   THE LOCALITY EXCEPTION (decided 2026-12-10): state PAINT is global and
+   lives here; state GEOMETRY (a tab's underline, a chevron's turn) stays
+   in its block. This layer sits after exception, so a state beats any
+   variant (.bare, .pri, .sec) and only the display gates come later.
+   HOVER is only where the device hovers, and nothing moves on hover.
+   ════════════════════════════════════════════════════════════════════ */
+@layer state {
+  /* pointer: interactive elements are state islands; the engine turns
+     --state into a lift and an ink gain */
+  :where(button, a, [role="button"], summary, .clickable, .btn):where(:not([disabled], [aria-disabled="true"])) {
+    --state: 0;
+    @media (hover: hover) { &:where(:hover) { --state: var(--cfg-st-hover); } }
+    &:where(:active) { --state: calc(-2 * var(--cfg-st-hover)); }
+  }
+
+  /* pressed: a toggle that is on stands at the full-blast position
+     (was data-ui-state="active"; a pressed button was a 0.55 lift) */
+  :where([aria-pressed="true"]) { --lift: initial; --bg: 1; --fg: -1; }
+
+  /* a highlighted option in a list (was the .active utility) */
+  :where([role="option"][aria-selected="true"]) {
+    --bg: 0.3; background-color: var(--_bg); --fg: var(--_sem-ink, -1); font-weight: 600;
+  }
+
+  /* disabled: drained ink over any component read and any variant */
+  :where(button:disabled, button[aria-disabled="true"], .btn[aria-disabled="true"]) { --fg: -0.3; }
+
+  /* invalid: the danger hue, whatever the component */
+  :where([aria-invalid="true"]) { --hue-lock: var(--cfg-hue-dgr); }
+
+  /* busy: the wait cursor; the work's own progress speaks */
+  :where([aria-busy="true"]) { cursor: progress; }
+
 }
 
 
@@ -3711,16 +3751,8 @@
      IS the control); hover still lifts. Back-chevrons, inline dismissals. */
   :where(.bare):where(button, .btn) { border: 0; --bg: 0; }
 
-  /* "active" — full-blast standing state: the .pri position as a
-     STATE rather than a voice; lens toggles wear it. A state must
-     beat any variant, .bare included, so it sits AFTER them at matching
-     specificity — no :where. For semantic cases prefer the ARIA the shell
-     already speaks: aria-current="page" (nav items), aria-pressed
-     (toggles), aria-selected (tabs). */
-  :where([data-ui-state="active"]) { --lift: initial; --bg: 1; --fg: -1; }
-
-  /* disabled keeps drained ink over the component reads and .pri/.sec literals */
-  :where(button:disabled), :where(button[aria-disabled="true"]), :where(.btn[aria-disabled="true"]) { --fg: -0.3; }
+  /* (the standing "active" state is aria-pressed="true" now, and disabled
+     ink lives in @layer state, which comes after this one) */
 
   /* the shipped region paint — ALL pg-* defaults in ONE home now
      (pg-main-header's stray padding moved here from the grid) */
@@ -3971,7 +4003,7 @@
   ::view-transition-old(root),
   ::view-transition-new(root) {
     mix-blend-mode: plus-lighter;
-    animation-duration: calc(var(--cfg-motion, 1) * 160ms);
+    animation-duration: var(--_dur-fast);
     animation-timing-function: linear;
     animation-fill-mode: both;
   }
@@ -4205,7 +4237,7 @@
      hide a .pg-subheader.crumbs. The media layer is the sanctioned home for
      display-state switches (the .mobile/.tablet/.print gates above), and focus
      mode is exactly that kind of switch. */
-  :where(.page):where([data-ui-state="focus"]) > :where(.pg-banner, .pg-header,
+  :where(.page):where([data-ui-mode="focus"]) > :where(.pg-banner, .pg-header,
       .pg-subheader, .pg-navigation, .pg-toolbar, .pg-aside,
       .pg-main-aside, .pg-footer) {
     display: none;
@@ -4214,7 +4246,7 @@
      card would keep a squared, flush left edge against a rail that is no
      longer there. Re-solve to the lone-main shape (this layer is later than
      skin, so it wins). */
-  :where(.page):where([data-ui-state="focus"]) > :where(.pg-main.canvas) {
+  :where(.page):where([data-ui-mode="focus"]) > :where(.pg-main.canvas) {
     border-radius: var(--cfg-radius);
     margin: var(--canvas-gap);
   }
