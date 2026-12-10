@@ -488,8 +488,16 @@
 
         <article class="card column">
           <hgroup><h3>Truncate reveal</h3><small>.truncate-reveal → .c-truncate-reveal</small></hgroup>
-          <p>One line with an ellipsis. Hover or focus shows the whole text in place.</p>
-          <div class="truncate-reveal" tabindex="0">Northwind Traders, 1200 Harbour Street, Suite 400, Seattle, Washington, United States</div>
+          <p>Its real home is a <code>table.reveal</code>: every cell stays on one line, and hovering or tabbing to a long one lays the whole text over the rows below. The table doesn't move.</p>
+          <table class="reveal">
+              <thead><tr><th>Customer</th><th>Address</th><th>Note</th></tr></thead>
+              <tbody>
+                <tr><td>Northwind</td><td><span class="truncate-reveal" tabindex="0">1200 Harbour Street, Suite 400, Seattle, Washington 98101, United States</span></td><td><span class="truncate-reveal" tabindex="0">Deliveries go to the loading dock on the north side, not the front desk</span></td></tr>
+                <tr><td>Contoso</td><td><span class="truncate-reveal" tabindex="0">88 Rue de Rivoli, 4th floor, 75004 Paris, France</span></td><td><span class="truncate-reveal" tabindex="0">Invoices in euros, net 30, copy accounts payable on every one</span></td></tr>
+                <tr><td>Fabrikam</td><td><span class="truncate-reveal" tabindex="0">5 Market Square</span></td><td><span class="truncate-reveal" tabindex="0">None</span></td></tr>
+                <tr><td>Tailspin</td><td><span class="truncate-reveal" tabindex="0">Unit 12, Airport Business Park, Dublin</span></td><td><span class="truncate-reveal" tabindex="0">Ask for Siobhán in purchasing</span></td></tr>
+              </tbody>
+            </table>
         </article>
 
         <article class="card column">
