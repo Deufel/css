@@ -511,16 +511,14 @@ the navigation rail's three parts, v3.5.9), `.modal` (a `.content-*` rung; `.con
 and toward the middle of the page, up only where no room is below, and
 holds its width — `--menu-min`, 22ch, 36ch for a menu of selects, v3.5.54),
 `.search-box`, `.icon`
-(THE icon-only square — explicit, aria-label required), `.roster` (THE
-SERVER-DRIVEN TABLE: truncating cells, the hugging column model, tonal
-head, `.scroll-x` — its scroller fades its edges, as every scroller does; a table inside any scroller is transparent, v3.2.1), `.glass` (the surface at `--glass-alpha` over a
+(THE icon-only square — explicit, aria-label required), `.glass` (the surface at `--glass-alpha` over a
 `--glass-blur`; 0.65 a dialog, 0.88 an overlay that must read over
 anything), `.veil` (a glass card over its `.stack` sibling), `.hud`
 (viewport overlay slots t/c/b × l/c/r; a slot word only places — a
 corner slot that is a `.row` or a `.column` is a stack and takes the
 gutter and the rhythm, a lone member wearing the word keeps its own
 padding, v3.2.14), `.wash`, `.stress` (the lab's
-resize handle, both axes), `.county-map`.
+resize handle, both axes).
 
 THE DOCK (v3.1.8, after iOS Calendar's bar): a hud whose `.bl` and
 `.br` slots are `.glass` — a glass corner slot is a PILL (margin,

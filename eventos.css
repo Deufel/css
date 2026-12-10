@@ -1,0 +1,275 @@
+/* ════════════════════════════════════════════════════════════════════
+   eventos.css — EventOS's product recipes, moved out of mike.css.
+
+   LOAD IT AFTER mike.css. It declares no layer order of its own: each
+   rule joins the layer it lived in (block or utility), and because this
+   file comes later in source order its rules still win an equal-
+   specificity tie inside that layer, as they did when they sat at the
+   end of mike.css. Comments are carried verbatim, ticket references and
+   all — this sheet is EventOS's own history.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── the Anthropic identity hue, read by .ant (below) ── */
+@layer theme {
+  :root {
+    /* .ant the Anthropic identity (v3.5.48, EventOS #1838 #1839): the
+       brand's orange is oklch 39°, painted at the engine's own lightness
+       and chroma */
+    --hue-ant: 40;
+  }
+}
+
+@layer block {
+  /* ── .roster — THE SERVER-DRIVEN TABLE (2026-09-10, per Mike: "a
+     simple CSS component… fully server driven, auto-updating"). One
+     composition class on the div that holds a roster's head, its form
+     and its table; every behaviour below is CSS over server markup —
+     no client state, no rocket (the data-table element retired gf-98).
+     Sits after the table recipe on purpose: the cell rules win the
+     zero-specificity tie by source order. */
+  /* AUTO-TRUNCATE (gf-54): a body cell never wraps — it clips on one
+     line with an ellipsis so rows stay one line tall. ⚠ max-width on
+     a td is IGNORED by auto table layout; the lever is the COLUMN
+     width hint on the th, the td rule clips to what the column got. */
+  :where(.roster) :where(tbody td) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; --type: -1; }
+  /* THE COLUMN MODEL (gf-159): every column hugs min-content via the
+     1% squeeze; the .clip columns absorb the surplus (100% hint) and
+     their td ellipsis handles the overflow. */
+  :where(.roster) :where(thead th) { inline-size: 1%; white-space: nowrap; --type: 0; padding-block: 0; --lift: 0.08; }
+  :where(.roster) :where(thead th.clip) { inline-size: 100%; }
+  /* TONE, not lines (gf-24): the sticky head rides a small lift, the
+     hovered row washes up one step. Borders stay retired. */
+  :where(.roster) :where(tbody tr:hover) :where(td) { --lift: 0.06; background-color: var(--_bg); --surf: var(--_bg); }
+  /* a cell that IS a checkbox lines its box up with the head's select-all
+     (v2.1.1, EventOS feedback #563): at the start, never centred */
+  :where(.roster) :where(td:has(> input[type="checkbox"]:only-child)) { text-align: start; }
+  :where(.roster) :where(.center) { vertical-align: middle; }
+  :where(.roster) :where(.center) :where(input[type="checkbox"]) { vertical-align: middle; }
+  /* the head's controls (gf-24/67): 1lh squares, quiet ink that wakes
+     when the header is hovered; an active one (a sort, a filter that
+     is on) stays lit. */
+  :where(.roster) :where(thead th) > :where(.row) { display: flex; }
+  :where(.roster) :where(thead th) > :where(.row) > :where(a, button) { min-block-size: 0; min-inline-size: 0; block-size: 1lh; inline-size: 1lh; padding: 0; --fg: -0.35; }
+  :where(.roster) :where(thead th:hover) > :where(.row) > :where(a, button) { --fg: -0.8; }
+  :where(.roster) :where(thead th) > :where(.row) > :where(a, button):where([aria-pressed="true"], [data-ui-state="active"]) { --fg: 1; }
+  /* the resting (off) sort glyph hides until its header is hovered —
+     visibility, not display, so nothing shifts; the glyph holder never
+     shrinks. */
+  :where(.roster) :where(thead th) :where(span[data-ui-state]) { flex: 0 0 auto; }
+  :where(.roster) :where(thead th) :where(span[data-ui-state]) > :where(svg) { flex: 0 0 auto; inline-size: 1.05em; block-size: 1.05em; }
+  :where(.roster) :where(thead th) :where([data-ui-state="off"]:has(> svg)) { visibility: hidden; }
+  /* a funnel whose menu is open stays visible — it is the menu's ANCHOR,
+     and an anchored element whose anchor goes hidden is hidden with it
+     (position-visibility: anchors-visible, the default); the pointer
+     leaving the th for the menu used to vanish the menu (feedback #100) */
+  :where(.roster) :where(thead th) :where([data-ui-state="off"]:has(> svg)):has(+ .menu:popover-open) { visibility: visible; }
+  :where(.roster) :where(thead th:hover) :where([data-ui-state="off"]:has(> svg)) { visibility: visible; }
+  /* a screen with no hover cannot uncover them: there they stand, quiet
+     (v3.5.19, EventOS #1646 — a first tap only woke the hover) */
+  @media (hover: none) {
+    :where(.roster) :where(thead th) :where([data-ui-state="off"]:has(> svg)) { visibility: visible; --fg: -0.45; }
+  }
+  :where(.roster) :where(thead th) :where(.badge) { position: static; translate: none; }
+  /* the roster form is PLUMBING, not a panel (gf-67): it stands down
+     like a card-hosted form. */
+  :where(.roster) :where(form) { --bg: 0; background: none; padding: 0; border: 0; border-radius: 0; }
+  /* the head's structure (gf-66): the tag row holds its line even
+     empty; the rule between ⚙ and the actions is a bare hr. */
+  :where(.roster) :where(.dt-tags) { min-block-size: 1lh; }
+  :where(.roster) :where(.dt-head) :where(hr) { block-size: 1.2em; inline-size: 0; margin: 0; border: 0; border-inline-start: 1px solid var(--border); align-self: center; }
+  :where(.roster) :where(.bulk-list) { margin: 0; max-block-size: 8lh; overflow-y: auto; }
+  /* the SCROLLER is the painted, rounded box (gf-61): its radius clips
+     the table's corners, and the 0.5lh scrolling shadows say "more
+     data" exactly while any hides beyond an edge (local for the
+     covers, scroll for the shadows — each fade self-erases at its end
+     of travel). The translucent black is a SHADOW, not a color. */
+  :where(.roster) :where(.scroll-x) {
+    --bg: 0; border-radius: var(--cfg-radius);   /* the rows' own surface: the table under it is transparent (v3.2.1) */
+    background-color: var(--_bg);
+    background-image:
+      linear-gradient(to right, var(--_bg) 40%, transparent),
+      linear-gradient(to left, var(--_bg) 40%, transparent),
+      linear-gradient(to right, oklch(0 0 0 / 0.35), transparent),
+      linear-gradient(to left, oklch(0 0 0 / 0.35), transparent);
+    background-position: left, right, left, right;
+    background-size: 1lh 100%, 1lh 100%, 0.5lh 100%, 0.5lh 100%;
+    background-repeat: no-repeat;
+    background-attachment: local, local, scroll, scroll;
+  }
+  /* the table fills its box (gf-159): the .clip absorbers take the
+     surplus; when min-contents exceed the box it grows past 100% and
+     .scroll-x carries it. Transparent so the shadows read through. */
+  :where(.roster) :where(table) { --bg: -0.2; --surf: var(--_bg); --surf-bg: var(--bg); inline-size: 100%; min-inline-size: 100%; }
+
+	/* the UI lab's resizable composition demos (gf-72):
+	   drag the corner, the .container inside re-gates. Lab
+	   plumbing only — never a product surface. */
+	.lab-resize { resize: horizontal; overflow: auto; min-inline-size: 5rem; max-inline-size: 100%; inline-size: 18rem; border: 1px dashed var(--border); border-radius: var(--cfg-radius); padding: 0.25lh 0.5em; }
+
+  /* the config menu's data-table rows (gf-31, gf-71): the head and the
+     column cluster the rocket injects */
+	.dt-head { align-items: center; }
+	.menu [data-dt-cols] { flex-wrap: wrap; max-inline-size: 20rem; }
+	.menu [data-dt-t] { min-inline-size: 2.2em; text-align: center; }
+
+	/* google-maps host geometry (gf-35): the component's
+	   sizing contract lives HERE, not inline — the host is a
+	   sized block, its one ignore-morphed child fills it for
+	   Google's DOM. No key → the templ renders the empty
+	   state instead, so a sized empty box can't happen. */
+	/* rounded like every nested surface (Mike, 2026-08-31):
+	   the same inner-radius formula the calendar's day cells
+	   use; overflow clips Google's square canvas to it. */
+	/* NO intrinsic size (Mike, 2026-08-31: no magic numbers) —
+	   every placement declares its share explicitly (.rise). */
+	google-maps { display: block; position: relative; border-radius: max(3px, calc(var(--cfg-radius) - 5px)); overflow: hidden; }
+	google-maps > [data-ignore-morph] { position: absolute; inset: 0; }
+
+	/* mini-map host geometry (gf-220): the static thumbnail's
+	   box — same inner radius as its live sibling; the host
+	   declares its own shape (a wide strip) because the card
+	   flow it sits in has no explicit share to give it. The
+	   rocket only maintains the img inside. */
+	mini-map { display: block; aspect-ratio: 8 / 3; border-radius: max(3px, calc(var(--cfg-radius) - 5px)); overflow: hidden; }
+	mini-map > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+	/* the map OVERLAY recipes (2026-08-31): the rocket writes
+	   classes + knobs only — every marker/popup style lives
+	   here. Dots ride .bg + a SEMANTIC lock (kind = meaning);
+	   the anti-tile ring/shadow are contrast against GOOGLE'S
+	   render, a foreign surface, and are this layer's one
+	   sanctioned non-token pair — say so before "fixing" them. */
+	/* HOME full-bleed canvas + the timeline (2026-08-31, per
+	   Mike: the letterbox dies — a dashboard fills its screen) */
+
+	.gmap-dot { inline-size: 0.75em; block-size: 0.75em; border-radius: 50%; --bg: 0.8;
+	  border: 2px solid rgb(255 255 255 / 0.9); box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
+	.gmap-chip { --bg: 0.12; border: 1px solid var(--border); border-radius: 999px;
+	  padding: 0.15em 0.75em; font: 600 0.75rem var(--font-ui, system-ui, sans-serif);
+	  white-space: nowrap; box-shadow: 0 1px 3px rgb(0 0 0 / 0.25); }
+	.gmap-pop { min-inline-size: 14rem; display: flex; }
+	.gmap-pop-title { text-decoration: none; font-weight: 700; }
+	.gmap-pop-close { flex: 0 0 auto; --fg: -0.6; }
+	/* the map's OWN control cluster (2026-09-01, per Mike): engine
+	   buttons over Google's canvas — stock widgets are disabled. Painted
+	   surfaces (the anti-tile ring doctrine above applies).
+	   v3.5.52: at the BOTTOM RIGHT, above Google's own attribution strip
+	   (which no option removes; 1.5em clears it) and the phone's safe area. */
+	:where(.gmap-ctl) { position: absolute; inset-block-end: calc(1.5em + env(safe-area-inset-bottom, 0px)); inset-inline-end: 0.5em; }
+	:where(.gmap-ctl > button) { --bg: 0.25; background-color: var(--_bg); border: 1px solid var(--border); box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); }
+
+	.gmap-err { position: absolute; inset: 0; align-items: center; justify-content: center;
+	  --gap: 0.3lh; --fg: -0.6; }
+
+	/* THE SCHEMA MAP (2026-09-01 as the Review data map; gf-242 the whole
+	   schema on Database → Map). Furniture (edges) recessed on the card's
+	   ink; boxes are quiet surfaces tinted by tier; an EMPTY table goes
+	   dashed + drained. */
+	.erd-map { inline-size: 100%; block-size: auto; }
+	.erd-map .erd-edges { --fg: -0.5; }
+	.erd-map .erd-edges :is(line, path) { fill: none; stroke: currentColor; stroke-opacity: 0.45; stroke-width: 1.2; }
+	.erd-map .erd-edges circle { fill: currentColor; fill-opacity: 0.6; }
+	.erd-map .erd-node rect { fill: currentColor; fill-opacity: 0.07; stroke: currentColor; stroke-opacity: 0.5; stroke-width: 1; }
+	.erd-map .erd-node.empty { --fg: -0.55; }
+	.erd-map .erd-node.empty rect { fill-opacity: 0.02; stroke-dasharray: 5 4; }
+
+	/* county territory picker (2026-08-31): chart doctrine —
+	   furniture recessed via fill/stroke opacity on the card's
+	   own ink, selection is a MARK at --fg: 1 (each path re-runs
+	   the engine resolver, so currentColor answers the knob). */
+	.county-map { inline-size: 100%; max-inline-size: 28rem; block-size: auto; }
+	/* non-scaling-stroke (gf-188, per Mike): the outlines are HAIRLINES at
+	   any rendered size — without it the 0.7 SVG-unit stroke scaled with
+	   the map and went unusably wide (the .il-county recipe knew this). */
+	.county-map path { fill: currentColor; fill-opacity: 0.06; stroke: currentColor; stroke-opacity: 0.35; stroke-width: 0.7; vector-effect: non-scaling-stroke; cursor: pointer; }
+	.county-map path:hover { fill-opacity: 0.22; }
+	.county-map path.on { --fg: 1; fill-opacity: 0.6; stroke-opacity: 0.9; }
+	/* THE GLANCE (EventOS feedback #279, 2026-10-05): the same recipe read
+	   only, at a fixed share of the rhythm — 10 lines tall, as wide as
+	   its cell, the state letterboxed inside — so a settings split sizes
+	   by the theme, not by the map's own ratio; no pointer, no hover */
+	.county-map[data-ui-state="glance"] { block-size: 10lh; max-inline-size: none; }
+	.county-map[data-ui-state="glance"] path { cursor: default; }
+	.county-map[data-ui-state="glance"] path:hover { fill-opacity: 0.06; }
+	.county-map[data-ui-state="glance"] path.on:hover { fill-opacity: 0.6; }
+}
+
+@layer block {
+  /* the dormant home-map SVG unit (from components.templ, 2026-09-01) */
+  /* layered 2026-08-31 (Mike's unlayered-css sweep): project is the
+     LAST layer, so these keep beating every engine rule exactly as
+     their unlayered selves did — only their cascade home changed. */
+  .il-map-box { position: relative; inline-size: 100cqi; block-size: 100cqb; overflow: hidden; border: 1px solid var(--border); border-radius: var(--cfg-radius); }
+  /* Context (neighbor) states — faint neutral silhouette for geographic
+     context, no county strokes. (Adjacent neighbors share the fill so their
+     shared borders merge into one surround; true per-state neighbor lines
+     would need dissolved state-outline geometry, which isn't baked yet.) */
+  .ctx-state { --surface-chroma: 0; --bg: 0.09; fill: var(--_bg); stroke: none; pointer-events: none; }
+  /* State border — the home state's OUTER boundary, in the --focus accent.
+     Drawn under the county fills (see maprender) so only the outer rim shows;
+     the internal county-to-county segments are covered by the opaque fills. */
+  .il-outline { --hue: 250; fill: none; stroke: var(--focus); stroke-width: 1.75; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+  /* Home state — a little chromatic --bg goes a long way against the neutral
+     neighbors. County borders are --border. Read-only: data-sel shades the
+     counties in the configured territory (brighter fill). */
+  .il-county path { --hue: 250; --surface-chroma: 0.06; --bg: 0.15; fill: var(--_bg); stroke: var(--border); stroke-width: 0.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+  .il-county[data-sel] path { --surface-chroma: 0.09; --bg: 0.34; }
+  /* Solid disc behind each marker glyph at --fg:0 — neutral surface, zero
+     chroma, so the marker's chromatic --fg:1 glyph has maximum chroma contrast
+     against it. */
+  .mark-glass { --fg: 0; fill: currentColor; stroke: var(--border); stroke-width: 0.75; }
+  .wh-mark { --fg: 1; color: var(--_fg); overflow: visible; }
+  /* Event/activation markers — small chromatic dots. The group sets --fg
+     (chromatic) + a relative --hue-shift (event vs activation); the core
+     fills with that ink. A --_bg ring keeps it legible on any state fill. */
+  .map-dot { cursor: pointer; }
+  .map-dot:focus { outline: none; }
+  .map-dot .dot-core { fill: currentColor; }
+  .map-dot:hover .dot-core, .map-dot:focus-visible .dot-core { --fg: 0.95; }
+  /* Orientation layers — inked by the engine (--fg) with a --_bg halo
+     (paint-order:stroke) so names read over any fill. Non-scaling stroke
+     keeps the halo a hairline at every zoom. */
+  .place-dot { --fg: 1; fill: currentColor; pointer-events: none; }
+  /* foreignObject HTML labels — laid out by the HTML engine (real kerning),
+     colored by --fg (the engine sets `color` on every element). font-size
+     (px = user units) is set inline so it scales with the camera. No halo —
+     places run full-chroma (--fg 1) to pop, counties recede (--fg -0.75). */
+  .map-label { font-family: var(--font-ui); line-height: 1; white-space: nowrap; display: flex; height: 100%; align-items: center; pointer-events: none; }
+  .place-label { --fg: 1; font-weight: 600; justify-content: flex-start; }
+  .county-label { --fg: -0.75; font-weight: 600; justify-content: center; text-align: center; letter-spacing: 0.04em; text-transform: uppercase; }
+  /* Pin name labels — the tightest zoom tier: quieter than place names
+     (the dot's chroma already says "event"), so the two layers don't
+     compete when a town and an event share a block. */
+  .pin-label { --fg: -0.35; font-weight: 500; justify-content: flex-start; }
+  /* County zoom links — the county IS the control: a cursor + a brighter
+     hover fill say "click to move the camera here". */
+  a > .il-county path { cursor: zoom-in; }
+  a:hover > .il-county path, a:focus-visible > .il-county path { --bg: 0.26; }
+	
+
+  /* (the billing calendar — .bill-cal and its cells — was CUT 2026-09-24,
+     gf-411 step 4: the card states the renewal date) */
+	
+}
+
+@layer utility {
+  :where(.ant) { --hue-lock: var(--hue-ant); --_sem-ink: 1 }
+
+	/* Kind identity (EventOS #1947, 2026-12-04): a kind is a hue shift, never a
+	   lock — an event +30, an activation +60, the page hue under both; one
+	   word each, so it can be taken out whole. Worn by the element itself or
+	   a wrapper (--hue-shift inherits); a lock (status) still overrides. */
+	:where(.is-event) { --hue-shift: 30; }
+	:where(.is-activation) { --hue-shift: 60; }
+
+  /* a growing box with an aspect (mini-map) takes the share its column
+     has left, not its aspect: beside a sibling card that sets the row,
+     it absorbs the difference (EventOS local feedback #28); 3lh keeps
+     it legible when there is no share */
+  :where(mini-map.grow) { aspect-ratio: auto; flex-basis: 0; min-block-size: 3lh; }
+
+  /* the roster's bulk list no longer rides mike.css's scroller fade by
+     name: give it the .fade class in the markup to keep its edge fade */
+  @supports (animation-timeline: scroll()) {
+    :where(.roster) :where(.scroll-x) { background-image: none; }
+  }
+}
