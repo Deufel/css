@@ -1,0 +1,151 @@
+# Conflict log
+
+Rules that break a law, fight each other, or don't make sense, where the fix
+is a judgment call. Each entry says what it is, what I recommend, and what
+happens now. Nothing here was decided silently: where the sweep changed
+behaviour, the entry says so.
+
+Mike rules on each one. Mark it **agreed**, **rejected** or **changed** and
+the next sweep acts on it.
+
+A rule that knowingly breaks a law carries `/* law-exception: Cn */` on its
+first line, so `tools/check.mjs` lists it under `--report` instead of failing.
+
+---
+
+## C1. The bare `& > svg` rules depend on specificity
+
+**What.** 14 rules size an icon with a bare type selector, `& > svg`, which
+weighs (0,0,1). They are a set: the button's own `& > svg` (1.15em) and the
+dock button's, the crumbs', .nav-icon's, the tab's, the menu row's and so on.
+Each wins over any later zero-specificity rule that also sizes an svg. Wrapping
+them in `:where()` (which is what law 1 asks) changed real sizes: a button's
+icon inside a crumb trail went from 9.5px to 8.2px, a dock button's icon from
+13.4px to 15.5px, a logo's svg in a header button jumped in size.
+
+**Why it's a judgment call.** The fix is not mechanical. Someone has to pick,
+for each pair, which rule is meant to win, and then order them in the source
+(or move the size into one place).
+
+**Recommend.** One rule for icon size: an svg in a control is `1lh`-based or
+`1.15em`, set once in the button rule, and every component that wants a
+different size says so with a knob (`--icon: 1em`) instead of its own `& > svg`
+rule. Then all 14 wrap cleanly.
+
+**Now.** Left as they are, each marked `law-exception: C1`.
+
+## C2. Hover used to beat "selected" by accident
+
+**What.** A menu row that is current (`aria-current`, `aria-pressed`,
+`aria-selected`) and a current tab in `.tabs-underline`: the `:hover` rule
+weighed (0,1,0) and the selected rule 0, so while you hovered a selected row
+it looked *less* selected (menu row `--bg` 0.3 dropped to 0.16; the current
+tab's ink went from -1 to -0.9).
+
+**Recommend.** Accept the new behaviour: selected stays selected under the
+pointer. This is what the comments on those rules describe.
+
+**Now.** Changed by the sweep (both rules are zero specificity, the selected
+rule comes later).
+
+## C3. The theme switch said it relied on specificity
+
+**What.** The dark/light block's comment said "Manual choice > OS > base, by
+specificity". In fact the OS rule is guarded (`:not([data-ui-theme]):not(.light):not(.dark)`),
+so the three never compete, and source order is enough. Verified: computed
+styles are identical with all three at zero specificity, for `data-ui-theme`
+dark, light and unset (with a light OS), and `.dark` on `:root`. The OS-dark
+branch was not run.
+
+**Recommend.** Keep it as is; the comment is updated in PR B with the rename.
+
+**Now.** Zero specificity, no change in output.
+
+## C4. `.c-` already means "container gate"
+
+**What.** Mike decided components become `.c-{thing}`. Today `.c-mobile`,
+`.c-tablet`, `.c-desktop` are the container gates (visibility layer), and
+`--c-desktop`, `--c-tablet`, `--c-mobile`, `--c-wide`, `--c-short` are the
+`.areas` map knobs. `.c-mobile` would read as "a component called mobile".
+
+**Recommend.** Rename the container gates into the visibility namespace
+(`.v-c-mobile`, or `.v-cq-mobile`), and the map knobs after their block
+(`--areas-desktop` …, which is also what the property-naming rule asks).
+
+**Now.** Untouched. The class rename pass is not started.
+
+## C5. One namespace, one layer: where that doesn't hold today
+
+Mike decided each namespace lives in one layer. These classes are styled as
+the *subject* of a rule in more than one layer today (the context classes,
+like `.page` in a descendant selector, are left out):
+
+| class | layers | what's going on |
+|---|---|---|
+| `.btn` | reset, block, exception | reset sets the pointer; the voices `.pri` `.sec` `.bare` live in exception |
+| `.pri`, `.sec` | block, exception | button voices are "variants", so they sit in exception |
+| `.card` | block, exception, visibility | exception holds the paper (print) rules, visibility the focus mode |
+| `.tag` | block, utility | utility pins its size in some contexts |
+| `.spread` | core.shell, composition, block, exception, visibility.viewport | the shell and the header re-lay it |
+| `.row`, `.column` | composition, block, utility | the hud's slots and the toast pile restyle them |
+| `.field` | core.shell, block | the shell sizes a field in the header |
+| `.hud`, `.toasts`, `.br` … | core.shell, block, utility, exception, visibility | the hud's slot words are utilities |
+| `.grow`, `.scroll-y` | block, utility | the scrolling modal restyles them in block |
+| `.pg-*` regions | core.shell, base, exception, visibility | painted in exception, hidden in visibility |
+| `.menu` | block, utility | the menu's row rules live in utility (a locality problem too) |
+| `.tabs-underline` | block, exception, visibility | the header's tab strip in exception |
+| `.suc .inf .wrn .dgr` | block, utility | a field's tone in block |
+
+**Recommend.** Two kinds of fix:
+1. *State and mode* (print, focus mode, the header's tab strip): that's the
+   exception the ethos doc already allows ("state paint is global, state
+   geometry stays in the block"). Keep, but put them under the state layer
+   the ethos thread is adding.
+2. *A component restyled from outside* (`.menu` rows in utility, `.row` in the
+   hud, `.tag` in utility): move into the owning component's rule, as a nested
+   `&:where(…)` context. That is a straight locality fix.
+
+**Now.** Untouched; listed for the rename pass.
+
+## C6. Button voices are in the exception layer
+
+`.pri` and `.sec` are how a button looks, not an override from outside. Under
+"one namespace, one layer" they belong with the button (`.c-button` variants,
+or `--voice` knob). **Recommend:** move them into the button rule during the
+rename. **Now:** untouched.
+
+## C7. Two spellings for dark mode and for motion
+
+Dark mode: `data-ui-theme="dark"` on `:root`, *or* `.dark` / `.light` on any
+element. Motion: `data-ui-motion` on any element, *and* `:root:has([data-ui-motion])`
+to lift it to the root. **Recommend:** one spelling each, the data attribute
+on `:root`; `.dark`/`.light` on a subtree only if a product needs a dark panel
+inside a light page (keep it then, but say so). **Now:** untouched.
+
+## C8. `mike-email.css` cannot follow the laws
+
+It is meant to be inlined into mail, where `:where()` and `@layer` are not
+supported. **Recommend:** keep it outside the checker (CI checks mike.css and
+eventos.css only). **Now:** excluded.
+
+## C9. The fieldset legend's `flex`
+
+`@scope (fieldset) { :scope > * { flex: … } }` carried (0,1,0) and beat the
+legend's own `flex: 1 0 100%` rule written right after it. Now the legend rule
+wins, as written. A rendered legend is not a flex item, so nothing moves on
+screen. **Recommend:** accept. **Now:** changed (no visible effect).
+
+## C10. Classes worn on the wrong element changed
+
+The diff harness puts every class on every element. A few nonsense pairs
+changed (`.otable` on a `<select>`, `.nav-item` on a `<fieldset>`, `.cal-dow`
+on a `<select>`). No template does this. **Recommend:** ignore.
+
+## C11. EventOS tests don't see nested selectors
+
+AGENTS.md says EventOS's `engine_test.go` enforces the laws on its copy, but
+the copy had 290 selectors with specificity, nearly all nested (`&:hover`,
+`& > svg`, `&[open]`) or in `:root`/`[data-ui-*]` config. Either the test
+skips nested rules or it isn't run against this file. **Recommend:** treat
+`tools/check.mjs` (now in CI here) as the source of truth, and have EventOS
+call it or drop its copy of the check.
