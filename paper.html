@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>s-paper — the paper shell</title>
+<link rel="stylesheet" href="mike.css">
+</head>
+<body class="s-paper">
+
+<article class="s-sheet u-latex">
+  <h1>The paper shell</h1>
+  <p><em>A sheet of a fixed shape, and type that keeps its place on it.</em></p>
+  <hr>
+  <h2>What it does</h2>
+  <p>The body is the desk and each sheet is one page, eight and a half by eleven inches unless you say otherwise. A sheet is drawn as large as the screen can hold it whole, and everything on it grows and shrinks with it: the type, every line height and em under it, and the margin. Resize the window and the page does not reflow. It gets bigger or smaller, the way a page in a PDF viewer does, so a line that ends on a word on a phone ends on the same word on a monitor and on paper.</p>
+  <p>The type engine normally sizes text by the screen. On a sheet the screen is the wrong measure, so the sheet tells the engine to read every step as it reads on the design screen, then multiplies the whole scale by how large the sheet is drawn compared with its real width. When printed that number is one, and a step of zero comes out at its design size.</p>
+  <h3>The knobs</h3>
+  <p>Three properties, set on a sheet or on the body for every sheet: <code>--paper-w</code> and <code>--paper-h</code> for the real page size, and <code>--paper-margin</code> for the real margin, which scales with the rest. A sheet never scrolls. What runs past its bottom edge is cut, as it would be on paper.</p>
+  <h3>The LaTeX utility</h3>
+  <p>This page wears <code>.u-latex</code>: justified text, automatic hyphenation that leaves short words and short fragments alone, kerning and common ligatures, set in a book serif when one is installed. Hyphenation needs a language, so the page carries <code>lang="en"</code>. It is a utility and works on any element, not only on a sheet.</p>
+  <h2>Printing</h2>
+  <p>Printed, each sheet becomes exactly one letter page with no browser margin, because the sheet already carries its own. The shadow goes away and the surfaces turn white. A sheet of a size other than letter needs its own <code>@page</code> size, since a page rule cannot read a custom property.</p>
+</article>
+
+<article class="s-sheet u-latex">
+  <h2>A second sheet</h2>
+  <p>When there is more than one sheet the desk scrolls, and each sheet keeps its shape. One sheet that fits the screen fills it, centred, with no scrolling at all.</p>
+  <p>Headings, paragraphs, small text and code all take their usual steps from the engine. Nothing about them is special to paper; only the measure changed.</p>
+  <p><small>Small text sits at step minus two, the same as anywhere else.</small></p>
+</article>
+
+</body>
+</html>

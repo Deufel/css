@@ -6,7 +6,7 @@
      reset          the modern reset — no sizes, no colours
      core.color     surfaces and ink as positions on a three-anchor walk
      core.type      the type scale IS the spacing system (lh / em only)
-     core.shell     the .page shell: the pg-* regions and their anatomy
+     core.shell     the shells: .page (pg-* regions) and .s-paper (a sheet)
      theme          ALL config — every knob has its single home here
      base           bare-element defaults (consumes the cores)
      composition    the layout primitives (.row .column .grid .bento …)
@@ -696,6 +696,56 @@
      content — .field's fill-the-row default is for forms, not the NOWRAP
      title row (a search input sizes by its size="" attribute here). */
   :where(.pg-main-header) :where(.field) { inline-size: auto; }
+
+  /* ── s-paper — THE PAPER SHELL: a sheet of a fixed shape, and type
+     that keeps its place on it. <body class="s-paper"> is the desk;
+     each .s-sheet in it is one page of --paper-w × --paper-h (letter by
+     default), as large as the screen holds whole, and the desk scrolls
+     when there are more sheets than fit. A sheet never scrolls: what
+     runs past its edge is cut, as on paper.
+
+     WHY THE TYPE NEEDS A SHELL. The type engine sizes a step by the
+     SCREEN, so on a small screen a line holds a different set of words
+     than on a large one, and a page laid out to fill one sheet runs off
+     it. On a sheet the screen is the wrong measure: the sheet is. So a
+     sheet names the design screen as its screen (every step reads as it
+     does at --cfg-type-mid-vw) and multiplies the whole scale by the
+     sheet's drawn width over its real width (--_scale, 1 when printed).
+     Type, every lh and em under it, and the margin all grow and shrink
+     with the sheet together: the sheet is a picture of the page.
+
+     The sheet's width is in viewport units, never cqi: a cq unit
+     resolves against the nearest container where it is USED, so a
+     container inside the sheet would read a different "sheet". A
+     viewport unit is the same number everywhere under the sheet.
+
+     KNOBS (on the sheet, or on the body for every sheet):
+       --paper-w, --paper-h   the real page size (8.5in × 11in)
+       --paper-margin         the real margin (0.5in), scaled with the rest
+     Print (in exception, with the rest of print) is letter, edge to
+     edge, one sheet a page; a sheet of another size needs its own @page
+     size, since @page cannot read a property. */
+  :where(body.s-paper) {
+    --paper-w: 8.5in; --paper-h: 11in; --paper-margin: 0.5in;
+    display: grid; justify-items: center; align-content: center;
+    gap: 1lh; margin: 0;
+  }
+  :where(.s-paper) > :where(.s-sheet) {
+    --_sheet-w: min(100dvi, 100dvb * var(--paper-w) / var(--paper-h));
+    --_scale: calc(var(--_sheet-w) / var(--paper-w));
+    --cfg-type-screen: var(--cfg-type-mid-vw);
+    --cfg-type-size: var(--_scale);
+    box-sizing: border-box;
+    inline-size: var(--_sheet-w);
+    block-size: calc(var(--_sheet-w) * var(--paper-h) / var(--paper-w));
+    padding: calc(var(--paper-margin) * var(--_scale));
+    overflow: hidden;
+    /* the sheet is a surface (the painter contract, publisher form) */
+    --bg: 0;
+    background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    box-shadow: 0 0 calc(0.06in * var(--_scale)) oklch(0 0 0 / calc(0.15 * (1 - var(--cfg-dark))));
+    print-color-adjust: exact;
+  }
 }
 
 
@@ -3492,6 +3542,15 @@
      the rhythm. Kills the app-wide `style="margin: 0"` hr pattern. */
   :where(.row, .column, .spread, .spread-column, .lcr) > :where(hr) { margin-block: 0; }
   :where(.nowrap)   { white-space: nowrap; }
+  /* .u-latex — text set the way LaTeX sets it: justified, hyphenated
+     (it needs a lang="" on the page or an ancestor to know the words),
+     with the hyphen held off short words and short fragments, in a
+     book serif. Meant for prose on an .s-sheet, fine anywhere. */
+  :where(.u-latex) {
+    font-family: var(--font-latex, "Latin Modern Roman", "CMU Serif", "Computer Modern", "Times New Roman", Times, serif);
+    text-align: justify; hyphens: auto; hyphenate-limit-chars: 6 3 3;
+    font-kerning: normal; font-variant-ligatures: common-ligatures;
+  }
   /* .stress — the lab's resize handle (per Mike: "give each
      form a resize so we can stress test"). Drag the corner; the
      specimen reflows at any width — and any height since the blocks
@@ -4173,6 +4232,17 @@
        let free and a main's cell is given the sheet's height less the
        head, so its board arranges on paper as it does on a screen. */
     @page { size: letter; margin: 0.5in; }
+    /* s-paper ON PAPER: the sheet is the page. It carries its own margin,
+       so its named page has none, and at its real width its scale is 1.
+       Here and not in core.shell because an @page in a later layer wins
+       over a named one in an earlier layer. */
+    @page s-paper { size: letter; margin: 0; }
+    :where(body.s-paper) { display: block; }
+    :where(.s-paper) > :where(.s-sheet) {
+      --_sheet-w: var(--paper-w);
+      page: s-paper; break-after: page;
+      box-shadow: none;
+    }
     :where(.page) {
       display: block; height: auto; overflow: visible;
     }
