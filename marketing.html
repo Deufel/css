@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>s-marketing — the landing-page shell</title>
+<link rel="stylesheet" href="mike.css">
+<link rel="stylesheet" href="marketing.css">
+</head>
+<body class="s-marketing" id="top">
+
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+  <defs>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </defs>
+</svg>
+
+<aside class="s-banner">
+  <p>Acme Ledger 2.0 is out: shared budgets and a faster import. <a href="#features">See what's new</a></p>
+</aside>
+
+<header class="s-header">
+  <div class="spread">
+    <a href="#top"><strong>Acme Ledger</strong></a>
+    <ul class="s-nav tablet desktop">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="row">
+      <a class="btn tablet desktop" href="#pricing">Sign in</a>
+      <a class="btn pri" href="#pricing">Start free</a>
+      <button type="button" class="icon mobile" aria-label="Menu" popovertarget="site-menu" style="anchor-name: --site-menu;"><svg width="24" height="24"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="site-menu" popover style="position-anchor: --site-menu;">
+  <a href="#features">Features</a>
+  <a href="#how">How it works</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#faq">FAQ</a>
+  <hr>
+  <a href="#pricing">Sign in</a>
+</div>
+
+<main class="s-main">
+
+  <section class="b-hero">
+    <header>
+      <small class="kicker">Bookkeeping for small teams</small>
+      <h1>Know where every dollar went</h1>
+      <p>Acme Ledger reads your bank feeds, sorts each transaction and closes the month for you. You check the numbers. It does the typing.</p>
+      <div class="row">
+        <a class="btn pri" href="#pricing">Start free for 30 days</a>
+        <a class="btn" href="#how">See how it works</a>
+      </div>
+    </header>
+    <figure>
+      <div class="card" style="--bg: 0.04;">
+        <div class="spread">
+          <strong>November</strong>
+          <span class="tag suc">Closed</span>
+        </div>
+        <div class="grid" style="--grid-min: 10rem; --gap: 0.5lh; margin-block-start: 0.5lh;">
+          <div class="surface" style="padding: 0.4lh 0.6em;"><small>Income</small><div class="num" style="--type: 2;">$48,210</div></div>
+          <div class="surface" style="padding: 0.4lh 0.6em;"><small>Spend</small><div class="num" style="--type: 2;">$31,904</div></div>
+          <div class="surface" style="padding: 0.4lh 0.6em;"><small>Uncategorised</small><div class="num" style="--type: 2;">0</div></div>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="b-proof" style="--bg: -0.15;" aria-label="Customers">
+    <ul>
+      <li>Northfield</li>
+      <li>Kestrel &amp; Co</li>
+      <li>Bramble</li>
+      <li>Oakline</li>
+      <li>Harbor Bakery</li>
+    </ul>
+  </section>
+
+  <section class="b-features" id="features">
+    <header>
+      <small class="kicker">Features</small>
+      <h2>Everything a small finance team does by hand</h2>
+      <p>Six things Acme Ledger takes off your plate on day one.</p>
+    </header>
+    <ul>
+      <li><svg><use href="#i-sync"/></svg><h3>Bank feeds</h3><p>Connect every account once. New transactions arrive each morning.</p></li>
+      <li><svg><use href="#i-layers"/></svg><h3>Auto-categorise</h3><p>Rules learn from your corrections, so next month needs fewer.</p></li>
+      <li><svg><use href="#i-chart"/></svg><h3>Live reports</h3><p>Profit and loss, cash flow and budgets, always current.</p></li>
+      <li><svg><use href="#i-lock"/></svg><h3>Month-end close</h3><p>Lock a period when it balances. Nobody edits it by accident.</p></li>
+      <li><svg><use href="#i-globe"/></svg><h3>Multi-currency</h3><p>Pay and get paid in any currency at the day's rate.</p></li>
+      <li><svg><use href="#i-bolt"/></svg><h3>Fast import</h3><p>Bring years of history from a spreadsheet in a minute.</p></li>
+    </ul>
+  </section>
+
+  <section class="b-split" id="how" style="--bg: 0.06;">
+    <div>
+      <small class="kicker">How it works</small>
+      <h2>Connect, check, close</h2>
+      <p>Link your bank and card accounts. Each morning the new transactions are sorted and waiting. Fix the few it isn't sure about, and when the month balances, close it.</p>
+      <p><a href="#pricing">Try it with your own accounts</a></p>
+    </div>
+    <figure>
+      <div class="card">
+        <div class="spread"><span>Coffee supplies</span><span class="num">−$84.20</span></div>
+        <hr>
+        <div class="spread"><span>Client payment</span><span class="num num-good">+$2,400.00</span></div>
+        <hr>
+        <div class="spread"><span>Software</span><span class="num">−$49.00</span></div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="b-split x-flip" style="--bg: 0.06;">
+    <div>
+      <small class="kicker">Reports</small>
+      <h2>Numbers your accountant will trust</h2>
+      <p>Every figure links back to the transactions behind it. Share a read-only view at year end instead of exporting spreadsheets.</p>
+    </div>
+    <figure>
+      <blockquote>“We closed November on December 2nd. It used to take us two weeks.”</blockquote>
+    </figure>
+  </section>
+
+  <section class="b-pricing" id="pricing">
+    <header>
+      <small class="kicker">Pricing</small>
+      <h2>One price per company, not per seat</h2>
+      <p>Every plan starts with 30 days free. No card needed.</p>
+    </header>
+    <ul>
+      <li class="card">
+        <h3>Starter</h3>
+        <p class="b-pricing-price">$12 <small>a month</small></p>
+        <ul><li>One bank account</li><li>Monthly reports</li><li>Email support</li></ul>
+        <a class="btn" href="#top">Start free</a>
+      </li>
+      <li class="card" style="--bg: 0.85;">
+        <h3>Team</h3>
+        <p class="b-pricing-price">$39 <small>a month</small></p>
+        <ul><li>Unlimited accounts</li><li>Live reports and budgets</li><li>Month-end close</li><li>Chat support</li></ul>
+        <a class="btn" href="#top">Start free</a>
+      </li>
+      <li class="card">
+        <h3>Firm</h3>
+        <p class="b-pricing-price">$99 <small>a month</small></p>
+        <ul><li>Everything in Team</li><li>Up to 20 companies</li><li>Accountant access</li></ul>
+        <a class="btn" href="#top">Talk to us</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="b-faq" id="faq" style="--bg: -0.15;">
+    <header>
+      <h2>Questions</h2>
+    </header>
+    <div>
+      <details><summary>Can I import from my old software?</summary><p>Yes. Export a CSV from almost any tool and drop it in. Columns are matched for you.</p></details>
+      <details><summary>Is my bank login stored?</summary><p>No. Bank feeds use read-only tokens from your bank. We never see your password.</p></details>
+      <details><summary>What happens after the free month?</summary><p>You pick a plan or your data stays read-only. Nothing is deleted.</p></details>
+      <details><summary>Can my accountant get access?</summary><p>On Team and Firm, invite them with read-only or full access.</p></details>
+    </div>
+  </section>
+
+  <section class="b-cta" style="--bg: 0.9;">
+    <header>
+      <h2>Close your next month in a day</h2>
+      <p>Thirty days free. Bring your own bank accounts.</p>
+      <div class="row">
+        <a class="btn pri" href="#pricing">Start free</a>
+      </div>
+    </header>
+  </section>
+
+</main>
+
+<footer class="s-footer">
+  <div class="grid" style="--grid-min: 9rem; --gap: 1lh;">
+    <div class="column"><strong>Acme Ledger</strong><small>A demo page for the s-marketing shell. The product is made up.</small></div>
+    <div class="column"><strong>Product</strong><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    <div class="column"><strong>Company</strong><a href="#top">About</a><a href="#top">Careers</a><a href="#top">Contact</a></div>
+    <div class="column"><strong>Legal</strong><a href="#top">Privacy</a><a href="#top">Terms</a></div>
+  </div>
+  <small>© 2026 Acme Ledger</small>
+</footer>
+
+</body>
+</html>

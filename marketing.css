@@ -1,0 +1,154 @@
+/* ════════════════════════════════════════════════════════════════════
+   marketing.css — the landing-page blocks, an opt-in kit.
+   Load it after the stylesheet, on a <body class="s-marketing"> page:
+
+     <link rel="stylesheet" href="mike.css">
+     <link rel="stylesheet" href="marketing.css">
+
+   It adds no layer of its own: every rule joins one the stylesheet
+   declared (block, exception), so the spine still sets the order.
+
+   A .b-* block is a class on a semantic element, almost always a
+   <section> straight inside .s-main, which makes it a BAND (see
+   s-marketing in core.shell): full-bleed, a surface, a grid of the
+   lines full / wide / prose, padded by its own lines. A block only
+   adds its inside: which line its parts sit on and how they arrange.
+   It never sets the page's width, a band's padding, or a breakpoint of
+   the viewport: a block that changes shape asks the page's width with
+   @container marketing.
+
+   Colour, size and room are knobs on the band, never variants:
+     style="--bg: .9"              a dark band (ink follows)
+     style="--hue: 30; --bg: .5"   a brand band
+     style="--marketing-rhythm: 5" a roomier band
+
+   THE BLOCKS
+     .b-hero      headline, lede, actions; media below on `wide`
+     .b-proof     a row of names, or one quote
+     .b-features  a grid of short points
+     .b-split     text beside media; .x-flip puts the media first
+     .b-pricing   tiers in a row whose parts line up across cards
+     .b-faq       questions that open in place
+     .b-cta       the closing ask
+   ════════════════════════════════════════════════════════════════════ */
+
+@layer block {
+
+  /* a block's own <header>: its kicker, title and a line under it,
+     centred on the prose line. Shared by every block that has one. */
+  :where(.b-hero, .b-proof, .b-features, .b-pricing, .b-faq, .b-cta) > :where(header) {
+    grid-column: prose;
+    display: flex; flex-direction: column; align-items: center; gap: 0.3lh;
+    text-align: center;
+    & > :where(p) { --type: 0; --fg: -0.6; }
+  }
+
+  /* ── .b-hero — the band is a step up, so its room grows with it ── */
+  :where(.b-hero) {
+    --type: 1; --marketing-rhythm: 3;
+    & > :where(header) { gap: 0.5lh; }
+    & :where(h1) { --type: 5; letter-spacing: -0.03em; }
+    & :where(.row) { justify-content: center; --gap: 0.5em; margin-block-start: 0.3lh; }
+    & > :where(figure) { margin: 0; margin-block-start: 1lh; }
+  }
+
+  /* ── .b-proof — names in a wrapping row, ruled between where the
+     browser draws gap decorations, just spaced where it does not ── */
+  :where(.b-proof) {
+    --type: -1; --marketing-rhythm: 2;
+    & > :where(ul) {
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+      gap: 0.5lh 2em; margin: 0; padding: 0; list-style: none;
+      column-rule: 0.5px solid var(--border);
+      & > :where(li) { --type: 1; --fg: -0.5; font-weight: 700; letter-spacing: -0.02em; }
+    }
+    & > :where(blockquote) { grid-column: prose; justify-self: center; }
+  }
+
+  /* ── .b-features — a grid of points; as many columns as fit ── */
+  :where(.b-features) {
+    & > :where(ul) {
+      display: grid; gap: 1lh 2em; margin: 0; padding: 0; list-style: none;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      & > :where(li) { display: flex; flex-direction: column; gap: 0.25lh; }
+      & :where(svg) { inline-size: 1.5em; block-size: 1.5em; --fg: 0.85; }
+      & :where(p) { --fg: -0.65; }
+    }
+  }
+
+  /* ── .b-split — text beside media. One column until the page is
+     48em wide; then the wide line splits at its middle. ── */
+  :where(.b-split) {
+    align-items: center;
+    & > :where(div) { display: flex; flex-direction: column; gap: 0.4lh; }
+    & > :where(div) > :where(p) { --fg: -0.65; }
+    & > :where(figure) { margin: 0; }
+    @container marketing (width >= 48em) {
+      grid-template-columns:
+        [full-start] minmax(var(--_gutter), 1fr)
+        [wide-start] minmax(0, calc(var(--marketing-w) / 2)) [half]
+        minmax(0, calc(var(--marketing-w) / 2)) [wide-end]
+        minmax(var(--_gutter), 1fr) [full-end];
+      & > :where(:first-child) { grid-column: wide-start / half; grid-row: 1; padding-inline-end: 2em; }
+      & > :where(:last-child)  { grid-column: half / wide-end;  grid-row: 1; padding-inline-start: 2em; }
+    }
+  }
+
+  /* ── .b-pricing — tiers whose parts line up: each card is a subgrid
+     of the row, so names, prices, lists and buttons share lines.
+     The featured tier is a knob on its card (style="--bg: .85"). ── */
+  :where(.b-pricing) {
+    & > :where(ul) {
+      display: grid; gap: 0 1em; margin: 0; padding: 0; list-style: none;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      & > :where(li) {
+        display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0.4lh;
+        margin-block-end: 1lh; padding: 0.8lh 1.2em;
+      }
+      & > :where(li) > :where(ul) {
+        margin: 0; padding: 0; list-style: none;
+        display: flex; flex-direction: column; gap: 0.2lh;
+        & > :where(li) { --type: -1; }
+        & > :where(li)::before { content: "✓"; margin-inline-end: 0.5em; opacity: 0.6; }
+      }
+      & :where(.b-pricing-price) { --type: 3; font-weight: 700; letter-spacing: -0.02em; }
+      & :where(.b-pricing-price) > :where(small) { --type: -1; font-weight: 400; --fg: -0.6; letter-spacing: 0; }
+      & > :where(li) > :where(.btn) { align-self: end; }
+    }
+  }
+
+  /* ── .b-faq — questions on the prose line, a rule between them ── */
+  :where(.b-faq) {
+    & > :where(div) {
+      grid-column: prose;
+      display: flex; flex-direction: column; gap: 0.3lh;
+      row-rule: 0.5px solid var(--border);
+    }
+    & :where(details) { border: 0; background: none; }
+    & :where(details) > :where(summary) { background: none; padding-inline: 0; }
+    & :where(details)::details-content { padding-inline: 0; }
+    & :where(details[open]) > :where(summary) { border-block-end: 0; }
+    & :where(details) :where(p) { --fg: -0.65; }
+    /* no gap decorations: a hairline above each question but the first */
+    @supports not (row-rule: 1px solid) {
+      & :where(details + details) { border-block-start: 0.5px solid var(--border); border-radius: 0; padding-block-start: 0.3lh; }
+    }
+  }
+
+  /* ── .b-cta — the closing ask, centred; usually a band of its own --bg ── */
+  :where(.b-cta) {
+    --marketing-rhythm: 3;
+    & > :where(header) > :where(h2) { --type: 3; }
+    & :where(.row) { justify-content: center; --gap: 0.5em; margin-block-start: 0.3lh; }
+  }
+}
+
+@layer exception {
+  /* .x-flip — a split with its media first on a wide page */
+  @container marketing (width >= 48em) {
+    :where(.b-split.x-flip) {
+      & > :where(:first-child) { grid-column: half / wide-end; padding-inline: 2em 0; }
+      & > :where(:last-child)  { grid-column: wide-start / half; padding-inline: 0 2em; }
+    }
+  }
+}
