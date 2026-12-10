@@ -58,18 +58,21 @@ The `s-scroller` row is my reading of the name. With this model, EventOS's dock,
 
 ## Naming: one letter per layer
 
-Every class carries a one-letter prefix for its layer, and **one prefix means one layer** (decided). Everything sharing a prefix lives in that layer or in one of its sub-layers, so the class name tells you where its rules are and what beats what. Elements, `<blk-*>` tags and custom properties take no prefix.
+Every class carries a one-letter prefix for its layer, and **one prefix means one layer** (decided). Everything sharing a prefix lives in that layer or in one of its sub-layers, so the class name tells you where its rules are and what beats what. Elements and custom properties take no prefix.
 
 | Prefix | Layer | Status | Today | Becomes |
 | --- | --- | --- | --- | --- |
 | `.v-` | visibility (and its sub-layers) | Decided | `.mobile`, `.c-tablet`, `.coarse`, `.small`, `.show-app`, `.docked` | `.v-mobile`, `.v-c-tablet`, `.v-coarse`, `.v-small`, `.v-app`, `.v-docked` |
 | `.u-` | utility | Decided | `.num`, `.suc`, `.truncate`, `.scroll-x`, `.content-2` | `.u-num`, `.u-suc`, `.u-truncate`, `.u-scroll-x`, `.u-content-2` |
-| `.c-` | block (components) | Decided | `.card`, `.tag`, `.menu`, `.modal` | `.c-card`, `.c-tag`, `.c-menu`, `.c-modal` |
+| `.c-` | component (the framework's components) | Decided | `.card`, `.tag`, `.menu`, `.modal` | `.c-card`, `.c-tag`, `.c-menu`, `.c-modal` |
+| `.b-` | block (a product's own blocks) | Decided | `<blk-orders>`, `<blk-event>` custom elements | `<section class="b-orders">`, `<article class="b-event">` |
 | `.l-` | composition | Proposed | `.row`, `.column`, `.stack`, `.areas` | `.l-row`, `.l-column`, `.l-stack`, `.l-areas` |
-| `.s-` | core.shell | Proposed | `.page`, `.pg-main`, `.pg-navigation` | `.s-page`, `.s-main`, `.s-nav` |
+| `.s-` | core.shell | Decided | `.page`, `.pg-main`, `.pg-navigation` | `<body class="s-app">`, `.s-main`, `.s-nav` |
 | `.x-` | exception | Proposed | `.print`, `.bare`, `.pri`, `.sec` | `.x-print`, `.x-bare`, `.x-pri`, `.x-sec` |
 
 `.c-` is free for components because the container gates move to `.v-c-*`.
+
+**Product blocks are classes on semantic elements (decided).** The `<blk-*>` custom elements were only styling hooks, and they hid what the thing is. A block is now a `section`, `article`, `nav` or `aside` with a `.b-` class, so the accessibility tree keeps its meaning and the prefix still marks it as product code. Because one prefix means one layer, the framework's components and a product's blocks need two layers. I suggest renaming today's `block` layer to `component` for `.c-` and keeping `block` for `.b-`, after it, so a product's block can always restyle a framework component it holds.
 
 ### Where today's layers make one prefix per layer awkward
 
@@ -208,6 +211,8 @@ If I started over today, I'd keep the three engines and the laws, rebuild the sh
 | `text-wrap: balance / pretty`, `field-sizing: content` | Mostly everywhere | Better headings and auto-growing inputs with no script |
 
 I'd wait on `if()` and `@function`. They're Chrome-only for now. `contrast-color()` is worth watching for automatic ink.
+
+**Gap decorations (decided).** `column-rule` and `row-rule` on flex and grid containers draw separators between items from the container, so there are no borders or pseudo-elements on each item, and nothing dangles when items wrap. Support is still uneven, so they're a progressive enhancement: where a browser lacks them there's simply no separator, and nothing else changes. They're the default separator for toolbars, button groups, stat rows, the nav and tab strips.
 
 ### The shape
 
