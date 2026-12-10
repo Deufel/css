@@ -1603,11 +1603,9 @@
     padding: 0; border: 0; border-radius: 0;
   }
   /* A form composed INTO a flow row is inline machinery — a verb
-     carrier, not a panel; the row's host owns the frame (the
-     Discovery convert button grew a padded box because its native
-     form sat in a .row, missing the child-only stand-down above; the
-     .roster form one-off among the graduated recipes was the same
-     wound). */
+     carrier, not a panel; the row's host owns the frame (a button's
+     native form sat in a .row grew a padded box when it missed the
+     child-only stand-down above). */
   :where(.row, .spread, .oneline) > :where(form, [role="form"]) {
     --bg: 0; background: none;
     padding: 0; border: 0; border-radius: 0;
@@ -3574,11 +3572,11 @@
      too, so a REGION never wears it — a
      region paints the shell's surface, and its scrolling child fades (the
      navigation rail's middle; a tab strip in the subheader). Where scroll
-     timelines are missing nothing fades and the roster keeps its shadows.
+     timelines are missing nothing fades.
      --fade is the reach. (v3.5.19's two veils painted --surf over a
      one-child grid.) ── */
   @supports (animation-timeline: scroll()) {
-    :where(.scroll-x, .scroll-y, .track, .table-scroll, pre, .fade, .p-results, .roster .bulk-list,
+    :where(.scroll-x, .scroll-y, .track, .table-scroll, pre, .fade, .p-results,
            .pg-main:not(.scroll-y) > section:not(.owns-scroll),
            .areas > .card > :not(header, nav, footer, dialog, figure, :has(> figure:only-child)),
            .pg-navigation > header + :not(footer), .drawer > nav > header + :not(footer),

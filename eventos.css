@@ -267,6 +267,8 @@
      it legible when there is no share */
   :where(mini-map.grow) { aspect-ratio: auto; flex-basis: 0; min-block-size: 3lh; }
 
+  /* the roster's bulk list no longer rides mike.css's scroller fade by
+     name: give it the .fade class in the markup to keep its edge fade */
   @supports (animation-timeline: scroll()) {
     :where(.roster) :where(.scroll-x) { background-image: none; }
   }
