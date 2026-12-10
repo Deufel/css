@@ -149,3 +149,13 @@ the copy had 290 selectors with specificity, nearly all nested (`&:hover`,
 skips nested rules or it isn't run against this file. **Recommend:** treat
 `tools/check.mjs` (now in CI here) as the source of truth, and have EventOS
 call it or drop its copy of the check.
+
+## C12. Colour anchors and state tuning: config or internal?
+
+The ethos doc lists `--lt-*`, `--dk-*` and `--st-*` as internal (`--_`). The
+cleanup brief listed the colour anchors as config. They are values a product
+would tune (the light and dark anchors, how much hover lifts), set once in the
+theme layer and read by the resolver, so this PR made them `--cfg-lt-*`,
+`--cfg-dk-*`, `--cfg-st-hover`, `--cfg-st-fg-gain`. What the resolver derives
+from them per element (`--_flip`, `--_st-neut`, `--_anchor-*`) is `--_`.
+**Recommend:** keep that split, and update the ethos doc's example.
