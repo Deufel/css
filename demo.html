@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CSS demo — the app shell and the components</title>
 <link rel="stylesheet" href="mike.css">
+<script type="module" src="https://cdn.jsdelivr.net/gh/starfederation/datastar@1.0.2/bundles/datastar.js"></script>
 <!--
   THE DEMO PAGE. One shell (the app shell, today's .page) and every
   component on the framework branch, written with the class names that
@@ -154,12 +155,16 @@
 
         <article class="card column">
           <hgroup><h3>Veil</h3><small>.veil → .c-veil</small></hgroup>
-          <p>A glass card laid over its <code>.stack</code> sibling.</p>
+          <p>A glass card laid over its <code>.stack</code> sibling. The tabs show and hide it with two Datastar attributes.</p>
+          <div class="tabs" role="radiogroup" aria-label="Veil" data-signals="{veil: 'show'}">
+            <label><input type="radio" name="veil" value="show" data-bind="veil"> Show</label>
+            <label><input type="radio" name="veil" value="hide" data-bind="veil"> Hide</label>
+          </div>
           <div class="stack">
             <ul class="column" style="--gap: 0;">
               <li>Northwind — 42 orders</li><li>Contoso — 17 orders</li><li>Fabrikam — 9 orders</li><li>Tailspin — 3 orders</li>
             </ul>
-            <div class="veil"><strong>Nothing here yet</strong><small>Connect a source to see orders.</small></div>
+            <div class="veil" data-show="$veil == 'show'"><strong>Nothing here yet</strong><small>Connect a source to see orders.</small></div>
           </div>
         </article>
 
@@ -676,7 +681,7 @@
   </div>
 </div>
 
-<!-- The only script: the hue slider and the theme switch on the Gates and knobs card. -->
+<!-- The hue slider and the theme switch on the Gates and knobs card. (Datastar, loaded in the head, runs the veil tabs.) -->
 <script>
   const root = document.documentElement;
   document.getElementById('hue').addEventListener('input', e => root.style.setProperty('--hue', e.target.value));
