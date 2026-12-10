@@ -48,7 +48,7 @@
                       scrolls · footer; what it holds measures the card
      gates            .mobile .tablet .desktop .ultrawide · .small .medium .large ·
                       .c-* · .fine .coarse (visibility) · .show-app .show-browser · .docked .undocked (mode)
-     helpers          .suc .inf .wrn .dgr .ant · .is-event .is-activation · .num · .bg · .bw · .glass …
+     helpers          .suc .inf .wrn .dgr · .num · .bg · .bw · .glass …
                       (utility — the closed list)
      state            data-ui-state="…" tokens, matched ~= ; native and
                       ARIA state first (disabled, aria-pressed, :open)
@@ -62,8 +62,8 @@
      skin        → exception    view-transitions → exception
    Comments inside carried-over sections may still name the old layers.
 
-   CAVEATS RESOLVED (v3.2.15, 2026-11-11, EventOS #1345): the templates
-   are migrated — the .block alias (gf-608, its `@container block` body)
+   CAVEATS RESOLVED (v3.2.15, 2026-11-11): the templates
+   are migrated — the .block alias (its `@container block` body)
    and the .c-portrait/.c-landscape/.c-short/.c-tall gates are purged; no
    template wore them, and a block that turns by its cell's shape is what
    v3.2.0 retired.
@@ -112,7 +112,7 @@
    spacing API.
 
    PUBLIC API:
-     --type   the step, INHERITED (gf-68): set it on an element or a
+     --type   the step, INHERITED: set it on an element or a
               container — the subtree follows unless an element sets its
               own. SEVEN STEPS, −3 … +3 (v3.3.0): h1=3, h2=2, h3=1,
               h4–h6=0, p=−1, small=−2, sub/sup=−3; bare text and
@@ -143,12 +143,12 @@
                     control lands on one height at a given --type.
 
    ORTHOGONALITY: this file reads nothing from colour or layout.
-   REGISTRATION: one, --type — a number that inherits (gf-68); a step
+   REGISTRATION: one, --type — a number that inherits; a step
    means the same thing everywhere because the scale is absolute. All
    config is plain inherited custom properties with their single home in
    @layer theme.
    ════════════════════════════════════════════════════════════════════ */
-/* --type INHERITS (gf-68, canon change): a container's step flows to
+/* --type INHERITS (canon change): a container's step flows to
    everything below it, the way every author already assumes. Safe because
    the scale is ABSOLUTE (pow off the configured base, not em-relative) —
    inheritance cannot compound: −1 inside −1 is still −1. Elements that set
@@ -186,7 +186,7 @@
   :where(table) { border-collapse: collapse; }
   :where(summary) { list-style: none; }
   :where(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
-  /* A LINK'S RING (v3.2.17, EventOS #1313, the owner: "somewhat related to
+  /* A LINK'S RING (v3.2.17, the owner: "somewhat related to
      the cfg-borderradius scaled by the line height of the element"): a
      link has no box of its own, so its ring took no corner. It takes a
      control's in proportion — --cfg-radius is the corner of a box
@@ -286,7 +286,7 @@
    ════════════════════════════════════════════════════════════════════ */
 @layer core.type {
   :where(*) {
-    /* THE SCALE AT THREE SCREENS (v3.5.0, EventOS gf-1048, Mike
+    /* THE SCALE AT THREE SCREENS (v3.5.0, Mike
        2026-11-16: "we are essentially just looking to use the
        https://utopia.fyi/ system"): at each anchor — the small screen,
        the design screen, the large screen — a step is its base ×
@@ -383,7 +383,7 @@
        "n" column empty, the auto track collapses to 0, and h/s/f span
        the full width exactly as before — public pages and the mobile
        breakpoint (nav display:none) need no special case.
-       THE DOCK'S ROW IS ITS OWN (v3.5.9, EventOS gf-1085, Mike: "make
+       THE DOCK'S ROW IS ITS OWN (v3.5.9, Mike: "make
        sure that they are in a dock not overlaying on the page and the
        toolbar"): area d is the shell's last row across every column, and
        NO REGION NAMES IT — the navigation, the toolbar, the main and its
@@ -413,7 +413,7 @@
     &:where(.centered) { max-inline-size: 109em; margin-inline: auto; }
 
     /* FOCUS MODE — the SERVER stamps data-ui-state="focus" on .page from
-       the stored pref (gf-262; the hidden checkbox is retired): the chrome
+       the stored pref (the hidden checkbox is retired): the chrome
        collapses and the grid becomes a single column of the main rows,
        the dock's row under them (v3.5.9). */
     &:where([data-ui-state="focus"]) {
@@ -448,17 +448,17 @@
        clipped: an overflow-y:auto axis pair cannot keep x visible,
        and mid-animation the labels are wider than the rail. The
        transition rides the motion config like every other one here.
-       Collapse is an EXPLICIT WIDTH (gf-71b): the server stamps
+       Collapse is an EXPLICIT WIDTH: the server stamps
        --rail-w (var(--rail-w-icon) when collapsed); labels drop out
        through the container-tier gates. No density attribute. */
-    /* Rails are QUERY CONTAINERS too (gf-22): their widths are DECLARED
+    /* Rails are QUERY CONTAINERS too: their widths are DECLARED
        (--rail-w / the icon anatomy), never content-derived, so inline-size
        containment is safe — and rail content can gate on the component
        tiers (.small at icon width, .medium/.large when labeled) instead of
        inferring density from attributes. */
     & > :where(.pg-navigation)  { grid-area: n;  inline-size: max-content; min-inline-size: var(--pg-navigation-w, 8lh); max-inline-size: calc(2 * var(--pg-navigation-w, 8lh)); container-type: inline-size; overflow-x: clip; overflow-y: auto; min-height: 0; overscroll-behavior: contain; transition: min-inline-size calc(var(--cfg-motion) * 0.2s) ease; }
     & > :where(.pg-toolbar)     { grid-area: t;  inline-size: max-content; min-inline-size: var(--pg-toolbar-w, 8lh); max-inline-size: calc(2 * var(--pg-toolbar-w, 8lh)); container-type: inline-size; overflow-x: clip; overflow-y: auto; min-height: 0; overscroll-behavior: contain; transition: min-inline-size calc(var(--cfg-motion) * 0.2s) ease; }
-    /* THE RAIL COLLAPSES ON A TABLET (v3.2.8, EventOS #1090: an installed app
+    /* THE RAIL COLLAPSES ON A TABLET (v3.2.8, an installed app
        at 625 px kept the labelled rail, a third of the width): under 768px
        the rail is its icon width whatever the server stamped; the labels
        drop through the tier gates as when collapsed. A SHORT screen's rail
@@ -466,20 +466,20 @@
        stands — a product's second rail; its navigation is gated off there
        — is its icon width, as on a phone held upright. A navigation whose
        items wear a word under the glyph there states the width the words
-       need, --pg-navigation-w-icon (v3.5.44, EventOS gf-1252, #1787); a
-       second rail the same, --pg-toolbar-w-icon (v3.5.46, #1823). */
+       need, --pg-navigation-w-icon (v3.5.44); a
+       second rail the same, --pg-toolbar-w-icon (v3.5.46). */
     @media (width < 768px), (height < 576px) {
       & > :where(.pg-navigation) { min-inline-size: var(--pg-navigation-w-icon, var(--rail-w-icon)); max-inline-size: var(--pg-navigation-w-icon, var(--rail-w-icon)); }
       & > :where(.pg-toolbar) { min-inline-size: var(--pg-toolbar-w-icon, var(--rail-w-icon)); max-inline-size: var(--pg-toolbar-w-icon, var(--rail-w-icon)); }
     }
-    /* THE NAVIGATION RAIL IS THREE PARTS (v3.5.3, EventOS gf-1064: "make this
+    /* THE NAVIGATION RAIL IS THREE PARTS (v3.5.3, "make this
        bottom always here and the main part the scrollable area; same for the
        top"): a head and a foot that never scroll, and between them the one
        child that takes what is left and scrolls when it must — written as
        <header> · a div · <footer>, direct children of the nav. The rail does
        not scroll itself while it has them; a rail without the three keeps
        the old rule (it scrolls whole). The parts and the middle's children
-       are SHRINK-PROOF (gf-72b): a short screen scrolls the middle, never
+       are SHRINK-PROOF: a short screen scrolls the middle, never
        squeezes its links; a thin scrollbar takes a reserved gutter and
        moves nothing. The toolbar rail scrolls whole, its one spread-column
        filling it (below). */
@@ -487,7 +487,7 @@
     & > :where(.pg-navigation) > :where(header, footer) { flex: none; }
     & > :where(.pg-navigation:has(> header + :not(footer) + footer)) { overflow-y: clip; }
     & > :where(.pg-navigation) > :where(header + :not(footer)) { flex: 1 1 0; min-block-size: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
-    /* THE MIDDLE HOLDS ITS LINKS' FOCUS RINGS (v3.5.34, EventOS #1732: "the
+    /* THE MIDDLE HOLDS ITS LINKS' FOCUS RINGS (v3.5.34, "the
        focus ring on the main n1 links overflows its track"): a scroller
        clips at its padding edge, so the ring round a link — drawn outside
        its box, as the foot's is — was cut. The middle reaches into the
@@ -495,7 +495,7 @@
        its own: the links stand where they stood, the ring has the room. */
     & > :where(.pg-navigation) > :where(header + :not(footer)) { margin: -0.25lh; padding: 0.25lh; }
     & > :where(.pg-navigation) > :where(header + :not(footer)) > * { flex-shrink: 0; }
-    /* the COLLAPSED width is the ANATOMY (gf-72): glyph (1.15em) +
+    /* the COLLAPSED width is the ANATOMY: glyph (1.15em) +
        item inline padding (0.6em × 2) + rail padding (0.25lh × 2). The
        server stamps --pg-navigation-w / --pg-toolbar-w to this token;
        labels drop through the tier gates, the item stays left-aligned
@@ -513,7 +513,7 @@
        gates are WIDTH queries, so inline-size is the right type; it also
        avoids the block-axis containment that container-type:size would
        impose. */
-    /* pg-main does NOT scroll (gf-39, per Mike): it is the fixed FRAME,
+    /* pg-main does NOT scroll (per Mike): it is the fixed FRAME,
        and every component inside owns its own scrolling (.scroll-y on a
        roster body, a section, a chart). That single inversion retires the
        whole old knot — scrollbar-gutter reservation at the region, the
@@ -526,13 +526,13 @@
        pg-main is the clipped frame: a region that opted into .scroll-y
        (the marketing landing) must keep natural-height children, or every
        section shrinks to fit and clips itself. */
-    & > :where(.pg-main:not(.scroll-y)) > :where(section) { overflow-y: auto; overscroll-behavior: contain; min-block-size: 0; scrollbar-gutter: stable; } /* the gutter reserved (feedback #7): content must not shift when a scrollbar appears */
-    /* a section whose COMPONENT owns scrolling opts out with .owns-scroll
-       (gf-66): the section becomes the fixed flex column filling the
+    & > :where(.pg-main:not(.scroll-y)) > :where(section) { overflow-y: auto; overscroll-behavior: contain; min-block-size: 0; scrollbar-gutter: stable; } /* the gutter reserved: content must not shift when a scrollbar appears */
+    /* a section whose COMPONENT owns scrolling opts out with .owns-scroll:
+       the section becomes the fixed flex column filling the
        frame and its scrolling child clips instead — so corner badges and
        focus rings at the section's edges stop being sheared by the
        section's own scroll box (overflow-y:auto clips BOTH axes). */
-    & > :where(.pg-main:not(.scroll-y)) > :where(section.owns-scroll) { overflow: visible; block-size: 100%; display: flex; flex-direction: column; min-block-size: 0; scrollbar-gutter: auto; } /* a section that does not scroll reserves no gutter (EventOS feedback #509) */
+    & > :where(.pg-main:not(.scroll-y)) > :where(section.owns-scroll) { overflow: visible; block-size: 100%; display: flex; flex-direction: column; min-block-size: 0; scrollbar-gutter: auto; } /* a section that does not scroll reserves no gutter */
     & > :where(.pg-main-footer) { grid-area: mf; container-type: inline-size; }
     /* ASIDES ARE CONTENT-SIZED: the flanks are rare, one-off surfaces
        (a specialized widget, a form, a mini list) and auto width
@@ -546,7 +546,7 @@
     & > :where(.pg-main-aside)  { grid-area: ma; overflow-y: auto; min-height: 0; overscroll-behavior: contain; }
     & > :where(.pg-footer)      { grid-area: f;  container-type: inline-size; }
 
-    /* THE SHORT-WIDE SCREEN (v3.5.10, EventOS gf-1086, Mike: "a layout
+    /* THE SHORT-WIDE SCREEN (v3.5.10, Mike: "a layout
        strategy for the situation when you have a somewhat smaller device
        that is in landscape mode … just as much for the app mode as it is
        the browser mode"). THE CONDITION, one question: a screen at least
@@ -586,7 +586,7 @@
         "n  t  mf mf mf a  d"  auto
         "n  f  f  f  f  f  d"  auto /
         auto auto 1fr auto auto auto var(--cfg-dock-side);
-      /* v3.5.38 (EventOS gf-1242, Mike's drawing: "island on the left sits over the panel, island on the right sits over the labels"): a phone on its side reports the island's inset on BOTH long-edge sides whichever way it lies, so standing inside it gave up two bands of a screen with none to spare — the page runs to both edges and the island lies over what is there */
+      /* v3.5.38 (Mike's drawing: "island on the left sits over the panel, island on the right sits over the labels"): a phone on its side reports the island's inset on BOTH long-edge sides whichever way it lies, so standing inside it gave up two bands of a screen with none to spare — the page runs to both edges and the island lies over what is there */
       padding: 0 0 env(safe-area-inset-bottom, 0px) 0;
       --bg: var(--cfg-main-bg); background-color: var(--_bg);
       & > :where(.pg-main-subheader) { container-type: normal; max-inline-size: 50cqi; display: flex; align-items: flex-end; overflow: auto hidden; overscroll-behavior-x: none; }
@@ -597,7 +597,7 @@
      first, a real child at the next ladder step the second (the engine
      resolves --_bg per element, so a pseudo cannot carry its own hue).
      No blur, no motion; it re-themes with the hue and with day/night.
-     (gf-359, Mike: "persistent on all pages from top to bottom") */
+     (Mike: "persistent on all pages from top to bottom") */
   :where(:has(> .wash)) { isolation: isolate; } /* the host is the stacking
      context: the pools paint above ITS surface and under its content */
   :where(.wash) {
@@ -618,7 +618,7 @@
        leading inset: both nothing but on a short-wide screen */
     position: fixed; inset: 0 var(--cfg-dock-side) var(--cfg-dock-inset) env(safe-area-inset-left, 0px); display: grid; grid-template-areas: "hud";
     pointer-events: none; z-index: 1;
-    /* a hud CLEARS THE BANNER (EventOS gf-527, 2026-10-05): the pg-banner
+    /* a hud CLEARS THE BANNER (2026-10-05): the pg-banner
        is the page's top track — one line and its padding — and a fixed
        hud over a page that shows one starts beneath it, or the mark and
        the doors would paint over the words */
@@ -631,7 +631,7 @@
 
   /* ── shell anatomy — the standard geometry INSIDE the pg-* regions,
      owned here so every screen composes it instead of redeclaring it. ── */
-  /* pg-main is the content stack, ONE consistent shape (gf-39, per Mike):
+  /* pg-main is the content stack, ONE consistent shape (per Mike):
      the system's own 0.25lh unit as BOTH gap and uniform padding. Safe
      now because pg-main no longer scrolls (core.layout) — the old
      no-block-padding doctrine existed only to protect a sticky head in a
@@ -643,7 +643,7 @@
      auto). Nothing here may ever stack; controls SHRINK instead (the views
      control's labels yield via the container gates, resolved against
      pg-main-header). flex-wrap was how this became two ragged rows.
-     THE TITLE IS ONE LINE, AT MOST HALF ITS ROW (v3.5.1, EventOS #1438,
+     THE TITLE IS ONE LINE, AT MOST HALF ITS ROW (v3.5.1,
      Mike: "Max length should be 50% of container then use … for
      overflow"): the first cell's heading never wraps and never takes more
      than 50cqi of the header (an inline-size container, so half the row),
@@ -656,12 +656,12 @@
     align-items: center; gap: var(--gap, 0.25lh);
     & > :where(:first-child) { min-inline-size: 0; position: relative; }
     & > :where(:first-child) > :where(h1, h2, h3) { max-inline-size: 50cqi; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    /* a title with a line under it (v3.5.30, EventOS #1715): an hgroup takes the title's cap, each of its lines one line, the second small and quiet */
+    /* a title with a line under it (v3.5.30): an hgroup takes the title's cap, each of its lines one line, the second small and quiet */
     & > :where(:first-child) > :where(hgroup) {
       display: flex; flex-direction: column; min-inline-size: 0; max-inline-size: 50cqi; margin: 0;
       & > :where(h1, h2, h3) { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       & > :where(small, p) { --type: -2; --fg: -0.55; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      & > :where(small:first-child) { --fg: 1; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }   /* the overline: what kind of thing the title names (v3.5.32, EventOS #1723) */
+      & > :where(small:first-child) { --fg: 1; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }   /* the overline: what kind of thing the title names (v3.5.32) */
     }
   }
   /* the icon rail (a <nav> filling pg-toolbar): tight stack, thin inset.
@@ -670,8 +670,8 @@
 
   /* [RETIRED 2026-08] the page-gated labeled-rail restyle — the shell
      never infers rail shape from page width; the rail's declared
-     --rail-w (gf-71b: server-stamped) owns it. */
-  /* NAV/HEADER ALIGNMENT (gf-12): the nav's identity block mirrors the
+     --rail-w (server-stamped) owns it. */
+  /* NAV/HEADER ALIGNMENT: the nav's identity block mirrors the
      header's two rows — .nav-org is the title row's height by construction
      (avatar = control height at step 0), and the search row's margins
      compress so gap + search + gap lands exactly on the tabs row, putting
@@ -680,7 +680,7 @@
      ±0.6px across the sm/md/lg size settings. */
   :where(.pg-navigation) :where(.nav-search) { margin-block: -0.09lh; }
 
-  /* the rail FOOT anatomy (gf-42, canonical with its .nav-* siblings):
+  /* the rail FOOT anatomy (canonical with its .nav-* siblings):
      the account block keeps ONE height across densities — the icon
      rail's bare avatar occupies the expanded card's natural height (two
      text lines + card padding + hairlines), so collapsing never jumps
@@ -697,8 +697,6 @@
      title row (a search input sizes by its size="" attribute here). */
   :where(.pg-main-header) :where(.field) { inline-size: auto; }
 }
-
-
 
 
 /* ════════════════════════════════════════════════════════════════════
@@ -725,7 +723,7 @@
     --content-1: min(40ch, 94vw);
     --content-2: min(70ch, 94vw);
     --content-3: min(100ch, 94vw);
-    --content-4: min(150ch, 96vw); /* THE WIDE BENCH (v3.2.10, EventOS #1186): a table of many columns — the held rows, a mapping of a sheet — reads at its width, not the reading rung's */
+    --content-4: min(150ch, 96vw); /* THE WIDE BENCH (v3.2.10): a table of many columns — the held rows, a mapping of a sheet — reads at its width, not the reading rung's */
 
     /* ── engine tuning (plain numbers; ink-pole L pairs are 0–1) ── */
     --fg-ink-d: 0.16; --fg-ink-l: 0.96;   /* neutral ink L on light / dark hosts */
@@ -748,10 +746,8 @@
     --flip: var(--lt-flip); --st-neut: var(--lt-st-neut);
     --anchor-neg: var(--lt-neg); --anchor-zero: var(--lt-zero); --anchor-pos: var(--lt-pos);
 
-    /* semantic hues — .suc/.inf/.wrn/.dgr consume these; .ant the Anthropic
-       identity (v3.5.48, EventOS #1838 #1839): the brand's orange is oklch 39°,
-       painted at the engine's own lightness and chroma */
-    --hue-suc: 145; --hue-inf: 255; --hue-wrn: 75; --hue-dgr: 25; --hue-ant: 40;
+    /* semantic hues — .suc/.inf/.wrn/.dgr consume these */
+    --hue-suc: 145; --hue-inf: 255; --hue-wrn: 75; --hue-dgr: 25;
 
     color-scheme: light-dark;
   }
@@ -790,7 +786,7 @@
    ════════════════════════════════════════════════════════════════════ */
 @layer theme {
   :root {
-    /* THE THREE SCREENS (v3.5.0, EventOS gf-1048): the small screen (a
+    /* THE THREE SCREENS (v3.5.0): the small screen (a
        phone), the design screen (the laptop the product is drawn and
        tuned on, so every page tuned there keeps fitting) and the large
        screen (4K), each its width, its base — step 0, px without the
@@ -822,12 +818,12 @@
   }
 
   /* ── THE SIZE SWITCH multiplies every step (v3.5.0; the sizes are
-     EventOS's to tune on its Type page) — it never bounds the type ── */
+     the product's to tune) — it never bounds the type ── */
   [data-ui-size="sm"] { --cfg-type-size: 0.9; }
   [data-ui-size="md"] { --cfg-type-size: 1; }
   [data-ui-size="lg"] { --cfg-type-size: 1.1; }
   [data-ui-size="xl"] { --cfg-type-size: 1.35; }  /* marketing */
-  /* A DRAWING IS DRAWN FOR ONE SCREEN (v3.5.0, EventOS gf-1048): a px is
+  /* A DRAWING IS DRAWN FOR ONE SCREEN (v3.5.0): a px is
      a screen's unit, but inside a coordinate system that scales its
      content — an svg with a viewBox — a unit is the drawing's. The
      drawing's box is sized in lh/em, so it has already taken the screen
@@ -853,10 +849,10 @@
   :root {
     --cfg-radius: 9px;      /* geometry — consumed by components */
     --cfg-touch: 2.75rem;   /* the least recommended touch target, 44 CSS px (Apple HIG; WCAG 2.5.5):
-                               a hud fab and a dock control are exactly this wide (v3.4.3, EventOS #1378) */
+                               a hud fab and a dock control are exactly this wide (v3.4.3) */
     --cfg-motion: 1;        /* motion multiplier (a later formal pass) */
-    /* THE PERMANENT DOCK (v3.4.2, EventOS gf-1010; every touch device,
-       v3.4.6, gf-1038; its two pills, v3.5.4, gf-1065) — the rule is in
+    /* THE PERMANENT DOCK (v3.4.2; every touch device,
+       v3.4.6; its two pills, v3.5.4) — the rule is in
        the visibility layer; its one number has its home here. In the
        installed app on a touch device, a phone or a tablet, the shell's
        last row is the dock: the browser's two glass pills, standing over
@@ -864,11 +860,11 @@
        --cfg-dock-foot is the gap under the pills: the bottom inset less
        three quarters of a line — an iPhone's 34px inset is the home
        indicator's, which ends 13px up, so the pills stand just clear of
-       it, not a whole inset over it (v3.5.6, EventOS gf-1068: "move the
+       it, not a whole inset over it (v3.5.6, "move the
        dock down a bit") — half a line where a device has less.
        DERIVED: --cfg-dock-inset, the dock's height — the touch square, a
        quarter line over it (the engine's --gap; half a line while the
-       tiles stood on a band, EventOS gf-1252) and
+       tiles stood on a band) and
        the foot; 0 wherever no permanent dock
        stands: it stands in the installed app (the .show-app gate's
        question) on a touch pointer (the .coarse gate's, the dock's own — a
@@ -878,7 +874,7 @@
        the wearer's, the body's line in each of them. */
     --cfg-dock-foot: max(env(safe-area-inset-bottom, 0px) - 0.75lh, 0.5lh);
     --cfg-dock-inset: 0px;
-    /* THE TRAILING EDGE OF A SHORT-WIDE SCREEN (v3.5.10, EventOS gf-1086)
+    /* THE TRAILING EDGE OF A SHORT-WIDE SCREEN (v3.5.10)
        — DERIVED, the shell's last column there (core.shell): nothing on
        any other screen; on a short-wide one the device's trailing inset;
        and where the permanent dock stands — the app on a touch pointer —
@@ -893,7 +889,7 @@
     --cfg-main-bg: -0.3;
     /* WHERE THE DOCK STANDS is one question, asked here for the tokens
        and by the .docked / .undocked gates (mode) for everything else: a
-       touch pointer in the installed app (v3.5.44, EventOS gf-1252, Mike: "the
+       touch pointer in the installed app (v3.5.44, Mike: "the
        dock only goes in app mode"). A browser tab has none at any size, a
        phone's included (v3.5.35 stood one there): its title row keeps its
        controls. The band of v3.5.35 and its two numbers (--cfg-dock-band,
@@ -906,7 +902,7 @@
   @media (width >= 576px) and (height < 576px) {
     :root { --cfg-dock-side: env(safe-area-inset-right, 0px); }
   }
-  /* v3.5.24 (EventOS #1669): the dock's column stands WITHIN the trailing inset, never beside it — a phone on its side reports the island's inset on both edges, and the band beyond the dock stood empty */
+  /* v3.5.24: the dock's column stands WITHIN the trailing inset, never beside it — a phone on its side reports the island's inset on both edges, and the band beyond the dock stood empty */
   @media (pointer: coarse) and (display-mode: standalone) and (width >= 576px) and (height < 576px) {
     :root { --cfg-dock-inset: 0px; --cfg-dock-side: calc(var(--cfg-touch) + 0.5lh); }
   }
@@ -954,11 +950,11 @@
   :where(body) { --bg: -0.5; background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg); min-block-size: 100svh; }
 
   :where(svg) { color: currentColor; }   /* the bridge: SVG ink = engine ink */
-  /* half a CSS pixel (feedback #138): a constant hairline — one device
+  /* half a CSS pixel: a constant hairline — one device
      pixel on a dense screen, and never the full-then-faint flicker a
      1px rule shows across DPRs */
-  :where(hr)  { border: 0; block-size: 0.5px; background: var(--border); margin-block: 0.5lh; }   /* a line, not a spacer (v3.5.34, EventOS #1734): half a line, none inside a composition */
-  /* .vr — THE VERTICAL RULE (EventOS gf-591, Mike 2026-10-07): hr's line
+  :where(hr)  { border: 0; block-size: 0.5px; background: var(--border); margin-block: 0.5lh; }   /* a line, not a spacer (v3.5.34): half a line, none inside a composition */
+  /* .vr — THE VERTICAL RULE (Mike 2026-10-07): hr's line
      stood on end, on the inline-start edge of the element that begins a
      new column — a grid area, a flex item — so the seam rides the
      content and needs no track of its own. hr's ink, hr's weight. */
@@ -1035,7 +1031,7 @@
     display: flex; align-items: center;
     padding-inline: 0.2lh;
     &::file-selector-button {
-      font: inherit; font-weight: 600; line-height: 1;   /* v3.1.4: the words fit the button at every --type (EventOS #730: a step down clipped them) */
+      font: inherit; font-weight: 600; line-height: 1;   /* v3.1.4: the words fit the button at every --type (a step down clipped them) */
       block-size: calc(var(--_control-h) - 0.4lh);
       margin-block: calc(0.2lh - 1px);
       padding-inline: 0.9em; margin-inline-end: 0.5lh;
@@ -1140,7 +1136,7 @@
      the start padding centres the first, the gradient paints six cells
      of the field's own surface and no seventh. The engine's focus ring
      rings the whole field — a single control, one ring. ── */
-  /* the code's host measures the room (EventOS gf-476): six cells and
+  /* the code's host measures the room: six cells and
      five gaps fit any width the field is given — a column-rung card was
      clipping the sixth */
   :where(label, fieldset):has(> input[autocomplete="one-time-code"]) { container-type: inline-size; }
@@ -1192,7 +1188,7 @@
   /* every composition reads --gap (registered non-inheriting): rhythm is a
      published knob, not an inline gap declaration. Unset → the default.
 
-     THE RHYTHM LADDER (gf-231, per Mike: "keep the css up to date and
+     THE RHYTHM LADDER (per Mike: "keep the css up to date and
      prevent drift" — 419 inline gaps across 23 values had crept in).
      --gap takes ONLY these steps; a usage site picks a rung, never a
      number:
@@ -1227,16 +1223,16 @@
   /* .frame — a box at a ratio its one child fills; --ratio is the knob
      (16 / 9 by default) */
   :where(.frame) { aspect-ratio: var(--ratio, 16 / 9); overflow: hidden; & > * { inline-size: 100%; block-size: 100%; object-fit: cover } }
-  /* THE CELL (v3.2.0, EventOS gf-753: the shape layer retired): a size
+  /* THE CELL (v3.2.0, the shape layer retired): a size
      container the page may query — `@container (width < 96ch)` on a block's
      parent to stack a summary on a phone — never a shape. A block fills it.
-     (v3.2.15, 2026-11-11, EventOS #1345: the .block alias of gf-608 — a
+     (v3.2.15, 2026-11-11, the old .block alias — a
      size container whose body turned from a column in portrait to a row
      in landscape — is purged with its `@container block` rule; no
      template wore it, and a block that rearranges by its cell's shape is
      what v3.2.0 retired.) */
   :where(.cell) { container-type: size; min-inline-size: 0; min-block-size: 0; overflow: hidden; }
-  /* .areas — THE PAGE'S ARRANGER (v3.4.0, EventOS gf-1001; Mike
+  /* .areas — THE PAGE'S ARRANGER (v3.4.0; Mike
      2026-11-12: "everything should be built with the goal of fitting on
      a single page and areas will scroll themselves", the phone "is NOT
      EXEMPT"; "we also have container gates and that is … what we are
@@ -1248,8 +1244,7 @@
        --c-desktop     lines, the columns — stated where the frame is
        --c-tablet      written, one for each CONTAINER gate (.c-desktop
        --c-mobile      from 768px, .c-tablet from 576, .c-mobile under)
-                       and one for a WIDE cell, from 1280px (v3.5.5,
-                       EventOS gf-1066): the frame's cell is asked, so a
+                       and one for a WIDE cell, from 1280px (v3.5.5): the frame's cell is asked, so a
                        rail narrows the map and the viewport does not. A
                        narrower map falls back to the wider one, and the
                        wide map to the desk's, so a page that states none
@@ -1283,7 +1278,7 @@
   @container (width >= 1280px)        { :where(.areas) { grid-template: var(--c-wide, var(--c-desktop)); } }
   @container (576px <= width < 768px) { :where(.areas) { grid-template: var(--c-tablet, var(--c-desktop)); } }
   @container (width < 576px)          { :where(.areas) { grid-template: var(--c-mobile, var(--c-tablet, var(--c-desktop))); } }
-  /* THE SHORT MAP (v3.5.10, EventOS gf-1086): the four maps above choose
+  /* THE SHORT MAP (v3.5.10): the four maps above choose
      by the cell's WIDTH and budget their rows in lines; a cell that is
      wide and SHORT — the shell's own condition asked of the frame's cell,
      576px across and more, under 576px tall — has the columns and not
@@ -1300,12 +1295,12 @@
   @container (576px <= width < 768px) and (height < 576px)  { :where(.areas) { grid-template: var(--c-short, var(--c-tablet, var(--c-desktop))); } }
   @media (pointer: coarse) and (width < 576px) { :where(.areas) { padding-block-end: var(--dock, 3.4lh); } }
   :where(.grid)  { display: grid; gap: var(--gap, 0.25lh); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min, 16rem)), 1fr)); }
-  /* .grid > .row-wide — the HERO cell (feedback #67): one child takes the
+  /* .grid > .row-wide — the HERO cell: one child takes the
      whole row at every column count (1 / -1, never a span, so a
      one-column phone grid never grows an implicit column). */
   :where(.grid > .row-wide) { grid-column: 1 / -1; }
   :where(.ngrid) { display: grid; gap: var(--gap, 0.25lh); grid-template-columns: repeat(var(--cols, 2), 1fr); grid-template-rows: repeat(var(--rows, 2), 1fr); grid-auto-rows: auto; }
-  /* ── bento — THE BIG-PAGE GRID (EventOS gf-571, Mike 2026-10-07): cells
+  /* ── bento — THE BIG-PAGE GRID (Mike 2026-10-07): cells
      of --cell fill the width and flow dense; a child spans two with
      .span-2 or takes the row with .row-wide; under two cells' width the
      span falls, so a phone is one column. Nothing else. ── */
@@ -1387,39 +1382,39 @@
   /* custom-element hosts (Rocket) are inline by default — let them fill the
      field row when their trigger is a .field. */
   :where(date-picker, day-picker, multi-select, single-select):has(.field) { display: block; inline-size: 100%; }
-  /* the combobox pair (gf-191): host is the control slot; its input or
+  /* the combobox pair: host is the control slot; its input or
      committed .field chip-box fills it. */
   :where(combo-box, combo-select, group-pick) { display: block; inline-size: 100%; }
   /* hold-confirm's host box belongs HERE, not in its rocket's injected
-     sheet (gf-198 FOUC ledger: client-state hosts get their display
+     sheet (FOUC ledger: client-state hosts get their display
      rule in the engine so the pre-upgrade frame is already right). */
   :where(hold-confirm) { display: inline-flex; position: relative; }
-  :where(element-pick) { display: inline-flex; } /* gf-272: the feedback HUD's picker host */
-  :where(bug-report) { display: contents; }      /* gf-277: wraps the HUD form, adds no box */
+  :where(element-pick) { display: inline-flex; } /* the feedback HUD's picker host */
+  :where(bug-report) { display: contents; }      /* wraps the HUD form, adds no box */
   :where(combo-box, combo-select, group-pick) > :where(input) { inline-size: 100%; }
-  /* the committed chip truncates inside its field (gf-237b): a COLA
+  /* the committed chip truncates inside its field: a COLA
      brand name can run to eighty characters, and a chip that will not
      shrink hands the whole dialog a horizontal scrollbar. */
   :where(combo-box, combo-select, group-pick) > :where(.field) > :where(.tag) { min-inline-size: 0; overflow: hidden; flex: 0 1 auto; }
-  /* the chip carries its own inset (v3.2.12, EventOS #1248): the field
+  /* the chip carries its own inset (v3.2.12): the field
      around a committed pick keeps a hairline of room, not an input's
      padding beside the tag's — the chip's words start where typed ones do */
   :where(combo-box, combo-select, group-pick) > :where(.field) { padding-inline: 0.25em; gap: 0.25em; }
-  /* a date field is the same family: a trigger and its clear inside one field (v3.5.32, EventOS gf-1219) */
+  /* a date field is the same family: a trigger and its clear inside one field (v3.5.32) */
   :where(date-picker, day-picker) > :where(div) > :where(.field) { padding-inline: 0.25em; gap: 0.25em; }
   :where(date-picker, day-picker) > :where(div) > :where(.field) > :where(button + button) { margin-inline-start: auto; --type: -2; --fg: -0.5; }
   /* the clear × sits at the END of the field, small — a search bar's
-     clear (feedback #20); the chip's glyph is a declared box */
-  :where(combo-box, combo-select) > :where(.field) > :where(button) { margin-inline-start: auto; --type: -2; --fg: -0.5; }   /* the chip's clear, by its place — no marker of ours (v3.5.31, EventOS gf-1217) */
+     clear; the chip's glyph is a declared box */
+  :where(combo-box, combo-select) > :where(.field) > :where(button) { margin-inline-start: auto; --type: -2; --fg: -0.5; }   /* the chip's clear, by its place — no marker of ours (v3.5.31) */
   :where(combo-box, combo-select, group-pick) > :where(.field) > :where(.tag) > :where(span) > :where(svg) { inline-size: 1em; block-size: 1em; flex: 0 0 auto; }
   :where(combo-box, combo-select, group-pick) > :where(.field) > :where(.tag) > :where(span) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* the calculator host paints its own card; it just needs to be a block */
   :where(mini-calc) { display: block; }
-  /* icon-only: an EXPLICIT class (gf-72) — the old aria-label-inferred
+  /* icon-only: an EXPLICIT class — the old aria-label-inferred
      recipe made styling ride an accessibility attribute, and buttons
      started dropping their labels to dodge the geometry. .icon declares
      the shape; aria-label goes back to meaning accessibility. */
-  /* ── .link — the LINK recipe on any element (gf-107, per Mike): a
+  /* ── .link — the LINK recipe on any element (per Mike): a
      command that READS as navigation (the jump cells) keeps its honest
      <button> and wears link voice. Mirrors the bare-link rules in base;
      placed after the button recipe so the flat geometry wins by order. */
@@ -1440,7 +1435,7 @@
        cross-axis fill + aspect-ratio ballooned the whole button. */
     align-self: center;
   }
-  /* ── lock — THE LOCK (EventOS gf-559): an icon button whose shackle
+  /* ── lock — THE LOCK: an icon button whose shackle
      swings open as it is pressed; aria-pressed is the state, the path's
      d transitions where the browser can (Chromium, Firefox), the motion
      is --cfg-motion's. The glyph is lucide's lock, the open form its
@@ -1487,7 +1482,7 @@
 
   /* ── tag · pill ── */
   /* a TAG or a PILL that is a BUTTON (the lens pills) keeps its geometry —
-     the control-height floor made every pill a full button tall (gf-105) */
+     the control-height floor made every pill a full button tall */
   :where(button):where(.tag, .pill) { min-block-size: 0; padding: 0.1em 0.4em; }
 
 
@@ -1502,7 +1497,7 @@
     & > svg { inline-size: 1em; block-size: 1em; flex: 0 0 auto; }
   }
   :where(.tag[data-ui-state="off"], .tag[aria-disabled="true"]) { --bg: 0.1; --fg: -0.4; --chroma: 0.15; }
-  /* ── .pill (v3.5.55, EventOS #2023) — a HELD VALUE: its word, the value
+  /* ── .pill (v3.5.55) — a HELD VALUE: its word, the value
      strong, a trailing glyph (the remove ×) on one line, the ends fully
      round; the tag's ink and size. A link or a button where it removes
      what it holds, one surface and weight on either (the button recipe's
@@ -1529,7 +1524,7 @@
     border-radius: var(--cfg-radius);
     font: inherit; cursor: pointer;
     background-color: var(--_bg); --surf: var(--_bg);
-    /* the glyph is a DECLARED box (gf-72b): flex-frozen AND exempt from
+    /* the glyph is a DECLARED box: flex-frozen AND exempt from
        the reset's fluid max-inline-size cap — a scrollbar or any other
        inline squeeze must never shrink it (the reset's cap is for
        content images, not anatomy glyphs). */
@@ -1567,12 +1562,12 @@
      the nav column is content-sized and a bolder longest-label would
      change the NAV'S OWN WIDTH per page. */
   /* any truthy aria-current activates — same vocabulary the .tabs recipe
-     speaks (gf-185: a stepped dialog's rail is .nav-items wearing
+     speaks (a stepped dialog's rail is .nav-items wearing
      aria-current="step"; the rail idiom is ONE grammar everywhere). */
   :where(.nav-item, .nav-icon):where([aria-current]:not([aria-current="false"]), [aria-pressed="true"]) {
     --lift: 2; --fg: -1;
   }
-  /* NO density display rules (gf-23; the attribute itself retired gf-71b
+  /* NO density display rules (the attribute itself retired
      for the stamped --rail-w). What shows at a width is declared by the
      markup with the component tiers — .small / .medium / .large — the
      system's one responsive idiom. The old attribute-driven span/tag
@@ -1596,9 +1591,9 @@
      recessed-panel recipe stands down (no border, no fill, no
      padding). Kills the frame-in-frame stutter (card > form > fields)
      without touching any page's markup. Fields keep their raised
-     recipe from the form rule above. (.menu joined gf-65 — a config
+     recipe from the form rule above. (.menu joined — a config
      popover's inner form painted a second border inside the menu's
-     own. Descendant since gf-219b: the direct-child scoping missed a
+     own. Descendant now: the direct-child scoping missed a
      form one wrapper deep in a dialog — the third recurrence of this
      wound; the law was always about the FRAME OWNER, not the DOM
      distance. The recessed panel survives where it earns its keep:
@@ -1608,7 +1603,7 @@
     padding: 0; border: 0; border-radius: 0;
   }
   /* A form composed INTO a flow row is inline machinery — a verb
-     carrier, not a panel; the row's host owns the frame (gf-215: the
+     carrier, not a panel; the row's host owns the frame (the
      Discovery convert button grew a padded box because its native
      form sat in a .row, missing the child-only stand-down above; the
      .roster form one-off among the graduated recipes was the same
@@ -1617,10 +1612,9 @@
     --bg: 0; background: none;
     padding: 0; border: 0; border-radius: 0;
   }
-  /* THE FORM'S ROWS BREATHE (gf-174, per Mike): a row breathes a little
+  /* THE FORM'S ROWS BREATHE (per Mike): a row breathes a little
      after itself — the row's internal 0.25lh gap stays tight, the seam
-     between rows reads. A FORM'S ROWS (v3.2.15, 2026-11-11, EventOS
-     #1347 #1349) are its fieldsets, its head and its action row (.spread),
+     between rows reads. A FORM'S ROWS (v3.2.15, 2026-11-11) are its fieldsets, its head and its action row (.spread),
      a .tabs groove and a details tail: the seam was the fieldset's alone,
      so a head sat flush on the groove under it and a details on the Save
      under it. In a bare form the margins collapse with a neighbour's own
@@ -1628,7 +1622,7 @@
      form (.column) adds the seam to its gap, as it always did after a
      fieldset. */
   :where(form, [role="form"]) > :where(fieldset, .spread, .tabs, details):where(:not(:last-child)) { margin-block-end: 0.35lh; }
-  /* ── LOCKED (gf-175, per Mike) — the READING state of a form. Not
+  /* ── LOCKED (per Mike) — the READING state of a form. Not
      disabled: ink stays full, the labels stay, but the field chrome
      stands down (values read as text) and controls stop taking input.
      Spelling: data-ui-state="locked" on the form (aria-readonly does
@@ -1643,7 +1637,7 @@
     & :where(select) { appearance: none; }
     & :where(input:is([type="checkbox"], [type="radio"])) { pointer-events: none; }
     /* the ACTION ROW (the form's last .spread — Cancel · Save) folds
-       away while locked and glides open on unlock (gf-263): block-size
+       away while locked and glides open on unlock: block-size
        auto ↔ 0 through interpolate-size, timed by --cfg-motion. */
     & > :where(.spread:last-child) { block-size: 0; opacity: 0; pointer-events: none; }
   }
@@ -1654,7 +1648,7 @@
     overflow: clip; overflow-clip-margin: 4px;
     transition: block-size calc(var(--cfg-motion) * 0.25s) ease, opacity calc(var(--cfg-motion) * 0.2s) ease;
   }
-  /* (the frame-in-frame table rule moved to UTILITY, gf-24 — it lived
+  /* (the frame-in-frame table rule moved to UTILITY, it lived
      here for months as a DEAD rule: the table recipe sits later in this
      layer and out-ordered it at equal zero specificity, which is exactly
      the "weird borders" a card-hosted table showed. Third instance of
@@ -1662,7 +1656,7 @@
   /* :not(.search-box) — a search-box IS a label around its input (the box
      is the control), and this recipe was capturing it inside forms:
      display:grid dropped the input onto the grid's second row, under the
-     box (the gf-22 lab caught it live on the roster search). The recipe
+     box (the lab caught it live on a search box). The recipe
      is for labeled FIELDS; a search-box labels nothing. */
   :where(form, [role="form"]) :where(label:has(> input, > select, > textarea, > .field, > date-picker, > day-picker, > multi-select, > single-select, > combo-box, > combo-select, > group-pick):not(.search-box):not(:has(> input:is([type="checkbox"], [type="radio"])))) {
     display: grid;
@@ -1678,7 +1672,7 @@
     &:where(:has(:where(input, select, textarea):required)) > :where(span)::after {
       content: " *"; --hue-lock: var(--hue-dgr); --fg: 0.8;
     }
-    /* STATE RIDES THE OUTLINE, NOT THE SURFACE (gf-174, per Mike):
+    /* STATE RIDES THE OUTLINE, NOT THE SURFACE (per Mike):
        the locked hue colors the border via --focus, and the field's
        background is re-hued BACK to ambient (same l/c, the theme's
        hue) — a stated field keeps the neutral raised surface; only
@@ -1686,7 +1680,7 @@
     &:has([aria-invalid="true"]) {
       & > :where(small) { --hue-lock: var(--hue-dgr); --fg: 1; }
       /* the invalid CONTROL wears the rim — directly, or nested inside a
-         combobox host (gf-191): same treatment either way, and ONLY the
+         combobox host: same treatment either way, and ONLY the
          control — the lock sits on the element itself, so the host's
          menu and siblings inherit nothing. */
       & > :where([aria-invalid="true"]),
@@ -1713,7 +1707,7 @@
     translate: 35% -35%;
     display: inline-flex; align-items: center; justify-content: center;
     min-inline-size: 1.6em; block-size: 1.6em; padding-inline: 0.35em;
-    border-radius: 999px; font-weight: 600; font-style: normal; /* an <i>, not italics (feedback #122) */
+    border-radius: 999px; font-weight: 600; font-style: normal; /* an <i>, not italics */
     background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
     user-select: none; -webkit-user-select: none;
     &:empty { min-inline-size: 0.7em; block-size: 0.7em; padding: 0; }
@@ -1735,7 +1729,7 @@
   }
   :where(.avatar:has(> img)) { overflow: hidden; }   /* clip only when cropping — a corner badge must straddle */
 
-  /* ── app-icon — THE HOME TILE (gf-407 rev 6, Mike 2026-09-23: a
+  /* ── app-icon — THE HOME TILE (Mike 2026-09-23: a
      SANCTIONED new class, the third after .wash and the landing's
      @scope): the native shape (rev 8) — the GLYPH alone in a squircle,
      the word floating beneath it, the badge on the squircle's corner.
@@ -1779,26 +1773,25 @@
       border-radius: calc(var(--cfg-radius) * 2.5); corner-shape: squircle;
       transition: translate calc(var(--cfg-motion) * 0.12s) ease, background-color calc(var(--cfg-motion) * 0.12s) ease;
     }
-    @media (pointer: fine) { &:hover > :is(svg, .avatar) { translate: 0 -2px; } &:active > :is(svg, .avatar) { translate: 0 0; } }   /* the lift is a mouse's (EventOS #884): a thumb never hovers */
+    @media (pointer: fine) { &:hover > :is(svg, .avatar) { translate: 0 -2px; } &:active > :is(svg, .avatar) { translate: 0 0; } }   /* the lift is a mouse's: a thumb never hovers */
     & > small { --type: -2; font-weight: 600; line-height: 1; text-align: center; }
     /* the badge rides the squircle's corner: the tile is the anchor, the
        squircle its full-width top */
     & > :where(.badge) { inset-block-start: 0; inset-inline-end: 0; }
     /* the avatar's initials at the glyph's weight: its own em is bigger,
-       so its box is the HOST's width (not 5 of its own em — feedback
-       #147) and its padding stands down; ranked with the box rule above */
+       so its box is the HOST's width (not 5 of its own em) and its padding stands down; ranked with the box rule above */
     & > .avatar { --type: 2; font-weight: 600; inline-size: 100%; block-size: auto; min-inline-size: 0; padding: 0; }
     &:where([aria-current]:not([aria-current="false"])) > :is(svg, .avatar) { --bg: 1; --fg: -1; background-color: var(--_bg); }
   }
 
-  /* an avatar riding a .nav-item is a GLYPH (gf-21): it takes the item
+  /* an avatar riding a .nav-item is a GLYPH: it takes the item
      svg's own footprint (1.15em at the step), so the rail has ONE glyph
      column — org mark, monogram and icons land on the same axis in both
      densities, and the icon-anatomy rail width fits a mark exactly (the
      control-height avatar overshot it and clipped). The monogram is set
      at 0.62 of the step and the box keeps the step: both read
      --_font-size, the size the element's step resolves to before a
-     component sets its own font (v3.2.16, EventOS gf-992 — this retired
+     component sets its own font (v3.2.16, this retired
      --scale, a zoom the box had to divide back out). The recipe's
      aspect-ratio squares the box; a logo svg scales by its 70% rule.
      Placed AFTER the avatar recipe — same layer, zero specificity,
@@ -1808,10 +1801,10 @@
     block-size: calc(var(--_font-size) * 1.15); min-inline-size: calc(var(--_font-size) * 1.15);
     border-radius: max(2px, calc(var(--cfg-radius) - 5px));
   }
-  /* a LOGO riding a .nav-item is the same glyph WITHOUT the avatar
-     (feedback #25): the avatar's box, no border, no surface; the svg
+  /* a LOGO riding a .nav-item is the same glyph WITHOUT the avatar:
+     the avatar's box, no border, no surface; the svg
      fills the square and keeps its own aspect (the class+type rule
-     outranks the general .org-mark svg sizing on purpose). */
+     outranks the general .org-mark svg sizing, which is zero-specificity). */
   :where(.nav-item) > :where(.org-mark) {
     block-size: 1.15em; inline-size: 1.15em; min-inline-size: 1.15em; flex: 0 0 auto;
     justify-content: center;
@@ -1831,10 +1824,9 @@
     background-color: var(--_bg); --surf: var(--_bg);
     text-decoration: none; color: inherit;
     & :where(a:not(.btn)) { font-weight: 600; text-decoration: none; }
-    /* the words shrink before they push a neighbour out (v3.1.13, EventOS
-       #796); a control at the row's end keeps its size (v3.1.14, #797), and
+    /* the words shrink before they push a neighbour out (v3.1.13); a control at the row's end keeps its size (v3.1.14), and
        so does a holder of one control alone — a two-tap delete stands in
-       the span that posts its confirm (v3.5.54, EventOS #2011) */
+       the span that posts its confirm (v3.5.54) */
     & > :where(*) { min-inline-size: 0; }
     & > :where(button, .btn, fieldset, hold-confirm, rk-confirm, .tag, .pill, :has(> :is(button, .btn, hold-confirm, rk-confirm):only-child)) { flex: none; }
   }
@@ -1848,6 +1840,7 @@
   /* ── .org-mark — an inline logo lock-up: the raw brand SVG rides the
      text line instead of dropping to a block (the img/svg reset). ── */
   :where(.org-mark) { display: inline-flex; align-items: center; }
+  :where(.org-mark) :where(svg) { block-size: var(--mark-h, 1.4lh); inline-size: auto; display: block; }
 
   /* ── .guide — the standard section-index synopsis page: a reading
      measure, generous block rhythm. Parts are .guide-part rows: a leading
@@ -1860,7 +1853,7 @@
   :where(.guide-part) {
     display: flex; gap: 0.7em; align-items: start;
     & > :where(svg) { flex: 0 0 auto; margin-block-start: 0.2lh; --fg: -0.45; }
-    /* the words shrink and break, never push the row's verbs out (v3.1.12, EventOS #764) */
+    /* the words shrink and break, never push the row's verbs out (v3.1.12) */
     & > :where(:not(svg)) { min-inline-size: 0; overflow-wrap: anywhere; }
   }
 
@@ -1897,7 +1890,7 @@
     }
   }
 
-  /* ── the table FRAME (gf-106→107, per Mike): border + radius live on
+  /* ── the table FRAME (per Mike): border + radius live on
      the SCROLL CONTAINER — the table's own frame scrolled away with its
      content. Generic: any table directly inside a scroll box is framed
      by it; tables outside scrollers keep their own border. The
@@ -1908,7 +1901,7 @@
     border: 1px solid var(--border); border-radius: var(--cfg-radius);
     scrollbar-width: thin;
     scrollbar-color: color-mix(in oklch, var(--border), var(--_ink-n) 40%) transparent;
-    /* THE SCROLLER PAINTS THE SURFACE (v3.2.1, EventOS #855): a table's own
+    /* THE SCROLLER PAINTS THE SURFACE (v3.2.1): a table's own
        --_bg is opaque and sat over the roster's scroll fade (below) — the
        root cause of a fade that never showed; inside a scroller the table
        is transparent and the frame's surface shows through its rows */
@@ -1934,8 +1927,7 @@
     & :where(thead th) {
       --fg: -0.75; font-weight: 600;
       border-block-end: 1px solid var(--focus);
-      /* the head sticks and paints with the FRAME's surface (feedback
-         #119: a bare table's own --_bg let the rows show through) */
+      /* the head sticks and paints with the FRAME's surface (a bare table's own --_bg let the rows show through) */
       position: sticky; inset-block-start: 0; z-index: 2;
       background-color: var(--surf);
     }
@@ -1962,7 +1954,7 @@
   :where(table.num-table) :where(td, th) {
     font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
   }
-  /* THE COLUMN UNDER THE POINTER (v3.5.51, EventOS #1870, Mike: "column
+  /* THE COLUMN UNDER THE POINTER (v3.5.51, Mike: "column
      hover — add to system css canon … a --lift on the column"). In a
      .num-table, a table read down its columns, the column of the cell a
      mouse is over wears a quiet lift, its head too. A roster's row hover
@@ -1972,7 +1964,7 @@
      column: a cell that spans, and every cell after one in its row,
      neither lights nor is lit, and a table with a rowspan or a table
      inside it has none. One selector an index, 32: the widest real table
-     (EventOS: the Dev portal's database browse of sys_org, 31 columns and
+     (a database browse of 31 columns and
      the select box). PAST 20 BODY ROWS IT STANDS DOWN: a :has() holding a
      :hover restyles the whole table, cells and what they hold, at every
      crossing (Chromium: about 3 ms for 10 rows of 8, 7 ms for 20 of 14,
@@ -2017,15 +2009,14 @@
   }
   :where(.table-scroll) {
     --bg: 0;
-    overflow: auto; overscroll-behavior: none;   /* it scrolls both axes: it stops at its edge on both, the scroll primitives' rule (v3.2.17, #1359) */
+    overflow: auto; overscroll-behavior: none;   /* it scrolls both axes: it stops at its edge on both, the scroll primitives' rule (v3.2.17) */
     max-block-size: 24lh;
     border: 1px solid var(--border); border-radius: var(--cfg-radius);
     background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
     & > :where(table) { border: 0; border-radius: 0; }
   }
 
-  /* ── .truncate-reveal — ONE LINE, THE WHOLE ON HOVER (v3.2.10, EventOS
-     #1186, Mike: "everything is forced to one line but on hover that cell
+  /* ── .truncate-reveal — ONE LINE, THE WHOLE ON HOVER (v3.2.10, Mike: "everything is forced to one line but on hover that cell
      will reveal its content"). The text is clipped at one line with the
      font's own ellipsis at the clip point; hovered or focused within, the
      box lets go and shows every character IN PLACE — the row grows,
@@ -2035,14 +2026,14 @@
      cell can never widen its column) until the eye lands on a cell. A
      cell that holds controls reads them as its content: they never
      clip, they wrap when the cell lets them (white-space: normal).
-     --clip-at (v3.2.12, EventOS #1245) is where the one line ends — a
+     --clip-at (v3.2.12) is where the one line ends — a
      memo at 20ch beside its neighbours; the box's own width by default. ── */
   :where(.truncate-reveal) { display: block; max-inline-size: var(--clip-at, 100%); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   :where(.truncate-reveal):is(:hover, :focus-within) { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
   :where(table.reveal) { table-layout: fixed; }
   :where(table.reveal) :where(th, td) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   :where(table.reveal) :where(td):is(:hover, :focus-within) { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
-  /* THE REVEAL LIES OVER (v3.2.15, 2026-11-11, EventOS #1344, Mike: "overflow
+  /* THE REVEAL LIES OVER (v3.2.15, 2026-11-11, Mike: "overflow
      its block but not cause layout shift on the other table rows"). A row
      is as tall as its tallest cell's in-flow content and bare text is
      always in flow (size containment has no effect on a table cell), so a
@@ -2061,7 +2052,7 @@
     white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere;
     --lift: 0.06; background-color: var(--_bg); outline: 1px solid var(--border); border-radius: var(--cfg-radius);
   }
-  /* THE PAGE'S TITLE (v3.5.1, EventOS #1438, Mike: "show on a hover
+  /* THE PAGE'S TITLE (v3.5.1, Mike: "show on a hover
      reveal that does not cause layout shift"). The title row's heading is
      one line at most half the row (core.shell) and carries its whole text
      in its title attribute. Where the device hovers, the heading hovered
@@ -2071,8 +2062,7 @@
      moves: the row keeps its height, the verbs their place, and the
      pointer passes through to them. A touch device has no hover: the line
      and its ellipsis stay.
-     WHERE THE TITLE STARTS IS THE HEADING'S OWN START (v3.5.11, EventOS
-     gf-1090): the line is the heading's ::before with no inline inset, so
+     WHERE THE TITLE STARTS IS THE HEADING'S OWN START (v3.5.11): the line is the heading's ::before with no inline inset, so
      it stands at its static position — the start of the heading's text —
      while the cell stays its containing block (the heading clips, the
      cell does not). v3.5.1 pinned it to the cell's start; once a menu
@@ -2086,7 +2076,7 @@
     }
   }
 
-  /* ── the GUIDE state (gf-262): the one control the set-up walk wants
+  /* ── the GUIDE state: the one control the set-up walk wants
      clicked next wears a pulsing outline + glow — outline, so nothing
      shifts; the pulse rides --cfg-motion (0 = a still ring). ── */
   :where([data-ui-state="guide"]) {
@@ -2101,11 +2091,10 @@
   }
 
   /* ── crumbs — breadcrumb trail; masked-SVG separators painted --border.
-     Minimal by decree (gf-334, feedback #79): a crumb <a> is a BARE LINK
+     Minimal by decree: a crumb <a> is a BARE LINK
      — ink, underline, transition and hover are base's link defaults (the
      recipe restating --fg from this later layer pinned the ink under
-     hover: fighting itself); the current crumb (any truthy aria-current,
-     gf-185/gf-328) wears the nav's active ink at rest, no weight change,
+     hover: fighting itself); the current crumb (any truthy aria-current) wears the nav's active ink at rest, no weight change,
      and hovers like its siblings. ── */
   :where(.crumbs) {
     --crumb-sep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
@@ -2114,7 +2103,7 @@
     & > :where(a, span, button) { display: inline-flex; align-items: center; gap: 0.35em; }
     & > :where(a, span, button) > :where(svg) { inline-size: 1em; block-size: 1em; flex: 0 0 auto; }
     & > :where([aria-current]:not([aria-current="false"])):not(:hover) { --fg: -1; }
-    /* the root crumb's aggregate count rides inline (gf-407) — the
+    /* the root crumb's aggregate count rides inline — the
        corner badge would sit on the label's tail at the trail's -3 step */
     & :where(.badge) { position: static; translate: none; }
     & > :where(a, span) + :where(a, span)::before {
@@ -2127,7 +2116,7 @@
   }
 
 
-  /* ── tree — a hierarchy of links (gf-335: the Settings map in one
+  /* ── tree — a hierarchy of links (the Settings map in one
      glance). Nested lists indent under a hairline; a row is a link with
      its glyph, no underline (a nav, not prose). ── */
   :where(.tree) {
@@ -2144,7 +2133,7 @@
   }
 
   /* (the TITLE BLOCK recipe — .title-block, .title-sub — was CUT 2026-09-24,
-     gf-409 step 4: the one-row header it dressed is retired; the stacked
+     the one-row header it dressed is retired; the stacked
      header's rows are the engine's .spread cells) */
 
   /* ── disclosure — bare <details>: card frame, CSS chevron, animated body ── */
@@ -2185,7 +2174,7 @@
         content-visibility calc(var(--cfg-motion) * 0.2s) allow-discrete;
     }
     &[open]::details-content { block-size: auto; padding-block: 0.3lh; }
-    /* WHERE auto CANNOT BE INTERPOLATED (v3.5.18, EventOS #1578: Safari) the
+    /* WHERE auto CANNOT BE INTERPOLATED (v3.5.18, Safari) the
        fold has no height to glide, so its content fades and settles in over
        the same --cfg-motion time; with motion off it is instant, as above. */
     @supports not (interpolate-size: allow-keywords) {
@@ -2200,7 +2189,7 @@
       &[open]::details-content { opacity: 1; translate: 0 0; @starting-style { opacity: 0; translate: 0 -0.25lh; } }
     }
   }
-  /* A DISCLOSURE IN A CARD (v3.5.50, EventOS #1849 on #1768: no border in a
+  /* A DISCLOSURE IN A CARD (v3.5.50, no border in a
      border): the card is the frame, so its disclosures draw no line — each a
      lift step off the card, as .surface is, its open summary no rule under it. */
   :where(.card) :where(details) {
@@ -2209,7 +2198,7 @@
     &[open] > :where(summary) { border-block-end: 0; }
   }
 
-  /* ── .otable — THE OUTLINE TABLE (gf-386): one grid for a tree with
+  /* ── .otable — THE OUTLINE TABLE: one grid for a tree with
      columns. The name column takes the room, the fact columns size to
      content (--cols is the count); the head, every row and every
      details node (and its content box) lay onto the SAME subgrid, so
@@ -2229,7 +2218,7 @@
   details.otable-node > summary::after { content: none; }
   details.otable-node::details-content, details.otable-node[open]::details-content { padding: 0; }
   .otable > .otable-head { min-block-size: 1.4lh; border-block-end: 1px solid var(--border); }
-  /* STICKY CONTEXT (feedback #116): inside a scrolling frame the head
+  /* STICKY CONTEXT: inside a scrolling frame the head
      and every top-level node's row hold their place — a house stays in
      view while its brands scroll under it. Painted with the frame's own
      surface so nothing shows through. */
@@ -2265,8 +2254,7 @@
     grid-template-columns: auto 1fr; column-gap: 0.5em; align-items: start;
     & > :where(input) { grid-row: 1; align-self: center; }
     & > :where(span)  { --fg: -0.75; grid-column: 2; }
-    /* the slot RESERVES a line under the word (v3.2.15, 2026-11-11, EventOS
-       #1348): a message longer than its column takes the lines it needs.
+    /* the slot RESERVES a line under the word (v3.2.15, 2026-11-11): a message longer than its column takes the lines it needs.
        A fixed 1lh box centred its overflow, so a wrapped message printed
        over the word above it and the row below (three radios on one row). */
     & > :where(small) {
@@ -2285,16 +2273,16 @@
   @scope (fieldset) {
     :scope { display: flex; flex-wrap: wrap; gap: 0.25lh; align-items: start; }
     :scope > * { flex: var(--row-width); min-inline-size: 0; }
-    /* EVERYTHING FILLS THE WIDTH (gf-173, per Mike — canon change,
+    /* EVERYTHING FILLS THE WIDTH (per Mike — canon change,
        mirror upstream): labels flex by --row-width in EVERY fieldset,
        legended or not. The old legended special case (flex: 0 0 auto,
        content-sized labels) was why "full-width field under a legend"
-       had no knob — retired. Buttons hug in EVERY fieldset (gf-183):
+       had no knob — retired. Buttons hug in EVERY fieldset:
        a submit is not a field — which is exactly what makes the
        SINGLE-ROW form work: bare controls share the row, the button
        takes only its own width. */
-    :scope > :where(button) { flex: 0 0 auto; align-self: end; } /* on the controls' line, under the labels' row (EventOS feedback #382) */
-    /* zero specificity (v3.2.7, EventOS gf-821): a bare :scope and a bare
+    :scope > :where(button) { flex: 0 0 auto; align-self: end; } /* on the controls' line, under the labels' row */
+    /* zero specificity (v3.2.7): a bare :scope and a bare
        small carried (0,1,1) */
     :where(:scope) > :where(legend) {
       display: flex; align-items: baseline; gap: 0.5em;
@@ -2309,7 +2297,7 @@
        invalid field in it — inside the scope, after the slot's rest rule:
        a scoped rule beats an unscoped one of equal specificity by
        proximity, so the same two lines outside never won (v3.2.7). The
-       danger hue is the LEGEND's alone (gf-191, per Mike): locking the
+       danger hue is the LEGEND's alone (per Mike): locking the
        whole fieldset bled the hue into every sibling field. */
     :where(:scope:is(.suc, .inf, .wrn, .dgr), :scope:has([aria-invalid="true"])) > :where(legend) > :where(small) { --fg: 1; }
     :where(:scope:has([aria-invalid="true"])) > :where(legend) { --hue-lock: var(--hue-dgr); }
@@ -2339,7 +2327,7 @@
     }
     & > :where(label) {
       --type: inherit;
-      /* EVEN SPLIT (gf-175, per Mike): the chips share the groove
+      /* EVEN SPLIT (per Mike): the chips share the groove
          equally — no slack at the end. Be prudent: don't wear the
          groove where the longest option can't fit its share. */
       flex: 1; align-self: stretch;
@@ -2349,12 +2337,12 @@
       user-select: none; -webkit-user-select: none;
       transition: background-color calc(var(--cfg-motion) * 0.12s) ease;
       & > :where(span) { --type: inherit; --fg: -0.6; }
-      /* THE DOT IS HIDDEN (v3.1.17, EventOS #846): the radio is the state
+      /* THE DOT IS HIDDEN (v3.1.17): the radio is the state
          and the keyboard's target, the chip is the label — the engine
          hides it, no .vh needed */
       & > :where(input:is([type="radio"], [type="checkbox"])) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; outline: none; }
       &:has(:checked) {
-        /* the checked chip wears THE ACTIVE STATE (gf-175, per Mike —
+        /* the checked chip wears THE ACTIVE STATE (per Mike —
            same paint as [data-ui-state="active"]): full-blast accent,
            inverted ink. */
         --bg: 1;
@@ -2366,7 +2354,7 @@
     }
   }
 
-  /* ── .tabs.slide — THE CHIP SLIDES (v3.5.18, EventOS #1579: "a sliding
+  /* ── .tabs.slide — THE CHIP SLIDES (v3.5.18, "a sliding
      animation for the tab state changes that would run through the config
      motion"): the checked label names itself an anchor and one pseudo
      wears the active paint over it, gliding to the next on --cfg-motion.
@@ -2406,7 +2394,7 @@
       margin: 0; min-block-size: 0;
       font: inherit; font-weight: 400; text-decoration: none; cursor: pointer;
       display: inline-flex; align-items: center; gap: 0.45em;
-      /* ONE LINE, ITS OWN WIDTH (v3.2.11, EventOS #1224): a narrow strip
+      /* ONE LINE, ITS OWN WIDTH (v3.2.11): a narrow strip
          scrolls (.scroll-x); a tab never shrinks into two lines */
       flex: none; white-space: nowrap;
       padding: 0.35lh 0.8em;
@@ -2433,7 +2421,7 @@
       --fg: -0.65; font-weight: 400; padding: 0 0.5em; border-radius: 999px; align-self: center;
       min-inline-size: 1.5em; text-align: center;
     }
-    /* THE SCROLLING STRIP (v3.2.13, EventOS #1289 #1290): a strip that
+    /* THE SCROLLING STRIP (v3.2.13): a strip that
        scrolls sideways never scrolls down and never shrinks — the tabs'
        1px overlap onto the rule made a scroll container of 1px (a
        vertical scrollbar), and a scroll container in a flex column gives
@@ -2474,7 +2462,7 @@
      button padding/height and the segments collapse. */
   :where(.button-group) {
     display: inline-flex;
-    /* A MEMBER IS A BUTTON OR A RADIO (v3.1.17, EventOS #846): the
+    /* A MEMBER IS A BUTTON OR A RADIO (v3.1.17): the
        segmented radio's recipe — `<label class="btn"><input type="radio">
        word</label>`, the dot hidden, the checked member pressed — so a
        group can be a form control or a signal's switch alike */
@@ -2494,7 +2482,7 @@
     & > :where(button, .btn):first-child { border-start-start-radius: var(--cfg-radius); border-end-start-radius: var(--cfg-radius); margin-inline-start: 0; }
     & > :where(button, .btn):last-child  { border-start-end-radius: var(--cfg-radius);  border-end-end-radius: var(--cfg-radius); }
   }
-  /* A FIELD OF BUTTONS (v3.2.13, EventOS #1291): a stepper — a button, a
+  /* A FIELD OF BUTTONS (v3.2.13): a stepper — a button, a
      reading, a button — is a .field wearing .button-group; the buttons
      sit flush on the field's edge, no field padding around them. */
   :where(.field.button-group) {
@@ -2503,8 +2491,8 @@
   }
 
   /* ── dock button — svg + <small>: icon over a tiny caption, capped box
-     (an .app-icon shares the anatomy and keeps its own box, gf-407; a
-     .nav-item that is a button is its rail's item, v3.5.46, EventOS #1823) ── */
+     (an .app-icon shares the anatomy and keeps its own box; a
+     .nav-item that is a button is its rail's item, v3.5.46) ── */
   :where(button:has(> svg):has(> small), .btn:has(> svg):has(> small)):where(:not(.app-icon, .nav-item)) {
     flex-direction: column; justify-content: flex-start; gap: 0.1em;
     inline-size: 6.8em; block-size: 3.4em;
@@ -2536,8 +2524,7 @@
   :where(progress)::-webkit-progress-bar   { background: var(--_bg); border-radius: 999px; }
   :where(progress)::-webkit-progress-value { background: var(--_fill-color); border-radius: 999px; }
   :where(progress)::-moz-progress-bar      { background: var(--_fill-color); border-radius: 999px; }
-  /* indeterminate: ONE solid segment sweeping the track (feedback #44,
-     per Mike: "a new more simple effect") — no gradient fade, no glow;
+  /* indeterminate: ONE solid segment sweeping the track (per Mike: "a new more simple effect") — no gradient fade, no glow;
      a third of the track, one sweep every 1.4s, eased so it reads as
      motion rather than a marquee. background-position runs in track
      minus segment units: −43% parks it off the left edge, 143% off the
@@ -2580,19 +2567,19 @@
     appearance: none; -webkit-appearance: none;
     inline-size: 100%; block-size: 0.5lh;
     background: transparent; cursor: pointer; margin-block: 0.4lh;
-    /* the focus ring follows the theme's radius, as every control's does
-       (feedback #108): the generic outline traces the border-radius */
+    /* the focus ring follows the theme's radius, as every control's does:
+       the generic outline traces the border-radius */
     border-radius: var(--cfg-radius);
   }
   :where(input[type="range"])::-webkit-slider-runnable-track { block-size: 0.5lh; border-radius: var(--cfg-radius); background-color: var(--_bg); }
   :where(input[type="range"])::-moz-range-track    { block-size: 0.5lh; border-radius: var(--cfg-radius); background-color: var(--_bg); }
   :where(input[type="range"])::-moz-range-progress { block-size: 0.5lh; border-radius: 999px; background-color: var(--_fill-color); }
-  /* .range-pair (v3.2.6, EventOS gf-819): TWO THUMBS ON ONE TRACK — a low
+  /* .range-pair (v3.2.6): TWO THUMBS ON ONE TRACK — a low
      and a high range stacked, both tracks transparent, the band between the
      thumbs painted by the host from --lo and --hi (percents the page
      stamps); only the thumbs take the pointer, so the one under never
      blocks the one over. The page keeps the low below the high.
-     THE PAIR PARTS AT EITHER END (v3.2.17, EventOS #1370, the pair made a
+     THE PAIR PARTS AT EITHER END (v3.2.17, the pair made a
      standard): the high thumb lay over the low, so two thumbs met at the
      top of the track were stuck — the high may not pass below the low, and
      the low was under it. Past the middle the low rises over the high
@@ -2638,7 +2625,7 @@
     :where(select), :where(select)::picker(select) { appearance: base-select; }
     :where(select) {
       display: inline-flex; align-items: center;
-      /* the chosen option is ONE line (EventOS feedback #271, 2026-10-05): a
+      /* the chosen option is ONE line (2026-10-05): a
          base-select lays its selected content out as flex text and a long
          option wrapped the control to two lines; the control keeps its row
          and the words clip, the picker shows them whole */
@@ -2679,7 +2666,7 @@
      shadows are achromatic by design); the fab-3 glow is the POLE. ── */
   :where(.fab-1, .fab-2, .fab-3) {
     --lift: initial; --bg: 0.4; --fg: var(--_sem-ink, 0.7);
-    /* THE PILL'S CORNER follows the corners' knob (v3.5.28, EventOS #1710: "this tray should also follow a scaled radius based on the --cfg-radius … generalise to the dock"): 1.25 of it — square at 0, a full round at the roundest (22px → 27.5px, half a pill's height) — a fab's, a header group's and a dock pill's alike */
+    /* THE PILL'S CORNER follows the corners' knob (v3.5.28, "this tray should also follow a scaled radius based on the --cfg-radius … generalise to the dock"): 1.25 of it — square at 0, a full round at the roundest (22px → 27.5px, half a pill's height) — a fab's, a header group's and a dock pill's alike */
     border-radius: calc(var(--cfg-radius) * 1.25); font-weight: 650;
     /* NO self-positioning: the hud slot classes (.tl … .br) own placement;
        the hud default centers a slotless child. */
@@ -2693,7 +2680,7 @@
       backdrop-filter  calc(var(--cfg-motion) * 0.12s) ease;
     & > svg { inline-size: 1.2em; block-size: 1.2em; }
     &::before { content: ""; position: absolute; inset: -4px; }   /* static hit-pad */
-    /* the lift and its press are a mouse's (EventOS #884; v3.5.23, #1664: on touch a press took translate from none to 0 0 — a transition, a promoted layer, the pill's neighbours re-rastered a fraction of a pixel off) */
+    /* the lift and its press are a mouse's (v3.5.23, on touch a press took translate from none to 0 0 — a transition, a promoted layer, the pill's neighbours re-rastered a fraction of a pixel off) */
     @media (pointer: fine) { &:hover { translate: 0 -2px; } &:active { translate: 0 0; } }
   }
   :where(.fab-1) {
@@ -2720,7 +2707,7 @@
     -webkit-backdrop-filter: blur(0.7lh) saturate(1.6);
     backdrop-filter: blur(0.7lh) saturate(1.6);
   }
-  /* THE CURRENT PAGE (v3.4.7, EventOS gf-1043; v3.5.8, gf-1076, Mike: "a
+  /* THE CURRENT PAGE (v3.4.7; v3.5.8, Mike: "a
      better looking active state with a --bg: 1; and fg: -1 … fill out the
      left dock area"): a fab that is the page shown — any truthy
      aria-current, the nav item's grammar — IS its fill: the whole fab at
@@ -2734,7 +2721,7 @@
   :where(.fab-1, .fab-2, .fab-3):where([aria-current]:not([aria-current="false"])) {
     --bg: 1; --fg: -1; background-color: var(--_bg);
   }
-  /* A LINK WRAPPING A FAB wears the pill's own shape (v3.2.2, EventOS #878):
+  /* A LINK WRAPPING A FAB wears the pill's own shape (v3.2.2):
      the focus ring is the anchor's, and a square anchor drew a square ring
      around a round button — the anchor is a pill, so its ring curves too */
   :where(a:has(> :where(.fab-1, .fab-2, .fab-3))) { display: inline-block; border-radius: calc(var(--cfg-radius) * 1.25); }
@@ -2743,14 +2730,14 @@
   :where(.hud) :where(.fab-1, .fab-2, .fab-3) { inline-size: var(--cfg-touch); block-size: var(--cfg-touch); margin: 0; }
   /* inside the navigation rail the same: the rail's own rows space the
      controls — the fab's free-floating 1.1lh margin overflowed the
-     narrow rail and opened a gap above the theme row (feedback #95) */
+     narrow rail and opened a gap above the theme row */
   :where(.pg-navigation) :where(.fab-1, .fab-2, .fab-3) { margin: 0; }
-  /* in the page header (v3.5.25, EventOS gf-1201, #1687): a fab is a dock
+  /* in the page header (v3.5.25): a fab is a dock
      control standing alone — no free-floating margin, the dock pill's ring
      its edge */
   :where(.pg-main-header) :where(.fab-1, .fab-2, .fab-3) { margin: 0; }
   :where(.pg-main-header) :where(.fab-1) { border-color: var(--border); }
-  /* THE HEADER'S TRAY IS RETIRED (v3.5.45, EventOS gf-1259, #1793: "remove tray"): a
+  /* THE HEADER'S TRAY IS RETIRED (v3.5.45, "remove tray"): a
      group of controls in the header stands loose in its row, each its own. */
 
   /* ── .hud-pop — a bare anchored surface rising from a hud corner fab: the
@@ -2778,8 +2765,7 @@
     &:where(.top)    { --_translate-closed: 0 -100%; inset: 0 0 auto 0; inline-size: 100vw; block-size: min(85svh,240px); border-radius: 0 0 var(--cfg-radius) var(--cfg-radius); }
     &:where(.bottom) { --_translate-closed: 0 100%;  inset: auto 0 0 0; inline-size: 100vw; block-size: min(85svh,240px); padding-block-end: max(0.75lh, env(safe-area-inset-bottom, 0px)); border-radius: var(--cfg-radius) var(--cfg-radius) 0 0; }
     &:where(.left, .right):where(.wide) { inline-size: min(92vw, 40rem); } /* v3.5.15: a side drawer that holds forms */
-    /* A DRAWER STANDS INSIDE THE DEVICE'S INSETS (v3.5.10, EventOS
-       gf-1086): on the edge it hangs from it runs under the inset — a
+    /* A DRAWER STANDS INSIDE THE DEVICE'S INSETS (v3.5.10): on the edge it hangs from it runs under the inset — a
        phone on its side has its notch on a short side and its home
        indicator on the long one — so its padding there is the inset
        where the inset is more; nothing where a device has none (a phone
@@ -2792,7 +2778,7 @@
     &:where(.top)    { padding-inline: max(1em, env(safe-area-inset-left, 0px)) max(1em, env(safe-area-inset-right, 0px)); }
     &:where(.bottom) { padding-inline: max(1em, env(safe-area-inset-left, 0px)) max(1em, env(safe-area-inset-right, 0px)); }
   }
-  /* THE NAVIGATION IN A DRAWER (v3.5.9, EventOS gf-1085, Mike: "the nav
+  /* THE NAVIGATION IN A DRAWER (v3.5.9, Mike: "the nav
      bar basically be the same as the dashboard nav bar but put in a
      drawer"): a <nav> that is a side drawer's child is the navigation
      rail's three parts in the drawer's box — written as the rail is,
@@ -2811,7 +2797,7 @@
     & > :where(header + :not(footer)) > * { flex-shrink: 0; }
     & :where(.fab-1, .fab-2, .fab-3) { margin: 0; }
   }
-  /* THE DIALOG, TOP-PINNED (gf-71): its width is a rung of THE CONTENT
+  /* THE DIALOG, TOP-PINNED: its width is a rung of THE CONTENT
      LADDER — reading (.content-2) by default, .content-1 the focused
      confirm, .content-3 the workbench (the import wizard); the utility
      classes set --content, the geometry is the same three declarations.
@@ -2836,15 +2822,14 @@
     &:not(:is([open], :popover-open)) { opacity: 0; scale: 0.96; }
     @starting-style { &:is([open], :popover-open) { opacity: 0; scale: 0.96; } }
   }
-  /* ── .modal.anchored — the small dialog PINNED TO ITS SUBJECT (gf-178,
-     per Mike): a modal edit that opens beside the thing it edits. THE
+  /* ── .modal.anchored — the small dialog PINNED TO ITS SUBJECT (per Mike): a modal edit that opens beside the thing it edits. THE
      LAYOUT-SHIFT DOCTRINE: whenever possible, editing must not reflow
      the page — the top layer gives zero shift, the platform gives the
      focus trap + an inert page (so exactly ONE edit can be open), and
      Escape/light-dismiss give cancel for free. The subject wears
      anchor-name, the dialog wears position-anchor (the sanctioned
      inline pair — Chrome gives DIALOGS no implicit invoker anchor,
-     verified live gf-183: the trigger wears anchor-name and the click
+     verified live: the trigger wears anchor-name and the click
      stamps position-anchor before commandfor opens). Opens below the
      anchor growing toward inline-START (edit triggers live at row
      ends, where inline-end has no room), flipping when cramped;
@@ -2874,7 +2859,7 @@
      surface; the backdrop supplies the blur and a lighter scrim. */
 
   :where(dialog.glass)::backdrop {
-    /* NO page blur (gf-13 — a blurred background reads as the app breaking,
+    /* NO page blur (a blurred background reads as the app breaking,
        not as modality). A plain light scrim separates; the PANEL keeps its
        own frost (that blur samples only what's directly behind the panel). */
     background: oklch(0% 0 0 / 0.35);
@@ -2882,19 +2867,19 @@
   :where(.menu) {
     --_dur: calc(var(--cfg-motion) * 0.14s);
     position: fixed; inset: auto; margin: 0;
-    position-visibility: always; /* an open menu never follows its anchor into hiding (feedback #100) */
+    position-visibility: always; /* an open menu never follows its anchor into hiding */
     display: flex; flex-direction: column;
     min-inline-size: var(--menu-min, 22ch); padding: 0.25lh; list-style: none;
     border-radius: var(--cfg-radius);
     --bg: 0.12; background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
     border: 1px solid var(--border);
     opacity: 1; translate: 0 0;
-    /* A MENU HOLDS ITS WIDTH (v3.5.54, EventOS #2016): --menu-min is its
+    /* A MENU HOLDS ITS WIDTH (v3.5.54): --menu-min is its
        floor, the knob a page sets for a menu that needs more; a select
        is as wide as its choice (base-select), so a menu of selects starts
        wider and does not breathe with every pick */
     &:where(:has(select)) { --menu-min: 36ch; }
-    /* AN ANCHORED BOX CLOSES WHERE IT STOOD (v3.5.51, EventOS #1856, an
+    /* AN ANCHORED BOX CLOSES WHERE IT STOOD (v3.5.51, an
        iPhone: the More menu at the screen's right edge opened in place and
        closed hanging off that edge). It rises in and is gone at once: the
        transition is the open state's alone. Open near an edge, the box
@@ -2908,13 +2893,13 @@
        that can flip (.modal.anchored, the select's picker); a .pocket
        never flips and keeps its slide. */
     &:popover-open { transition: opacity var(--_dur) ease-out, translate var(--_dur) ease-out; }
-    /* display: none is LOAD-BEARING (gf-79): the unconditional flex above
+    /* display: none is LOAD-BEARING: the unconditional flex above
        out-ranks the UA's closed-popover display:none, and opacity alone
        leaves the hidden menu's buttons in the TAB ORDER. */
     &:not(:popover-open) { display: none; }
     @starting-style { &:popover-open { opacity: 0; translate: 0 -0.3lh; } }
   }
-  /* A MENU OPENS DOWN, TOWARD THE MIDDLE (v3.5.54, EventOS #2016): below
+  /* A MENU OPENS DOWN, TOWARD THE MIDDLE (v3.5.54): below
      its opener, from the opener's start edge onward — or, where the other
      side has more room, back from its end edge; so an opener in the right
      half of the page opens leftward and one in the left half rightward. It
@@ -2928,11 +2913,10 @@
       position-try-order: most-inline-size;
     }
   }
-  /* ── .pocket (v3.5.41; a word of the engine since v3.5.43, EventOS gf-1250) — a popover that slides
+  /* ── .pocket (v3.5.41; a word of the engine since v3.5.43) — a popover that slides
      out of its opener's edge whole: translate and clip-path are both read
      off one animated number, --_slide, so the cut stays on the opener's
-     edge on every frame and nothing inside resizes (v3.5.49, EventOS #1844:
-     two transitions, one composited and one painted, drifted apart on a
+     edge on every frame and nothing inside resizes (v3.5.49, two transitions, one composited and one painted, drifted apart on a
      phone and the pocket's foot left its opener). The
      side is declared (the opener's foot, or .top .left .right) and never
      flips: a fallback can move the box but not turn its slide. It is at
@@ -2958,7 +2942,7 @@
     &:where(.left, .right) { flex-direction: row; min-inline-size: 0; min-block-size: anchor-size(height); }
     &:not(:popover-open) { --_slide: 1; display: none; }
     @starting-style { &:popover-open { --_slide: 1; } }
-    /* a pocket of tiles (v3.5.43, EventOS gf-1250): a .nav-icon in a pocket is a touch square tall and the pocket's width, its word one line under its glyph — the dock's tile with its name shown (v3.5.44) */
+    /* a pocket of tiles (v3.5.43): a .nav-icon in a pocket is a touch square tall and the pocket's width, its word one line under its glyph — the dock's tile with its name shown (v3.5.44) */
     & > :where(.nav-icon) {
       aspect-ratio: auto; flex: none; block-size: var(--cfg-touch); min-block-size: 0; min-inline-size: 0;
       & > :where(small) { --type: -3; font-weight: 500; white-space: nowrap; max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; }
@@ -2966,8 +2950,7 @@
     }
   }
 
-  /* ── toast — THE NOTIFICATION CARD, ONE SHAPE (the toast contract,
-     EventOS gf-535, 2026-10-05; canonical since gf-42, rev 3 gf-470).
+  /* ── toast — THE NOTIFICATION CARD, ONE SHAPE (the toast contract, 2026-10-05).
      The markup is the whole vocabulary and this rule lays it out by
      nesting:
        <div class="toast card glass {tone}" data-ui-state="unread|read|leaving">
@@ -2979,14 +2962,14 @@
      word) opens the fold; the host's ONE state word, stamped by the
      server, paints the dot (unread), quiets (read) or plays the exit
      (leaving). No other class, no other hook. The preview is small: one
-     type step down, 20rem. The choreography of gf-470 stands: IN — the
+     type step down, 20rem. The choreography stands: IN — the
      box grows, then the slide; OUT — the slide, then the collapse, then
      display none (allow-discrete); the server renders a put-away card
      as leaving for a grace window so the morph never cuts the exit. ── */
   :where(.toast) {
     --_dur: calc(var(--cfg-motion) * 0.2s);
     --type: -1;
-    --glass-alpha: 0.75; /* a toast shows what is behind it, a little (Mike 2026-10-05: 0.88 read opaque over a dark map; 0.65 too thin, gf-519) */
+    --glass-alpha: 0.75; /* a toast shows what is behind it, a little (Mike 2026-10-05: 0.88 read opaque over a dark map; 0.65 too thin) */
     display: flex; flex-direction: column; gap: var(--gap, 0.25lh);
     inline-size: 20rem; max-inline-size: calc(100vw - 2lh);
     overflow: clip;
@@ -3013,11 +2996,11 @@
     }
     &:has(> header [aria-expanded="true"]) {
       & > :where(section) { display: flex; block-size: auto; opacity: 1; }
-      & > :where(header) > :where(strong) { white-space: normal; overflow: visible; } /* an opened card shows its whole title (#205) */
+      & > :where(header) > :where(strong) { white-space: normal; overflow: visible; } /* an opened card shows its whole title */
       & > header [aria-expanded] svg { rotate: 90deg; }
     }
     & > header [aria-expanded] svg { transition: rotate var(--_dur) ease; }
-    /* THE UNREAD DOT (#137, #198): a pseudo of the header, the state word its only switch */
+    /* THE UNREAD DOT: a pseudo of the header, the state word its only switch */
     &[data-ui-state="unread"] > :where(header)::after {
       content: ""; order: 1; flex: none;
       inline-size: 0.5em; block-size: 0.5em; border-radius: 50%;
@@ -3042,9 +3025,9 @@
   } }
   /* .prelines — multi-line producer text (the pipeline's per-table
      lines) keeps its newlines wherever it renders (drawer, toast). */
-  :where(.prelines) { white-space: pre-line; overflow-wrap: anywhere; } /* a person's text: a long token wraps instead of widening its card (EventOS feedback #284) */
+  :where(.prelines) { white-space: pre-line; overflow-wrap: anywhere; } /* a person's text: a long token wraps instead of widening its card */
 
-  /* copy-button (gf-164): the glyph wrappers dissolve into the icon
+  /* copy-button: the glyph wrappers dissolve into the icon
      button's own layout; the [hidden] one stays gone (UA default). */
   :where(copy-button) :where(span:not([hidden])) { display: contents; }
 
@@ -3055,14 +3038,13 @@
      shell hue. Overlay chrome (surface, backdrop, focus trap, animation)
      all comes from .modal; the dialog hosting a .palette re-shapes to a
      top-pinned column frame and hands the padding to the palette rows. ── */
-  /* THE SCROLLING MODAL (v3.2.9, EventOS gf-880): a modal whose column
+  /* THE SCROLLING MODAL (v3.2.9): a modal whose column
      holds a .grow.scroll-y is a column FRAME — whatever stands before the
      scroller (the head, a site line) and after it (the foot's verbs) stays
-     put, and the scroller alone scrolls. The tabbed modal (feedback #158,
-     2026-09-24) is the first case: its panel wears .grow.scroll-y. The
+     put, and the scroller alone scrolls. The tabbed modal (2026-09-24) is the first case: its panel wears .grow.scroll-y. The
      sticky-foot-over-a-glass-surface recipe this replaces let rows show
      through the verbs. */
-  /* the frame holds while it CLOSES too (EventOS feedback #184): display
+  /* the frame holds while it CLOSES too: display
      is held by the discrete transition after [open] drops, so only
      display may depend on [open] — a direction that dropped with it
      flipped the fading dialog to a row and its content went skinny
@@ -3145,7 +3127,7 @@
     /* EXPLICIT rows (--lanes is the week's server-set knob): the day
        cell's 1 / -1 must span every lane, and -1 only counts explicit
        lines. The trailing fr absorbs min-block-size on quiet weeks. */
-    /* a lane is the bar's own line (EventOS feedback #283, 2026-10-05: no
+    /* a lane is the bar's own line (2026-10-05: no
        space above and below the words — more events stack in a week) */
     grid-template-rows: 1lh repeat(var(--lanes, 1), 0.8lh) minmax(0, 1fr);
     min-block-size: 2.8lh; border-block-start: 1px solid var(--border);
@@ -3186,345 +3168,86 @@
   /* chips ride the same currentColor + --fg ink ramp as the SVG ribbon */
   :where(.cal-legend) :where(i) { inline-size: 0.8em; block-size: 0.8em; border-radius: 2px; background: currentColor; }
 
-  /* ── .roster — THE SERVER-DRIVEN TABLE (2026-09-10, per Mike: "a
-     simple CSS component… fully server driven, auto-updating"). One
-     composition class on the div that holds a roster's head, its form
-     and its table; every behaviour below is CSS over server markup —
-     no client state, no rocket (the data-table element retired gf-98).
-     Sits after the table recipe on purpose: the cell rules win the
-     zero-specificity tie by source order. */
-  /* AUTO-TRUNCATE (gf-54): a body cell never wraps — it clips on one
-     line with an ellipsis so rows stay one line tall. ⚠ max-width on
-     a td is IGNORED by auto table layout; the lever is the COLUMN
-     width hint on the th, the td rule clips to what the column got. */
-  :where(.roster) :where(tbody td) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; --type: -1; }
-  /* THE COLUMN MODEL (gf-159): every column hugs min-content via the
-     1% squeeze; the .clip columns absorb the surplus (100% hint) and
-     their td ellipsis handles the overflow. */
-  :where(.roster) :where(thead th) { inline-size: 1%; white-space: nowrap; --type: 0; padding-block: 0; --lift: 0.08; }
-  :where(.roster) :where(thead th.clip) { inline-size: 100%; }
-  /* TONE, not lines (gf-24): the sticky head rides a small lift, the
-     hovered row washes up one step. Borders stay retired. */
-  :where(.roster) :where(tbody tr:hover) :where(td) { --lift: 0.06; background-color: var(--_bg); --surf: var(--_bg); }
-  /* a cell that IS a checkbox lines its box up with the head's select-all
-     (v2.1.1, EventOS feedback #563): at the start, never centred */
-  :where(.roster) :where(td:has(> input[type="checkbox"]:only-child)) { text-align: start; }
-  :where(.roster) :where(.center) { vertical-align: middle; }
-  :where(.roster) :where(.center) :where(input[type="checkbox"]) { vertical-align: middle; }
-  /* the head's controls (gf-24/67): 1lh squares, quiet ink that wakes
-     when the header is hovered; an active one (a sort, a filter that
-     is on) stays lit. */
-  :where(.roster) :where(thead th) > :where(.row) { display: flex; }
-  :where(.roster) :where(thead th) > :where(.row) > :where(a, button) { min-block-size: 0; min-inline-size: 0; block-size: 1lh; inline-size: 1lh; padding: 0; --fg: -0.35; }
-  :where(.roster) :where(thead th:hover) > :where(.row) > :where(a, button) { --fg: -0.8; }
-  :where(.roster) :where(thead th) > :where(.row) > :where(a, button):where([aria-pressed="true"], [data-ui-state="active"]) { --fg: 1; }
-  /* the resting (off) sort glyph hides until its header is hovered —
-     visibility, not display, so nothing shifts; the glyph holder never
-     shrinks. */
-  :where(.roster) :where(thead th) :where(span[data-ui-state]) { flex: 0 0 auto; }
-  :where(.roster) :where(thead th) :where(span[data-ui-state]) > :where(svg) { flex: 0 0 auto; inline-size: 1.05em; block-size: 1.05em; }
-  :where(.roster) :where(thead th) :where([data-ui-state="off"]:has(> svg)) { visibility: hidden; }
-  /* a funnel whose menu is open stays visible — it is the menu's ANCHOR,
-     and an anchored element whose anchor goes hidden is hidden with it
-     (position-visibility: anchors-visible, the default); the pointer
-     leaving the th for the menu used to vanish the menu (feedback #100) */
-  :where(.roster) :where(thead th) :where([data-ui-state="off"]:has(> svg)):has(+ .menu:popover-open) { visibility: visible; }
-  :where(.roster) :where(thead th:hover) :where([data-ui-state="off"]:has(> svg)) { visibility: visible; }
-  /* a screen with no hover cannot uncover them: there they stand, quiet
-     (v3.5.19, EventOS #1646 — a first tap only woke the hover) */
-  @media (hover: none) {
-    :where(.roster) :where(thead th) :where([data-ui-state="off"]:has(> svg)) { visibility: visible; --fg: -0.45; }
-  }
-  :where(.roster) :where(thead th) :where(.badge) { position: static; translate: none; }
-  /* the roster form is PLUMBING, not a panel (gf-67): it stands down
-     like a card-hosted form. */
-  :where(.roster) :where(form) { --bg: 0; background: none; padding: 0; border: 0; border-radius: 0; }
-  /* the head's structure (gf-66): the tag row holds its line even
-     empty; the rule between ⚙ and the actions is a bare hr. */
-  :where(.roster) :where(.dt-tags) { min-block-size: 1lh; }
-  :where(.roster) :where(.dt-head) :where(hr) { block-size: 1.2em; inline-size: 0; margin: 0; border: 0; border-inline-start: 1px solid var(--border); align-self: center; }
-  :where(.roster) :where(.bulk-list) { margin: 0; max-block-size: 8lh; overflow-y: auto; }
-  /* the SCROLLER is the painted, rounded box (gf-61): its radius clips
-     the table's corners, and the 0.5lh scrolling shadows say "more
-     data" exactly while any hides beyond an edge (local for the
-     covers, scroll for the shadows — each fade self-erases at its end
-     of travel). The translucent black is a SHADOW, not a color. */
-  :where(.roster) :where(.scroll-x) {
-    --bg: 0; border-radius: var(--cfg-radius);   /* the rows' own surface: the table under it is transparent (v3.2.1) */
-    background-color: var(--_bg);
-    background-image:
-      linear-gradient(to right, var(--_bg) 40%, transparent),
-      linear-gradient(to left, var(--_bg) 40%, transparent),
-      linear-gradient(to right, oklch(0 0 0 / 0.35), transparent),
-      linear-gradient(to left, oklch(0 0 0 / 0.35), transparent);
-    background-position: left, right, left, right;
-    background-size: 1lh 100%, 1lh 100%, 0.5lh 100%, 0.5lh 100%;
-    background-repeat: no-repeat;
-    background-attachment: local, local, scroll, scroll;
-  }
-  /* the table fills its box (gf-159): the .clip absorbers take the
-     surplus; when min-contents exceed the box it grows past 100% and
-     .scroll-x carries it. Transparent so the shadows read through. */
-  :where(.roster) :where(table) { --bg: -0.2; --surf: var(--_bg); --surf-bg: var(--bg); inline-size: 100%; min-inline-size: 100%; }
 }
 
 
 /* ════════════════════════════════════════════════════════════════════
-   PRODUCT COMPONENTS — graduated from the retired @layer project
-   (2026-09-01, per Mike: single-tenant now — the "downstream consumer"
-   layer made no sense, and its templ <style> block was a shadow second
-   stylesheet the css metrics never saw). Same layer as every other
-   component; this block sits later in the file, so on an equal-
-   specificity tie these still win, exactly as their project-layer
-   selves did. App rules that must beat a SKIN paint belong in skin.
+   SMALL RECIPES — the leftovers of the retired product block, kept
+   because each reads as general. Same layer as every other component;
+   this block sits later in the file, so on an equal-specificity tie
+   these win. Product-only recipes live in the product's own sheet
+   (EventOS: eventos.css), loaded after this one.
    ════════════════════════════════════════════════════════════════════ */
 @layer block {
-	.org-mark svg { block-size: var(--mark-h, 1.4lh); inline-size: auto; display: block; }
 
-	/* THE BUSY DIALOG (gf-390 rev 3): while a dialog's work runs on the
-	   server (aria-busy stamped from the record), its form sleeps under
-	   the wait cursor and the stacked <progress> speaks; the close stays
-	   live. State rides ARIA, never a class. */
+	/* THE BUSY DIALOG: while a dialog's work runs on the server
+	   (aria-busy stamped from the record), its form sleeps under the wait
+	   cursor and the stacked <progress> speaks; the close stays live.
+	   State rides ARIA, never a class. */
 	:where(dialog[aria-busy="true"]) { cursor: wait; }
 	:where(dialog[aria-busy="true"]) :where([role="form"], .spread) { pointer-events: none; opacity: 0.55; }
 
-	/* (.toast promoted to the engine's components layer, gf-42 —
-	   one overlay family, one home.) The STACK's clearance is
-	   app composition: the bottom-right corner also hosts the
-	   fab cluster, so the toast column floats above it. Gap is
-	   zeroed because spacing rides the toasts' own sibling
-	   margins (the engine collapses a leaving card's whole
-	   footprint, so the stack glides shut). */
-	/* scrollbar-gutter stable (EventOS feedback #197, Mike): the pile's
-	   scrollbar appearing or leaving must not shift the cards' width */
-	.hud > .br.toasts { --gap: 0; max-block-size: 100%; overflow: hidden auto; scrollbar-gutter: stable; }
-	/* (overflow-x hidden, not auto: a card sliding past the edge is
+	/* THE TOAST STACK's clearance is shell composition: the bottom-right
+	   corner also hosts the fab cluster, so the toast column floats above
+	   it. Gap is zeroed because spacing rides the toasts' own sibling
+	   margins (the engine collapses a leaving card's whole footprint, so
+	   the stack glides shut). scrollbar-gutter stable: the pile's
+	   scrollbar appearing or leaving must not shift the cards' width.
+	   (overflow-x hidden, not auto: a card sliding past the edge is
 	   scrollable overflow, and a scroll container with overflow-y alone
-	   grows a horizontal scrollbar for the slide — the pile shifted by
-	   its height on every entrance and exit, gf-470) */
-	/* (the pile's bottom clearance lives in the utility layer beside the
-	   slot padding it must out-rank — gf-409) */
-	/* the Dismiss-all row heads the pile at the toasts' own spacing (feedback #153) */
+	   grows a horizontal scrollbar for the slide.) The pile's bottom
+	   clearance lives in the utility layer beside the slot padding it
+	   must out-rank. */
+	.hud > .br.toasts { --gap: 0; max-block-size: 100%; overflow: hidden auto; scrollbar-gutter: stable; }
+	/* the Dismiss-all row heads the pile at the toasts' own spacing */
 	.hud > .br.toasts > .row { margin-block-end: 0.25lh; }
-	/* (the 9lh rail widening is GONE, gf-72: the rail is
-	   min-width now and grows for a long email by itself.) */
 
-	/* the UI lab's resizable composition demos (gf-72):
-	   drag the corner, the .container inside re-gates. Lab
-	   plumbing only — never a product surface. */
-	.lab-resize { resize: horizontal; overflow: auto; min-inline-size: 5rem; max-inline-size: 100%; inline-size: 18rem; border: 1px dashed var(--border); border-radius: var(--cfg-radius); padding: 0.25lh 0.5em; }
-
-	/* (.nav-version/.nav-account promoted to the engine's
-	   shell-anatomy block beside .nav-org/.nav-search, gf-42.) */
-
-	/* (the anchor-center centering experiment for the config
-	   menu is RETIRED — it never held in practice; the engine's
-	   own anchor + flip fallbacks place every dt menu, and the
-	   open-owner highlight above is the tell for which one.) */
-
-	/* the config menu's COMPOSED rows (gf-31): everything the
-	   rocket injects is class-driven — the recipes live HERE,
-	   in lh + engine constants, never in JS cssText. Direct
-	   button/a rows already carry the engine's .menu recipe;
-	   these cover the rows the engine doesn't know: the size
-	   stepper, the column cluster, the saved-views list. */
-	/* standard step (gf-71): the head speaks type 0 like the
-	   rails — no explicit knob. */
-	.dt-head { align-items: center; }
+	/* a menu's COMPOSED rows: direct button/a rows already carry the
+	   engine's .menu recipe; these cover the rows it doesn't know — a
+	   stepper, a cluster of toggles, a list of saved items. */
 	.menu > .row { min-block-size: 1.7lh; padding: 0 0.8em; align-items: center; }
 	.menu .row > button { min-block-size: 0; padding: 0.1em 0.4em; }
 	.menu > hr { margin-block: 0.15lh; }
 	.menu > a > .tag { margin-inline-start: auto; }
-	.menu [data-dt-cols] { flex-wrap: wrap; max-inline-size: 20rem; }
-	.menu [data-dt-t] { min-inline-size: 2.2em; text-align: center; }
-	/* the menu's SECTIONS are fieldsets (gf-32): the engine's
-	   own field-group recipe gives each a quiet full-width
-	   legend; they just need the menu's side rhythm. */
+	/* the menu's SECTIONS are fieldsets: the engine's own field-group
+	   recipe gives each a quiet full-width legend; they just need the
+	   menu's side rhythm. */
 	.menu > fieldset { margin: 0.15lh 0.8em; max-inline-size: 20rem; }
 
-
-	/* Metrics chart chrome (gf-69): title top-left, the layer
-	   legend as a column top-right — both overlaid in margin
-	   space the SVG reserves. (The color plane needs NO rules
-	   here — pure engine composition, deliberately.) */
+	/* chart chrome: title top-left, the legend as a column top-right —
+	   both overlaid in margin space the SVG reserves. (The color plane
+	   needs NO rules here — pure engine composition, deliberately.) */
 	.chart-host { position: relative; }
 	.chart-host .chart-title { position: absolute; inset-block-start: 0.5lh; inset-inline-start: 0.8em; }
 	.chart-host .chart-legend { position: absolute; inset-block-start: 0.6lh; inset-inline-end: 0.8em; align-items: end; }
 
-
-	/* google-maps host geometry (gf-35): the component's
-	   sizing contract lives HERE, not inline — the host is a
-	   sized block, its one ignore-morphed child fills it for
-	   Google's DOM. No key → the templ renders the empty
-	   state instead, so a sized empty box can't happen. */
-	/* rounded like every nested surface (Mike, 2026-08-31):
-	   the same inner-radius formula the calendar's day cells
-	   use; overflow clips Google's square canvas to it. */
-	/* NO intrinsic size (Mike, 2026-08-31: no magic numbers) —
-	   every placement declares its share explicitly (.rise). */
-	google-maps { display: block; position: relative; border-radius: max(3px, calc(var(--cfg-radius) - 5px)); overflow: hidden; }
-	google-maps > [data-ignore-morph] { position: absolute; inset: 0; }
-
-	/* mini-map host geometry (gf-220): the static thumbnail's
-	   box — same inner radius as its live sibling; the host
-	   declares its own shape (a wide strip) because the card
-	   flow it sits in has no explicit share to give it. The
-	   rocket only maintains the img inside. */
-	mini-map { display: block; aspect-ratio: 8 / 3; border-radius: max(3px, calc(var(--cfg-radius) - 5px)); overflow: hidden; }
-	mini-map > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
-
-	/* the map OVERLAY recipes (2026-08-31): the rocket writes
-	   classes + knobs only — every marker/popup style lives
-	   here. Dots ride .bg + a SEMANTIC lock (kind = meaning);
-	   the anti-tile ring/shadow are contrast against GOOGLE'S
-	   render, a foreign surface, and are this layer's one
-	   sanctioned non-token pair — say so before "fixing" them. */
 	/* composable scopes sit right in the tab row, centered on
 	   the underline band */
 	.tabs-underline .tab-toggles { margin-inline-start: auto; align-self: center; }
-	/* rail mini section header (Mike, 2026-08-31): small caps,
-	   recessed ink, breathing room above — groups the folded
-	   Wholesaler rail without competing with its links. */
+	/* rail mini section header: small caps, recessed ink, breathing room
+	   above — groups a folded rail section without competing with its
+	   links. */
 	.rail-head { --type: -2; --fg: -0.55; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.4lh 0.5em 0.1lh; }
 	.rail-head:first-child { padding-block-start: 0.1lh; }
-	/* .stub-slot — a DESIGNED placeholder (2026-09-01): a card region that
-	   names the chart/surface that will live there. Dashed like the data
-	   map's empty tables — "planned" reads the same everywhere. */
+	/* .stub-slot — a DESIGNED placeholder: a card region that names the
+	   chart/surface that will live there. Dashed, so "planned" reads the
+	   same everywhere. */
 	.stub-slot { min-block-size: 9lh; border: 1px dashed var(--border); border-radius: var(--cfg-radius); display: grid; place-items: center; --fg: -0.55; --type: -1; }
 
-	/* THE SCHEMA MAP (2026-09-01 as the Review data map; gf-242 the whole
-	   schema on Database → Map). Furniture (edges) recessed on the card's
-	   ink; boxes are quiet surfaces tinted by tier; an EMPTY table goes
-	   dashed + drained. */
-	.erd-map { inline-size: 100%; block-size: auto; }
-	.erd-map .erd-edges { --fg: -0.5; }
-	.erd-map .erd-edges :is(line, path) { fill: none; stroke: currentColor; stroke-opacity: 0.45; stroke-width: 1.2; }
-	.erd-map .erd-edges circle { fill: currentColor; fill-opacity: 0.6; }
-	.erd-map .erd-node rect { fill: currentColor; fill-opacity: 0.07; stroke: currentColor; stroke-opacity: 0.5; stroke-width: 1; }
-	.erd-map .erd-node.empty { --fg: -0.55; }
-	.erd-map .erd-node.empty rect { fill-opacity: 0.02; stroke-dasharray: 5 4; }
-
-	/* county territory picker (2026-08-31): chart doctrine —
-	   furniture recessed via fill/stroke opacity on the card's
-	   own ink, selection is a MARK at --fg: 1 (each path re-runs
-	   the engine resolver, so currentColor answers the knob). */
-	.county-map { inline-size: 100%; max-inline-size: 28rem; block-size: auto; }
-	/* non-scaling-stroke (gf-188, per Mike): the outlines are HAIRLINES at
-	   any rendered size — without it the 0.7 SVG-unit stroke scaled with
-	   the map and went unusably wide (the .il-county recipe knew this). */
-	.county-map path { fill: currentColor; fill-opacity: 0.06; stroke: currentColor; stroke-opacity: 0.35; stroke-width: 0.7; vector-effect: non-scaling-stroke; cursor: pointer; }
-	.county-map path:hover { fill-opacity: 0.22; }
-	.county-map path.on { --fg: 1; fill-opacity: 0.6; stroke-opacity: 0.9; }
-	/* THE GLANCE (EventOS feedback #279, 2026-10-05): the same recipe read
-	   only, at a fixed share of the rhythm — 10 lines tall, as wide as
-	   its cell, the state letterboxed inside — so a settings split sizes
-	   by the theme, not by the map's own ratio; no pointer, no hover */
-	.county-map[data-ui-state="glance"] { block-size: 10lh; max-inline-size: none; }
-	.county-map[data-ui-state="glance"] path { cursor: default; }
-	.county-map[data-ui-state="glance"] path:hover { fill-opacity: 0.06; }
-	.county-map[data-ui-state="glance"] path.on:hover { fill-opacity: 0.6; }
-
-	/* HOME full-bleed canvas + the timeline (2026-08-31, per
-	   Mike: the letterbox dies — a dashboard fills its screen) */
-
-	.gmap-dot { inline-size: 0.75em; block-size: 0.75em; border-radius: 50%; --bg: 0.8;
-	  border: 2px solid rgb(255 255 255 / 0.9); box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
-	.gmap-chip { --bg: 0.12; border: 1px solid var(--border); border-radius: 999px;
-	  padding: 0.15em 0.75em; font: 600 0.75rem var(--font-ui, system-ui, sans-serif);
-	  white-space: nowrap; box-shadow: 0 1px 3px rgb(0 0 0 / 0.25); }
-	.gmap-pop { min-inline-size: 14rem; display: flex; }
-	.gmap-pop-title { text-decoration: none; font-weight: 700; }
-	.gmap-pop-close { flex: 0 0 auto; --fg: -0.6; }
-	/* the map's OWN control cluster (2026-09-01, per Mike): engine
-	   buttons over Google's canvas — stock widgets are disabled. Painted
-	   surfaces (the anti-tile ring doctrine above applies).
-	   v3.5.52: at the BOTTOM RIGHT, above Google's own attribution strip
-	   (which no option removes; 1.5em clears it) and the phone's safe area. */
-	:where(.gmap-ctl) { position: absolute; inset-block-end: calc(1.5em + env(safe-area-inset-bottom, 0px)); inset-inline-end: 0.5em; }
-	:where(.gmap-ctl > button) { --bg: 0.25; background-color: var(--_bg); border: 1px solid var(--border); box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); }
-
-	.gmap-err { position: absolute; inset: 0; align-items: center; justify-content: center;
-	  --gap: 0.3lh; --fg: -0.6; }
-
-
-	/* (the column popover menus are GONE, gf-62 — with them
-	   the label-trigger, open-owner and menu-width recipes.)
-	   The ⚙ still tells when its panel is open: */
-
-	/* the notification drawer GROWS with its feed to 80% of the
-	   viewport, then scrolls — overriding the engine drawer's
-	   fixed top-drawer height for this one surface. */
-	/* the grown drawer is a column whose HEAD stays put and whose .grow.scroll-y
-	   child does the scrolling (feedback #155) */
+	/* .drawer-grow — a drawer that GROWS with its feed to 80% of the
+	   viewport, then scrolls, overriding the engine drawer's fixed
+	   height. It is a column whose HEAD stays put and whose .grow.scroll-y
+	   child does the scrolling. */
 	.drawer-grow { block-size: auto; max-block-size: 80svh; overflow: hidden; }
-	.drawer-grow[open], .drawer-grow:popover-open { display: flex; flex-direction: column; } /* the UA keeps the closed dialog display: none; a popover drawer is open by :popover-open (v3.5.22) */
-	/* a long list inside a growing drawer or a menu scrolls in its own column, the surface held to 80svh (v3.5.22, EventOS gf-1191) */
+	.drawer-grow[open], .drawer-grow:popover-open { display: flex; flex-direction: column; } /* the UA keeps the closed dialog display: none; a popover drawer is open by :popover-open */
+	/* a long list inside a growing drawer or a menu scrolls in its own column, the surface held to 80svh */
 	:where(.drawer-grow, .menu) > :where(.column:has(> .grow.scroll-y)) { flex: 1 1 auto; min-block-size: 0; }
 	:where(.menu:has(> .column > .grow.scroll-y)) { max-block-size: 80svh; }
 }
 
 
-@layer block {
-  /* the dormant home-map SVG unit (from components.templ, 2026-09-01) */
-  /* layered 2026-08-31 (Mike's unlayered-css sweep): project is the
-     LAST layer, so these keep beating every engine rule exactly as
-     their unlayered selves did — only their cascade home changed. */
-  .il-map-box { position: relative; inline-size: 100cqi; block-size: 100cqb; overflow: hidden; border: 1px solid var(--border); border-radius: var(--cfg-radius); }
-  /* Context (neighbor) states — faint neutral silhouette for geographic
-     context, no county strokes. (Adjacent neighbors share the fill so their
-     shared borders merge into one surround; true per-state neighbor lines
-     would need dissolved state-outline geometry, which isn't baked yet.) */
-  .ctx-state { --surface-chroma: 0; --bg: 0.09; fill: var(--_bg); stroke: none; pointer-events: none; }
-  /* State border — the home state's OUTER boundary, in the --focus accent.
-     Drawn under the county fills (see maprender) so only the outer rim shows;
-     the internal county-to-county segments are covered by the opaque fills. */
-  .il-outline { --hue: 250; fill: none; stroke: var(--focus); stroke-width: 1.75; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
-  /* Home state — a little chromatic --bg goes a long way against the neutral
-     neighbors. County borders are --border. Read-only: data-sel shades the
-     counties in the configured territory (brighter fill). */
-  .il-county path { --hue: 250; --surface-chroma: 0.06; --bg: 0.15; fill: var(--_bg); stroke: var(--border); stroke-width: 0.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
-  .il-county[data-sel] path { --surface-chroma: 0.09; --bg: 0.34; }
-  /* Solid disc behind each marker glyph at --fg:0 — neutral surface, zero
-     chroma, so the marker's chromatic --fg:1 glyph has maximum chroma contrast
-     against it. */
-  .mark-glass { --fg: 0; fill: currentColor; stroke: var(--border); stroke-width: 0.75; }
-  .wh-mark { --fg: 1; color: var(--_fg); overflow: visible; }
-  /* Event/activation markers — small chromatic dots. The group sets --fg
-     (chromatic) + a relative --hue-shift (event vs activation); the core
-     fills with that ink. A --_bg ring keeps it legible on any state fill. */
-  .map-dot { cursor: pointer; }
-  .map-dot:focus { outline: none; }
-  .map-dot .dot-core { fill: currentColor; }
-  .map-dot:hover .dot-core, .map-dot:focus-visible .dot-core { --fg: 0.95; }
-  /* Orientation layers — inked by the engine (--fg) with a --_bg halo
-     (paint-order:stroke) so names read over any fill. Non-scaling stroke
-     keeps the halo a hairline at every zoom. */
-  .place-dot { --fg: 1; fill: currentColor; pointer-events: none; }
-  /* foreignObject HTML labels — laid out by the HTML engine (real kerning),
-     colored by --fg (the engine sets `color` on every element). font-size
-     (px = user units) is set inline so it scales with the camera. No halo —
-     places run full-chroma (--fg 1) to pop, counties recede (--fg -0.75). */
-  .map-label { font-family: var(--font-ui); line-height: 1; white-space: nowrap; display: flex; height: 100%; align-items: center; pointer-events: none; }
-  .place-label { --fg: 1; font-weight: 600; justify-content: flex-start; }
-  .county-label { --fg: -0.75; font-weight: 600; justify-content: center; text-align: center; letter-spacing: 0.04em; text-transform: uppercase; }
-  /* Pin name labels — the tightest zoom tier: quieter than place names
-     (the dot's chroma already says "event"), so the two layers don't
-     compete when a town and an event share a block. */
-  .pin-label { --fg: -0.35; font-weight: 500; justify-content: flex-start; }
-  /* County zoom links — the county IS the control: a cursor + a brighter
-     hover fill say "click to move the camera here". */
-  a > .il-county path { cursor: zoom-in; }
-  a:hover > .il-county path, a:focus-visible > .il-county path { --bg: 0.26; }
-	
-
-  /* (the billing calendar — .bill-cal and its cells — was CUT 2026-09-24,
-     gf-411 step 4: the card states the renewal date) */
-	
-}
-
-
 /* ════════════════════════════════════════════════════════════════════
-   block — THE CARD IN A FRAME (v3.4.0, EventOS gf-1001). LAST of the
+   block — THE CARD IN A FRAME (v3.4.0). LAST of the
    block sections: the card's parts are made of other recipes (a tab
    strip, a table, a button) and out-order them at zero specificity.
    ════════════════════════════════════════════════════════════════════ */
@@ -3564,7 +3287,7 @@
     & > :where(header) {
       flex: none; display: flex; align-items: center; gap: 0.5em; min-inline-size: 0;
       & > :where(hgroup) { flex: 1 1 0; min-inline-size: 0; display: flex; align-items: baseline; gap: 0.6em; margin: 0; }
-      & :where(h2, h3, h4) { --type: 0; font-weight: 600; margin: 0; flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* h4's step and weight (v3.4.5, EventOS #1423: "every card that keeps a title should be a smaller title") */
+      & :where(h2, h3, h4) { --type: 0; font-weight: 600; margin: 0; flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* h4's step and weight (v3.4.5, "every card that keeps a title should be a smaller title") */
       & > :where(hgroup) > :where(small, p) { --type: -2; --fg: -0.55; margin: 0; flex: 1 1 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       & > :where(button, a, .btn) { flex: none; --type: -2; }   /* an action is small: the header stays about a line */
     }
@@ -3584,17 +3307,15 @@
   }
 
   /* THE ACTIONS LIE OVER A CARD THAT SHOWS NO TITLE — a card named
-     outright whose header is its actions alone, at every width (v3.4.5,
-     EventOS #1412), and every card named outright on the small map
+     outright whose header is its actions alone, at every width (v3.4.5), and every card named outright on the small map
      (below). The header takes no line: it lies over the card's top end
      corner, and its actions are GLASS — a glyph in a round, its word gone,
-     its touch target wider than it looks (at every width since v3.5.1,
-     EventOS #1442). The rest of the card keeps that corner clear: what
+     its touch target wider than it looks (at every width since v3.5.1). The rest of the card keeps that corner clear: what
      follows the header is padded at its inline end by --_corner, one
      action's room or two's — the one length a part reads to stay clear of
      the actions (a picture's caption does, below). The small map says the
      same rule again, as it must: a selector cannot ask the frame's width.
-     A PICTURE BLEEDS (v3.5.1, EventOS #1442, Mike: "Remove padding
+     A PICTURE BLEEDS (v3.5.1, Mike: "Remove padding
      inbetween map and the card here"): a card named outright whose body
      is a figure — the figure itself, or a block that holds that figure
      alone — and which shows no title IS that picture: the card drops its
@@ -3606,7 +3327,7 @@
      in its title (aria-labelledby) and keeps the card's inset, and a card
      with a shown title keeps its inset under that title. */
   :where(.areas) > :where(.card[aria-label]:not(:has(> header > hgroup)):has(> figure, > :not(header, nav, footer, dialog) > figure:only-child)) { padding: 0; }
-  /* A LONE TABLE BLEEDS (v3.5.33, EventOS #1768, Mike: "a singular element
+  /* A LONE TABLE BLEEDS (v3.5.33, Mike: "a singular element
      should just go to the extents of its area … you want to always avoid a
      border element then containing a border element"): a card whose body is
      one table in a plain holder — under its header or alone — IS that
@@ -3689,7 +3410,7 @@
    beats a component's own hue/ink).
    ════════════════════════════════════════════════════════════════════ */
 @layer utility {
-  /* .active — THE transient-highlight utility (gf-191, per Mike): the
+  /* .active — THE transient-highlight utility (per Mike): the
      standard active-row paint for CLIENT-owned, momentary emphasis (a
      combobox's keyboard row, a rocket's "this one"). Global on purpose —
      utilities are the layer for exactly this. Not for real current-ness:
@@ -3703,14 +3424,7 @@
   :where(.inf) { --hue-lock: var(--hue-inf); --_sem-ink: 1 }
   :where(.wrn) { --hue-lock: var(--hue-wrn); --_sem-ink: 1 }
   :where(.dgr) { --hue-lock: var(--hue-dgr); --_sem-ink: 1 }
-  :where(.ant) { --hue-lock: var(--hue-ant); --_sem-ink: 1 }
 
-	/* Kind identity (EventOS #1947, 2026-12-04): a kind is a hue shift, never a
-	   lock — an event +30, an activation +60, the page hue under both; one
-	   word each, so it can be taken out whole. Worn by the element itself or
-	   a wrapper (--hue-shift inherits); a lock (status) still overrides. */
-	:where(.is-event) { --hue-shift: 30; }
-	:where(.is-activation) { --hue-shift: 60; }
 
   /* black & white — the one mono mechanism */
   :where(.bw) { --chroma: 0; }
@@ -3718,8 +3432,8 @@
   /* frosted surface — the engine's own resolved surface, translucent,
      over a backdrop blur. Publishes like .bg. Knobs: --glass-alpha
      (0.65 — a dialog over its dimmed backdrop) · --glass-blur (0.5lh).
-     Needs content BEHIND it to read as glass. TWO RULES (EventOS
-     2026-10-05, toasts over a map unreadable): an overlay that must read
+     Needs content BEHIND it to read as glass. TWO RULES (2026-10-05,
+     toasts over a map unreadable): an overlay that must read
      over ANYTHING — a hud card — raises --glass-alpha (0.88; a toast wears
      0.75 and shows a little of what is behind it); and quiet is INK (--fg), never opacity on the card —
      opacity multiplies into the glass and the words go with it. */
@@ -3745,7 +3459,7 @@
      Composition class: replaces inline flex-wrap styles. */
   :where(.oneline) { flex-wrap: nowrap; }
 
-  /* .no-select — text nobody copies (v3.5.16, EventOS gf-1134): a label
+  /* .no-select — text nobody copies (v3.5.16): a label
      under an icon, a caption on a control. A long press or a drag on a
      touch device does not start a selection in it. */
   :where(.no-select) { user-select: none; -webkit-user-select: none; }
@@ -3764,22 +3478,21 @@
   :where(.hud) > :where(.cr) { place-self: center end    }
   :where(.hud) > :where(.bl) { place-self: end start     }
   :where(.hud) > :where(.bc) { place-self: end center    }
-  /* THE DOCK'S HANDLE RIDES AT THE PILLS' HEIGHT (v3.1.16, EventOS #820:
-     "a little difficult to hit on the bottom of the screen"): the centre
+  /* THE DOCK'S HANDLE RIDES AT THE PILLS' HEIGHT (v3.1.16, "a little difficult to hit on the bottom of the screen"): the centre
      slot of a mobile hud sits on the corner pills' middle — their margin
-     and padding in the root's lines and half a fab, --cfg-touch (v3.4.3; v3.2.4, EventOS #1015: a
+     and padding in the root's lines and half a fab, --cfg-touch (v3.4.3; v3.2.4, a
      handle at --type -2 measured its own smaller lh and sat low), its own
      centre on that line */
   :where(.hud.mobile) > :where(.bc) { margin-block-end: calc(1.15rlh + var(--cfg-touch) / 2); translate: 0 50%; }
   :where(.hud) > :where(.br) { place-self: end end       }
   /* a corner slot used as a STACK of hud triggers: breathing room from the
      viewport edge, tight rhythm between members, members hug the corner.
-     THE STACK IS A .row OR A .column (v3.2.14, EventOS #1285): the slot
+     THE STACK IS A .row OR A .column (v3.2.14): the slot
      word alone only PLACES — a lone member wearing it (a tag, an icon
      button) keeps its own padding; the gutter and the rhythm belong to
      the slot that holds members. */
   :where(.hud) > :where(.tl, .tr, .bl, .br):where(.row, .column) { padding: 1lh; gap: var(--gap, 0.5lh); }
-  /* THE DOCK (v3.1.8, EventOS #738, after iOS Calendar's bar): a GLASS
+  /* THE DOCK (v3.1.8, after iOS Calendar's bar): a GLASS
      corner slot is a PILL — the gutter becomes its margin, the pill wears
      the padding, the full radius and the quiet edge; its buttons are
      hud fabs, bare glyphs at rest on the glass. A hud wearing
@@ -3792,18 +3505,18 @@
      behind the pill was not its own colour (v3.5.4). */
   :where(.hud) > :where(.bl, .br):where(.glass) { margin: 1lh; padding: 0.15lh 0.35em; gap: 0.25em; border-radius: calc(var(--cfg-radius) * 1.25); border: 1px solid var(--border); box-shadow: 0 0.3lh 1lh oklch(0 0 0 / 0.18);
     & > :where(*) { -webkit-backdrop-filter: none; backdrop-filter: none; }
-    /* AN AVATAR IN THE PILL (v3.5.6, EventOS gf-1068: "use this for the
+    /* AN AVATAR IN THE PILL (v3.5.6, "use this for the
        avatar on the dock … from the user avatar on the side bar") is the
        rail's own account button, a step up; it keeps its chip and takes a
        fab's place in the row — the touch square is its width in the rhythm
        and its hit area */
     & > :where(.avatar) { --type: 1; position: relative; margin-inline: max(0px, calc((var(--cfg-touch) - var(--_control-h)) / 2));
       &::before { content: ""; position: absolute; inset: min(0px, calc((var(--_control-h) - var(--cfg-touch)) / 2)); } } }
-  /* two three-control pills on the narrowest phone (v3.5.23, EventOS gf-1193: 341px asked of 320) give up half their margin and their gap */
+  /* two three-control pills on the narrowest phone (v3.5.23, 341px asked of 320) give up half their margin and their gap */
   @media (width < 360px) { :where(.hud) > :where(.bl, .br):where(.glass) { margin-inline: 0.5lh; gap: 0; } }
   :where(.hud) > :where(.bl, .br) { transition: translate calc(var(--cfg-motion) * 0.25s) ease; }
   :where(.hud[data-ui-state="away"]) > :where(.bl, .br) { translate: 0 calc(100% + 1.5lh); visibility: hidden; transition: translate calc(var(--cfg-motion) * 0.25s) ease, visibility 0s calc(var(--cfg-motion) * 0.25s); }
-  /* THE TOAST PILE'S CLEARANCE (gf-409, 2026-09-24): above the fab
+  /* THE TOAST PILE'S CLEARANCE (2026-09-24): above the fab
      cluster where a phone hud is on, above the dock where a main footer
      is — HERE, in the slot's own layer: the components-layer copy had
      lost to this padding for as long as it existed */
@@ -3818,16 +3531,10 @@
      auto-min). Chain it from a region's child down to a .scroll-y and
      the INNER surface becomes the scroller instead of the region. */
   :where(.grow) { flex: 1 1 auto; min-block-size: 0; }
-  /* .far — the member pushed to the far end of its row (v3.1.11, EventOS
-     #763): the trash tab at the end of a tab row, a verb at the right of
+  /* .far — the member pushed to the far end of its row (v3.1.11): the trash tab at the end of a tab row, a verb at the right of
      a head. One declaration, where the toast's menu, the combo-box's
      clear and the list's tag each spelled it on their own. */
   :where(.far) { margin-inline-start: auto; }
-  /* a growing box with an aspect (mini-map) takes the share its column
-     has left, not its aspect: beside a sibling card that sets the row,
-     it absorbs the difference (EventOS local feedback #28); 3lh keeps
-     it legible when there is no share */
-  :where(mini-map.grow) { aspect-ratio: auto; flex-basis: 0; min-block-size: 3lh; }
   /* .container — the generic self-measuring wrapper: content inside it
      gates on ITS width (cards in a grid, widgets in a flank). */
   :where(.container) { container-type: inline-size; }
@@ -3835,7 +3542,7 @@
      flex/grid track, a max-block-size, etc.) since something must bound the
      box for it to scroll. min-*-size:0 defeats the flex/grid auto-min so it
      can shrink-and-scroll inside a parent.
-     THE BOX STOPS AT ITS EDGE (v3.2.17, EventOS #1359 — the owner on an
+     THE BOX STOPS AT ITS EDGE (v3.2.17, the owner on an
      iPhone, a table's box rubber-banding): overscroll-behavior none on the
      axis the box scrolls, and on that axis only — at the end of its travel
      it neither bounces nor hands the scroll on to the page. `contain` kept
@@ -3849,8 +3556,8 @@
   :where(.scroll-x) { overflow-x: auto; overscroll-behavior-inline: none; min-inline-size: 0; }
   :where(.scroll-y) { overflow-y: auto; overscroll-behavior-block: none; min-block-size: 0; scrollbar-gutter: stable; }
 
-  /* ── THE SCROLL FADE (v3.5.19, EventOS #1643; every scroller's since
-     v3.5.54, EventOS #2013) — "more this way": a scroller's content fades
+  /* ── THE SCROLL FADE (v3.5.19; every scroller's since
+     v3.5.54) — "more this way": a scroller's content fades
      out at an edge exactly while something hides beyond it, on each axis
      it scrolls and at no other edge. No word: every scroller of the engine
      wears it — .scroll-x .scroll-y .track .table-scroll pre, a card's body,
@@ -3889,10 +3596,9 @@
       mask-repeat: no-repeat;
       mask-composite: exclude, add;   /* the two edge bands, joined, cut out of the whole box */
       /* a pinned table head is its start edge's own sign — the rows go under
-         it — and no blur lies under it (EventOS #1767) */
+         it — and no blur lies under it */
       &:where(:has(> table > thead)) { animation-name: fade-inline-start, fade-inline-end, none, fade-block-end; }
     }
-    :where(.roster) :where(.scroll-x) { background-image: none; }
   }
 }
 
@@ -3905,10 +3611,10 @@
      the rhythm. Kills the app-wide `style="margin: 0"` hr pattern. */
   :where(.row, .column, .spread, .spread-column, .lcr) > :where(hr) { margin-block: 0; }
   :where(.nowrap)   { white-space: nowrap; }
-  /* .stress — the lab's resize handle (gf-175, per Mike: "give each
+  /* .stress — the lab's resize handle (per Mike: "give each
      form a resize so we can stress test"). Drag the corner; the
      specimen reflows at any width — and any height since the blocks
-     (gf-608: a block answers its height too). A LAB utility — product
+     (a block answers its height too). A LAB utility — product
      surfaces size by composition, not by handles. */
   :where(.stress)   { resize: both; overflow: auto; min-inline-size: 14rem; }
   :where(.truncate) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-inline-size: 0; }
@@ -3927,14 +3633,14 @@
   :where(.content-4) { --content: var(--content-4); }
   :where(.content-1, .content-2, .content-3) { inline-size: 100%; max-inline-size: var(--content); margin-inline: auto; }
 
-  /* (.type-flow is RETIRED, gf-68 — --type inherits natively now; the
+  /* (.type-flow is RETIRED, --type inherits natively now; the
      class was the opt-in workaround and its utility-layer rule squashed
      component-set steps, which the native cascade respects.) */
   :where(.center)   { text-align: center; }
-  :where(.center) > :where(svg) { margin-inline: auto; } /* a declared-box glyph centres like the text beside it (EventOS gf-580) */
+  :where(.center) > :where(svg) { margin-inline: auto; } /* a declared-box glyph centres like the text beside it */
   :where(.vh)       { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media print { :where(.np) { display: none; } }
-  /* .print — the sheet's own line (v3.5.17, EventOS #1569): what a screen
+  /* .print — the sheet's own line (v3.5.17): what a screen
      says in its chrome — a date's days, its place — said once on paper. */
   :where(.print) { display: none; }
   @media print { :where(.print) { display: revert-layer; } }
@@ -3947,7 +3653,7 @@
 
 
 @layer utility {
-  /* FRAME-IN-FRAME, table edition (moved from components, gf-24 — it
+  /* FRAME-IN-FRAME, table edition (moved from components, it
      lived there as a DEAD rule: the table recipe sits later in that
      layer and out-ordered it at zero specificity, which is exactly the
      "weird borders" a card-hosted table showed): the card owns the
@@ -3956,7 +3662,7 @@
     border: 0; border-radius: 0; background: none;
   }
 
-  /* ── data-ui-state, generalized past tags (gf-25, per Mike) ──────────
+  /* ── data-ui-state, generalized past tags (per Mike) ──────────
      The on-ring recipe (border + inset focus ring) needs a BOX; a bare
      icon holder — a span whose whole content is one svg — can't wear it.
      "on" commits full-chroma ink instead (the engine's own emphasis
@@ -3970,7 +3676,7 @@
      button recipe behind it, and without flex its icon and label stack. */
   :where(.menu) > :where(button, a) {
     display: flex; align-items: center;
-    /* a menu row is a ROW whatever its anatomy (gf-191): svg + small
+    /* a menu row is a ROW whatever its anatomy: svg + small
        inside would otherwise match the DOCK recipe above (icon-over-
        caption, fixed box) — this later declaration reclaims it. */
     flex-direction: row; inline-size: auto; block-size: auto;
@@ -3983,13 +3689,13 @@
   :where(.menu) > :where(button, a) > :where(svg) { inline-size: 1.15em; block-size: 1.15em; flex: 0 0 auto; }
   :where(.menu) > :where(button, a):hover { --bg: 0.16; background-color: var(--_bg); }
   /* current/selected row — same grammar as .nav-item: state rides ARIA,
-     and aria-selected joins it (gf-191, per Mike: the correct key for a
+     and aria-selected joins it (per Mike: the correct key for a
      listbox's chosen row — generalized here like .tabs already does).
      Transient client highlights wear the global .active utility instead. */
   :where(.menu) > :where(button, a):where([aria-current="page"], [aria-pressed="true"], [aria-selected="true"]) {
     --bg: 0.3; background-color: var(--_bg); --fg: var(--_sem-ink, -1); font-weight: 600;
   }
-  /* match highlight in menu rows (gf-191, per Mike: "subtle professional
+  /* match highlight in menu rows (per Mike: "subtle professional
      — just --fg: 1"): the matched substring in chromatic ink, nothing
      else — no background, no bold, no hue shift (the palette's louder
      mark stays its own). */
@@ -3997,7 +3703,7 @@
      an explicit color would override it (the palette's mark knows). */
   :where(.menu) :where(mark) { background: transparent; --fg: 1; }
 
-  /* ── group-pick rows (gf-385): a menu row that is a DIV holding two
+  /* ── group-pick rows: a menu row that is a DIV holding two
      buttons — the pick (grows, reads as the row) and the delete glyph
      at the end. Same height, hover and selected paint as a button row;
      the row's own buttons drop the button recipe. A disabled delete
@@ -4047,13 +3753,13 @@
       calc(l + (var(--cfg-dark) * 2 - 1) * 0.14) 0.12 var(--_h)
       / clamp(0.25, calc(0.45 + var(--state) * 0.45), 0.85));
   }
-  /* semantic .sec (.suc/.inf/.wrn/.dgr/.ant): the GLYPH keeps the hue-locked
+  /* semantic .sec (.suc/.inf/.wrn/.dgr): the GLYPH keeps the hue-locked
      ink, the LABEL returns to neutral (Mike, 2026-08-31 — hue on both
      reads loud; neutral text is the premium read). The span re-runs the
      resolver at -0.9, which walks the NEUTRAL pole regardless of the
      inherited hue-lock; a no-op on non-semantic .sec (same -0.9). */
   .sec:not(:disabled, [aria-disabled="true"]) > :where(span) { --fg: -0.9; }
-  /* a PRESSED .sec is solid (feedback #143): the skin's translucent fill
+  /* a PRESSED .sec is solid: the skin's translucent fill
      was out-cascading the button-group's pressed rule, so a held toggle
      read the same as its neighbours */
   .sec[aria-pressed="true"] { --bg: 1; --fg: var(--_sem-ink, -1); background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg); }
@@ -4065,8 +3771,8 @@
      IS the control); hover still lifts. Back-chevrons, inline dismissals. */
   .bare:where(button, .btn) { border: 0; --bg: 0; }
 
-  /* "active" — full-blast standing state (gf-71): the .pri position as a
-     STATE rather than a voice; lens toggles wear it (gf-79). A state must
+  /* "active" — full-blast standing state: the .pri position as a
+     STATE rather than a voice; lens toggles wear it. A state must
      beat any variant, .bare included, so it sits AFTER them at matching
      specificity — no :where. For semantic cases prefer the ARIA the shell
      already speaks: aria-current="page" (nav items), aria-pressed
@@ -4079,7 +3785,7 @@
   /* the shipped region paint — ALL pg-* defaults in ONE home now
      (pg-main-header's stray padding moved here from the grid) */
   .pg-banner      { --bg:  0.4; padding: 0.25lh; }
-  /* on a short-wide screen the banner's surface runs to both edges, its words keeping clear of the insets (v3.5.24, EventOS #1669) */
+  /* on a short-wide screen the banner's surface runs to both edges, its words keeping clear of the insets (v3.5.24) */
   @media (width >= 576px) and (height < 576px) {
     .pg-banner { padding-inline: calc(0.25lh + env(safe-area-inset-left, 0px)) calc(0.25lh + env(safe-area-inset-right, 0px)); }   /* the page stands at the edge itself since v3.5.38: no margin to take back */
   }
@@ -4092,14 +3798,14 @@
      relationship to the tabs above becomes guesswork. Same --bg as pg-main, one
      hairline to separate them, and the two read as one card. */
   .pg-toolbar     { --bg: var(--cfg-main-bg); padding: 0.25lh; border-inline-end: 1px solid var(--border); }
-  /* the header's divider is a HAIRLINE (feedback #149, 2026-09-24: back
+  /* the header's divider is a HAIRLINE (2026-09-24: back
      at half a pixel once the home lost its search bar; rev 10 had dropped
      the 1px line). Drawn ONCE: when the header carries the tabs-underline,
      that underline IS the divider. */
   .pg-main-header { --bg: var(--cfg-main-bg); padding: 0.25lh; border-block-end: 0.5px solid var(--border); }
   .pg-main-header:has(> .tabs-underline) { border-block-end: 0; }
   /* the bottom padding stands down ONLY when the tabs are the header's last
-     element (feedback #75, gf-331): the underline needs to sit on the divider
+     element: the underline needs to sit on the divider
      line; any other header keeps its default margin below. */
   .pg-main-header:has(> .tabs-underline:last-child) { padding-block-end: 0; }
   /* the subheader takes over the divider when present; when IT carries
@@ -4123,19 +3829,19 @@
      --_control-h resolves to here), whether or not anything is in it. */
   .pg-main-header > .spread {
     /* the verb rack's scale (the convention is --type: -1 on header
-       controls). Since gf-68 the step INHERITS, so the rack's buttons
+       controls). The step INHERITS, so the rack's buttons
        pick it up for free; the title is untouched because headings set
        their own step. Reserve the height and the row stops moving. */
     --type: -1;
     min-block-size: var(--_control-h);
   }
   .pg-main        { --bg: var(--cfg-main-bg); padding-inline: 0.25lh; }
-  /* the dock (gf-407 rev 5): a lh of side room, and the safe-area insets
+  /* the dock: a lh of side room, and the safe-area insets
      where the page runs to the phone's rounded corners in app mode
      (viewport-fit=cover) — the home's account and bell must not sit in
      the corner radius */
   .pg-main-footer { --bg: var(--cfg-main-bg); padding: 0.25lh max(1lh, env(safe-area-inset-right)) max(0.25lh, env(safe-area-inset-bottom)) max(1lh, env(safe-area-inset-left)); }
-  /* the version tag LIVES IN THE UNSAFE AREA (gf-407 rev 10, Mike: "the
+  /* the version tag LIVES IN THE UNSAFE AREA (Mike: "the
      perfect thing to go in the unsafe area"): a footer that ends in the
      tag drops the inset padding and the tag's box is the inset itself */
   .pg-main-footer:has(> .nav-version:last-child) { padding-block-end: 0.25lh; display: flex; flex-direction: column; gap: 0.25lh; }
@@ -4213,7 +3919,7 @@
     margin-block-start: 0;
   }
 
-  /* (The old NO-BLOCK-PADDING-ON-pg-main doctrine is RETIRED, gf-39: it
+  /* (The old NO-BLOCK-PADDING-ON-pg-main doctrine is RETIRED, it
      protected a sticky table head inside a region-level scroller, and
      pg-main no longer scrolls — components own their scrolling, sticky
      heads stick inside their own .scroll-y, and pg-main wears the
@@ -4301,7 +4007,7 @@
    slight blur, ~160ms, riding --cfg-motion so reduced-motion (which
    zeroes the knob) collapses it to an instant swap. ── */
 @layer exception {
-  /* @view-transition { navigation: auto; }  — KILLED (gf-200, per Mike:
+  /* @view-transition { navigation: auto; }  — KILLED (per Mike:
      "more trouble than it's worth"). Measured evidence, 2026-09-04: with
      the opt-in active, EVERY same-origin navigation stalled ~4s — the
      old document was held (its SSE stream stayed open four seconds past
@@ -4339,7 +4045,7 @@
      invisibly (and when the nav's aria-current mark moves, only that
      region softly swaps). Geometry is safe to name because these
      regions keep one size across pages at a given density. */
-  /* ⚠ ONE NAME, ONE RENDERED BOX (gf-172): a view-transition-name
+  /* ⚠ ONE NAME, ONE RENDERED BOX: a view-transition-name
      shared by two RENDERED elements makes Chrome skip the ENTIRE
      transition — every navigation becomes a hard cut that reads as
      page-wide FOUC. The responsive ladder ships literal duplicates
@@ -4351,8 +4057,8 @@
   :where(.hud.mobile)           { view-transition-name: vt-hud-m; }
   :where(.hud:not(.mobile))     { view-transition-name: vt-hud; }
   /* the TOASTS hud is a second not-.mobile .hud on desktop — two rendered
-     boxes on one name = Chrome skips EVERY transition (the gf-172 law,
-     nearly re-tripped gf-188: the collision arms whenever a toast is
+     boxes on one name = Chrome skips EVERY transition (a law
+     nearly re-tripped once: the collision arms whenever a toast is
      unseen). Toast content differs per page anyway — it rides the root
      cross-blur, never a lifted group. */
   :where(.hud:has(> .toasts))   { view-transition-name: none; }
@@ -4370,7 +4076,7 @@
    to gated copies — redundant on the hidden one, a bug on the shown one.
    ════════════════════════════════════════════════════════════════════ */
 @layer visibility {
-  /* EVERY FAMILY IS ITS OWN LAYER (v3.5.13, EventOS gf-1115): viewport,
+  /* EVERY FAMILY IS ITS OWN LAYER (v3.5.13): viewport,
      tier, container and pointer, in that order, with mode after them all.
      Each is none at rest and back by revert-layer, and revert-layer hands
      the element to the family before it — so words of DIFFERENT families
@@ -4384,9 +4090,9 @@
      (The old @layer project — the reserved downstream-consumer slot —
      retired 2026-09-01, per Mike: single-tenant; app components live in
      this file's components layer like every other component.)
-     THE GATES ARE :where()-WRAPPED (v3.1.1, EventOS gf-665): zero
+     THE GATES ARE :where()-WRAPPED (v3.1.1): zero
      specificity like every rule. */
-  /* A PHONE ON ITS SIDE IS STILL A PHONE (v3.5.10, EventOS gf-1086): the
+  /* A PHONE ON ITS SIDE IS STILL A PHONE (v3.5.10): the
      viewport family asks which DEVICE this is, and a screen under 576px
      on EITHER side is a phone's — .mobile shows there, .tablet and
      .desktop only where the screen is also 576px tall and more. So a
@@ -4398,19 +4104,19 @@
   @layer viewport {
   :where(.mobile, .tablet, .desktop, .ultrawide) { display: none }
   @media (width < 576px), (height < 576px) { :where(.mobile)  { display: revert-layer } }
-  /* ULTRA-WIDE (v3.1.15, EventOS #803): pixels AND aspect — a 21:9 desk
+  /* ULTRA-WIDE (v3.1.15): pixels AND aspect — a 21:9 desk
      at 1920 and up, never a tall 4K; a member of the viewport family,
      shown there alone (a control that only matters on such a screen) */
   @media (width >= 1920px) and (min-aspect-ratio: 2/1) { :where(.ultrawide) { display: revert-layer } }
-  /* THE DOCK TAKES NO CLEARANCE (v3.1.9, EventOS #741 #742): the canvas
+  /* THE DOCK TAKES NO CLEARANCE (v3.1.9): the canvas
      runs to the bottom edge under the pills — the dock's handle is the
      relief for the rare control they cover. (v3.1.8 and before padded
      pg-main, the toolbar and the main footer by the bar's height; the
      gap read as a hole once the dock was away.) */
-  /* a gated crumb takes its separator with it (gf-407: the home crumb is
+  /* a gated crumb takes its separator with it (the home crumb is
      .mobile; its follower's chevron must not stand alone wider) */
   @media (width >= 576px) and (height >= 576px) { :where(.crumbs) > .mobile + :where(a, span)::before { display: none } }
-  /* A PHONE'S TITLE ROW (v3.5.20, EventOS gf-1185, Mike: "the same style
+  /* A PHONE'S TITLE ROW (v3.5.20, Mike: "the same style
      as the ones in the dock … we don't need to put areas around these"):
      where the rail is gone the page header's title is a step down and its
      Menu and its verbs are bare glyphs in the touch square, the app's and
@@ -4446,7 +4152,7 @@
      glyph + label; large = the full block. "and-up" is the multi-class
      idiom (class="medium large"). The c-* family below remains the
      LAYOUT band family — two families, two jobs.
-     THE 8rem BOUNDARY IS RAIL MATH (gf-23): the tiers are what a rail's
+     THE 8rem BOUNDARY IS RAIL MATH: the tiers are what a rail's
      content gates on, so small/medium must STRADDLE the rail's two
      declared widths at EVERY type size. Icon width (glyph anatomy) tops
      out ≈ 4rem at xl type; the labeled 8lh bottoms out ≈ 9.7rem at sm
@@ -4475,10 +4181,9 @@
   @container (width >= 768px)          { :where(.c-desktop) { display: revert-layer } }
   }
 
-  /* (the ORIENTATION and HEIGHT gates of gf-608 — .c-portrait/.c-landscape,
+  /* (the ORIENTATION and HEIGHT gates — .c-portrait/.c-landscape,
      .c-short/.c-tall, bare selectors on the zero-specificity debt list —
-     are purged with the .block they answered inside: v3.2.15, 2026-11-11,
-     EventOS #1345; no template wore them.) */
+     are purged with the .block they answered inside: v3.2.15, 2026-11-11; no template wore them.) */
 
   @layer pointer {
   :where(.fine, .coarse)                       { display: none }
@@ -4489,9 +4194,8 @@
   @media (pointer: coarse)             { :where(.coarse) { display: revert-layer } :where(.crumbs) > .fine + :where(a, span)::before { display: none } }
   }
 
-  /* THE PERMANENT DOCK (v3.4.2, EventOS gf-1010; every touch device,
-     v3.4.6, gf-1038; its own row, v3.5.9; the installed app alone,
-     gf-1252). The dock is .page > .hud.dock, shown by its gate (.docked):
+  /* THE PERMANENT DOCK (v3.4.2; every touch device,
+     v3.4.6; its own row, v3.5.9; the installed app alone). The dock is .page > .hud.dock, shown by its gate (.docked):
      the shell's last row, area d, the row no region names, across the
      whole width — every region ends above it by the shell's map — as
      tall as --cfg-dock-inset, on --cfg-dock-foot, just clear of the home
@@ -4499,7 +4203,7 @@
      clearance, the toasts no extra foot, a main footer giving the inset
      back — asks the dock's own question (theme). Here, after the gates:
      the bar out-ranks the slot utilities. */
-  /* THE TILES ARE GLYPHS (v3.5.44, EventOS gf-1252, Mike: "make the dock icons
+  /* THE TILES ARE GLYPHS (v3.5.44, Mike: "make the dock icons
      icon only and remove the contrasting colour from the dock"): the
      dock stands on the main's own surface, a quarter line over its
      tiles, and a tile — a .nav-icon of a group (.bl, .br) or of the
@@ -4515,7 +4219,7 @@
     --bg: var(--cfg-main-bg); background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
     & > :where(.bl, .br) { margin: 0; padding: 0; gap: 0.25em; translate: none; visibility: visible; align-self: center; min-inline-size: 0; flex-wrap: nowrap; }
     & > :where(.bc) { display: none; }
-    /* the dock's footnote (a version) hangs under the tiles' row, in the foot (v3.5.22, EventOS) */
+    /* the dock's footnote (a version) hangs under the tiles' row, in the foot (v3.5.22) */
     & > :where(small) { place-self: end center; translate: 0 100%; }
     & > :where(nav) { display: flex; justify-content: space-around; justify-self: stretch; align-self: center; min-inline-size: 0; }
     & > :where(.bl, .br, nav) > :where(.nav-icon) {
@@ -4523,8 +4227,7 @@
       & > :where(svg) { inline-size: 1.35em; block-size: 1.35em; }
     }
   }
-  /* ON A SHORT-WIDE SCREEN THE DOCK IS A COLUMN (v3.5.10, EventOS
-     gf-1086: "a layout strategy for … a somewhat smaller device that is
+  /* ON A SHORT-WIDE SCREEN THE DOCK IS A COLUMN (v3.5.10, "a layout strategy for … a somewhat smaller device that is
      in landscape mode"). A phone on its side has no row to spend, so the
      shell's map stands area d on the trailing edge (core.shell) and the
      same element fills that column, as wide as --cfg-dock-side: the same
@@ -4539,7 +4242,7 @@
       & > :where(.bl) { align-self: start; }
       & > :where(.br) { align-self: end; }
       & > :where(nav) { align-self: stretch; }
-      & > :where(small) { display: none; }   /* the column has no foot for the footnote to hang in (v3.5.37, EventOS #1777) */
+      & > :where(small) { display: none; }   /* the column has no foot for the footnote to hang in (v3.5.37) */
       & > :where(.bl, .br, nav) > :where(.nav-icon) { block-size: min(var(--cfg-touch), 12svh); }
     }
   }
@@ -4548,7 +4251,7 @@
     :where(.hud) > :where(.br.toasts) { padding-block-end: 1lh; }
     :where(.pg-main-footer) { padding-block-end: 0.25lh; }
     :where(.pg-main-footer) > :where(.nav-version) { min-block-size: 0; }
-    /* THE APP'S HEADER (v3.5.44, EventOS gf-1252; the tabs beside the tools, v3.5.45, gf-1259, #1790): where the dock stands a main header may draw its one line inside itself — under its opening rows, an hr, or the foot of the row that holds its tabs in a scroller — and then draws none at its foot. Asked here because those rows show where the dock does (their gate); every row is a primitive of its own. THE TABS' ROW is a .flank-end: the scroller of tabs, then the tools; the rule runs the row's whole foot, the tabs standing on it and the tools centred over it. The scroller may stand in a .column under the trail (v3.5.47, EventOS gf-1269): the tools are then centred over both lines. */
+    /* THE APP'S HEADER (v3.5.44; the tabs beside the tools, v3.5.45): where the dock stands a main header may draw its one line inside itself — under its opening rows, an hr, or the foot of the row that holds its tabs in a scroller — and then draws none at its foot. Asked here because those rows show where the dock does (their gate); every row is a primitive of its own. THE TABS' ROW is a .flank-end: the scroller of tabs, then the tools; the rule runs the row's whole foot, the tabs standing on it and the tools centred over it. The scroller may stand in a .column under the trail (v3.5.47): the tools are then centred over both lines. */
     :where(.pg-main-header:has(> hr, > .flank-end nav > .tabs-underline)) { border-block-end: 0; }
     :where(.pg-main-header) > :where(.flank-end:has(nav > .tabs-underline)) {
       align-items: end; background: linear-gradient(var(--border), var(--border)) bottom / 100% 1px no-repeat;
@@ -4582,7 +4285,7 @@
      white while KEEPING borders — hairline structure, no fill. This is where
      Tufte's asceticism lives without compromising the screen experience. */
   @media print {
-    /* THE PAPER IS LETTER (v3.1.2, EventOS: "optimized for 8½ × 11"): one
+    /* THE PAPER IS LETTER (v3.1.2: "optimized for 8½ × 11"): one
        sheet, half-inch margins. THE CANVAS KEEPS A HEIGHT: a block page
        makes pg-main auto-high, and a size container inside it (a board's
        cell) then has no height at all — it printed nothing. The main is
@@ -4594,7 +4297,7 @@
     }
     .page > :where(.pg-main) { overflow: visible; block-size: auto; min-block-size: 0; }
     .page > :where(.pg-main) > :where(section.cell) { block-size: calc(100vh - 4lh); }
-    /* THE FRAME ON PAPER (v3.4.5, EventOS #1424: "close but … a more
+    /* THE FRAME ON PAPER (v3.4.5, "close but … a more
        consistent output"): a sheet is not a screen to fit. An .areas frame
        keeps its map — the areas, the columns — but the frame and its cell
        grow with what they hold and a row is as tall as its tallest card; a
@@ -4610,7 +4313,7 @@
     .page > :where(.pg-banner, .pg-header, .pg-subheader, .pg-navigation,
                    .pg-toolbar, .pg-aside, .pg-main-aside, .pg-footer, .pg-main-subheader),
     :where(.focus-fab) { display: none; }
-    /* PAPER TAKES NO ACTION (v3.1.3, EventOS gf-694): no verb, no menu, no
+    /* PAPER TAKES NO ACTION (v3.1.3): no verb, no menu, no
        trail, no tab prints — the main header keeps its title, the canvas
        its facts; the subheader (the tabs) goes with the rails; a segmented
        control goes with its buttons (v3.4.5); with no verb beside it the
@@ -4637,7 +4340,7 @@
 }
 
 /* ════════════════════════════════════════════════════════════════════
-   mode — the installed app or a browser tab (v3.5.12, EventOS gf-1096).
+   mode — the installed app or a browser tab (v3.5.12).
    The gates' own form, none at rest and back by revert-layer, one layer
    later: here revert-layer hands the element to the visibility layer's
    verdict, so class="mobile show-browser" is a phone's width AND a tab.
@@ -4648,14 +4351,12 @@
   @media (display-mode: standalone)             { :where(.show-app)     { display: revert-layer } :where(.crumbs) > .show-browser + :where(a, span)::before { display: none } }
   @media not all and (display-mode: standalone) { :where(.show-browser) { display: revert-layer } :where(.crumbs) > .show-app + :where(a, span)::before { display: none } }
   /* .docked / .undocked — where the permanent dock stands and where it
-     does not (v3.5.35, EventOS gf-1236; the installed app alone,
-     gf-1252): the dock's own question (theme,
+     does not (v3.5.35; the installed app alone): the dock's own question (theme,
      --cfg-dock-inset), so a control that moves into the dock and its
      copy in the title row are one word each, never a list of modes. */
   @media (pointer: coarse) and (display-mode: standalone) { :where(.docked) { display: revert-layer } :where(.crumbs) > .undocked + :where(a, span)::before { display: none } }
   @media not ((pointer: coarse) and (display-mode: standalone)) { :where(.undocked) { display: revert-layer } :where(.crumbs) > .docked + :where(a, span)::before { display: none } }
 }
-
 
 
 /* Keyframes are global by name — outside @layer, like the engine's own. */
@@ -4667,9 +4368,9 @@
 
 @keyframes vt-blur-in { from { opacity: 0; filter: blur(6px); } }
 
-/* The RECIPE SHELF (gf-181: .vtd-hero · .vtd-slide · .vtd-fade · [data-vtd])
-   was cut 2026-09-29 with the lab's View-transitions bench (gf-429): the
-   patterns live in git; cross-document VT has been off since gf-200. */
+/* The RECIPE SHELF (.vtd-hero · .vtd-slide · .vtd-fade · [data-vtd])
+   was cut 2026-09-29 with the lab's View-transitions bench: the
+   patterns live in git; cross-document VT has been off since 2026-09. */
 /* keyframes are global by name — outside @layer */
 @keyframes progress-slide {
   0%   { background-position: -43% 0; }
