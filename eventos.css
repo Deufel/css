@@ -11,7 +11,7 @@
 
 /* ── the Anthropic identity hue, read by .ant (below) ── */
 @layer theme {
-  :root {
+  :where(:root) {
     /* .ant the Anthropic identity (v3.5.48, EventOS #1838 #1839): the
        brand's orange is oklch 39°, painted at the engine's own lightness
        and chroma */
@@ -62,7 +62,7 @@
      and an anchored element whose anchor goes hidden is hidden with it
      (position-visibility: anchors-visible, the default); the pointer
      leaving the th for the menu used to vanish the menu (feedback #100) */
-  :where(.roster) :where(thead th) :where([data-ui-state="off"]:has(> svg)):has(+ .menu:popover-open) { visibility: visible; }
+  :where(.roster) :where(thead th) :where([data-ui-state="off"]:has(> svg)):where(:has(+ .menu:popover-open)) { visibility: visible; }
   :where(.roster) :where(thead th:hover) :where([data-ui-state="off"]:has(> svg)) { visibility: visible; }
   /* a screen with no hover cannot uncover them: there they stand, quiet
      (v3.5.19, EventOS #1646 — a first tap only woke the hover) */
@@ -104,13 +104,13 @@
 	/* the UI lab's resizable composition demos (gf-72):
 	   drag the corner, the .container inside re-gates. Lab
 	   plumbing only — never a product surface. */
-	.lab-resize { resize: horizontal; overflow: auto; min-inline-size: 5rem; max-inline-size: 100%; inline-size: 18rem; border: 1px dashed var(--border); border-radius: var(--cfg-radius); padding: 0.25lh 0.5em; }
+	:where(.lab-resize) { resize: horizontal; overflow: auto; min-inline-size: 5rem; max-inline-size: 100%; inline-size: 18rem; border: 1px dashed var(--border); border-radius: var(--cfg-radius); padding: 0.25lh 0.5em; }
 
   /* the config menu's data-table rows (gf-31, gf-71): the head and the
      column cluster the rocket injects */
-	.dt-head { align-items: center; }
-	.menu [data-dt-cols] { flex-wrap: wrap; max-inline-size: 20rem; }
-	.menu [data-dt-t] { min-inline-size: 2.2em; text-align: center; }
+	:where(.dt-head) { align-items: center; }
+	:where(.menu) :where([data-dt-cols]) { flex-wrap: wrap; max-inline-size: 20rem; }
+	:where(.menu) :where([data-dt-t]) { min-inline-size: 2.2em; text-align: center; }
 
 	/* google-maps host geometry (gf-35): the component's
 	   sizing contract lives HERE, not inline — the host is a
@@ -122,16 +122,16 @@
 	   use; overflow clips Google's square canvas to it. */
 	/* NO intrinsic size (Mike, 2026-08-31: no magic numbers) —
 	   every placement declares its share explicitly (.rise). */
-	google-maps { display: block; position: relative; border-radius: max(3px, calc(var(--cfg-radius) - 5px)); overflow: hidden; }
-	google-maps > [data-ignore-morph] { position: absolute; inset: 0; }
+	:where(google-maps) { display: block; position: relative; border-radius: max(3px, calc(var(--cfg-radius) - 5px)); overflow: hidden; }
+	:where(google-maps) > :where([data-ignore-morph]) { position: absolute; inset: 0; }
 
 	/* mini-map host geometry (gf-220): the static thumbnail's
 	   box — same inner radius as its live sibling; the host
 	   declares its own shape (a wide strip) because the card
 	   flow it sits in has no explicit share to give it. The
 	   rocket only maintains the img inside. */
-	mini-map { display: block; aspect-ratio: 8 / 3; border-radius: max(3px, calc(var(--cfg-radius) - 5px)); overflow: hidden; }
-	mini-map > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+	:where(mini-map) { display: block; aspect-ratio: 8 / 3; border-radius: max(3px, calc(var(--cfg-radius) - 5px)); overflow: hidden; }
+	:where(mini-map) > :where(img) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
 	/* the map OVERLAY recipes (2026-08-31): the rocket writes
 	   classes + knobs only — every marker/popup style lives
 	   here. Dots ride .bg + a SEMANTIC lock (kind = meaning);
@@ -141,14 +141,14 @@
 	/* HOME full-bleed canvas + the timeline (2026-08-31, per
 	   Mike: the letterbox dies — a dashboard fills its screen) */
 
-	.gmap-dot { inline-size: 0.75em; block-size: 0.75em; border-radius: 50%; --bg: 0.8;
+	:where(.gmap-dot) { inline-size: 0.75em; block-size: 0.75em; border-radius: 50%; --bg: 0.8;
 	  border: 2px solid rgb(255 255 255 / 0.9); box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
-	.gmap-chip { --bg: 0.12; border: 1px solid var(--border); border-radius: 999px;
+	:where(.gmap-chip) { --bg: 0.12; border: 1px solid var(--border); border-radius: 999px;
 	  padding: 0.15em 0.75em; font: 600 0.75rem var(--font-ui, system-ui, sans-serif);
 	  white-space: nowrap; box-shadow: 0 1px 3px rgb(0 0 0 / 0.25); }
-	.gmap-pop { min-inline-size: 14rem; display: flex; }
-	.gmap-pop-title { text-decoration: none; font-weight: 700; }
-	.gmap-pop-close { flex: 0 0 auto; --fg: -0.6; }
+	:where(.gmap-pop) { min-inline-size: 14rem; display: flex; }
+	:where(.gmap-pop-title) { text-decoration: none; font-weight: 700; }
+	:where(.gmap-pop-close) { flex: 0 0 auto; --fg: -0.6; }
 	/* the map's OWN control cluster (2026-09-01, per Mike): engine
 	   buttons over Google's canvas — stock widgets are disabled. Painted
 	   surfaces (the anti-tile ring doctrine above applies).
@@ -157,40 +157,40 @@
 	:where(.gmap-ctl) { position: absolute; inset-block-end: calc(1.5em + env(safe-area-inset-bottom, 0px)); inset-inline-end: 0.5em; }
 	:where(.gmap-ctl > button) { --bg: 0.25; background-color: var(--_bg); border: 1px solid var(--border); box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); }
 
-	.gmap-err { position: absolute; inset: 0; align-items: center; justify-content: center;
+	:where(.gmap-err) { position: absolute; inset: 0; align-items: center; justify-content: center;
 	  --gap: 0.3lh; --fg: -0.6; }
 
 	/* THE SCHEMA MAP (2026-09-01 as the Review data map; gf-242 the whole
 	   schema on Database → Map). Furniture (edges) recessed on the card's
 	   ink; boxes are quiet surfaces tinted by tier; an EMPTY table goes
 	   dashed + drained. */
-	.erd-map { inline-size: 100%; block-size: auto; }
-	.erd-map .erd-edges { --fg: -0.5; }
-	.erd-map .erd-edges :is(line, path) { fill: none; stroke: currentColor; stroke-opacity: 0.45; stroke-width: 1.2; }
-	.erd-map .erd-edges circle { fill: currentColor; fill-opacity: 0.6; }
-	.erd-map .erd-node rect { fill: currentColor; fill-opacity: 0.07; stroke: currentColor; stroke-opacity: 0.5; stroke-width: 1; }
-	.erd-map .erd-node.empty { --fg: -0.55; }
-	.erd-map .erd-node.empty rect { fill-opacity: 0.02; stroke-dasharray: 5 4; }
+	:where(.erd-map) { inline-size: 100%; block-size: auto; }
+	:where(.erd-map) :where(.erd-edges) { --fg: -0.5; }
+	:where(.erd-map) :where(.erd-edges) :where(:is(line, path)) { fill: none; stroke: currentColor; stroke-opacity: 0.45; stroke-width: 1.2; }
+	:where(.erd-map) :where(.erd-edges) :where(circle) { fill: currentColor; fill-opacity: 0.6; }
+	:where(.erd-map) :where(.erd-node) :where(rect) { fill: currentColor; fill-opacity: 0.07; stroke: currentColor; stroke-opacity: 0.5; stroke-width: 1; }
+	:where(.erd-map) :where(.erd-node.empty) { --fg: -0.55; }
+	:where(.erd-map) :where(.erd-node.empty) :where(rect) { fill-opacity: 0.02; stroke-dasharray: 5 4; }
 
 	/* county territory picker (2026-08-31): chart doctrine —
 	   furniture recessed via fill/stroke opacity on the card's
 	   own ink, selection is a MARK at --fg: 1 (each path re-runs
 	   the engine resolver, so currentColor answers the knob). */
-	.county-map { inline-size: 100%; max-inline-size: 28rem; block-size: auto; }
+	:where(.county-map) { inline-size: 100%; max-inline-size: 28rem; block-size: auto; }
 	/* non-scaling-stroke (gf-188, per Mike): the outlines are HAIRLINES at
 	   any rendered size — without it the 0.7 SVG-unit stroke scaled with
 	   the map and went unusably wide (the .il-county recipe knew this). */
-	.county-map path { fill: currentColor; fill-opacity: 0.06; stroke: currentColor; stroke-opacity: 0.35; stroke-width: 0.7; vector-effect: non-scaling-stroke; cursor: pointer; }
-	.county-map path:hover { fill-opacity: 0.22; }
-	.county-map path.on { --fg: 1; fill-opacity: 0.6; stroke-opacity: 0.9; }
+	:where(.county-map) :where(path) { fill: currentColor; fill-opacity: 0.06; stroke: currentColor; stroke-opacity: 0.35; stroke-width: 0.7; vector-effect: non-scaling-stroke; cursor: pointer; }
+	:where(.county-map) :where(path:hover) { fill-opacity: 0.22; }
+	:where(.county-map) :where(path.on) { --fg: 1; fill-opacity: 0.6; stroke-opacity: 0.9; }
 	/* THE GLANCE (EventOS feedback #279, 2026-10-05): the same recipe read
 	   only, at a fixed share of the rhythm — 10 lines tall, as wide as
 	   its cell, the state letterboxed inside — so a settings split sizes
 	   by the theme, not by the map's own ratio; no pointer, no hover */
-	.county-map[data-ui-state="glance"] { block-size: 10lh; max-inline-size: none; }
-	.county-map[data-ui-state="glance"] path { cursor: default; }
-	.county-map[data-ui-state="glance"] path:hover { fill-opacity: 0.06; }
-	.county-map[data-ui-state="glance"] path.on:hover { fill-opacity: 0.6; }
+	:where(.county-map[data-ui-state="glance"]) { block-size: 10lh; max-inline-size: none; }
+	:where(.county-map[data-ui-state="glance"]) :where(path) { cursor: default; }
+	:where(.county-map[data-ui-state="glance"]) :where(path:hover) { fill-opacity: 0.06; }
+	:where(.county-map[data-ui-state="glance"]) :where(path.on:hover) { fill-opacity: 0.6; }
 }
 
 @layer block {
@@ -198,52 +198,52 @@
   /* layered 2026-08-31 (Mike's unlayered-css sweep): project is the
      LAST layer, so these keep beating every engine rule exactly as
      their unlayered selves did — only their cascade home changed. */
-  .il-map-box { position: relative; inline-size: 100cqi; block-size: 100cqb; overflow: hidden; border: 1px solid var(--border); border-radius: var(--cfg-radius); }
+  :where(.il-map-box) { position: relative; inline-size: 100cqi; block-size: 100cqb; overflow: hidden; border: 1px solid var(--border); border-radius: var(--cfg-radius); }
   /* Context (neighbor) states — faint neutral silhouette for geographic
      context, no county strokes. (Adjacent neighbors share the fill so their
      shared borders merge into one surround; true per-state neighbor lines
      would need dissolved state-outline geometry, which isn't baked yet.) */
-  .ctx-state { --surface-chroma: 0; --bg: 0.09; fill: var(--_bg); stroke: none; pointer-events: none; }
+  :where(.ctx-state) { --surface-chroma: 0; --bg: 0.09; fill: var(--_bg); stroke: none; pointer-events: none; }
   /* State border — the home state's OUTER boundary, in the --focus accent.
      Drawn under the county fills (see maprender) so only the outer rim shows;
      the internal county-to-county segments are covered by the opaque fills. */
-  .il-outline { --hue: 250; fill: none; stroke: var(--focus); stroke-width: 1.75; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+  :where(.il-outline) { --hue: 250; fill: none; stroke: var(--focus); stroke-width: 1.75; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
   /* Home state — a little chromatic --bg goes a long way against the neutral
      neighbors. County borders are --border. Read-only: data-sel shades the
      counties in the configured territory (brighter fill). */
-  .il-county path { --hue: 250; --surface-chroma: 0.06; --bg: 0.15; fill: var(--_bg); stroke: var(--border); stroke-width: 0.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
-  .il-county[data-sel] path { --surface-chroma: 0.09; --bg: 0.34; }
+  :where(.il-county) :where(path) { --hue: 250; --surface-chroma: 0.06; --bg: 0.15; fill: var(--_bg); stroke: var(--border); stroke-width: 0.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+  :where(.il-county[data-sel]) :where(path) { --surface-chroma: 0.09; --bg: 0.34; }
   /* Solid disc behind each marker glyph at --fg:0 — neutral surface, zero
      chroma, so the marker's chromatic --fg:1 glyph has maximum chroma contrast
      against it. */
-  .mark-glass { --fg: 0; fill: currentColor; stroke: var(--border); stroke-width: 0.75; }
-  .wh-mark { --fg: 1; color: var(--_fg); overflow: visible; }
+  :where(.mark-glass) { --fg: 0; fill: currentColor; stroke: var(--border); stroke-width: 0.75; }
+  :where(.wh-mark) { --fg: 1; color: var(--_fg); overflow: visible; }
   /* Event/activation markers — small chromatic dots. The group sets --fg
      (chromatic) + a relative --hue-shift (event vs activation); the core
      fills with that ink. A --_bg ring keeps it legible on any state fill. */
-  .map-dot { cursor: pointer; }
-  .map-dot:focus { outline: none; }
-  .map-dot .dot-core { fill: currentColor; }
-  .map-dot:hover .dot-core, .map-dot:focus-visible .dot-core { --fg: 0.95; }
+  :where(.map-dot) { cursor: pointer; }
+  :where(.map-dot:focus) { outline: none; }
+  :where(.map-dot) :where(.dot-core) { fill: currentColor; }
+  :where(.map-dot:hover) :where(.dot-core), :where(.map-dot:focus-visible) :where(.dot-core) { --fg: 0.95; }
   /* Orientation layers — inked by the engine (--fg) with a --_bg halo
      (paint-order:stroke) so names read over any fill. Non-scaling stroke
      keeps the halo a hairline at every zoom. */
-  .place-dot { --fg: 1; fill: currentColor; pointer-events: none; }
+  :where(.place-dot) { --fg: 1; fill: currentColor; pointer-events: none; }
   /* foreignObject HTML labels — laid out by the HTML engine (real kerning),
      colored by --fg (the engine sets `color` on every element). font-size
      (px = user units) is set inline so it scales with the camera. No halo —
      places run full-chroma (--fg 1) to pop, counties recede (--fg -0.75). */
-  .map-label { font-family: var(--font-ui); line-height: 1; white-space: nowrap; display: flex; height: 100%; align-items: center; pointer-events: none; }
-  .place-label { --fg: 1; font-weight: 600; justify-content: flex-start; }
-  .county-label { --fg: -0.75; font-weight: 600; justify-content: center; text-align: center; letter-spacing: 0.04em; text-transform: uppercase; }
+  :where(.map-label) { font-family: var(--font-ui); line-height: 1; white-space: nowrap; display: flex; height: 100%; align-items: center; pointer-events: none; }
+  :where(.place-label) { --fg: 1; font-weight: 600; justify-content: flex-start; }
+  :where(.county-label) { --fg: -0.75; font-weight: 600; justify-content: center; text-align: center; letter-spacing: 0.04em; text-transform: uppercase; }
   /* Pin name labels — the tightest zoom tier: quieter than place names
      (the dot's chroma already says "event"), so the two layers don't
      compete when a town and an event share a block. */
-  .pin-label { --fg: -0.35; font-weight: 500; justify-content: flex-start; }
+  :where(.pin-label) { --fg: -0.35; font-weight: 500; justify-content: flex-start; }
   /* County zoom links — the county IS the control: a cursor + a brighter
      hover fill say "click to move the camera here". */
-  a > .il-county path { cursor: zoom-in; }
-  a:hover > .il-county path, a:focus-visible > .il-county path { --bg: 0.26; }
+  :where(a) > :where(.il-county) :where(path) { cursor: zoom-in; }
+  :where(a:hover) > :where(.il-county) :where(path), :where(a:focus-visible) > :where(.il-county) :where(path) { --bg: 0.26; }
 	
 
   /* (the billing calendar — .bill-cal and its cells — was CUT 2026-09-24,
@@ -272,4 +272,135 @@
   @supports (animation-timeline: scroll()) {
     :where(.roster) :where(.scroll-x) { background-image: none; }
   }
+}
+
+/* ── the command palette (⌘K) and the calendar, moved out of mike.css
+   (2026-12-10, Mike: not part of the framework). Same layer they had;
+   this file loads later, so they still win an equal tie in it. The
+   palette's results lost their edge fade with the move: mike.css no
+   longer names .p-results in its scroller list, so give that element
+   the .fade class in the markup. ── */
+@layer block {
+  /* ── global search palette — the ⌘K overlay and its nav trigger.
+     [moved 2026-08 from an embedded <style> in layout.templ: ONE file.]
+     Engine tokens only (--bg/--fg/--type/lh, no literal colours); the
+     matched-term <mark> rides --fg:1 + --hue-shift so it tints off the
+     shell hue. Overlay chrome (surface, backdrop, focus trap, animation)
+     all comes from .modal; the dialog hosting a .palette re-shapes to a
+     top-pinned column frame and hands the padding to the palette rows. ── */
+  :where(.modal):where(:has(> .palette)) {
+    inline-size: min(92vw, 40rem); padding: 0; overflow: hidden;
+    margin-block-start: 9vh; margin-block-end: auto;
+  }
+  :where(.gs-trigger) {
+    display: inline-flex; align-items: center; gap: 0.5em;
+    inline-size: 100%; max-inline-size: 20rem;
+    --type: -1; justify-content: flex-start;
+    & > svg { inline-size: 1.1em; block-size: 1.1em; --fg: -0.5; flex: 0 0 auto; }   /* law-exception: C1 */
+    & :where(.gs-tlabel) { flex: 1; text-align: start; --fg: -0.55; }
+  }
+  :where(.palette) { display: flex; flex-direction: column; overflow: hidden; max-block-size: 82vh; }
+  :where(.palette) :where(#gsearch-results) { flex: 1; min-block-size: 0; display: flex; flex-direction: column; overflow: hidden; }
+  :where(.p-search) {
+    display: flex; align-items: center; gap: 0.6em;
+    padding: 0.55lh 0.7em; border-block-end: 1px solid var(--border);
+    & > svg { inline-size: 1.2em; block-size: 1.2em; --fg: -0.5; flex: 0 0 auto; }   /* law-exception: C1 */
+    & :where(input) { flex: 1; border: 0; background: transparent; --type: 1; padding: 0; block-size: auto; }
+    & :where(input:focus) { outline: 0; box-shadow: none; }
+    & :where(kbd) { cursor: pointer; }
+  }
+  :where(.p-scopes) { display: flex; gap: 0.4em; flex-wrap: wrap; padding: 0.45lh 0.7em; border-block-end: 1px solid var(--border); }
+  :where(.p-results) { overflow-y: auto; overscroll-behavior: contain; padding: 0.35lh 0.4em 0.5lh; display: flex; flex-direction: column; gap: 0.1lh; flex: 1; }
+  :where(.p-hint) { padding: 1.3lh 0.9em; text-align: center; --fg: -0.6; }
+  :where(.p-group) { --fg: -0.55; --type: -2; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.5lh 0.6em 0.2lh; }
+  :where(.p-row) {
+    display: flex; align-items: center; gap: 0.7em;
+    padding: 0.4lh 0.6em; border-radius: var(--cfg-radius);
+    cursor: pointer; text-decoration: none; color: inherit;
+    & > svg { inline-size: 1.15em; block-size: 1.15em; --fg: -0.55; flex: 0 0 auto; }   /* law-exception: C1 */
+    & :where(.p-body) { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: 0.05lh; }
+    & :where(.p-title) { --type: 0.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    & :where(.p-sub) { --fg: -0.6; --type: -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    & :where(.p-ret) { --fg: -0.5; opacity: 0; flex: 0 0 auto; }
+    & :where(mark) { background: transparent; --fg: 1; --hue-shift: -22; font-weight: 700; }
+  }
+  :where(.p-row[aria-selected="true"]) { --lift: 0.14; background-color: var(--_bg); --surf-l: var(--_bg-l); }
+  :where(.p-row[aria-selected="true"]) :where(.p-ret) { opacity: 1; }
+  :where(.p-ret, .p-foot) :where(kbd) {
+    display: inline-flex; align-items: center; justify-content: center;
+    --type: -1; line-height: 1; min-block-size: 1.7em; min-inline-size: 1.7em;
+    & > svg { inline-size: 0.95em; block-size: 0.95em; display: block; }   /* law-exception: C1 */
+  }
+  :where(.p-foot) {
+    display: flex; gap: 1.1em; flex-wrap: wrap;
+    padding: 0.4lh 0.8em; border-block-start: 1px solid var(--border);
+    --fg: -0.55; --type: -1;
+    & > :where(span) { display: inline-flex; align-items: center; gap: 0.4em; }
+  }
+
+  /* ── calendar — the ops surface (v3, 2026-08): SIMPLE. The month
+     sizes to content and GROWS with events; the page scrolls like any
+     other page. Colour: --bg 0..1 quantitative (server-set CE scale),
+     --lift for chrome, outline var(--focus) for today. Lanes computed
+     in Go; bars carry placement knobs (--gc/--gr). The year ribbon is
+     a server-rendered SVG — it scales at every size by nature. ── */
+  :where(.cal-shell) { display: grid; gap: 0.5lh; align-items: start; }
+  @container (width >= 768px) {
+    :where(.cal-shell) { grid-template-columns: minmax(0, 1fr) 20rem; }
+  }
+  /* the month FILLS ITS BOX (2026-09-01, per Mike): CalWindow bakes a
+     fixed six weeks, so the wrapper is header + six EQUAL tracks — day
+     height is stable month to month, and inside a stretched card the
+     weeks absorb the slack (each .cal-wk's own trailing fr soaks its
+     share). flex: the card column hands the month its free height. */
+  :where(.cal-month) { display: grid; grid-template-rows: auto repeat(6, minmax(0, 1fr)); flex: 1 1 auto; min-block-size: 0; }
+  :where(.cal-dow) {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+    & > * { text-align: center; --fg: -0.6; --type: -2; }
+  }
+  :where(.cal-wk) {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+    /* EXPLICIT rows (--lanes is the week's server-set knob): the day
+       cell's 1 / -1 must span every lane, and -1 only counts explicit
+       lines. The trailing fr absorbs min-block-size on quiet weeks. */
+    /* a lane is the bar's own line (2026-10-05: no
+       space above and below the words — more events stack in a week) */
+    grid-template-rows: 1lh repeat(var(--lanes, 1), 0.8lh) minmax(0, 1fr);
+    min-block-size: 2.8lh; border-block-start: 1px solid var(--border);
+  }
+  :where(.cal-d) {
+    grid-column: var(--gc); grid-row: 1 / -1;
+    min-inline-size: 0; margin: 1px; padding: 0.1lh 0.3em;
+    display: flex; flex-direction: column;
+    border-radius: max(3px, calc(var(--cfg-radius) - 5px));
+    --lift: 0.04; background-color: var(--_bg); --surf: var(--_bg);
+    & > :where(small) { --type: -3; --fg: -0.55; }
+  }
+  :where(.cal-d.out) { opacity: 0.4; }
+  :where(.cal-d.today) { outline: 2px solid var(--focus); outline-offset: -1px; }
+  :where(.cal-assets) { display: flex; gap: 0.25em; --fg: -0.5; margin-block-start: auto; }
+  :where(.cal-assets) :where(svg) { inline-size: 0.85em; block-size: 0.85em; }
+  :where(.cal-more) { --type: -3; --fg: -0.5; margin-block-start: auto; z-index: 1; }
+  :where(.cal-b) {
+    grid-column: var(--gc); grid-row: var(--gr); z-index: 1;
+    /* no block margin (2026-09-01, per Mike): the bar fills its lane */
+    min-inline-size: 0; margin: 0 2px; padding-inline: 0.3em;
+    display: flex; align-items: center; overflow: hidden; white-space: nowrap;
+    text-decoration: none; border-radius: max(3px, calc(var(--cfg-radius) - 6px));
+    background-color: var(--_bg); --surf: var(--_bg); --surf-bg: var(--bg);
+    & > :where(span) { --type: -2; overflow: hidden; text-overflow: ellipsis; }
+  }
+  :where(.cal-b.cont-l) { border-start-start-radius: 0; border-end-start-radius: 0; margin-inline-start: 0; }
+  :where(.cal-b.cont-r) { border-start-end-radius: 0; border-end-end-radius: 0; margin-inline-end: 0; }
+  @container (width < 560px) {
+    :where(.cal-wk) { grid-template-rows: 1lh repeat(var(--lanes, 1), 0.75lh) minmax(0, 1fr); min-block-size: 2.6lh; }
+    :where(.cal-b) > :where(span) { --type: -3; }
+  }
+  :where(.cal-cards) {
+    display: grid; align-content: start; gap: 0.4lh;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  }
+  :where(.cal-legend) { display: inline-flex; align-items: center; gap: 0.3em; --type: -1; --fg: -0.6; }
+  /* chips ride the same currentColor + --fg ink ramp as the SVG ribbon */
+  :where(.cal-legend) :where(i) { inline-size: 0.8em; block-size: 0.8em; border-radius: 2px; background: currentColor; }
 }
