@@ -10,7 +10,8 @@
      theme          ALL config — every knob has its single home here
      base           bare-element defaults (consumes the cores)
      composition    the layout primitives (.row .column .grid .bento …)
-     block          the components — <blk-*>, styled HTML, one callout each
+     block          the components — styled HTML, one callout each; a
+                    product's own blocks are .b-* classes (2026-12-10)
      utility        call-site helpers — late, so a helper beats a block
      exception      what overrides a block from outside: shipped variants,
                     standing states (data-ui-state), modes (print, focus,
@@ -37,7 +38,8 @@
      the cell it is handed and never rearranges by the cell's size.
 
    THE VOCABULARY A TEMPLATE MAY USE
-     <blk-*>          a block; the tag is the hook
+     .b-*             a product's block: a class on a semantic element
+                      (section, article, nav), never a custom element
      .cell            a box the page sizes (composition) — a grid track, a
                       region; a block fills it and never changes its layout
      .areas           the page's arranger (composition, v3.4.0): a grid of
@@ -85,6 +87,8 @@
 /* must not inherit; MUST have no default anywhere — unset → guaranteed-invalid → --_pos falls back to --bg */
 @property --gap { syntax: "*";        inherits: false }
 /* per-composition rhythm knob (style API); must not leak into nested compositions — unset → guaranteed-invalid → the primitive's own default */
+@property --rule { syntax: "*";        inherits: false }
+/* a composition's separators (style API): a line drawn in its gaps — the gap decorations, column-rule/row-rule; must not leak into nested compositions — unset → no line */
 @property --rise { syntax: "*";        inherits: false }
 /* .rise's cqb share (style API); must not leak into nested sized canvases */
 @property --area { syntax: "*";        inherits: false }
@@ -1246,11 +1250,17 @@
        inline rows  (em)  0.25em (chips, buttons) · 0.5em · 1em
      view/ratchet_test.go counts off-ladder values per .templ; the
      count may only go down. */
-  :where(.column) { display: flex; flex-direction: column; gap: var(--gap, 0.25lh); }
-  :where(.row)    { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--gap, 0.25lh); }
+  /* SEPARATORS ARE THE GAP'S (gap decorations, 2026-12-10): a toolbar, a
+     stat row, a nav list that wants a line between its items sets --rule
+     (a column-rule value, e.g. `1px solid var(--border)`) on the
+     composition; the line is drawn in the gap, centred, never dangling on a
+     wrap — no border on an item, no ::before. Where a browser has no gap
+     decorations there is simply no line. */
+  :where(.column) { display: flex; flex-direction: column; gap: var(--gap, 0.25lh); row-rule: var(--rule); }
+  :where(.row)    { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--gap, 0.25lh); column-rule: var(--rule); }
   :where(.split)  { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap, 0.25lh); }
-  :where(.spread) { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--gap, 0.25lh); }
-  :where(.spread-column) { display: flex; flex-direction: column; justify-content: space-between; gap: var(--gap, 0.25lh); }
+  :where(.spread) { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--gap, 0.25lh); column-rule: var(--rule); }
+  :where(.spread-column) { display: flex; flex-direction: column; justify-content: space-between; gap: var(--gap, 0.25lh); row-rule: var(--rule); }
 
   :where(.lcr) {
     display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--gap, 0.25lh);
@@ -1289,7 +1299,7 @@
      using for reflowing the pg-main grid areas"). A grid of named areas
      that FILLS its cell and never scrolls: what runs long scrolls inside
      its own area. Before it every page wrote this grid as a blk of its
-     own (blk-event, blk-report); it is one word now.
+     own (EventOS's blk-event, blk-report); it is one word now.
        --c-wide        the MAP: one grid-template — the areas, each row's
        --c-desktop     lines, the columns — stated where the frame is
        --c-tablet      written, one for each CONTAINER gate (.c-desktop
@@ -1344,7 +1354,7 @@
   @container (768px <= width < 1280px) and (height < 576px) { :where(.areas) { grid-template: var(--c-short, var(--c-desktop)); } }
   @container (576px <= width < 768px) and (height < 576px)  { :where(.areas) { grid-template: var(--c-short, var(--c-tablet, var(--c-desktop))); } }
   @media (pointer: coarse) and (width < 576px) { :where(.areas) { padding-block-end: var(--dock, 3.4lh); } }
-  :where(.grid)  { display: grid; gap: var(--gap, 0.25lh); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min, 16rem)), 1fr)); }
+  :where(.grid)  { display: grid; gap: var(--gap, 0.25lh); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min, 16rem)), 1fr)); rule: var(--rule); }
   /* .grid > .row-wide — the HERO cell: one child takes the
      whole row at every column count (1 / -1, never a span, so a
      one-column phone grid never grows an implicit column). */
