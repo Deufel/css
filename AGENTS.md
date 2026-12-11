@@ -1,13 +1,13 @@
-# mike.css — the engine, the blocks, the charts
+# styles.css — the engine, the blocks, the charts
 
-mike.css is a small design **engine**, not a component library. You style
+styles.css is a small design **engine**, not a component library. You style
 semantic HTML (button, table, form), compose a handful of layout classes,
 and theme everything by setting a few inherited custom properties. There
 are no variant classes. A button is a button; its look comes from the
 `--bg`/`--fg`/`--hue` it inherits. The source is the `Deufel/css` repo
-(`mike.css`, `mike-email.css`, AGENTS.md — this text — and a README); a
-product commits a copy at `static/mike.css` and never edits it in place:
-an engine change is a commit there, a tag, a copy here.
+(`styles.css`, `email.css`, AGENTS.md — this text — and a README); a
+product commits a copy (for example `static/styles.css`) and owns it
+from then on.
 
 ## ONE file, one spine
 
@@ -54,7 +54,7 @@ block's parts and states nest inside its one rule; nothing about a block
 lives anywhere else — visibility is the one exception, by design, because
 a part wears a device or pointer gate and the gate layer owns the only
 two states. A block is ONE layout (v3.2.0): it never rearranges by its
-cell's size. Enforcement is `node tools/check.mjs mike.css`, run in CI:
+cell's size. Enforcement is `node tools/check.mjs styles.css`, run in CI:
 zero specificity, no `!important`, every rule in a declared layer, motion
 from the motion scale, hover only where the device hovers.
 

@@ -122,10 +122,10 @@ to lift it to the root. **Recommend:** one spelling each, the data attribute
 on `:root`; `.dark`/`.light` on a subtree only if a product needs a dark panel
 inside a light page (keep it then, but say so). **Now:** untouched.
 
-## C8. `mike-email.css` cannot follow the laws
+## C8. `email.css` cannot follow the laws
 
 It is meant to be inlined into mail, where `:where()` and `@layer` are not
-supported. **Recommend:** keep it outside the checker (CI checks mike.css
+supported. **Recommend:** keep it outside the checker (CI checks styles.css
 only). **Now:** excluded.
 
 ## C9. The fieldset legend's `flex`
