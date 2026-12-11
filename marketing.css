@@ -76,11 +76,11 @@
       --type: 2; --fg: -0.9; letter-spacing: -0.01em;
       padding: 0; background: none; font-style: normal; font-weight: 500;
       max-inline-size: none; text-wrap: pretty;
-      &::before {
-        content: "\201C"; display: block;
-        font: 400 3em/0.9 Georgia, "Times New Roman", serif;
-        color: var(--focus);
-      }
+      /* both marks in the hue, in a serif, inline with the words; the
+         opening one hangs in the margin so the lines stay flush */
+      &::before, &::after { font-family: Georgia, "Times New Roman", serif; color: var(--focus); }
+      &::before { content: "\201C"; margin-inline-start: -0.45em; }
+      &::after  { content: "\201D"; }
     }
     & > :where(figcaption) {
       display: flex; align-items: center; gap: 0.6em;
