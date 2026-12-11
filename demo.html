@@ -2,319 +2,700 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mike.css — the cell, the shape, the block</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CSS demo — the app shell and the components</title>
 <link rel="stylesheet" href="mike.css">
-<style>
-/* ═══════════════════════════════════════════════════════════════════
-   THE WHOLE DEMO BLOCK. Read it top to bottom; every line is pointed at
-   from the page. A product's blocks live in @layer block, one rule a
-   block, nothing outside the tag.
-   ═══════════════════════════════════════════════════════════════════ */
-@layer block {
-  :where(blk-demo) {
-    /* ① THE BOX — flex, its direction from the TOGGLES (two levels at
-       most): a run (line · strip) goes across; a rail writes upright and
-       is a run in its own writing mode, so it is a row too (a column
-       would lay its parts side by side along the block axis); everything
-       else stacks. The box cannot query its own shape, so the toggles
-       are its one tool. */
-    display: flex; inline-size: 100%; block-size: 100%; overflow: hidden;
-    flex-direction: var(--is-rail, row) var(--no-rail, var(--is-run, row) var(--no-run, column));
-    writing-mode:   var(--is-rail, vertical-rl) var(--no-rail, horizontal-tb);
-    align-items: center; justify-content: center; gap: 0 0.5em; text-align: center;
-    border: 1px solid var(--border); border-radius: var(--cfg-radius); padding: 0.25lh 0.5em;
+<script type="module" src="https://cdn.jsdelivr.net/gh/starfederation/datastar@1.0.2/bundles/datastar.js"></script>
+<!--
+  THE DEMO PAGE. One shell (the app shell, today's .page) and every
+  component on the framework branch, written with the class names that
+  work today. Nothing here is styled by the page itself: no <style>, no
+  inline style but knobs (--hue, --bg, --type, --area …).
 
-    /* ② A PART ARRANGES BY THE WORD — a style query, one line a case,
-       flat. The engine put --shape on the block; the part reads it. */
-    & > :where(strong) {
-      --type: 3; --fg: -1; line-height: 1.1;
-      @container style(--size: small)  { --type: 2; }
-      @container style(--shape: strip) { --type: 1; }
-      @container style(--shape: line)  { --type: 0; }
-      @container style(--shape: rail)  { --type: 0; }
-      @container style(--shape: spot)  { --type: -2; }
-    }
+  THE RENAME MAP. Every class this page uses that changes name in the
+  rename pass, so one search-and-replace pass updates the page. Each
+  card also shows its own "today → becomes" line.
 
-    /* ③ THE READOUT — nine words, each wearing its shape's GATE CLASS, so
-       the gate layer shows exactly one; and --size read the same way. */
-    & > :where(b) { --fg: 0.85; --type: -1; }
-    & > :where(i) { --type: -2; --fg: -0.5; font-style: normal; --word: "large";
-      @container style(--size: small) { --word: "small"; }
-      &::after { content: "· " var(--word); } }
-
-    /* ④ MORE WHERE THERE IS ROOM — these parts are gated in the HTML; the
-       block only styles them. */
-    & > :where(small) { --type: -2; --fg: -0.6; }
-    & > :where(p) { margin: 0; --type: -1; --fg: -0.7; text-wrap: balance; max-inline-size: 28ch; }
-  }
-
-  /* ⑤ A BLOCK THAT HOLDS CELLS: a grid of two tracks, each a .cell — the
-     inner blocks read their OWN shape; the outer word does not leak in
-     because the engine re-sets --shape on every cell's child. */
-  :where(blk-nest) {
-    display: grid; grid-template-columns: 2.6lh minmax(0, 1fr); gap: var(--gap, 0.25lh);
-    inline-size: 100%; block-size: 100%;
-  }
-
-  /* ───────── blk-checklist — A LIST WITH A COUNT (gf-661, the first general
-     block; #665–#669): the spot the count; the line the title, the count,
-     the bar across; the rail the bar standing, filling from the foot, the
-     count under it; the tile the title over a ring with the count inside;
-     the strip a left column — the glyph and the title over the ring and the
-     status — and the items to its right; the slip and up the bar, the status and
-     the items, in as many columns as fit. The box by the toggles (two
-     levels), every part by the words. ───────── */
-  :where(blk-checklist) {
-    display: var(--is-strip, grid) var(--no-strip, flex); inline-size: 100%; block-size: 100%; overflow: hidden;
-    flex-direction: var(--is-line, row) var(--no-line, column);
-    grid-template: "head head items" auto "ring status items" minmax(0, 1fr) / auto auto minmax(0, 1fr);   /* the strip: the title over the ring and the status, the items to the right */
-    align-items: var(--is-line, center) var(--no-line, var(--is-tile, center) var(--no-tile, stretch));   /* the tile centres its ring; every other shape fills its width */
-    justify-content: var(--is-spot, center) var(--no-spot, start);
-    gap: var(--is-line, 0 0.6em) var(--no-line, var(--is-small, 0.2lh 1em) var(--no-small, 0.3lh));
-    padding: var(--is-spot, 0) var(--no-spot, var(--is-line, 0 0.6em) var(--no-line, 0.25lh 0.6em));
-    border: 1px solid var(--border); border-radius: var(--cfg-radius);
-    & > :where(header) { display: flex; align-items: center; gap: 0.5em; min-inline-size: 0; max-inline-size: 100%; grid-area: head;
-      @container style(--shape: slip) { flex-direction: column; align-items: start; gap: 0.2lh; } }
-    & > :where(header) > :where(i) { display: grid; place-items: center; inline-size: 1.4lh; block-size: 1.4lh; flex: none; border-radius: var(--cfg-radius); --bg: 0.25; background: var(--_bg); --fg: 0.85;
-      & > :where(svg) { inline-size: 1em; block-size: 1em; } }
-    & > :where(header) > :where(h3) { margin: 0; --type: 0.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      @container style(--shape: slip) { white-space: normal; } }
-    & :where(strong) { --fg: -1; --type: 0; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.1; text-align: center;
-      @container style(--shape: rail) { order: 1; } }
-    & > :where(figure) { margin: 0; inline-size: 2.4lh; block-size: 2.4lh; display: grid; place-items: center; grid-area: ring;
-      @container style(--shape: strip) { align-self: start; inline-size: 1.8lh; block-size: 1.8lh; }
-      & > :where(svg, strong) { grid-area: 1 / 1; }
-      & > :where(svg) { inline-size: 100%; block-size: 100%; }
-      & > :where(strong) { --type: -1; } }
-    & > :where(progress) { flex: none; inline-size: 100%; block-size: 0.35lh;
-      @container style(--shape: line) { flex: 1 1 0; inline-size: auto; }
-      @container style(--shape: rail) { flex: 1 1 0; inline-size: auto; min-block-size: 0; writing-mode: vertical-rl; direction: rtl; } }
-    & > :where(small) { --type: -1; --fg: -0.6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-inline-size: 100%; grid-area: status;
-      @container style(--shape: strip) { --type: -2; max-inline-size: 12em; align-self: center; } }
-    & > :where(ul) { list-style: none; margin: 0; padding: 0; flex: 1 1 0; min-block-size: 0; min-inline-size: 0; max-inline-size: 100%; overflow: hidden auto; scrollbar-width: thin; grid-area: items;
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(11em, 1fr)); gap: 0.15lh 1.5em; align-content: start; }
-    & :where(li) { display: flex; align-items: center; gap: 0.5em; white-space: nowrap; min-inline-size: 0; }
-    & :where(li > input) { flex: none; margin: 0; }
-    & :where(li > s) { --fg: -0.55; }
-    & :where(li > span, li > s) { overflow: hidden; text-overflow: ellipsis; }
-  }
-
-  /* ── demo chrome (not part of the lesson) ── */
-  :where(.region) { resize: both; inline-size: 24lh; block-size: 9lh; max-inline-size: 100%; border-radius: var(--cfg-radius); }
-  :where(blk-nine) {
-    display: grid; gap: 0.5em;   /* the cells STRETCH to their tracks: that is where their size comes from */
-    grid-template-columns: 2.6lh 6lh 10lh 20lh;
-    grid-template-rows: 2.6lh 5lh 6lh 10lh 12lh;
-  }
-  :where(blk-nine) > :where(.cell) { border-radius: var(--cfg-radius); }
-  :where(.lesson) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1lh; align-items: start; }
-  :where(.lesson pre) { margin: 0; --type: -2; white-space: pre-wrap; }
-}
-</style>
+    shell      .page → .s-app (on <body>)   .pg-banner → .s-banner
+               .pg-navigation → .s-nav      .pg-main-header → .s-header
+               .pg-main → .s-main           .pg-main-footer → .s-footer
+               .pg-main-subheader, .pg-aside: to be decided with the shell
+    gates      .mobile .tablet .desktop → .v-mobile .v-tablet .v-desktop
+               .show-app .show-browser → .v-app .v-browser
+    layout     .row .column .grid .spread .stack .areas → .l-*
+    utility    .suc .inf .wrn .dgr .num .truncate .scroll-x .scroll-y
+               .content-2 .content-3 .grow .glass → .u-*
+    exception  .sec .pri → .x-sec .x-pri
+    components .card .surface .veil .alert .toast .tag .pill .badge
+               .avatar .kicker .app-icon .btn .btn-touch .button-group
+               .icon .link .field .range-pair .search-box .gs-trigger
+               .crumbs .tabs .tabs-underline .nav-item .nav-icon
+               .rail-head .tree .list-item .modal .menu .drawer
+               .drawer-grow .pocket .hud .hud-pop .fab-* .otable
+               .table-scroll .truncate-reveal .chart-host .guide
+               → .c-{same}, except .range-pair → .c-range,
+               .search-box → .c-search, .gs-trigger → .c-search-trigger,
+               .org-mark → .c-mark, .fab-1/2/3 → .c-fab
+-->
 </head>
-<body class="column" style="--gap: 1.5lh; padding: 1lh; max-inline-size: 110ch; margin-inline: auto;">
+<body>
 
-<hgroup>
-  <h1 style="--type: 3;">The cell, the shape, the block</h1>
-  <p style="--fg: -0.6;">One mechanism, no script. The page sizes a <strong>cell</strong>; the engine names its <strong>shape</strong>; a <strong>block</strong> inside arranges itself by that name. Resize things on this page and watch the words change.</p>
-</hgroup>
+<!-- the icons, drawn once -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 12 20 3 11V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h0"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+  </defs>
+</svg>
 
-<!-- ───────────────────────────────────────────────────────────────── -->
-<section class="lesson">
-  <div class="column" style="--gap: 0.5lh;">
-    <h2 style="--type: 1;">1 · The cell is the page's — drag the corner</h2>
-    <div class="cell region">
-      <blk-demo>
-        <b class="spot">spot</b><b class="line">line</b><b class="rail">rail</b><b class="slip">slip</b><b class="sheet">sheet</b><b class="tile">tile</b><b class="panel">panel</b><b class="strip">strip</b><b class="banner">banner</b>
-        <i></i>
-        <strong>$62.5K</strong>
-        <small class="line rail slip sheet tile panel strip banner">net revenue</small>
-        <p class="sheet panel banner">A large shape has room for a sentence; the small ones show the figure and its word, the spot the figure alone.</p>
-      </blk-demo>
+<div class="page">
+
+  <!-- ── banner: the one full-width band ── -->
+  <div class="pg-banner row" style="--bg: 0.2;">
+    <small style="flex: 1;">A preview of the <strong>framework</strong> branch. Class names are today's; each card says what it becomes.</small>
+    <button type="button" class="icon" aria-label="Dismiss" id="banner-dismiss"><svg><use href="#i-x"/></svg></button>
+  </div>
+
+  <!-- ── navigation rail: a head, a middle that scrolls, a foot ── -->
+  <nav class="pg-navigation column tablet desktop" aria-label="Sections">
+    <header class="column">
+      <a class="nav-item" href="#top"><span class="avatar" style="--hue: 200;">C</span><span class="medium large">CSS demo</span></a>
+    </header>
+    <div class="column">
+      <span class="rail-head medium large">Components</span>
+      <a class="nav-item" href="#surfaces" aria-current="page"><svg><use href="#i-box"/></svg><span class="medium large">Surfaces</span></a>
+      <a class="nav-item" href="#labels"><svg><use href="#i-tag"/></svg><span class="medium large">Labels and values</span></a>
+      <a class="nav-item" href="#controls"><svg><use href="#i-sliders"/></svg><span class="medium large">Controls</span></a>
+      <a class="nav-item" href="#navigation"><svg><use href="#i-compass"/></svg><span class="medium large">Navigation</span></a>
+      <a class="nav-item" href="#overlays"><svg><use href="#i-layers"/></svg><span class="medium large">Overlays</span></a>
+      <a class="nav-item" href="#data"><svg><use href="#i-table"/></svg><span class="medium large">Data</span></a>
+      <a class="nav-item" href="#guide"><svg><use href="#i-book"/></svg><span class="medium large">Guide</span></a>
+      <span class="rail-head medium large">Engines</span>
+      <a class="nav-item" href="#gates"><svg><use href="#i-gear"/></svg><span class="medium large">Gates and knobs</span></a>
     </div>
-    <small style="--fg: -0.55;">The cell is a size container named <code>shape</code>. Its size comes from the page — here a resizable box; on a real page a grid track. A cell must be definitely sized: a flex-grown cell reads as zero height.</small>
-  </div>
-  <pre><code>&lt;div class="cell"&gt;      ← the page sizes this
-  &lt;blk-demo&gt;…&lt;/blk-demo&gt; ← the block arranges in it
-&lt;/div&gt;
+    <footer class="column">
+      <a class="nav-item" href="#top"><span class="avatar" style="--hue: 30;">M</span><span class="medium large">Account</span></a>
+    </footer>
+  </nav>
 
-/* mike.css, core.shape — nine rules, ONE definition */
-:where(.cell) { container-name: shape; container-type: size; }
-@container shape (width &lt; 3lh) and (height &lt; 3lh)
-  { :where(.cell) &gt; :where(*) { --shape: spot; --size: small; … } }
-@container shape (aspect-ratio &gt;= 15/8) and (3lh &lt;= height &lt; 8lh)
-  { :where(.cell) &gt; :where(*) { --shape: strip; --size: small; … } }
-… seven more …
-
-The block is the cell's child, so it CARRIES --shape and
---size, and every part inside inherits them.</code></pre>
-</section>
-
-<!-- ───────────────────────────────────────────────────────────────── -->
-<section class="lesson">
-  <div class="column" style="--gap: 0.5lh;">
-    <h2 style="--type: 1;">2 · A part arranges by the word — flat</h2>
-    <p style="--fg: -0.7;">The figure's size steps per shape. Five cases, five lines, each readable on its own. Before, this was one nested <code>var()</code> five levels deep, and one wrong paren dropped the whole declaration with no error.</p>
-    <small style="--fg: -0.55;">Why a style query and not a size query here: a size query would have to restate "width &lt; 3lh and height &lt; 3lh" — a second definition of spot. The word is read by name, so the definition stays in the engine.</small>
-  </div>
-  <pre><code>&amp; &gt; :where(strong) {
-  --type: 3;
-  @container style(--size: small)  { --type: 2; }
-  @container style(--shape: strip) { --type: 1; }
-  @container style(--shape: line)  { --type: 0; }
-  @container style(--shape: rail)  { --type: 0; }
-  @container style(--shape: spot)  { --type: -2; }
-}
-
-A style query reads the nearest ANCESTOR, never the element
-itself — so a part can ask its block, but the block's own box
-cannot ask itself. The box keeps the two-way toggles:
-
-flex-direction: var(--is-rail, row)
-                var(--no-rail, var(--is-run, row) var(--no-run, column));
-writing-mode:   var(--is-rail, vertical-rl) var(--no-rail, horizontal-tb);
-
-Two levels at most (the test refuses a third). More moves to a part.</code></pre>
-</section>
-
-<!-- ───────────────────────────────────────────────────────────────── -->
-<section class="lesson">
-  <div class="column" style="--gap: 0.5lh;">
-    <h2 style="--type: 1;">3 · Showing and hiding is the gate layer's</h2>
-    <p style="--fg: -0.7;">A part lists the shapes it belongs in. The engine's last layer hides every gated part and shows it back only inside a matching cell. A block never writes <code>display: none</code>.</p>
-    <small style="--fg: -0.55;">The readout row at the top of every demo block is nine words, each wearing one gate class — so the gates show you exactly one. That IS the mechanism, demonstrating itself.</small>
-  </div>
-  <pre><code>&lt;b class="spot"&gt;spot&lt;/b&gt;&lt;b class="line"&gt;line&lt;/b&gt; … nine words, one shows
-&lt;small class="line rail slip sheet tile panel strip banner"&gt;net revenue&lt;/small&gt;
-&lt;p class="sheet panel banner"&gt;only where there is room&lt;/p&gt;
-
-/* mike.css, visibility (the last layer) */
-:where(.spot, .line, …, .banner) { display: none; }
-@container shape (width &lt; 3lh) and (height &lt; 3lh)
-  { :where(.spot) { display: revert-layer; } }</code></pre>
-</section>
-
-<!-- ───────────────────────────────────────────────────────────────── -->
-<section class="column" style="--gap: 0.5lh;">
-  <h2 style="--type: 1;">4 · The same block in all nine shapes at once</h2>
-  <p style="--fg: -0.7;">Nine cells, sized in <code>lh</code> so each is exactly one shape; the identical <code>&lt;blk-demo&gt;</code> markup in every one. Nothing is measured by the block — the cell's size names the shape, the block answers to the name.</p>
-  <blk-nine>
-    <div class="cell" style="grid-area: 1 / 1;"><blk-demo><b class="spot">spot</b><b class="line">line</b><b class="rail">rail</b><b class="slip">slip</b><b class="sheet">sheet</b><b class="tile">tile</b><b class="panel">panel</b><b class="strip">strip</b><b class="banner">banner</b><i></i><strong>$62.5K</strong><small class="line rail slip sheet tile panel strip banner">net revenue</small><p class="sheet panel banner">A large shape has room for a sentence.</p></blk-demo></div>
-    <div class="cell" style="grid-area: 1 / 2 / 2 / 5;"><blk-demo><b class="spot">spot</b><b class="line">line</b><b class="rail">rail</b><b class="slip">slip</b><b class="sheet">sheet</b><b class="tile">tile</b><b class="panel">panel</b><b class="strip">strip</b><b class="banner">banner</b><i></i><strong>$62.5K</strong><small class="line rail slip sheet tile panel strip banner">net revenue</small><p class="sheet panel banner">A large shape has room for a sentence.</p></blk-demo></div>
-    <div class="cell" style="grid-area: 2 / 1 / 6 / 2;"><blk-demo><b class="spot">spot</b><b class="line">line</b><b class="rail">rail</b><b class="slip">slip</b><b class="sheet">sheet</b><b class="tile">tile</b><b class="panel">panel</b><b class="strip">strip</b><b class="banner">banner</b><i></i><strong>$62.5K</strong><small class="line rail slip sheet tile panel strip banner">net revenue</small><p class="sheet panel banner">A large shape has room for a sentence.</p></blk-demo></div>
-    <div class="cell" style="grid-area: 2 / 2 / 3 / 5;"><blk-demo><b class="spot">spot</b><b class="line">line</b><b class="rail">rail</b><b class="slip">slip</b><b class="sheet">sheet</b><b class="tile">tile</b><b class="panel">panel</b><b class="strip">strip</b><b class="banner">banner</b><i></i><strong>$62.5K</strong><small class="line rail slip sheet tile panel strip banner">net revenue</small><p class="sheet panel banner">A large shape has room for a sentence.</p></blk-demo></div>
-    <div class="cell" style="grid-area: 3 / 2;"><blk-demo><b class="spot">spot</b><b class="line">line</b><b class="rail">rail</b><b class="slip">slip</b><b class="sheet">sheet</b><b class="tile">tile</b><b class="panel">panel</b><b class="strip">strip</b><b class="banner">banner</b><i></i><strong>$62.5K</strong><small class="line rail slip sheet tile panel strip banner">net revenue</small><p class="sheet panel banner">A large shape has room for a sentence.</p></blk-demo></div>
-    <div class="cell" style="grid-area: 3 / 3 / 5 / 4;"><blk-demo><b class="spot">spot</b><b class="line">line</b><b class="rail">rail</b><b class="slip">slip</b><b class="sheet">sheet</b><b class="tile">tile</b><b class="panel">panel</b><b class="strip">strip</b><b class="banner">banner</b><i></i><strong>$62.5K</strong><small class="line rail slip sheet tile panel strip banner">net revenue</small><p class="sheet panel banner">A large shape has room for a sentence.</p></blk-demo></div>
-    <div class="cell" style="grid-area: 3 / 4 / 5 / 5;"><blk-demo><b class="spot">spot</b><b class="line">line</b><b class="rail">rail</b><b class="slip">slip</b><b class="sheet">sheet</b><b class="tile">tile</b><b class="panel">panel</b><b class="strip">strip</b><b class="banner">banner</b><i></i><strong>$62.5K</strong><small class="line rail slip sheet tile panel strip banner">net revenue</small><p class="sheet panel banner">A large shape has room for a sentence.</p></blk-demo></div>
-    <div class="cell" style="grid-area: 4 / 2 / 6 / 3;"><blk-demo><b class="spot">spot</b><b class="line">line</b><b class="rail">rail</b><b class="slip">slip</b><b class="sheet">sheet</b><b class="tile">tile</b><b class="panel">panel</b><b class="strip">strip</b><b class="banner">banner</b><i></i><strong>$62.5K</strong><small class="line rail slip sheet tile panel strip banner">net revenue</small><p class="sheet panel banner">A large shape has room for a sentence.</p></blk-demo></div>
-    <div class="cell" style="grid-area: 5 / 3 / 6 / 5;"><blk-demo><b class="spot">spot</b><b class="line">line</b><b class="rail">rail</b><b class="slip">slip</b><b class="sheet">sheet</b><b class="tile">tile</b><b class="panel">panel</b><b class="strip">strip</b><b class="banner">banner</b><i></i><strong>$62.5K</strong><small class="line rail slip sheet tile panel strip banner">net revenue</small><p class="sheet panel banner">A large shape has room for a sentence.</p></blk-demo></div>
-  </blk-nine>
-  <small style="--fg: -0.55;">spot · line · rail are the thin edges (a side under 3lh). Then three ratio families, each small | large on its short side at 8lh: slip | sheet (narrow and tall), tile | panel (near square), strip | banner (wide and short).</small>
-</section>
-
-<!-- ───────────────────────────────────────────────────────────────── -->
-<section class="lesson">
-  <div class="column" style="--gap: 0.5lh;">
-    <h2 style="--type: 1;">5 · A block that holds cells — drag this one too</h2>
-    <div class="cell region" style="inline-size: 30lh; block-size: 7lh;">
-      <blk-nest>
-        <div class="cell"><blk-demo><b class="spot">spot</b><b class="line">line</b><b class="rail">rail</b><b class="slip">slip</b><b class="sheet">sheet</b><b class="tile">tile</b><b class="panel">panel</b><b class="strip">strip</b><b class="banner">banner</b><i></i><strong>7</strong><small class="line rail slip sheet tile panel strip banner">days</small></blk-demo></div>
-        <div class="cell"><blk-demo><b class="spot">spot</b><b class="line">line</b><b class="rail">rail</b><b class="slip">slip</b><b class="sheet">sheet</b><b class="tile">tile</b><b class="panel">panel</b><b class="strip">strip</b><b class="banner">banner</b><i></i><strong>$62.5K</strong><small class="line rail slip sheet tile panel strip banner">net revenue</small><p class="sheet panel banner">The inner block reads its own cell, never the outer one.</p></blk-demo></div>
-      </blk-nest>
+  <!-- ── main header: the title row, never more than one line ── -->
+  <header class="pg-main-header column">
+    <div class="spread">
+      <div>
+        <hgroup>
+          <small>Demo</small>
+          <h1 title="The app shell and its components">The app shell and its components</h1>
+        </hgroup>
+      </div>
+      <div class="row">
+        <span class="tag inf mobile">phone</span>
+        <span class="tag inf tablet">tablet</span>
+        <span class="tag inf desktop">desktop</span>
+        <button type="button" class="icon" aria-label="Notifications" commandfor="feed" command="show-modal"><svg><use href="#i-bell"/></svg><i class="badge">3</i></button>
+        <button type="button" class="pri" commandfor="new-item" command="show-modal"><svg><use href="#i-plus"/></svg><span class="tablet desktop">New</span></button>
+        <button type="button" class="icon mobile" aria-label="Open the sections" commandfor="nav-drawer" command="show-modal"><svg><use href="#i-menu"/></svg></button>
+      </div>
     </div>
-    <small style="--fg: -0.55;">The outer cell holds <code>&lt;blk-nest&gt;</code>, a grid of two tracks that are themselves cells. Each inner block reads the shape of ITS cell: the narrow track is a rail or a spot while the wide one is a strip or a line. Nesting is just cells in a block in a cell — the same rule at every level.</small>
+  </header>
+
+  <!-- ── main subheader: a strip that must not scroll with the page ── -->
+  <div class="pg-main-subheader">
+    <div class="scroll-x">
+      <nav class="tabs-underline" aria-label="Groups">
+        <a href="#surfaces" aria-current="page">Surfaces</a>
+        <a href="#labels">Labels</a>
+        <a href="#controls">Controls</a>
+        <a href="#navigation">Navigation</a>
+        <a href="#overlays">Overlays</a>
+        <a href="#data">Data</a>
+        <a href="#guide">Guide</a>
+        <a href="#gates">Gates</a>
+      </nav>
+    </div>
   </div>
-  <pre><code>&lt;div class="cell"&gt;              ← the page's
-  &lt;blk-nest&gt;                    ← a block: a grid of…
-    &lt;div class="cell"&gt;…&lt;/div&gt;   ← …cells (its tracks)
-    &lt;div class="cell"&gt;…&lt;/div&gt;
-  &lt;/blk-nest&gt;
-&lt;/div&gt;
 
-:where(blk-nest) {
-  display: grid; grid-template-columns: 2.6lh minmax(0, 1fr);
-  inline-size: 100%; block-size: 100%;
-}
+  <!-- ── main: the frame. Its one section is the reading column and scrolls itself ── -->
+  <main class="pg-main column" id="top">
+    <section class="column content-3">
 
-The engine re-sets --shape on EVERY cell's child, so the
-inner block's word wins over the outer one for everything
-inside it (custom properties inherit, nearest wins).</code></pre>
-</section>
+      <!-- ═══════════ SURFACES ═══════════ -->
+      <h2 id="surfaces">Surfaces</h2>
+      <div class="grid" style="--grid-min: 34ch;">
 
-<!-- ───────────────────────────────────────────────────────────────── -->
-<section class="column" style="--gap: 0.5lh;">
-  <h2 style="--type: 1;">6 · A general block: the checklist</h2>
-  <p style="--fg: -0.7;">The first block built to be reused anywhere a list of steps lives. One question drove every shape: what must it still say when there is no room? <strong>The count.</strong> So the spot is the count; the line adds the title and a bar; the rail stands the bar up and puts the count under it; the tile puts the count inside a ring; the strip keeps the title, the ring and the status down its left and sets the items in columns to the right; from the slip up the bar, the status and the items appear, in as many columns as fit.</p>
-  <blk-nine>
-    <div class="cell" style="grid-area: 1 / 1;"><blk-checklist><header class="line slip sheet tile panel strip banner"><i class="line slip sheet panel strip banner"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><h3>Launch checklist</h3></header><figure class="tile strip"><svg viewBox="0 0 60 60" role="img" aria-label="5 of 8 done" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><circle cx="30" cy="30" r="24" style="--fg: -0.2;"/><circle cx="30" cy="30" r="24" stroke-dasharray="94.25 150.80" transform="rotate(-90 30 30)" style="--fg: 1;"/></svg><strong>5/8</strong></figure><strong class="spot line rail">5/8</strong><progress class="line rail slip sheet panel banner" value="5" max="8"></progress><small class="slip sheet panel strip banner">5 of 8 done · next: book venue</small><ul class="slip sheet panel strip banner"><li><input type="checkbox" checked aria-label="Lock date"><s>Lock date</s></li><li><input type="checkbox" checked aria-label="Confirm breweries"><s>Confirm breweries</s></li><li><input type="checkbox" checked aria-label="Order glassware"><s>Order glassware</s></li><li><input type="checkbox" checked aria-label="Draft pour list"><s>Draft pour list</s></li><li><input type="checkbox" checked aria-label="Design tasting cards"><s>Design tasting cards</s></li><li><input type="checkbox" aria-label="Book venue"><span>Book venue</span></li><li><input type="checkbox" aria-label="Print signage"><span>Print signage</span></li><li><input type="checkbox" aria-label="Send invites"><span>Send invites</span></li></ul></blk-checklist></div>
-    <div class="cell" style="grid-area: 1 / 2 / 2 / 5;"><blk-checklist><header class="line slip sheet tile panel strip banner"><i class="line slip sheet panel strip banner"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><h3>Launch checklist</h3></header><figure class="tile strip"><svg viewBox="0 0 60 60" role="img" aria-label="5 of 8 done" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><circle cx="30" cy="30" r="24" style="--fg: -0.2;"/><circle cx="30" cy="30" r="24" stroke-dasharray="94.25 150.80" transform="rotate(-90 30 30)" style="--fg: 1;"/></svg><strong>5/8</strong></figure><strong class="spot line rail">5/8</strong><progress class="line rail slip sheet panel banner" value="5" max="8"></progress><small class="slip sheet panel strip banner">5 of 8 done · next: book venue</small><ul class="slip sheet panel strip banner"><li><input type="checkbox" checked aria-label="Lock date"><s>Lock date</s></li><li><input type="checkbox" checked aria-label="Confirm breweries"><s>Confirm breweries</s></li><li><input type="checkbox" checked aria-label="Order glassware"><s>Order glassware</s></li><li><input type="checkbox" checked aria-label="Draft pour list"><s>Draft pour list</s></li><li><input type="checkbox" checked aria-label="Design tasting cards"><s>Design tasting cards</s></li><li><input type="checkbox" aria-label="Book venue"><span>Book venue</span></li><li><input type="checkbox" aria-label="Print signage"><span>Print signage</span></li><li><input type="checkbox" aria-label="Send invites"><span>Send invites</span></li></ul></blk-checklist></div>
-    <div class="cell" style="grid-area: 2 / 1 / 6 / 2;"><blk-checklist><header class="line slip sheet tile panel strip banner"><i class="line slip sheet panel strip banner"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><h3>Launch checklist</h3></header><figure class="tile strip"><svg viewBox="0 0 60 60" role="img" aria-label="5 of 8 done" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><circle cx="30" cy="30" r="24" style="--fg: -0.2;"/><circle cx="30" cy="30" r="24" stroke-dasharray="94.25 150.80" transform="rotate(-90 30 30)" style="--fg: 1;"/></svg><strong>5/8</strong></figure><strong class="spot line rail">5/8</strong><progress class="line rail slip sheet panel banner" value="5" max="8"></progress><small class="slip sheet panel strip banner">5 of 8 done · next: book venue</small><ul class="slip sheet panel strip banner"><li><input type="checkbox" checked aria-label="Lock date"><s>Lock date</s></li><li><input type="checkbox" checked aria-label="Confirm breweries"><s>Confirm breweries</s></li><li><input type="checkbox" checked aria-label="Order glassware"><s>Order glassware</s></li><li><input type="checkbox" checked aria-label="Draft pour list"><s>Draft pour list</s></li><li><input type="checkbox" checked aria-label="Design tasting cards"><s>Design tasting cards</s></li><li><input type="checkbox" aria-label="Book venue"><span>Book venue</span></li><li><input type="checkbox" aria-label="Print signage"><span>Print signage</span></li><li><input type="checkbox" aria-label="Send invites"><span>Send invites</span></li></ul></blk-checklist></div>
-    <div class="cell" style="grid-area: 2 / 2 / 3 / 5;"><blk-checklist><header class="line slip sheet tile panel strip banner"><i class="line slip sheet panel strip banner"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><h3>Launch checklist</h3></header><figure class="tile strip"><svg viewBox="0 0 60 60" role="img" aria-label="5 of 8 done" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><circle cx="30" cy="30" r="24" style="--fg: -0.2;"/><circle cx="30" cy="30" r="24" stroke-dasharray="94.25 150.80" transform="rotate(-90 30 30)" style="--fg: 1;"/></svg><strong>5/8</strong></figure><strong class="spot line rail">5/8</strong><progress class="line rail slip sheet panel banner" value="5" max="8"></progress><small class="slip sheet panel strip banner">5 of 8 done · next: book venue</small><ul class="slip sheet panel strip banner"><li><input type="checkbox" checked aria-label="Lock date"><s>Lock date</s></li><li><input type="checkbox" checked aria-label="Confirm breweries"><s>Confirm breweries</s></li><li><input type="checkbox" checked aria-label="Order glassware"><s>Order glassware</s></li><li><input type="checkbox" checked aria-label="Draft pour list"><s>Draft pour list</s></li><li><input type="checkbox" checked aria-label="Design tasting cards"><s>Design tasting cards</s></li><li><input type="checkbox" aria-label="Book venue"><span>Book venue</span></li><li><input type="checkbox" aria-label="Print signage"><span>Print signage</span></li><li><input type="checkbox" aria-label="Send invites"><span>Send invites</span></li></ul></blk-checklist></div>
-    <div class="cell" style="grid-area: 3 / 2;"><blk-checklist><header class="line slip sheet tile panel strip banner"><i class="line slip sheet panel strip banner"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><h3>Launch checklist</h3></header><figure class="tile strip"><svg viewBox="0 0 60 60" role="img" aria-label="5 of 8 done" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><circle cx="30" cy="30" r="24" style="--fg: -0.2;"/><circle cx="30" cy="30" r="24" stroke-dasharray="94.25 150.80" transform="rotate(-90 30 30)" style="--fg: 1;"/></svg><strong>5/8</strong></figure><strong class="spot line rail">5/8</strong><progress class="line rail slip sheet panel banner" value="5" max="8"></progress><small class="slip sheet panel strip banner">5 of 8 done · next: book venue</small><ul class="slip sheet panel strip banner"><li><input type="checkbox" checked aria-label="Lock date"><s>Lock date</s></li><li><input type="checkbox" checked aria-label="Confirm breweries"><s>Confirm breweries</s></li><li><input type="checkbox" checked aria-label="Order glassware"><s>Order glassware</s></li><li><input type="checkbox" checked aria-label="Draft pour list"><s>Draft pour list</s></li><li><input type="checkbox" checked aria-label="Design tasting cards"><s>Design tasting cards</s></li><li><input type="checkbox" aria-label="Book venue"><span>Book venue</span></li><li><input type="checkbox" aria-label="Print signage"><span>Print signage</span></li><li><input type="checkbox" aria-label="Send invites"><span>Send invites</span></li></ul></blk-checklist></div>
-    <div class="cell" style="grid-area: 3 / 3 / 5 / 4;"><blk-checklist><header class="line slip sheet tile panel strip banner"><i class="line slip sheet panel strip banner"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><h3>Launch checklist</h3></header><figure class="tile strip"><svg viewBox="0 0 60 60" role="img" aria-label="5 of 8 done" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><circle cx="30" cy="30" r="24" style="--fg: -0.2;"/><circle cx="30" cy="30" r="24" stroke-dasharray="94.25 150.80" transform="rotate(-90 30 30)" style="--fg: 1;"/></svg><strong>5/8</strong></figure><strong class="spot line rail">5/8</strong><progress class="line rail slip sheet panel banner" value="5" max="8"></progress><small class="slip sheet panel strip banner">5 of 8 done · next: book venue</small><ul class="slip sheet panel strip banner"><li><input type="checkbox" checked aria-label="Lock date"><s>Lock date</s></li><li><input type="checkbox" checked aria-label="Confirm breweries"><s>Confirm breweries</s></li><li><input type="checkbox" checked aria-label="Order glassware"><s>Order glassware</s></li><li><input type="checkbox" checked aria-label="Draft pour list"><s>Draft pour list</s></li><li><input type="checkbox" checked aria-label="Design tasting cards"><s>Design tasting cards</s></li><li><input type="checkbox" aria-label="Book venue"><span>Book venue</span></li><li><input type="checkbox" aria-label="Print signage"><span>Print signage</span></li><li><input type="checkbox" aria-label="Send invites"><span>Send invites</span></li></ul></blk-checklist></div>
-    <div class="cell" style="grid-area: 3 / 4 / 5 / 5;"><blk-checklist><header class="line slip sheet tile panel strip banner"><i class="line slip sheet panel strip banner"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><h3>Launch checklist</h3></header><figure class="tile strip"><svg viewBox="0 0 60 60" role="img" aria-label="5 of 8 done" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><circle cx="30" cy="30" r="24" style="--fg: -0.2;"/><circle cx="30" cy="30" r="24" stroke-dasharray="94.25 150.80" transform="rotate(-90 30 30)" style="--fg: 1;"/></svg><strong>5/8</strong></figure><strong class="spot line rail">5/8</strong><progress class="line rail slip sheet panel banner" value="5" max="8"></progress><small class="slip sheet panel strip banner">5 of 8 done · next: book venue</small><ul class="slip sheet panel strip banner"><li><input type="checkbox" checked aria-label="Lock date"><s>Lock date</s></li><li><input type="checkbox" checked aria-label="Confirm breweries"><s>Confirm breweries</s></li><li><input type="checkbox" checked aria-label="Order glassware"><s>Order glassware</s></li><li><input type="checkbox" checked aria-label="Draft pour list"><s>Draft pour list</s></li><li><input type="checkbox" checked aria-label="Design tasting cards"><s>Design tasting cards</s></li><li><input type="checkbox" aria-label="Book venue"><span>Book venue</span></li><li><input type="checkbox" aria-label="Print signage"><span>Print signage</span></li><li><input type="checkbox" aria-label="Send invites"><span>Send invites</span></li></ul></blk-checklist></div>
-    <div class="cell" style="grid-area: 4 / 2 / 6 / 3;"><blk-checklist><header class="line slip sheet tile panel strip banner"><i class="line slip sheet panel strip banner"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><h3>Launch checklist</h3></header><figure class="tile strip"><svg viewBox="0 0 60 60" role="img" aria-label="5 of 8 done" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><circle cx="30" cy="30" r="24" style="--fg: -0.2;"/><circle cx="30" cy="30" r="24" stroke-dasharray="94.25 150.80" transform="rotate(-90 30 30)" style="--fg: 1;"/></svg><strong>5/8</strong></figure><strong class="spot line rail">5/8</strong><progress class="line rail slip sheet panel banner" value="5" max="8"></progress><small class="slip sheet panel strip banner">5 of 8 done · next: book venue</small><ul class="slip sheet panel strip banner"><li><input type="checkbox" checked aria-label="Lock date"><s>Lock date</s></li><li><input type="checkbox" checked aria-label="Confirm breweries"><s>Confirm breweries</s></li><li><input type="checkbox" checked aria-label="Order glassware"><s>Order glassware</s></li><li><input type="checkbox" checked aria-label="Draft pour list"><s>Draft pour list</s></li><li><input type="checkbox" checked aria-label="Design tasting cards"><s>Design tasting cards</s></li><li><input type="checkbox" aria-label="Book venue"><span>Book venue</span></li><li><input type="checkbox" aria-label="Print signage"><span>Print signage</span></li><li><input type="checkbox" aria-label="Send invites"><span>Send invites</span></li></ul></blk-checklist></div>
-    <div class="cell" style="grid-area: 5 / 3 / 6 / 5;"><blk-checklist><header class="line slip sheet tile panel strip banner"><i class="line slip sheet panel strip banner"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><h3>Launch checklist</h3></header><figure class="tile strip"><svg viewBox="0 0 60 60" role="img" aria-label="5 of 8 done" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><circle cx="30" cy="30" r="24" style="--fg: -0.2;"/><circle cx="30" cy="30" r="24" stroke-dasharray="94.25 150.80" transform="rotate(-90 30 30)" style="--fg: 1;"/></svg><strong>5/8</strong></figure><strong class="spot line rail">5/8</strong><progress class="line rail slip sheet panel banner" value="5" max="8"></progress><small class="slip sheet panel strip banner">5 of 8 done · next: book venue</small><ul class="slip sheet panel strip banner"><li><input type="checkbox" checked aria-label="Lock date"><s>Lock date</s></li><li><input type="checkbox" checked aria-label="Confirm breweries"><s>Confirm breweries</s></li><li><input type="checkbox" checked aria-label="Order glassware"><s>Order glassware</s></li><li><input type="checkbox" checked aria-label="Draft pour list"><s>Draft pour list</s></li><li><input type="checkbox" checked aria-label="Design tasting cards"><s>Design tasting cards</s></li><li><input type="checkbox" aria-label="Book venue"><span>Book venue</span></li><li><input type="checkbox" aria-label="Print signage"><span>Print signage</span></li><li><input type="checkbox" aria-label="Send invites"><span>Send invites</span></li></ul></blk-checklist></div>
-  </blk-nine>
-  <details>
-    <summary style="--fg: -0.6;">The rule — the same text ships in EventOS's blocks.css</summary>
-    <pre><code>  /* ───────── blk-checklist — A LIST WITH A COUNT (gf-661, the first general
-     block; #665–#669): the spot the count; the line the title, the count,
-     the bar across; the rail the bar standing, filling from the foot, the
-     count under it; the tile the title over a ring with the count inside;
-     the strip a left column — the glyph and the title over the ring and the
-     status — and the items to its right; the slip and up the bar, the status and
-     the items, in as many columns as fit. The box by the toggles (two
-     levels), every part by the words. ───────── */
-  :where(blk-checklist) {
-    display: var(--is-strip, grid) var(--no-strip, flex); inline-size: 100%; block-size: 100%; overflow: hidden;
-    flex-direction: var(--is-line, row) var(--no-line, column);
-    grid-template: &quot;head head items&quot; auto &quot;ring status items&quot; minmax(0, 1fr) / auto auto minmax(0, 1fr);   /* the strip: the title over the ring and the status, the items to the right */
-    align-items: var(--is-line, center) var(--no-line, var(--is-tile, center) var(--no-tile, stretch));   /* the tile centres its ring; every other shape fills its width */
-    justify-content: var(--is-spot, center) var(--no-spot, start);
-    gap: var(--is-line, 0 0.6em) var(--no-line, var(--is-small, 0.2lh 1em) var(--no-small, 0.3lh));
-    padding: var(--is-spot, 0) var(--no-spot, var(--is-line, 0 0.6em) var(--no-line, 0.25lh 0.6em));
-    border: 1px solid var(--border); border-radius: var(--cfg-radius);
-    &amp; &gt; :where(header) { display: flex; align-items: center; gap: 0.5em; min-inline-size: 0; max-inline-size: 100%; grid-area: head;
-      @container style(--shape: slip) { flex-direction: column; align-items: start; gap: 0.2lh; } }
-    &amp; &gt; :where(header) &gt; :where(i) { display: grid; place-items: center; inline-size: 1.4lh; block-size: 1.4lh; flex: none; border-radius: var(--cfg-radius); --bg: 0.25; background: var(--_bg); --fg: 0.85;
-      &amp; &gt; :where(svg) { inline-size: 1em; block-size: 1em; } }
-    &amp; &gt; :where(header) &gt; :where(h3) { margin: 0; --type: 0.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      @container style(--shape: slip) { white-space: normal; } }
-    &amp; :where(strong) { --fg: -1; --type: 0; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.1; text-align: center;
-      @container style(--shape: rail) { order: 1; } }
-    &amp; &gt; :where(figure) { margin: 0; inline-size: 2.4lh; block-size: 2.4lh; display: grid; place-items: center; grid-area: ring;
-      @container style(--shape: strip) { align-self: start; inline-size: 1.8lh; block-size: 1.8lh; }
-      &amp; &gt; :where(svg, strong) { grid-area: 1 / 1; }
-      &amp; &gt; :where(svg) { inline-size: 100%; block-size: 100%; }
-      &amp; &gt; :where(strong) { --type: -1; } }
-    &amp; &gt; :where(progress) { flex: none; inline-size: 100%; block-size: 0.35lh;
-      @container style(--shape: line) { flex: 1 1 0; inline-size: auto; }
-      @container style(--shape: rail) { flex: 1 1 0; inline-size: auto; min-block-size: 0; writing-mode: vertical-rl; direction: rtl; } }
-    &amp; &gt; :where(small) { --type: -1; --fg: -0.6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-inline-size: 100%; grid-area: status;
-      @container style(--shape: strip) { --type: -2; max-inline-size: 12em; align-self: center; } }
-    &amp; &gt; :where(ul) { list-style: none; margin: 0; padding: 0; flex: 1 1 0; min-block-size: 0; min-inline-size: 0; max-inline-size: 100%; overflow: hidden auto; scrollbar-width: thin; grid-area: items;
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(11em, 1fr)); gap: 0.15lh 1.5em; align-content: start; }
-    &amp; :where(li) { display: flex; align-items: center; gap: 0.5em; white-space: nowrap; min-inline-size: 0; }
-    &amp; :where(li &gt; input) { flex: none; margin: 0; }
-    &amp; :where(li &gt; s) { --fg: -0.55; }
-    &amp; :where(li &gt; span, li &gt; s) { overflow: hidden; text-overflow: ellipsis; }
-  }</code></pre>
-  </details>
-  <small style="--fg: -0.55;">The check is Lucide's, inline, as the product's icon component stamps it. Read it against the lessons above: ① the box by the toggles, two levels at most (the strip is the one grid, by one toggle); ② the parts by <code>@container style(--shape: …)</code> — the header stacks in a slip, the bar grows in a line and stands up in a rail, the ring shrinks in a strip; ③ what shows where is the markup's gate classes, and the count appears twice in the HTML (inside the ring for the tile, alone for the spot, line and rail) so no part needs to move.</small>
-</section>
+        <article class="card column">
+          <hgroup><h3>Card</h3><small>.card → .c-card</small></hgroup>
+          <p>A lifted panel with a line round it. Most things on a page sit in one.</p>
+          <div class="card"><small>A card never holds a bordered card in real use. This one is only here to show the edge.</small></div>
+        </article>
 
-<section class="column" style="--gap: 0.25lh;">
-  <h2 style="--type: 1;">The rules, in one breath</h2>
-  <ol style="--fg: -0.7;">
-    <li>The <strong>cell</strong> is the page's: a grid track or a knob-sized box, definitely sized. Never flex-grown.</li>
-    <li>The <strong>engine</strong> names the shape — nine rules in <code>core.shape</code> set <code>--shape</code> and <code>--size</code> on the cell's child. Defined once.</li>
-    <li>A <strong>part</strong> arranges by <code>@container style(--shape: …)</code>, flat, one line a case.</li>
-    <li>The <strong>block's own box</strong> uses the toggles <code>var(--is-X, a) var(--no-X, b)</code>, nested two levels at most; more moves to a part. A rail writes upright, so its "row" runs down the cell.</li>
-    <li><strong>Hiding</strong> is the gate classes' — a part lists where it belongs. A block never writes <code>display: none</code>, and never a size container query.</li>
-  </ol>
-</section>
+        <article class="card column">
+          <hgroup><h3>Surface</h3><small>.surface → .c-surface</small></hgroup>
+          <p>A lift step with no line, for grouping inside a card.</p>
+          <div class="surface">A surface, one step up.</div>
+          <div class="Surface">A <code>.Surface</code>, two steps up.</div>
+        </article>
 
+        <article class="card column">
+          <header class="spread" data-signals="{veil: true}">
+            <hgroup><h3>Veil</h3><small>.veil → .c-veil</small></hgroup>
+            <label class="row"><small>Veil</small><input type="checkbox" role="switch" switch data-bind="veil"></label>
+          </header>
+          <p>A glass card laid over its <code>.stack</code> sibling. The switch shows and hides it with two Datastar attributes.</p>
+          <div class="stack">
+            <ul class="column" style="--gap: 0;">
+              <li>Northwind — 42 orders</li><li>Contoso — 17 orders</li><li>Fabrikam — 9 orders</li><li>Tailspin — 3 orders</li>
+            </ul>
+            <div class="veil" data-show="$veil"><strong>Nothing here yet</strong><small>Connect a source to see orders.</small></div>
+          </div>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Alert</h3><small>.alert → .c-alert</small></hgroup>
+          <div class="alert inf"><svg><use href="#i-info"/></svg><div>The import runs every hour.</div></div>
+          <div class="alert suc"><svg><use href="#i-check"/></svg><div>Saved. Everyone sees the change now.</div></div>
+          <div class="alert wrn"><svg><use href="#i-alert"/></svg><div>Two rows are missing a date.</div></div>
+          <div class="alert dgr"><svg><use href="#i-alert"/></svg><div>The upload failed. Try again.</div></div>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Toast</h3><small>.toast → .c-toast</small></hgroup>
+          <p>A notice that slides in at the corner. Shown in place here; the bell in the header opens a feed of them.</p>
+          <div class="toast glass card" data-ui-state="unread">
+            <header><svg><use href="#i-check"/></svg><strong>Report ready</strong><menu><button type="button" class="icon" aria-label="Dismiss"><svg><use href="#i-x"/></svg></button></menu></header>
+          </div>
+          <div class="toast glass card" data-ui-state="read">
+            <header><svg><use href="#i-info"/></svg><strong>Two people joined the project</strong></header>
+          </div>
+        </article>
+      </div>
+
+      <!-- ═══════════ LABELS AND VALUES ═══════════ -->
+      <h2 id="labels">Labels and values</h2>
+      <div class="grid" style="--grid-min: 34ch;">
+
+        <article class="card column">
+          <hgroup><h3>Tag</h3><small>.tag → .c-tag</small></hgroup>
+          <div class="row start" style="flex-wrap: wrap;">
+            <span class="tag">Draft</span>
+            <span class="tag suc">Paid</span>
+            <span class="tag inf">Sent</span>
+            <span class="tag wrn">Due soon</span>
+            <span class="tag dgr">Overdue</span>
+            <span class="tag" data-ui-state="off">Archived</span>
+          </div>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Pill</h3><small>.pill → .c-pill</small></hgroup>
+          <p>A held value, like an active filter. The × removes it.</p>
+          <div class="row start" style="flex-wrap: wrap;">
+            <button type="button" class="pill">Status <strong>Open</strong><svg><use href="#i-x"/></svg></button>
+            <button type="button" class="pill">Owner <strong>Mike</strong><svg><use href="#i-x"/></svg></button>
+            <span class="pill">Year <strong>2026</strong></span>
+          </div>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Badge</h3><small>.badge → .c-badge</small></hgroup>
+          <p>A count or a dot on its parent's corner.</p>
+          <div class="row start">
+            <button type="button" class="icon" aria-label="Inbox, 12 new"><svg><use href="#i-bell"/></svg><i class="badge">12</i></button>
+            <button type="button" class="icon" aria-label="Unread"><svg><use href="#i-file"/></svg><i class="badge"></i></button>
+            <button type="button">Messages<i class="badge inf">4</i></button>
+          </div>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Avatar</h3><small>.avatar → .c-avatar</small></hgroup>
+          <div class="row start">
+            <span class="avatar">MD</span>
+            <span class="avatar" style="--hue: 145; --bg: 0.3;">AK</span>
+            <span class="avatar" style="--hue: 25; --bg: 0.6; --fg: -1;">JP</span>
+            <span class="avatar"><svg><use href="#i-home"/></svg></span>
+          </div>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Kicker</h3><small>.kicker → .c-kicker</small></hgroup>
+          <div>
+            <div class="kicker">This week</div>
+            <ul class="column" style="--gap: 0;"><li>Review the invoices</li><li>Plan the offsite</li></ul>
+          </div>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>App icon</h3><small>.app-icon → .c-app-icon</small></hgroup>
+          <div class="grid" style="--grid-min: 5em; --gap: 0.5lh;">
+            <a class="app-icon" href="#surfaces" aria-current="page"><svg><use href="#i-home"/></svg><small>Home</small></a>
+            <a class="app-icon" href="#data"><svg><use href="#i-table"/></svg><small>Reports</small></a>
+            <a class="app-icon" href="#controls" style="--hue: 145;"><svg><use href="#i-sliders"/></svg><small>Settings</small><i class="badge">2</i></a>
+          </div>
+        </article>
+      </div>
+
+      <!-- ═══════════ CONTROLS ═══════════ -->
+      <h2 id="controls">Controls</h2>
+      <div class="grid" style="--grid-min: 34ch;">
+
+        <article class="card column">
+          <hgroup><h3>Button</h3><small>.btn, button → .c-btn</small></hgroup>
+          <div class="row start" style="flex-wrap: wrap;">
+            <button type="button" class="pri">Save</button>
+            <button type="button">Cancel</button>
+            <button type="button" class="sec">Later</button>
+            <a class="btn" href="#controls">A link as a button</a>
+            <button type="button" class="dgr">Delete</button>
+            <button type="button" disabled>Off</button>
+          </div>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Touch button</h3><small>.btn-touch → .c-btn-touch</small></hgroup>
+          <p>A square icon button that never drops under the 44px touch target.</p>
+          <div class="row start"><button type="button" class="btn-touch pri" aria-label="Add"><svg><use href="#i-plus"/></svg></button><button type="button" class="btn-touch" aria-label="Search"><svg><use href="#i-search"/></svg></button><button type="button" class="icon" aria-label="Search"><svg><use href="#i-search"/></svg></button></div>
+          <small>The last one is a plain <code>.icon</code>, for comparison.</small>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Button group</h3><small>.button-group → .c-button-group</small></hgroup>
+          <div class="button-group" role="group" aria-label="View">
+            <button type="button" aria-pressed="true">List</button>
+            <button type="button" aria-pressed="false">Board</button>
+            <button type="button" aria-pressed="false">Map</button>
+          </div>
+          <div class="button-group" role="radiogroup" aria-label="Period">
+            <label class="btn"><input type="radio" name="period" checked> Day</label>
+            <label class="btn"><input type="radio" name="period"> Week</label>
+            <label class="btn"><input type="radio" name="period"> Month</label>
+          </div>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Icon button and link</h3><small>.icon, .link → .c-icon, .c-link</small></hgroup>
+          <div class="row start">
+            <button type="button" class="icon" aria-label="Search"><svg><use href="#i-search"/></svg></button>
+            <button type="button" class="icon" aria-label="Add"><svg><use href="#i-plus"/></svg></button>
+            <button type="button" class="icon" aria-label="More"><svg><use href="#i-more"/></svg></button>
+          </div>
+          <p>A <button type="button" class="link">button that reads as a link</button> keeps its honest element.</p>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Field</h3><small>.field and the form canon → .c-field</small></hgroup>
+          <form class="column" onsubmit="return false">
+            <fieldset>
+              <label style="--row-width: 2;"><span>Name</span><small></small><input type="text" value="Northwind" required></label>
+              <label style="--row-width: 1;"><span>Code</span><small></small><input type="text" value="NW"></label>
+            </fieldset>
+            <fieldset>
+              <label><span>Email</span><small>needs an @</small><input type="email" value="northwind.example" aria-invalid="true"></label>
+            </fieldset>
+            <fieldset>
+              <label class="suc"><span>Plan</span><small>saved</small><select><option>Team</option><option>Business</option></select></label>
+            </fieldset>
+            <fieldset>
+              <label><input type="checkbox" checked><span>Send a weekly summary</span><small></small></label>
+            </fieldset>
+            <div class="spread"><button type="reset">Cancel</button><button type="submit" class="pri">Save</button></div>
+          </form>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Range pair</h3><small>.range-pair → .c-range</small></hgroup>
+          <p>Two thumbs on one track. The page stamps <code>--lo</code> and <code>--hi</code>.</p>
+          <div class="range-pair" style="--lo: 20; --hi: 70;">
+            <input type="range" min="0" max="100" value="20" aria-label="Lowest price">
+            <input type="range" min="0" max="100" value="70" aria-label="Highest price">
+          </div>
+          <div class="spread"><small class="num">$20</small><small class="num">$70</small></div>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Search box</h3><small>.search-box → .c-search</small></hgroup>
+          <label class="search-box"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search orders" aria-label="Search orders"><kbd>/</kbd></label>
+          <hgroup><h3>Search trigger</h3><small>.gs-trigger → .c-search-trigger</small></hgroup>
+          <button type="button" class="gs-trigger"><svg><use href="#i-search"/></svg><span class="gs-tlabel">Search everything</span><kbd>⌘K</kbd></button>
+        </article>
+      </div>
+
+      <!-- ═══════════ NAVIGATION ═══════════ -->
+      <h2 id="navigation">Navigation</h2>
+      <div class="grid" style="--grid-min: 34ch;">
+
+        <article class="card column">
+          <hgroup><h3>Crumbs</h3><small>.crumbs → .c-crumbs</small></hgroup>
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="#navigation"><svg><use href="#i-home"/></svg>Home</a>
+            <a href="#navigation">Customers</a>
+            <a href="#navigation" aria-current="page">Northwind</a>
+          </nav>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Tabs</h3><small>.tabs, .tabs-underline → .c-tabs, .c-tabs-underline</small></hgroup>
+          <div class="tabs" role="radiogroup" aria-label="Show">
+            <label><input type="radio" name="show" checked> All</label>
+            <label><input type="radio" name="show"> Open</label>
+            <label><input type="radio" name="show"> Closed</label>
+          </div>
+          <nav class="tabs-underline" aria-label="Record">
+            <a href="#navigation" aria-current="page">Overview</a>
+            <a href="#navigation">Orders</a>
+            <a href="#navigation">Notes</a>
+          </nav>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Nav item and nav icon</h3><small>.nav-item, .nav-icon, .rail-head → .c-nav-item, .c-nav-icon, .c-rail-head</small></hgroup>
+          <div class="column" style="--gap: 0.1lh;">
+            <span class="rail-head">Workspace</span>
+            <a class="nav-item" href="#navigation" aria-current="page"><svg><use href="#i-home"/></svg><span>Home</span></a>
+            <a class="nav-item" href="#navigation"><svg><use href="#i-table"/></svg><span>Reports</span><span class="tag">New</span></a>
+            <a class="nav-item" href="#navigation"><svg><use href="#i-gear"/></svg><span>Settings</span></a>
+          </div>
+          <nav class="row start" aria-label="Places">
+            <a class="nav-icon" href="#navigation" aria-current="page" aria-label="Home"><svg><use href="#i-home"/></svg></a>
+            <a class="nav-icon" href="#navigation" aria-label="Reports"><svg><use href="#i-table"/></svg></a>
+            <a class="nav-icon" href="#navigation" aria-label="Settings"><svg><use href="#i-gear"/></svg></a>
+          </nav>
+          <small>A nav icon with a word under it sizes to its word, so loose tiles come out uneven. The worded tiles are shown in the pocket under Overlays, which gives them one size.</small>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Tree</h3><small>.tree → .c-tree</small></hgroup>
+          <ul class="tree">
+            <li><a href="#navigation"><svg><use href="#i-folder"/></svg>Settings</a>
+              <ul>
+                <li><a href="#navigation"><svg><use href="#i-file"/></svg>Profile</a></li>
+                <li><a href="#navigation"><svg><use href="#i-folder"/></svg>Billing</a>
+                  <ul><li><a href="#navigation"><svg><use href="#i-file"/></svg>Invoices</a></li><li><a href="#navigation"><svg><use href="#i-file"/></svg>Payment</a></li></ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>List item</h3><small>.list-item → .c-list-item</small></hgroup>
+          <div class="column" style="--gap: 0.2lh;">
+            <div class="list-item"><span><a href="#navigation">Invoice 1042</a> · Northwind</span><span class="tag suc">Paid</span></div>
+            <div class="list-item"><span><a href="#navigation">Invoice 1043</a> · Contoso</span><span class="tag wrn">Due</span></div>
+            <div class="list-item"><span><a href="#navigation">Invoice 1044</a> · Fabrikam, a long name that has to shrink</span><button type="button" class="icon" aria-label="More"><svg><use href="#i-more"/></svg></button></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- ═══════════ OVERLAYS ═══════════ -->
+      <h2 id="overlays">Overlays</h2>
+      <p>Each button opens the real thing. Native <code>dialog</code> and <code>popover</code>, no script.</p>
+      <div class="grid" style="--grid-min: 34ch;">
+
+        <article class="card column">
+          <hgroup><h3>Modal</h3><small>.modal → .c-modal</small></hgroup>
+          <p>A dialog at a width on the content ladder.</p>
+          <div class="row start" style="flex-wrap: wrap;">
+            <button type="button" commandfor="confirm" command="show-modal">Confirm (content-1)</button>
+            <button type="button" commandfor="new-item" command="show-modal">Form (content-2)</button>
+          </div>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Menu</h3><small>.menu → .c-menu</small></hgroup>
+          <p>A popover anchored to its opener. It opens toward the middle of the page.</p>
+          <div class="row start">
+            <button type="button" popovertarget="row-menu" style="anchor-name: --row-menu;"><svg><use href="#i-more"/></svg>Actions</button>
+          </div>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Drawer</h3><small>.drawer, .drawer-grow → .c-drawer, .c-drawer-grow</small></hgroup>
+          <p>Slides in from an edge. The grow drawer is as tall as its content, up to 80% of the screen.</p>
+          <div class="row start" style="flex-wrap: wrap;">
+            <button type="button" commandfor="nav-drawer" command="show-modal">Left</button>
+            <button type="button" commandfor="right-drawer" command="show-modal">Right</button>
+            <button type="button" commandfor="feed" command="show-modal">Bottom, grows</button>
+          </div>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Pocket</h3><small>.pocket → .c-pocket</small></hgroup>
+          <p>A column of tiles that slides out of its opener's edge.</p>
+          <div class="row start">
+            <button type="button" class="nav-icon" popovertarget="pocket-1" style="anchor-name: --pocket-1;"><svg><use href="#i-layers"/></svg><small>More</small></button>
+          </div>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>HUD and fabs</h3><small>.hud, .fab-1/2/3, .hud-pop → .c-hud, .c-fab, .c-hud-pop</small></hgroup>
+          <p>The glass pill at the bottom right of the screen is a hud slot holding three fabs. The plus opens a hud pop.</p>
+          <div class="row start">
+            <button type="button" class="fab-1" aria-label="Fab 1"><svg width="24" height="24"><use href="#i-home"/></svg></button>
+            <button type="button" class="fab-2" aria-label="Fab 2"><svg width="24" height="24"><use href="#i-search"/></svg></button>
+            <button type="button" class="fab-3" aria-label="Fab 3"><svg width="24" height="24"><use href="#i-plus"/></svg></button>
+          </div>
+        </article>
+      </div>
+
+      <!-- ═══════════ DATA ═══════════ -->
+      <h2 id="data">Data</h2>
+      <div class="grid" style="--grid-min: 46ch;">
+
+        <article class="card column">
+          <hgroup><h3>Outline table</h3><small>.otable → .c-otable</small></hgroup>
+          <div class="otable" role="table" style="--cols: 2;">
+            <div class="otable-head" role="row"><span role="columnheader">Account</span><span role="columnheader" class="num">Orders</span><span role="columnheader" class="num">Revenue</span></div>
+            <details class="otable-node" open>
+              <summary class="otable-row" style="--depth: 0;"><span class="otable-name"><span class="otable-fold"><svg><use href="#i-chev"/></svg></span><span>Northwind</span></span><span class="otable-cell"><span class="num">42</span></span><span class="otable-cell"><span class="num">$18,400</span></span></summary>
+              <div class="otable-row" style="--depth: 1;"><span class="otable-name"><span>East</span></span><span class="otable-cell"><span class="num">30</span></span><span class="otable-cell"><span class="num">$12,900</span></span></div>
+              <div class="otable-row" style="--depth: 1;"><span class="otable-name"><span>West</span></span><span class="otable-cell"><span class="num">12</span></span><span class="otable-cell"><span class="num">$5,500</span></span></div>
+            </details>
+            <details class="otable-node">
+              <summary class="otable-row" style="--depth: 0;"><span class="otable-name"><span class="otable-fold"><svg><use href="#i-chev"/></svg></span><span>Contoso</span></span><span class="otable-cell"><span class="num">17</span></span><span class="otable-cell"><span class="num">$6,120</span></span></summary>
+              <div class="otable-row" style="--depth: 1;"><span class="otable-name"><span>Head office</span></span><span class="otable-cell"><span class="num">17</span></span><span class="otable-cell"><span class="num">$6,120</span></span></div>
+            </details>
+          </div>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Table scroll</h3><small>.table-scroll → .c-table-scroll</small></hgroup>
+          <p>A wide table scrolls sideways inside its own box and fades the edge with more beyond it.</p>
+          <div class="table-scroll">
+            <table class="num-table">
+              <thead><tr><th>Month</th><th>Orders</th><th>Revenue</th><th>Refunds</th><th>Net</th><th>Change</th><th>Customers</th><th>New</th></tr></thead>
+              <tbody>
+                <tr><td>September</td><td class="num">112</td><td class="num">$41,200</td><td class="num">$800</td><td class="num">$40,400</td><td class="num num-good">+6%</td><td class="num">88</td><td class="num">12</td></tr>
+                <tr><td>October</td><td class="num">128</td><td class="num">$46,900</td><td class="num">$1,100</td><td class="num">$45,800</td><td class="num num-good">+13%</td><td class="num">94</td><td class="num">9</td></tr>
+                <tr><td>November</td><td class="num">119</td><td class="num">$43,000</td><td class="num">$2,300</td><td class="num">$40,700</td><td class="num num-bad">−11%</td><td class="num">91</td><td class="num">4</td></tr>
+                <tr><td>December</td><td class="num est">130</td><td class="num est">$48,000</td><td class="num est">$900</td><td class="num est">$47,100</td><td class="num num-good est">+16%</td><td class="num est">97</td><td class="num est">8</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Truncate reveal</h3><small>.truncate-reveal → .c-truncate-reveal</small></hgroup>
+          <p>Its real home is a <code>table.reveal</code>: every cell stays on one line, and hovering or tabbing to a long one lays the whole text over the rows below. The table doesn't move.</p>
+          <table class="reveal">
+              <thead><tr><th>Customer</th><th>Address</th><th>Note</th></tr></thead>
+              <tbody>
+                <tr><td>Northwind</td><td><span class="truncate-reveal" tabindex="0">1200 Harbour Street, Suite 400, Seattle, Washington 98101, United States</span></td><td><span class="truncate-reveal" tabindex="0">Deliveries go to the loading dock on the north side, not the front desk</span></td></tr>
+                <tr><td>Contoso</td><td><span class="truncate-reveal" tabindex="0">88 Rue de Rivoli, 4th floor, 75004 Paris, France</span></td><td><span class="truncate-reveal" tabindex="0">Invoices in euros, net 30, copy accounts payable on every one</span></td></tr>
+                <tr><td>Fabrikam</td><td><span class="truncate-reveal" tabindex="0">5 Market Square</span></td><td><span class="truncate-reveal" tabindex="0">None</span></td></tr>
+                <tr><td>Tailspin</td><td><span class="truncate-reveal" tabindex="0">Unit 12, Airport Business Park, Dublin</span></td><td><span class="truncate-reveal" tabindex="0">Ask for Siobhán in purchasing</span></td></tr>
+              </tbody>
+            </table>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Chart host</h3><small>.chart-host → .c-chart</small></hgroup>
+          <figure class="chart-host" style="margin: 0;">
+            <strong class="chart-title"><small>Orders by month</small></strong>
+            <div class="chart-legend column"><small class="row"><span style="--fg: 1;">●</span>2026</small><small class="row"><span style="--fg: 1; --hue-shift: 120;">●</span>2025</small></div>
+            <svg viewBox="0 0 320 160" width="100%" role="img" aria-label="Orders rose from 80 in January to 130 in December">
+              <g style="--fg: -0.2;" stroke="currentColor" stroke-width="0.5" opacity="0.4"><path d="M20 140H310M20 100H310M20 60H310"/></g>
+              <polyline style="--fg: 1; --hue-shift: 120;" fill="none" stroke="currentColor" stroke-width="2" points="20,130 70,124 120,118 170,112 220,102 270,98 310,90"/>
+              <polyline style="--fg: 1;" fill="none" stroke="currentColor" stroke-width="2.5" points="20,120 70,110 120,96 170,90 220,72 270,64 310,52"/>
+            </svg>
+          </figure>
+        </article>
+      </div>
+
+      <!-- ═══════════ GUIDE ═══════════ -->
+      <h2 id="guide">Guide</h2>
+      <article class="card">
+        <hgroup><h3>Guide</h3><small>.guide, .guide-part → .c-guide, .c-guide-part</small></hgroup>
+        <div class="guide" style="padding-block: 0.5lh;">
+          <div class="guide-part"><svg width="20" height="20"><use href="#i-table"/></svg><div><strong>Reports</strong><p>Orders, revenue and refunds by month, with the estimate for the month that isn't over.</p></div></div>
+          <div class="guide-part"><svg width="20" height="20"><use href="#i-sliders"/></svg><div><strong>Settings</strong><p>Who can see what, the plan, and where the weekly summary goes.</p></div></div>
+          <div class="guide-part"><svg width="20" height="20"><use href="#i-book"/></svg><div><strong>Help</strong><p>How each page works, in plain words.</p></div></div>
+        </div>
+      </article>
+
+      <!-- ═══════════ GATES AND KNOBS ═══════════ -->
+      <h2 id="gates">Gates and knobs</h2>
+      <div class="grid" style="--grid-min: 34ch;">
+
+        <article class="card column">
+          <hgroup><h3>Display gates</h3><small>.mobile .tablet .desktop → .v-*</small></hgroup>
+          <p>One word shows an element in that context and hides it everywhere else. Resize the window.</p>
+          <div class="row start" style="flex-wrap: wrap;">
+            <span class="tag mobile">You're on a phone</span>
+            <span class="tag tablet">You're on a tablet</span>
+            <span class="tag desktop">You're on a desktop</span>
+            <span class="tag fine">Mouse</span>
+            <span class="tag coarse">Touch</span>
+            <span class="tag show-app">Installed app</span>
+            <span class="tag show-browser">Browser tab</span>
+          </div>
+          <p>Container gates ask the box, not the screen:</p>
+          <div class="row start"><span class="tag inf c-mobile">narrow box</span><span class="tag inf c-tablet">medium box</span><span class="tag inf c-desktop">wide box</span></div>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Colour</h3><small>--hue --bg --fg stay bare</small></hgroup>
+          <p>Every colour on the page comes from one hue. Change it, or the theme:</p>
+          <label><span>Hue</span><small></small><input type="range" min="0" max="360" value="255" id="hue" aria-label="Hue"></label>
+          <div class="button-group" role="radiogroup" aria-label="Theme" id="theme">
+            <label class="btn"><input type="radio" name="theme" value="" checked> System</label>
+            <label class="btn"><input type="radio" name="theme" value="light"> Light</label>
+            <label class="btn"><input type="radio" name="theme" value="dark"> Dark</label>
+          </div>
+          <div class="row start" style="flex-wrap: wrap;">
+            <span class="surface" style="--lift: initial; --bg: -0.6;">--bg −0.6</span>
+            <span class="surface" style="--lift: initial; --bg: 0;">0</span>
+            <span class="surface" style="--lift: initial; --bg: 0.3;">0.3</span>
+            <span class="surface" style="--lift: initial; --bg: 0.6; --fg: -1;">0.6</span>
+            <span class="surface" style="--lift: initial; --bg: 1; --fg: -1;">1</span>
+          </div>
+          <div class="row start" style="flex-wrap: wrap;">
+            <span style="--fg: -1;">--fg −1</span>
+            <span style="--fg: -0.55;">−0.55</span>
+            <span style="--fg: 0.5;">0.5</span>
+            <span style="--fg: 1;">1</span>
+          </div>
+        </article>
+
+        <article class="card column">
+          <hgroup><h3>Type</h3><small>--type is a step on one scale</small></hgroup>
+          <p style="--type: 3; margin: 0;">Step 3</p>
+          <p style="--type: 1; margin: 0;">Step 1</p>
+          <p style="--type: 0; margin: 0;">Step 0, the body</p>
+          <p style="--type: -2; margin: 0;">Step −2</p>
+          <p>Numbers: <span class="num num-good">+12%</span> · <span class="num num-bad">−3%</span> · <span class="num est">~140</span> · <span class="num past">118 last year</span></p>
+        </article>
+      </div>
+
+      <p><small>Not shown: the calendar and the command palette (being removed), and the EventOS-only pieces that moved to eventos.css.</small></p>
+    </section>
+  </main>
+
+  <!-- ── main footer ── -->
+  <footer class="pg-main-footer row">
+    <small class="spread grow"><span>framework branch · mike.css</span><span class="tablet desktop">The other shells (s-page, s-document, s-marketing, s-scroller) aren't built yet.</span></small>
+  </footer>
+</div>
+
+<!-- ── the hud: a glass pill of fabs at the bottom left, and the toasts at the bottom right ── -->
+<div class="hud">
+  <div class="br row glass">
+    <a class="btn fab-1" href="#top" aria-label="Top" aria-current="page"><svg width="24" height="24"><use href="#i-home"/></svg></a>
+    <button type="button" class="fab-1" aria-label="Search" commandfor="right-drawer" command="show-modal"><svg width="24" height="24"><use href="#i-search"/></svg></button>
+    <button type="button" class="fab-1" aria-label="Add" popovertarget="hud-pop" style="anchor-name: --hud-add;"><svg width="24" height="24"><use href="#i-plus"/></svg></button>
+  </div>
+</div>
+
+<!-- ══════════════ the overlays ══════════════ -->
+
+<dialog class="modal glass content-1" id="confirm" closedby="any">
+  <div class="column">
+    <h3>Delete this invoice?</h3>
+    <p>Invoice 1044 goes away for everyone. This can't be undone.</p>
+    <div class="spread"><button type="button" commandfor="confirm" command="close">Cancel</button><button type="button" class="dgr" commandfor="confirm" command="close">Delete</button></div>
+  </div>
+</dialog>
+
+<dialog class="modal glass content-2" id="new-item" closedby="any">
+  <form class="column" method="dialog">
+    <div class="spread"><h3>New customer</h3><button type="button" class="icon" aria-label="Close" commandfor="new-item" command="close"><svg><use href="#i-x"/></svg></button></div>
+    <fieldset>
+      <label><span>Name</span><small></small><input type="text" required></label>
+    </fieldset>
+    <fieldset>
+      <label style="--row-width: 2;"><span>Email</span><small></small><input type="email"></label>
+      <label style="--row-width: 1;"><span>Plan</span><small></small><select><option>Team</option><option>Business</option></select></label>
+    </fieldset>
+    <div class="spread"><button type="reset" commandfor="new-item" command="close">Cancel</button><button type="submit" class="pri">Add</button></div>
+  </form>
+</dialog>
+
+<dialog class="drawer left" id="nav-drawer" closedby="any">
+  <nav class="column" aria-label="Sections">
+    <header class="spread"><strong>CSS demo</strong><button type="button" class="icon" aria-label="Close" commandfor="nav-drawer" command="close"><svg><use href="#i-x"/></svg></button></header>
+    <div class="column">
+      <a class="nav-item" href="#surfaces" aria-current="page"><svg><use href="#i-box"/></svg><span>Surfaces</span></a>
+      <a class="nav-item" href="#labels"><svg><use href="#i-tag"/></svg><span>Labels and values</span></a>
+      <a class="nav-item" href="#controls"><svg><use href="#i-sliders"/></svg><span>Controls</span></a>
+      <a class="nav-item" href="#navigation"><svg><use href="#i-compass"/></svg><span>Navigation</span></a>
+      <a class="nav-item" href="#overlays"><svg><use href="#i-layers"/></svg><span>Overlays</span></a>
+      <a class="nav-item" href="#data"><svg><use href="#i-table"/></svg><span>Data</span></a>
+      <a class="nav-item" href="#guide"><svg><use href="#i-book"/></svg><span>Guide</span></a>
+      <a class="nav-item" href="#gates"><svg><use href="#i-gear"/></svg><span>Gates and knobs</span></a>
+    </div>
+    <footer><small>A side drawer holding the same rail.</small></footer>
+  </nav>
+</dialog>
+
+<dialog class="drawer right" id="right-drawer" closedby="any">
+  <div class="column">
+    <div class="spread"><h3>Filters</h3><button type="button" class="icon" aria-label="Close" commandfor="right-drawer" command="close"><svg><use href="#i-x"/></svg></button></div>
+    <label class="search-box"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search" aria-label="Search"></label>
+    <div class="row start" style="flex-wrap: wrap;">
+      <button type="button" class="pill">Status <strong>Open</strong><svg><use href="#i-x"/></svg></button>
+      <button type="button" class="pill">Year <strong>2026</strong><svg><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="drawer bottom drawer-grow" id="feed" closedby="any">
+  <div class="spread"><h3>Notifications</h3><button type="button" class="icon" aria-label="Close" commandfor="feed" command="close"><svg><use href="#i-x"/></svg></button></div>
+  <div class="column">
+    <div class="column grow scroll-y" style="--gap: 0.2lh;">
+      <div class="list-item"><span><a href="#top">Report ready</a> · just now</span><span class="tag suc">Done</span></div>
+      <div class="list-item"><span><a href="#top">Two people joined</a> · 1 hour ago</span><span class="tag inf">Team</span></div>
+      <div class="list-item"><span><a href="#top">Invoice 1043 is due</a> · today</span><span class="tag wrn">Due</span></div>
+    </div>
+  </div>
+</dialog>
+
+<div class="menu" id="row-menu" popover style="position-anchor: --row-menu;">
+  <button type="button">Edit</button>
+  <button type="button">Duplicate</button>
+  <button type="button">Export as CSV</button>
+  <hr>
+  <button type="button" class="dgr">Delete</button>
+</div>
+
+<menu class="pocket" id="pocket-1" popover style="position-anchor: --pocket-1;">
+  <a class="nav-icon" href="#data"><svg><use href="#i-table"/></svg><small>Reports</small></a>
+  <a class="nav-icon" href="#guide"><svg><use href="#i-book"/></svg><small>Help</small></a>
+  <a class="nav-icon" href="#gates"><svg><use href="#i-gear"/></svg><small>Settings</small></a>
+</menu>
+
+<div class="hud-pop" id="hud-pop" popover style="position-anchor: --hud-add;">
+  <div class="card glass column">
+    <strong>Quick add</strong>
+    <button type="button">Customer</button>
+    <button type="button">Invoice</button>
+  </div>
+</div>
+
+<!-- The hue slider and the theme switch on the Gates and knobs card. (Datastar, loaded in the head, runs the veil tabs.) -->
+<script>
+  const root = document.documentElement;
+  document.getElementById('banner-dismiss').addEventListener('click', e => e.currentTarget.closest('.pg-banner').remove());
+  document.getElementById('hue').addEventListener('input', e => root.style.setProperty('--hue', e.target.value));
+  document.getElementById('theme').addEventListener('change', e => {
+    if (e.target.value) root.dataset.uiTheme = e.target.value; else delete root.dataset.uiTheme;
+  });
+</script>
 </body>
 </html>

@@ -3,7 +3,8 @@
 `mike.css` — one file, twelve cascade positions, four engines: the design
 engine EventOS runs on. `mike-email.css` — the micro edition a mail inlines.
 `AGENTS.md` — how to author on it (the same text ships as the `mike-css`
-skill in a product).
+skill in a product). `docs/` holds the rest, starting with
+[the ethos](docs/ethos.md).
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Deufel/css@v3.1.0/mike.css">
 

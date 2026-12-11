@@ -1,0 +1,318 @@
+#!/usr/bin/env node
+// tools/check.mjs: checks a stylesheet against the three laws.
+//
+//   node tools/check.mjs mike.css eventos.css
+//   node tools/check.mjs --report mike.css   (also print the audit notes)
+//
+// No dependencies. Exits 1 when a law is broken.
+//
+// A rule whose first line carries a comment with "law-exception" is a
+// known, logged exception: it is listed with --report and does not fail.
+//
+// LAWS (fail the run)
+//   specificity   every selector is zero specificity: wrap it in :where()
+//   important     no !important
+//   unlayered     every style rule sits inside an @layer block
+//   layer-name    a top-level @layer block names a layer the spine declares
+//                 (a typo silently makes a new layer at the end of the order)
+//
+// NOTES (printed with --report, never fail)
+//   undefined-var   var(--x) with no fallback, and --x is never set or registered
+//   unread-var      --x is set but nothing reads it
+//   dup-decl        the same property twice in one rule (often a fallback)
+//   dup-rule        the same selector twice at the top of the same layer
+
+import { readFileSync } from "node:fs";
+
+const args = process.argv.slice(2);
+const report = args.includes("--report");
+const files = args.filter((a) => !a.startsWith("--"));
+if (!files.length) {
+  console.error("usage: node tools/check.mjs [--report] file.css …");
+  process.exit(2);
+}
+
+// ── parse ────────────────────────────────────────────────────────────
+// A small CSS reader: enough to walk rules, at-rules and declarations,
+// including native nesting. Comments are blanked (newlines kept), so
+// offsets still map to line numbers.
+
+function blankComments(src) {
+  let out = "";
+  let i = 0;
+  while (i < src.length) {
+    const c = src[i];
+    if (c === "/" && src[i + 1] === "*") {
+      const end = src.indexOf("*/", i + 2);
+      const stop = end === -1 ? src.length : end + 2;
+      out += src.slice(i, stop).replace(/[^\n]/g, " ");
+      i = stop;
+    } else if (c === '"' || c === "'") {
+      let j = i + 1;
+      while (j < src.length && src[j] !== c) j += src[j] === "\\" ? 2 : 1;
+      out += src.slice(i, j + 1);
+      i = j + 1;
+    } else {
+      out += c;
+      i++;
+    }
+  }
+  return out;
+}
+
+// Read one block body starting at index i (just after "{").
+// Returns { items, end } where end is the index just after the closing "}".
+function readBlock(s, i) {
+  const items = [];
+  let start = i;
+  let depth = 0; // ( ) and [ ] depth
+  while (i < s.length) {
+    const c = s[i];
+    if (c === '"' || c === "'") {
+      let j = i + 1;
+      while (j < s.length && s[j] !== c) j += s[j] === "\\" ? 2 : 1;
+      i = j + 1;
+      continue;
+    }
+    if (c === "(" || c === "[") depth++;
+    else if (c === ")" || c === "]") depth--;
+    else if (depth === 0 && c === ";") {
+      const text = s.slice(start, i).trim();
+      if (text) items.push({ kind: "decl", text, at: start + lead(s, start) });
+      start = i + 1;
+    } else if (depth === 0 && c === "{") {
+      const prelude = s.slice(start, i).trim();
+      const at = start + lead(s, start);
+      const inner = readBlock(s, i + 1);
+      items.push({ kind: "block", prelude, at, items: inner.items });
+      i = inner.end;
+      start = i;
+      continue;
+    } else if (depth === 0 && c === "}") {
+      const text = s.slice(start, i).trim();
+      if (text) items.push({ kind: "decl", text, at: start + lead(s, start) });
+      return { items, end: i + 1 };
+    }
+    i++;
+  }
+  const text = s.slice(start).trim();
+  if (text) items.push({ kind: "decl", text, at: start + lead(s, start) });
+  return { items, end: i };
+}
+
+function lead(s, i) {
+  let k = 0;
+  while (i + k < s.length && /\s/.test(s[i + k])) k++;
+  return k;
+}
+
+// split on top-level commas
+function splitList(s) {
+  const out = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === "(" || c === "[") depth++;
+    else if (c === ")" || c === "]") depth--;
+    else if (c === "," && depth === 0) {
+      out.push(s.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  out.push(s.slice(start).trim());
+  return out.filter(Boolean);
+}
+
+// ── specificity ──────────────────────────────────────────────────────
+// Zero specificity means: after :where(…) groups, "&" (whose parent is
+// checked on its own), "*", combinators and whitespace are taken out,
+// nothing is left. :is/:not/:has count as their arguments, so they pass
+// only when every argument passes.
+
+function stripBalanced(sel, name) {
+  // remove every name( … ) group, balanced
+  let out = "";
+  let i = 0;
+  while (i < sel.length) {
+    if (sel.startsWith(name + "(", i)) {
+      let depth = 0;
+      let j = i + name.length;
+      for (; j < sel.length; j++) {
+        if (sel[j] === "(") depth++;
+        else if (sel[j] === ")" && --depth === 0) break;
+      }
+      i = j + 1;
+    } else {
+      out += sel[i++];
+    }
+  }
+  return out;
+}
+
+function leftover(sel) {
+  let s = stripBalanced(sel, ":where");
+  // :is / :not / :has / :matches: zero only if every argument is zero
+  for (const fn of [":is", ":not", ":has"]) {
+    let k;
+    while ((k = s.indexOf(fn + "(")) !== -1) {
+      let depth = 0;
+      let j = k + fn.length;
+      for (; j < s.length; j++) {
+        if (s[j] === "(") depth++;
+        else if (s[j] === ")" && --depth === 0) break;
+      }
+      const inner = s.slice(k + fn.length + 1, j);
+      const bad = splitList(inner).map(leftover).filter(Boolean);
+      s = s.slice(0, k) + (bad.length ? fn.toUpperCase() + "[" + bad.join(",") + "]" : "") + s.slice(j + 1);
+    }
+  }
+  // a pseudo-element cannot go inside :where(), so its weight is allowed,
+  // and so is a pseudo-class written on the pseudo-element itself
+  s = s.replace(/::[\w-]+(\([^)]*\))?(:[\w-]+(\([^)]*\))?)*/g, "");
+  return s.replace(/[&*>+~\s]/g, "");
+}
+
+// ── walk ─────────────────────────────────────────────────────────────
+
+const problems = [];
+const notes = [];
+const sets = new Map(); // --x → [where]
+const reads = new Map(); // --x → [where]
+const readsNoFallback = new Map();
+const registered = new Set();
+
+for (const file of files) {
+  const raw = readFileSync(file, "utf8");
+  const src = blankComments(raw);
+  const rawLines = raw.split("\n");
+  const starts = [0];
+  for (let k = 0; k < src.length; k++) if (src[k] === "\n") starts.push(k + 1);
+  const lineOf = (at) => {
+    let lo = 0, hi = starts.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (starts[mid] <= at) lo = mid; else hi = mid - 1;
+    }
+    return lo + 1;
+  };
+  const where = (at) => `${file}:${lineOf(at)}`;
+  const { items } = readBlock(src, 0);
+
+  // the spine: the first top-level @layer statement with a list
+  const spine = new Set();
+  for (const it of items) {
+    if (it.kind === "decl" && /^@layer\s/.test(it.text)) {
+      for (const n of splitList(it.text.replace(/^@layer\s+/, ""))) spine.add(n.split(".")[0]);
+    }
+  }
+
+  const topRules = new Map(); // "layer|selector" → [at]
+
+  function visit(list, ctx) {
+    for (const it of list) {
+      if (it.kind === "decl") {
+        if (it.text.startsWith("@")) continue; // @layer a, b; @import …
+        if (ctx.inKeyframes || ctx.inProperty) continue;
+        if (/!\s*important/i.test(it.text)) problems.push(["important", where(it.at), it.text]);
+        const m = it.text.match(/^(--[\w-]+)\s*:/);
+        if (m) push(sets, m[1], where(it.at));
+        for (const v of it.text.matchAll(/var\(\s*(--[\w-]+)\s*(,)?/g)) {
+          push(reads, v[1], where(it.at));
+          if (!v[2]) push(readsNoFallback, v[1], where(it.at));
+        }
+        continue;
+      }
+      const p = it.prelude;
+      if (p.startsWith("@")) {
+        const name = p.match(/^@([\w-]+)/)[1];
+        if (name === "property") {
+          registered.add(p.replace(/^@property\s+/, "").trim());
+          visit(it.items, { ...ctx, inProperty: true });
+        } else if (name === "keyframes" || name === "font-face" || name === "page" || name === "counter-style" || name === "font-feature-values") {
+          visit(it.items, { ...ctx, inKeyframes: true });
+        } else if (name === "layer") {
+          const layer = p.replace(/^@layer\s*/, "").trim();
+          if (!ctx.layer && spine.size && !spine.has(layer.split(".")[0]))
+            problems.push(["layer-name", where(it.at), `@layer ${layer} is not in the spine`]);
+          visit(it.items, { ...ctx, layer: ctx.layer ? ctx.layer + "." + layer : layer });
+        } else {
+          visit(it.items, ctx); // @media @container @supports @scope @starting-style …
+        }
+        continue;
+      }
+      if (ctx.inKeyframes) continue;
+      // a style rule
+      if (!ctx.layer) problems.push(["unlayered", where(it.at), short(p)]);
+      // a rule may carry a known, logged exception: a comment on its
+      // first line naming it, e.g. /* law-exception: C1 */ (see docs/conflicts.md)
+      const excused = /law-exception/.test(rawLines[lineOf(it.at) - 1] || "");
+      for (const sel of splitList(p)) {
+        const rest = leftover(sel);
+        if (rest) (excused ? notes : problems).push(["specificity", where(it.at), `${short(sel)}   (left over: ${rest})${excused ? "  [logged exception]" : ""}`]);
+      }
+      if (!ctx.inRule) {
+        const key = (ctx.layer || "") + "|" + (ctx.cond || "") + "|" + p.replace(/\s+/g, " ");
+        push(topRules, key, where(it.at));
+      }
+      // duplicate properties in this one rule
+      const seen = new Map();
+      for (const d of it.items) {
+        if (d.kind !== "decl" || d.text.startsWith("@")) continue;
+        const prop = d.text.split(":")[0].trim();
+        if (seen.has(prop)) notes.push(["dup-decl", where(d.at), `${prop} (also at line ${lineOf(seen.get(prop))}) in ${short(p)}`]);
+        else seen.set(prop, d.at);
+      }
+      visit(it.items, { ...ctx, inRule: true });
+    }
+  }
+  // condition context for dup-rule keys
+  const visitTop = (list, ctx) => {
+    for (const it of list) {
+      if (it.kind === "block" && /^@(media|container|supports)/.test(it.prelude)) {
+        visitTop(it.items, { ...ctx, cond: (ctx.cond || "") + it.prelude });
+      } else if (it.kind === "block" && /^@layer/.test(it.prelude)) {
+        const layer = it.prelude.replace(/^@layer\s*/, "").trim();
+        if (!ctx.layer && spine.size && !spine.has(layer.split(".")[0]))
+          problems.push(["layer-name", where(it.at), `@layer ${layer} is not in the spine`]);
+        visitTop(it.items, { ...ctx, layer: ctx.layer ? ctx.layer + "." + layer : layer });
+      } else {
+        visit([it], ctx);
+      }
+    }
+  };
+  visitTop(items, {});
+
+  for (const [key, at] of topRules) {
+    if (at.length > 1) {
+      const [layer, cond, sel] = key.split("|");
+      notes.push(["dup-rule", at[0], `${short(sel)} in @layer ${layer}${cond ? " " + cond : ""}, also at ${at.slice(1).map((w) => w.split(":").pop()).join(", ")}`]);
+    }
+  }
+}
+
+for (const [name, at] of readsNoFallback) {
+  if (!sets.has(name) && !registered.has(name)) notes.push(["undefined-var", at[0], `${name} is read but never set (${at.length}×)`]);
+}
+for (const [name, at] of sets) {
+  if (!reads.has(name)) notes.push(["unread-var", at[0], `${name} is set but never read`]);
+}
+
+function push(map, k, v) {
+  if (!map.has(k)) map.set(k, []);
+  map.get(k).push(v);
+}
+function short(s) {
+  s = s.replace(/\s+/g, " ");
+  return s.length > 80 ? s.slice(0, 77) + "…" : s;
+}
+
+// ── print ────────────────────────────────────────────────────────────
+for (const [kind, at, msg] of problems) console.log(`${at}  ${kind}  ${msg}`);
+if (report) {
+  if (problems.length) console.log("");
+  for (const [kind, at, msg] of notes.sort((a, b) => a[0].localeCompare(b[0]))) console.log(`${at}  note:${kind}  ${msg}`);
+}
+const n = problems.length;
+console.log(n ? `\n${n} law ${n === 1 ? "problem" : "problems"}.` : "The laws hold.");
+process.exit(n ? 1 : 0);
