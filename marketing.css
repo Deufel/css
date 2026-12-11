@@ -67,7 +67,7 @@
 
   /* a quote in a block: the words large and upright, a mark in the
      hue, who said it under them. A <figure> holding a <blockquote> and a
-     <figcaption> (an .avatar, a name, a small role), in .b-split or
+     <figcaption> (a name and a small role), in .b-split or
      .b-proof alike. Base's tinted italic box is a quote in running text;
      this one is the picture. */
   :where(.b-split, .b-proof) :where(figure:has(> blockquote)) {
