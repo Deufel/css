@@ -10,7 +10,8 @@
      theme          ALL config — every knob has its single home here
      base           bare-element defaults (consumes the cores)
      composition    the layout primitives (.row .column .grid .bento …)
-     block          the components — <blk-*>, styled HTML, one callout each
+     block          the components — styled HTML, one callout each; a
+                    product's own blocks are .b-* classes (2026-12-10)
      utility        call-site helpers — late, so a helper beats a block
      exception      what overrides a block from outside: shipped variants,
                     standing states (data-ui-state), modes (print, focus,
@@ -37,7 +38,8 @@
      the cell it is handed and never rearranges by the cell's size.
 
    THE VOCABULARY A TEMPLATE MAY USE
-     <blk-*>          a block; the tag is the hook
+     .b-*             a product's block: a class on a semantic element
+                      (section, article, nav), never a custom element
      .cell            a box the page sizes (composition) — a grid track, a
                       region; a block fills it and never changes its layout
      .areas           the page's arranger (composition, v3.4.0): a grid of
@@ -85,6 +87,8 @@
 /* must not inherit; MUST have no default anywhere — unset → guaranteed-invalid → --_pos falls back to --bg */
 @property --gap { syntax: "*";        inherits: false }
 /* per-composition rhythm knob (style API); must not leak into nested compositions — unset → guaranteed-invalid → the primitive's own default */
+@property --rule { syntax: "*";        inherits: false }
+/* a composition's separators (style API): a line drawn in its gaps — the gap decorations, column-rule/row-rule; must not leak into nested compositions — unset → no line */
 @property --rise { syntax: "*";        inherits: false }
 /* .rise's cqb share (style API); must not leak into nested sized canvases */
 @property --area { syntax: "*";        inherits: false }
@@ -1252,11 +1256,17 @@
        inline rows  (em)  0.25em (chips, buttons) · 0.5em · 1em
      view/ratchet_test.go counts off-ladder values per .templ; the
      count may only go down. */
-  :where(.column) { display: flex; flex-direction: column; gap: var(--gap, 0.25lh); }
-  :where(.row)    { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--gap, 0.25lh); }
+  /* SEPARATORS ARE THE GAP'S (gap decorations, 2026-12-10): a toolbar, a
+     stat row, a nav list that wants a line between its items sets --rule
+     (a column-rule value, e.g. `1px solid var(--border)`) on the
+     composition; the line is drawn in the gap, centred, never dangling on a
+     wrap — no border on an item, no ::before. Where a browser has no gap
+     decorations there is simply no line. */
+  :where(.column) { display: flex; flex-direction: column; gap: var(--gap, 0.25lh); row-rule: var(--rule); }
+  :where(.row)    { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--gap, 0.25lh); column-rule: var(--rule); }
   :where(.split)  { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap, 0.25lh); }
-  :where(.spread) { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--gap, 0.25lh); }
-  :where(.spread-column) { display: flex; flex-direction: column; justify-content: space-between; gap: var(--gap, 0.25lh); }
+  :where(.spread) { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--gap, 0.25lh); column-rule: var(--rule); }
+  :where(.spread-column) { display: flex; flex-direction: column; justify-content: space-between; gap: var(--gap, 0.25lh); row-rule: var(--rule); }
 
   :where(.lcr) {
     display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--gap, 0.25lh);
@@ -1295,7 +1305,7 @@
      using for reflowing the pg-main grid areas"). A grid of named areas
      that FILLS its cell and never scrolls: what runs long scrolls inside
      its own area. Before it every page wrote this grid as a blk of its
-     own (blk-event, blk-report); it is one word now.
+     own (EventOS's blk-event, blk-report); it is one word now.
        --c-wide        the MAP: one grid-template — the areas, each row's
        --c-desktop     lines, the columns — stated where the frame is
        --c-tablet      written, one for each CONTAINER gate (.c-desktop
@@ -1350,7 +1360,7 @@
   @container (768px <= width < 1280px) and (height < 576px) { :where(.areas) { grid-template: var(--c-short, var(--c-desktop)); } }
   @container (576px <= width < 768px) and (height < 576px)  { :where(.areas) { grid-template: var(--c-short, var(--c-tablet, var(--c-desktop))); } }
   @media (pointer: coarse) and (width < 576px) { :where(.areas) { padding-block-end: var(--dock, 3.4lh); } }
-  :where(.grid)  { display: grid; gap: var(--gap, 0.25lh); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min, 16rem)), 1fr)); }
+  :where(.grid)  { display: grid; gap: var(--gap, 0.25lh); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min, 16rem)), 1fr)); rule: var(--rule); }
   /* .grid > .row-wide — the HERO cell: one child takes the
      whole row at every column count (1 / -1, never a span, so a
      one-column phone grid never grows an implicit column). */
@@ -1609,6 +1619,14 @@
     padding: 0.3em;
     & > svg { inline-size: 1.25em; block-size: 1.25em; }   /* law-exception: C1 */
     & > :where(small) { --type: -2; font-weight: 600; line-height: 1; }
+    /* a tile with a word is one size, the touch square tall and half again as
+       wide (a word needs the width), every one the same: the word
+       never sizes the tile (with aspect-ratio 1 a longer word made a bigger
+       square and moved the glyph); a word too long for it ends in an ellipsis */
+    &:where(:has(> small)) {
+      aspect-ratio: auto; inline-size: calc(var(--cfg-touch) * 1.5); block-size: var(--cfg-touch); padding: 0.2em;
+      & > :where(small) { max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    }
   }
   /* active: the full-blast pole pill — lift overdrives past any host
      (clamped at the pole), max neutral ink flips against it. NO
@@ -1656,6 +1674,11 @@
   :where(.card, .modal, .menu, .veil) :where(form, [role="form"]) {
     --bg: 0; background: none;
     padding: 0; border: 0; border-radius: 0;
+    /* it paints nothing, so it publishes nothing: what it holds stands on
+       the host's surface, and a field rises a step above THAT (a field at
+       the form's own 0.1 vanished on a 0.1 modal and a 0.12 menu) */
+    --_surf: inherit; --_surf-bg: inherit; --_form-host: var(--_surf-bg);
+    & :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select, .field) { --bg: calc(var(--_form-host) + 0.1); }
   }
   /* A form composed INTO a flow row is inline machinery — a verb
      carrier, not a panel; the row's host owns the frame (a button's
@@ -2924,6 +2947,7 @@
     position-visibility: always; /* an open menu never follows its anchor into hiding */
     display: flex; flex-direction: column;
     min-inline-size: var(--menu-min, 22ch); padding: 0.25lh; list-style: none;
+    & > :where(li) { display: contents; }   /* a <menu> written with <li>s: the item adds no box, its control is the row */
     border-radius: var(--cfg-radius);
     --bg: 0.12; background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     border: 1px solid var(--border);
@@ -2996,8 +3020,10 @@
     &:where(:not(:popover-open)) { --_slide: 1; display: none; }
     @starting-style { &:where(:popover-open) { --_slide: 1; } }
     /* a pocket of tiles (v3.5.43): a .nav-icon in a pocket is a touch square tall and the pocket's width, its word one line under its glyph — the dock's tile with its name shown (v3.5.44) */
-    & > :where(.nav-icon) {
-      aspect-ratio: auto; flex: none; block-size: var(--cfg-touch); min-block-size: 0; min-inline-size: 0;
+    /* a <menu class="pocket"> written with <li>s: the item adds no box */
+    & > :where(li) { display: contents; }
+    & > :where(.nav-icon), & > :where(li) > :where(.nav-icon) {
+      aspect-ratio: auto; flex: none; inline-size: auto; block-size: var(--cfg-touch); min-block-size: 0; min-inline-size: 0;
       & > :where(small) { --type: -3; font-weight: 500; white-space: nowrap; max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; }
       & > :where(svg) { inline-size: 1.35em; block-size: 1.35em; }
     }
@@ -3136,14 +3162,14 @@
 	/* a menu's COMPOSED rows: direct button/a rows already carry the
 	   engine's .menu recipe; these cover the rows it doesn't know — a
 	   stepper, a cluster of toggles, a list of saved items. */
-	:where(.menu) > :where(.row) { min-block-size: 1.7lh; padding: 0 0.8em; align-items: center; }
+	:where(.menu, .menu > li) > :where(.row) { min-block-size: 1.7lh; padding: 0 0.8em; align-items: center; }
 	:where(.menu) :where(.row) > :where(button) { min-block-size: 0; padding: 0.1em 0.4em; }
-	:where(.menu) > :where(hr) { margin-block: 0.15lh; }
-	:where(.menu) > :where(a) > :where(.tag) { margin-inline-start: auto; }
+	:where(.menu, .menu > li) > :where(hr) { margin-block: 0.15lh; }
+	:where(.menu, .menu > li) > :where(a) > :where(.tag) { margin-inline-start: auto; }
 	/* the menu's SECTIONS are fieldsets: the engine's own field-group
 	   recipe gives each a quiet full-width legend; they just need the
 	   menu's side rhythm. */
-	:where(.menu) > :where(fieldset) { margin: 0.15lh 0.8em; max-inline-size: 20rem; }
+	:where(.menu, .menu > li) > :where(fieldset) { margin: 0.15lh 0.8em; max-inline-size: 20rem; }
 
 	/* chart chrome: title top-left, the legend as a column top-right —
 	   both overlaid in margin space the SVG reserves. (The color plane
@@ -3607,7 +3633,7 @@
   /* .menu plumbing — must out-rank the button paint in components.
      ⚠ display/align/padding are set HERE, not assumed: a bare <a> row has no
      button recipe behind it, and without flex its icon and label stack. */
-  :where(.menu) > :where(button, a) {
+  :where(.menu, .menu > li) > :where(button, a) {
     display: flex; align-items: center;
     /* a menu row is a ROW whatever its anatomy: svg + small
        inside would otherwise match the DOCK recipe above (icon-over-
@@ -3619,13 +3645,13 @@
     text-decoration: none; --fg: var(--_sem-ink, -0.85); font-weight: 500;
     border-radius: max(0px, calc(var(--cfg-radius) - 3px));
   }
-  :where(.menu) > :where(button, a) > :where(svg) { inline-size: 1.15em; block-size: 1.15em; flex: 0 0 auto; }
-  @media (hover: hover) { :where(.menu) > :where(button, a):where(:hover) { --bg: 0.16; background-color: var(--_bg); } }
+  :where(.menu, .menu > li) > :where(button, a) > :where(svg) { inline-size: 1.15em; block-size: 1.15em; flex: 0 0 auto; }
+  @media (hover: hover) { :where(.menu, .menu > li) > :where(button, a):where(:hover) { --bg: 0.16; background-color: var(--_bg); } }
   /* current/selected row — same grammar as .nav-item: state rides ARIA,
      and aria-selected joins it (per Mike: the correct key for a
      listbox's chosen row — generalized here like .tabs already does).
      A highlighted option is [role="option"][aria-selected="true"] (@layer state). */
-  :where(.menu) > :where(button, a):where([aria-current="page"], [aria-pressed="true"], [aria-selected="true"]) {
+  :where(.menu, .menu > li) > :where(button, a):where([aria-current="page"], [aria-pressed="true"], [aria-selected="true"]) {
     --bg: 0.3; background-color: var(--_bg); --fg: var(--_sem-ink, -1); font-weight: 600;
   }
   /* match highlight in menu rows (per Mike: "subtle professional
@@ -3641,7 +3667,7 @@
      at the end. Same height, hover and selected paint as a button row;
      the row's own buttons drop the button recipe. A disabled delete
      (the group is in use) stays visible, dimmed. ── */
-  :where(.menu) > :where(div[role="option"]) {
+  :where(.menu, .menu > li) > :where(div[role="option"]) {
     display: flex; align-items: center; gap: 0.25em;
     min-block-size: 1.7lh; padding-inline: 0.8em 0.3em;
     border-radius: max(0px, calc(var(--cfg-radius) - 3px));
@@ -3660,8 +3686,8 @@
     &:where([aria-selected="true"]) > :where([data-gp-pick]) { --fg: var(--_sem-ink, -1); font-weight: 600; }
     &:where([hidden]) { display: none; } /* the rocket filters by the hidden attribute; a declared display must not out-rank it */
   }
-  :where(.menu) > :where([data-gp-empty]) { display: block; padding: 0.3lh 0.8em; }
-  :where(.menu) > :where([data-gp-empty]):where([hidden]) { display: none; }
+  :where(.menu, .menu > li) > :where([data-gp-empty]) { display: block; padding: 0.3lh 0.8em; }
+  :where(.menu, .menu > li) > :where([data-gp-empty]):where([hidden]) { display: none; }
 }
 
 
@@ -4104,7 +4130,7 @@
       & > :where(:first-child) > :where(.icon.mobile),
       & > :where(:last-child) :where(button:not(.tag, .pill, .avatar), a.btn):not(:where(menu, dialog, [popover]) *) {
         inline-size: var(--cfg-touch); block-size: var(--cfg-touch); padding: 0; border-radius: calc(var(--cfg-radius) * 1.25); flex: none;
-        &:where(:not(.fab-1)) { border-color: transparent; background-color: transparent; box-shadow: none; }
+        &:where(:not(.fab-1, .pri)) { border-color: transparent; background-color: transparent; box-shadow: none; }
       }
     }
   }
