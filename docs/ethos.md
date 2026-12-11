@@ -90,8 +90,8 @@ Every class carries a one-letter prefix for its layer, and **one prefix means on
 | Kind | Rule | Examples |
 | --- | --- | --- |
 | Public knobs | Bare, short, inherited | `--hue`, `--bg`, `--fg`, `--lift`, `--type` |
-| Internal | Start with `--_`. Not part of the API. | `--_bg`, and today's `--surf`, `--lt-*`, `--dk-*` and `--st-*` become `--_surf` and so on |
-| Configuration | Start with `--cfg-`, one home in the theme layer | `--cfg-radius`, and today's `--font-ui` and `--hue-suc` become `--cfg-font-ui` and `--cfg-hue-suc` |
+| Internal | Start with `--_`. Not part of the API. | `--_bg`, `--_surf`, `--_flip`, `--_st-neut`, `--_anchor-*` (values derived per element) |
+| Configuration | Start with `--cfg-`, one home in the theme layer | `--cfg-radius`, `--cfg-font-ui`, `--cfg-hue-suc`, the colour anchors `--cfg-lt-*` / `--cfg-dk-*`, the hover tuning `--cfg-st-hover` / `--cfg-st-fg-gain` |
 | Component parameters | Named after their block | `--menu-min`, and today's `--lo` / `--hi` become `--range-lo` / `--range-hi` |
 
 The rule will be applied in the same pass as the class rename.
@@ -112,6 +112,14 @@ The framework branch (after the EventOS move) has 40 components with their own r
 | Leftovers to decide | `.stub-slot`, `.oneline`, `.prelines` | Probably `.u-` (they're text helpers) or delete |
 
 The calendar and the command palette are being removed. `.drawer-grow`, `.pocket` and `.hud` are `s-app` chrome, so they may move with that shell instead of staying general components.
+
+### The card, the one compound (proposed, waiting on the preview)
+
+A component normally either paints (a surface) or holds (a layout). A **compound** does both and has fixed slots. `.c-card` is the only compound, and it's named here so it doesn't become a loophole.
+
+- **Fixed slots, chosen by element, not by class.** A `header` holds a title (`h2`–`h4`), an optional subtitle (`p`), toolbar actions (`menu`) and a close button (`button[aria-label]`). Next comes the body, as any other child. Last, a `footer` for the action row.
+- **`.surface` folds in.** A card with only a body is a surface. `.surface` goes away, or survives as a paint-only `.u-surface` for things that only need a raised background.
+- **Modal and drawer reuse the anatomy.** A `dialog.c-modal` and a `.c-drawer` hold the same header, body and footer, so every panel in a product reads the same way, to people and to agents.
 
 ## State and motion
 
@@ -136,6 +144,8 @@ Motion: 35 transition and animation declarations. 24 multiply `--cfg-motion` dir
 4. **One motion scale.** Three internal durations, `--_dur-fast`, `--_dur` and `--_dur-slow`, each `--cfg-motion` times a base, plus one easing. The knobs (`--bg`, `--fg`, `--lift`) are registered with `@property`, so a single transition in the state layer animates every state change. Enter and exit use `@starting-style` and `allow-discrete`, as the overlays already do.
 5. **Hover only where hover exists.** Every `:hover` rule goes inside `@media (hover: hover)`.
 6. **Checked by script.** The law-check flags any `transition` or `animation` whose duration doesn't come from `--_dur*`, any `:hover` outside the hover query, and any state class.
+
+**As built (state PR):** `@layer state` sits after `exception`, so a state beats any variant (`.bare`, `.pri`), and only the gates come later. A pressed toggle (`aria-pressed="true"`) takes the full-blast position that `data-ui-state="active"` had, so the two pressed looks are now one. A highlighted option is `[role="option"][aria-selected="true"]`, replacing `.active`. Page focus is `data-ui-mode="focus"`. `data-ui-state="on"` and `"off"` are kept for now, because tags and the filter icons use them and ARIA has no exact word.
 
 **Conflict with the locality law.** Law 3 says a block's states live in its own rule. A shared state layer goes against that. Decided (Mike, 10 Dec): the law gets an exception: *state paint is global and lives in the state layer; state geometry is local and stays in the block.* The layer would sit between utility and exception, and it needs no class prefix because its hooks are attributes and pseudo-classes.
 

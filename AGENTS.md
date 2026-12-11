@@ -26,12 +26,22 @@ unlayered position makes the file's twelfth):
   nothing from each other (the shell reads type's lh only).
 - `theme` holds every knob's single home; `base` the bare defaults.
 - `composition` the primitives (.row .column .grid .spread .stack .frame …).
-- `block` the components — a `<blk-*>` tag owns one rule; a product's
+- `block` the components — a product's block is a `.b-*` class on a
+  semantic element (`section`, `article`, `nav`) and owns one rule; a product's
   blocks live in the product's own sheets (a file per block, served as one `blocks.css`) in this
   same layer.
 - `utility` the CLOSED helper list, late so a helper beats a block.
-- `exception` what overrides from outside: skins, radius, standing states
-  (`data-ui-state`), modes (print, focus, view transitions).
+- `exception` what overrides from outside: skins, radius, modes (print,
+  focus, view transitions).
+- `state` THE STATE PAINT, once for everything (2026-12-10): native
+  pseudo-classes and ARIA states move the knobs (`--state`, `--bg`,
+  `--fg`, `--lift`, `--hue-lock`); a block keeps only its state GEOMETRY.
+  `data-ui-state` only where ARIA has no word (away, unread, read,
+  leaving, editing). Hover only inside `@media (hover: hover)`, and
+  nothing moves on hover. Every duration is `var(--_dur-fast)`,
+  `var(--_dur)` or `var(--_dur-slow)` (`--cfg-motion` times 0.12s, 0.2s,
+  0.3s); a loop is a whole multiple of `--_dur-slow`. `tools/check.mjs`
+  fails a literal duration or a bare `:hover`.
 - `visibility` the gates — `display: revert-layer` — last, so a gate
   outranks every display a block sets.
 
@@ -166,7 +176,7 @@ Nothing else. A wrapper div, a bare `.column`, a `.grow` on the body are
 the three ways a page has drifted.
 
 THE PAGE ARRANGES. On a filling page the body's one child is the
-ARRANGER — a `<blk-page>` (EventOS: `blk-event`, `blk-report`) whose rule
+ARRANGER — a `.b-page` (EventOS: `.b-event`, `.b-report`) whose rule
 is a grid of named areas that fills the cell: `block-size: 100%`, strip
 rows `auto`, the rest `minmax(0, 1fr)`, every area named for the block
 it holds, no `overflow: auto` on the arranger. The page should fit with
@@ -178,13 +188,13 @@ honest degradation the engine states for `.rise`. (The Summary is the
 one page allowed to run long; it still has this shape.)
 
     @layer block {
-      :where(blk-event) {
+      :where(.b-event) {
         display: grid; block-size: 100%; min-block-size: 0; overflow: hidden; gap: 0.75lh 2em;
         grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
         grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 1fr);
         grid-template-areas: "metrics date weather location" "metrics date contacts location" "orders orders orders orders" "sales sales sales photos";
         & > :where(*) { min-inline-size: 0; min-block-size: 0; }
-        & > :where(blk-orders) { grid-area: orders; }                     /* … one line a block … */
+        & > :where(.b-orders) { grid-area: orders; }                     /* … one line a block … */
         @container (width < 96ch) { overflow-y: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: max-content;
           grid-template-areas: "metrics" "date" "weather" "location" "contacts" "orders" "sales" "photos"; }
       }
@@ -194,7 +204,7 @@ THE ARRANGER IS A WORD NOW, AND ITS CHILD IS THE CARD (v3.4.0; Mike,
 2026-11-12: "everything should be built with the goal of fitting on a
 single page and areas will scroll themselves" — on every device, the
 phone "is NOT EXEMPT"; "the card provides the block chrome and the
-container sizing"). The grid a page wrote as a blk of its own is
+container sizing"). The grid a page wrote as a .b-* block of its own is
 `.areas`: it fills the cell and never scrolls, and states one MAP — a
 grid-template: the areas, each row's lines, the columns — for each
 container gate, inline where the page is written: `--c-desktop`,
@@ -215,9 +225,9 @@ outright whose header is its actions alone has NO TITLE, and at every
 width its actions lie over its top end corner, v3.4.5, as glass, v3.5.1)
 · `nav` (a tab strip) · ONE body, which
 takes what is left and scrolls there (a `figure` is fitted, a `dl` is
-pairs) · `footer`. What the body holds — a blk, a table, a chart — does its
+pairs) · `footer`. What the body holds — a .b-* block, a table, a chart — does its
 content alone and measures the card (cq units, ch, the tiers, the
-container gates), never the viewport: a blk in a card writes no head,
+container gates), never the viewport: a .b-* block in a card writes no head,
 no verbs and no scroller of its own. Every card is on every device: a
 gate shortens a word, it never removes a card. ON THE SMALL MAP A HEADER
 TAKES NO LINE: a card named outright (`aria-label`) does not show its
@@ -229,7 +239,7 @@ on a card. Where the actions lie over, the rest of the card keeps their
 corner clear by `--_corner` (one action's room or two's), the inline
 padding of what follows the header. A PICTURE BLEEDS (v3.5.1, EventOS
 #1442): a card named outright that shows no title and whose body is a
-figure — or a blk that holds that figure alone — is that picture: no
+figure — or a .b-* block that holds that figure alone — is that picture: no
 padding, the figure to the card's edges under its radius, the actions
 over it, and the clearance on the words it holds (a figcaption reads
 `--_corner`), never on the figure. A chart is named by its title and
@@ -240,7 +250,7 @@ card the table's only frame; a shown title keeps the inset for itself. A
 bordered thing never directly holds a bordered thing; several things in
 a card are borderless tonal surfaces. THE FRAME above is still pg-main and its one section;
 `.areas` is what fills that section (EventOS's lab shows it on a page
-it calls Frame). A page written before v3.4.0 keeps its blk arranger
+it calls Frame). A page written before v3.4.0 keeps its .b-* arranger
 until it is moved.
 
     <section class="cell owns-scroll">
@@ -287,12 +297,14 @@ auto-height parent, and a flex-grown cell answers its queries with
 nothing (Chrome evaluates them at the flex base size) — a cell is a
 definite track or a region sized by knobs, never flex alone.
 
-THE BLOCK. `<blk-name>` is the component and its only hook. ONE FLEX
+THE BLOCK. `.b-name` on a semantic element (`<section class="b-orders">`,
+never a custom element: the element keeps its meaning) is the component
+and its only hook (DECIDED 2026-12-10; `<blk-*>` tags are retired). ONE FLEX
 LAYOUT, ONE RULE, in the product's own file for it (EventOS:
 `view/blocks/<name>.css`, served as one `blocks.css`, layer `block`,
 every selector `:where()`-wrapped, no `!important`). CO-LOCATION IS A
 PAIRING, TESTED (EventOS gf-668/669): the file is named for the tag and
-opens with a head naming every templ that opens it (`/* blk-orders —
+opens with a head naming every templ that opens it (`/* .b-orders —
 opened by view/board.templ */`); each such templ names the file in the
 comment of the component that opens it; a templ never styles a block in
 a `<style>`; a file no templ opens is stale. A block FILLS whatever box
@@ -300,14 +312,14 @@ it is handed, NEVER REARRANGES ITSELF (no `@container`, no `@media` of
 its own — the gates in the templ decide what shows), and gives its
 overflowing part (a list, a table, a chart) `overflow: auto` with
 `min-block-size: 0`: the title on a hairline with its verbs at the right,
-the content under it, no card (a blk an `.areas` card holds leaves
+the content under it, no card (a .b-* block an `.areas` card holds leaves
 even the title and the verbs to the card, v3.4.0); spaced in lh (the unit that moves with
 `--type`), never em. It is iterated as it is built — the block and its
 file together, on the bench — rather than designed from a principles
 page (Mike, 2026-10-10):
 
     @layer block {
-      :where(blk-orders) {
+      :where(.b-orders) {
         display: flex; flex-direction: column; gap: 0.25lh; …   /* its box */
         & > :where(header) { … }                                 /* parts, by element */
         & > :where(div) { flex: 1 1 auto; min-block-size: 0; overflow: auto; }   /* the part that may run long */
@@ -323,9 +335,10 @@ page (Mike, 2026-10-10):
   a block asks its own width in ch only when the person says a part
   must go — never lh, px or an aspect.
 - Knobs for colour and type, inline only where a value is DATA (an
-  avatar's hue); helpers only from the closed utility list; state as
-  `data-ui-state="a b"` tokens matched `~=`, after native and ARIA
-  state (disabled, aria-pressed, :open); nothing reaches outside the tag.
+  avatar's hue); helpers only from the closed utility list; state is
+  native and ARIA first (disabled, aria-pressed, :open), painted in
+  `@layer state`; a block's own `data-ui-state="a b"` tokens (matched
+  `~=`) only where ARIA has no word; nothing reaches outside the tag.
 - A block COMPOSES other blocks by giving each a `.cell` of its own in a
   definite track (never an auto one — containment collapses it).
 - FEWEST LINES: the engine's defaults first; a block rule restates
@@ -462,7 +475,11 @@ scroller. It is a mask on the scroller lit by its own scroll timelines, so
 nothing joins the layout and a border stays whole; no fade
 lies under a pinned table head (#1767). A region never wears it: a region
 paints, its scrolling child fades (a tab strip in the subheader is
-`.pg-main-subheader > .scroll-x > .tabs-underline`). `--gap` takes ONLY the ladder's rungs:
+`.pg-main-subheader > .scroll-x > .tabs-underline`). SEPARATORS (2026-12-10): `--rule` on a `.row` `.column` `.grid` `.spread`
+`.spread-column` draws a line in its gaps (`--rule: 1px solid var(--border)`),
+the CSS gap decorations: a toolbar, a stat row or a nav list never puts a
+border or a `::before` on its items; without browser support there is no
+line. `--gap` takes ONLY the ladder's rungs:
 block `0 · 0.25lh · 0.5lh · 1lh`, inline `0.25em · 0.5em · 1em`. THE
 CONTENT LADDER: `.content-1` (a column, 40ch) · `.content-2` (reading,
 70ch) · `.content-3` (working, 100ch), in the wearer's own ch; rosters
@@ -478,14 +495,14 @@ the tiers `< 8rem` · `8–20rem` · `≥ 20rem` on the nearest container
 on a wrapper that also carries a layout primitive — revert-layer
 restores the primitive's display, not a default.
 
-Focus mode is a stored pref (`data-ui-state="focus"` on `.page`). Print
+Focus mode is a stored pref (`data-ui-mode="focus"` on `.page`). Print
 strips every region but pg-main*, surfaces to white, ink to black, and
 no control prints (a `.button-group` with the buttons, v3.4.5). A FRAME
 ON PAPER (v3.4.5, EventOS #1424): an `.areas` keeps its map's areas and
 columns, but it and its cell grow with what they hold, a row as tall as
 its tallest card; a card prints its whole body — never the window it
 scrolled — a fitted figure at its drawing's aspect, and never splits at
-a sheet's edge; the frame runs on to a second sheet. A blk arranger's
+a sheet's edge; the frame runs on to a second sheet. A .b-* arranger's
 cell keeps the one sheet.
 
 ## COMPONENTS (styled semantics + a few words)
@@ -613,10 +630,7 @@ THE FORM CANON (restored 2026-10-20 — the text gf-610 dropped):
   styles nothing): the browser's bubble is never the message.
 - A REFUSAL ABOUT A FIELD goes to that field's small, not a toast; a
   refusal about nothing in particular is the toast.
-- THE LOCKED FORM (DEPRECATED, EventOS #1350, 2026-11-11 — no new form
-  wears it; the lab shows it under Deprecated): `form[data-ui-state="locked"]`
-  + `readonly` on the fields — chrome stands down, the action row
-  collapses; the pencil unlocks. THE ACTION ROW is `.spread`, Cancel left (a native reset —
+- THE ACTION ROW is `.spread`, Cancel left (a native reset —
   the fields fall back to their stored values, no seed strings), the
   verb right. Datastar submits (`data-on:submit__prevent="@post(…,
   {contentType: 'form'})"`), handlers answer 204 and the morph re-lands.
@@ -718,7 +732,7 @@ transform and opacity driven by signals, under a second.
   `!important`; never fight specificity.
 - Compose the primitives; NO NEW CSS CLASSES (gf-185): a thing
   composition cannot express is a conversation at the lab bench, never a
-  silent class. A product's component is a `<blk-*>` rule in blocks.css.
+  silent class. A product's component is a `.b-*` rule in blocks.css.
 - Inline `style=` carries ONLY knobs or anchor plumbing; the geometry
   ratchet counts everything else and counts may only go down.
 - Native dialog and popover for open/close; Datastar only for logic
