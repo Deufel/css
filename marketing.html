@@ -37,7 +37,7 @@
     </ul>
     <div class="row">
       <button type="button" class="tablet desktop" commandfor="sign-in" command="show-modal">Sign in</button>
-      <a class="btn pri" href="#pricing">Start free</a>
+      <button type="button" class="pri" commandfor="sign-up" command="show-modal">Start free</button>
       <button type="button" class="icon mobile" aria-label="Menu" popovertarget="site-menu" style="anchor-name: --site-menu;"><svg width="24" height="24"><use href="#i-menu"/></svg></button>
     </div>
   </div>
@@ -64,6 +64,24 @@
   </form>
 </dialog>
 
+<dialog class="modal glass content-1" id="sign-up" closedby="any" aria-labelledby="sign-up-title">
+  <form class="column" method="dialog">
+    <div class="spread"><h3 id="sign-up-title">Start your free month</h3><button type="button" class="icon" aria-label="Close" commandfor="sign-up" command="close"><svg><use href="#i-x"/></svg></button></div>
+    <p>Thirty days on any plan. No card needed.</p>
+    <fieldset>
+      <label><span>Company</span><small></small><input type="text" autocomplete="organization" required></label>
+    </fieldset>
+    <fieldset>
+      <label><span>Work email</span><small></small><input type="email" autocomplete="email" required></label>
+    </fieldset>
+    <fieldset>
+      <label style="--row-width: 2;"><span>Password</span><small></small><input type="password" autocomplete="new-password" required></label>
+      <label style="--row-width: 1;"><span>Plan</span><small></small><select><option>Starter</option><option selected>Team</option><option>Firm</option></select></label>
+    </fieldset>
+    <div class="spread"><button type="button" commandfor="sign-up" command="close">Cancel</button><button type="submit" class="pri">Start free</button></div>
+  </form>
+</dialog>
+
 <main class="s-main">
 
   <section class="b-hero">
@@ -72,7 +90,7 @@
       <h1>Know where every dollar went</h1>
       <p>Acme Ledger reads your bank feeds, sorts each transaction and closes the month for you. You check the numbers. It does the typing.</p>
       <div class="row">
-        <a class="btn pri" href="#pricing">Start free for 30 days</a>
+        <button type="button" class="pri" commandfor="sign-up" command="show-modal">Start free for 30 days</button>
         <a class="btn" href="#how">See how it works</a>
       </div>
     </header>
@@ -158,13 +176,13 @@
         <h3>Starter</h3>
         <p class="b-pricing-price">$12 <small>a month</small></p>
         <ul><li>One bank account</li><li>Monthly reports</li><li>Email support</li></ul>
-        <a class="btn" href="#top">Start free</a>
+        <button type="button" commandfor="sign-up" command="show-modal">Start free</button>
       </li>
       <li class="card" style="--bg: 0.85;">
         <h3>Team</h3>
         <p class="b-pricing-price">$39 <small>a month</small></p>
         <ul><li>Unlimited accounts</li><li>Live reports and budgets</li><li>Month-end close</li><li>Chat support</li></ul>
-        <a class="btn" href="#top">Start free</a>
+        <button type="button" commandfor="sign-up" command="show-modal">Start free</button>
       </li>
       <li class="card">
         <h3>Firm</h3>
@@ -192,7 +210,7 @@
       <h2>Close your next month in a day</h2>
       <p>Thirty days free. Bring your own bank accounts.</p>
       <div class="row">
-        <a class="btn pri" href="#pricing">Start free</a>
+        <button type="button" class="pri" commandfor="sign-up" command="show-modal">Start free</button>
       </div>
     </header>
   </section>
