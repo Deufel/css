@@ -2,6 +2,15 @@
 
 Every comment that was in `styles.css` inside `@layer theme`, in source order, under the selector it sat in or above. `grep` a class name to find its note.
 
+THE THEME RULE (Mike, 2026-12-11): a theme, a skin and every `data-ui-*`
+setting attribute (theme, skin, size, font, radius, motion) assigns
+`--cfg-*` values and nothing else (`color-scheme` beside `--cfg-dark` is
+the one browser hint). The cores derive everything from the cfg on every
+element (`:where(*)`), so moving a cfg anywhere, on the root or on any
+element, re-derives everything under it. Never resolve a derived `--_*`
+from a cfg in the theme layer: a value resolved at the root is inherited
+already computed, and a cfg moved lower down would change nothing.
+
 
 ## `:where(:root)`
 
@@ -10,7 +19,7 @@ Above `--hue: 255;`:
 defaults
 
 - On `--_surf: var(--_anchor-zero);`: until something paints, contrast the paper
-- On `--cfg-dark: 0;`: exported mode flag (downstream layers key on it)
+- On `--cfg-dark: 0;`: 0 light, 1 dark (a fraction lies between). core.color mixes the light and dark poles by it, so this is the whole light/dark switch
 Above `--cfg-content-1: min(40ch, 94vw);`:
 
 THE CONTENT LADDER (2026-10-01, Mike: the Open Props spelling —
@@ -30,7 +39,10 @@ engine tuning (plain numbers; ink-pole L pairs are 0–1)
 - On `--cfg-fg-chr-d: 0.45; --cfg-fg-chr-l: 0.80;`: chroma  ink L on light / dark hosts
 Above `--cfg-lt-flip: 0.66; --cfg-lt-st-neut: 1;`:
 
-the banks — sources; live values default to light
+THE POLES: the light bank (--cfg-lt-*) and the dark bank (--cfg-dk-*),
+each a neg / zero / pos anchor plus flip and st-neut. core.color picks
+between the banks by --cfg-dark on every element; a theme moves a pole
+by setting it, anywhere.
 
 Above `--cfg-hue-suc: 145; --cfg-hue-inf: 255; --cfg-hue-wrn: 75; --cfg-hue-dgr: 25;`:
 
@@ -43,6 +55,7 @@ theme switch — OS default · runtime attribute · static island.
 The OS rule is guarded against every explicit trigger, so a manual
 light choice wins over prefers-color-scheme: dark. The dark remap is
 stated twice (a media query can't join a selector list) — change both.
+Each switch sets only color-scheme and --cfg-dark.
 
 
 ## `:where(:root[data-ui-theme="dark"]), :where(.u-dark)`
@@ -108,7 +121,10 @@ The svg itself keeps the page's type: an icon is sized in its own em.
 
 Above `:where([data-ui-font="grotesk"]) { --cfg-font-ui:"Hanken Grotesk",system-ui,sans-serif; --cfg-font-display:"Hanken Grotesk",sans-serif; --cfg-font-mono:"Spline Sans Mono",ui-monospace,monospace; font-`:
 
-font switch — orthogonal to skin; consumers load the webfonts
+font switch — orthogonal to skin; consumers load the webfonts. Sets the
+three font cfgs only; base applies font-family on html and on any
+[data-ui-font] element (font-family inherits as a resolved value, so it
+must be re-applied where the cfg changes).
 
 
 ## `:where(:root)`
@@ -173,6 +189,19 @@ surface.
 v3.5.24: the dock's column stands WITHIN the trailing inset, never beside it — a phone on its side reports the island's inset on both edges, and the band beyond the dock stood empty
 
 
+## `:where([data-ui-skin="carbon"])`
+
+skins — a skin is only --cfg-* values (moved from the exception layer
+to theme, 2026-12-11): the extremes the system lerps between, re-picked: the surface
+anchors per bank and the chromatic ink's poles (--fg: 1 lands on the
+skin's accent; the formula is the root's, unchanged)
+
+- On `--cfg-fg-chr-d: 0.557; --cfg-fg-chr-l: 0.647; --cfg-fg-chroma: 0.21;`: the chromatic ink's extremes: the skin's own accent
+
+## `:where([data-ui-skin="material"])`
+
+- On `--cfg-fg-chr-d: 0.496; --cfg-fg-chr-l: 0.835; --cfg-fg-chroma: 0.11;`: the chromatic ink's extremes: the skin's own accent
+
 ## `:where(:root:has([data-ui-motion="off"]))`
 
 Above `:where(:root:has([data-ui-motion="off"])) { --cfg-motion: 0 }`:
@@ -182,9 +211,12 @@ rides the #html div — :has() carries it up so motion off/debug governs
 the cross-document transition too (2026-09-01)
 
 
-## `:where(:root, [data-ui-motion])`
+## `@media (prefers-reduced-motion: reduce)`
 
-THE MOTION SCALE: every transition and animation takes its time from
-these three, so --cfg-motion: 0 stops everything and 10 slows it all
-for a look. Recomputed wherever the pref is set. A loop is a whole
-multiple of --_dur-slow. tools/check.mjs fails a literal duration.
+MOTION IS ONE CFG: --cfg-motion, 1 normal, 0 none, 10 ten times slower.
+data-ui-motion off / on / debug and the reduced-motion preference only
+set it. core.type turns it into the three durations on every element,
+so a theme or any element may set --cfg-motion directly (e.g. 0.5).
+Radius the same: data-ui-radius 0–3 only sets --cfg-radius; the steps
+come after the skins in source, so an explicit corners choice outranks
+a skin's radius (colour and shape are separate choices).

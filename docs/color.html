@@ -263,7 +263,7 @@
 <p>The four hues are settings: <code>--cfg-hue-suc</code>, <code>--cfg-hue-inf</code>, <code>--cfg-hue-wrn</code> and <code>--cfg-hue-dgr</code>.</p>
 
 <h2 id="theme">Light and dark</h2>
-<p>The page follows the system's light or dark setting. <code>data-ui-theme="light"</code> or <code>"dark"</code> on the root forces one. The switch in the footer of every page here does exactly that. Nothing else changes: the same knobs give the right colours in both.</p>
+<p>The page follows the system's light or dark setting. <code>data-ui-theme="light"</code> or <code>"dark"</code> on the root forces one; all it does is set <code>--cfg-dark</code> to 0 or 1. The switch in the footer of every page here does exactly that. Nothing else changes: the same knobs give the right colours in both.</p>
 <pre><code class="html">&lt;html data-ui-theme="dark"&gt;</code></pre>
 <p><code>.u-dark</code> and <code>.u-light</code> do the same for one part of a page, like a dark panel on a light page.</p>
 <figure class="b-example">
@@ -276,6 +276,35 @@
   <pre><code class="html">&lt;div class="l-grid" style="--grid-min: 12rem;"&gt;
   &lt;div class="u-light c-card l-column"&gt;&lt;strong&gt;.u-light&lt;/strong&gt;&lt;button type="button" class="x-pri"&gt;Save&lt;/button&gt;&lt;/div&gt;
   &lt;div class="u-dark c-card l-column"&gt;&lt;strong&gt;.u-dark&lt;/strong&gt;&lt;button type="button" class="x-pri"&gt;Save&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+
+<h2 id="poles">The poles</h2>
+<p>Every surface and every ink is a walk between three colours: a negative pole (the sunken end), zero (the page) and a positive pole (the accent end). There's one set for light and one for dark, and <code>--cfg-dark</code> picks between them. They're settings, so a theme moves a pole by setting it and everything follows, on the root or on any part of a page:</p>
+<pre><code class="css">:root {
+  --cfg-lt-zero: oklch(97% 0.02 0);  /* a more tinted page in light */
+  --cfg-dk-zero: oklch(16% 0.01 0);  /* a deeper page in dark */
+}</code></pre>
+<table>
+  <thead><tr><th>Setting</th><th>Light</th><th>Dark</th></tr></thead>
+  <tbody>
+    <tr><td>Negative pole</td><td><code>--cfg-lt-neg</code></td><td><code>--cfg-dk-neg</code></td></tr>
+    <tr><td>Zero, the page</td><td><code>--cfg-lt-zero</code></td><td><code>--cfg-dk-zero</code></td></tr>
+    <tr><td>Positive pole</td><td><code>--cfg-lt-pos</code></td><td><code>--cfg-dk-pos</code></td></tr>
+    <tr><td>Where ink flips from dark to light</td><td><code>--cfg-lt-flip</code></td><td><code>--cfg-dk-flip</code></td></tr>
+  </tbody>
+</table>
+<p>The hue of a pole is ignored: <code>--hue</code> sets it. Only lightness and chroma count.</p>
+<figure class="b-example">
+  <div>
+    <div class="l-grid" style="--grid-min: 12rem;">
+      <div class="u-bg c-card l-column"><strong>Default poles</strong><div class="l-row u-start"><button type="button" class="x-pri">Save</button><span class="c-tag">Tag</span></div></div>
+      <div class="u-bg c-card l-column" style="--cfg-lt-zero: oklch(94% 0.03 0); --cfg-lt-pos: oklch(40% 0.2 0); --cfg-dk-zero: oklch(30% 0.03 0); --cfg-dk-pos: oklch(80% 0.15 0);"><strong>Poles moved here</strong><div class="l-row u-start"><button type="button" class="x-pri">Save</button><span class="c-tag">Tag</span></div></div>
+    </div>
+  </div>
+  <pre><code class="html">&lt;div class="l-grid" style="--grid-min: 12rem;"&gt;
+  &lt;div class="u-bg c-card l-column"&gt;&lt;strong&gt;Default poles&lt;/strong&gt;&lt;div class="l-row u-start"&gt;&lt;button type="button" class="x-pri"&gt;Save&lt;/button&gt;&lt;span class="c-tag"&gt;Tag&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="u-bg c-card l-column" style="--cfg-lt-zero: oklch(94% 0.03 0); --cfg-lt-pos: oklch(40% 0.2 0); --cfg-dk-zero: oklch(30% 0.03 0); --cfg-dk-pos: oklch(80% 0.15 0);"&gt;&lt;strong&gt;Poles moved here&lt;/strong&gt;&lt;div class="l-row u-start"&gt;&lt;button type="button" class="x-pri"&gt;Save&lt;/button&gt;&lt;span class="c-tag"&gt;Tag&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </figure>
 
@@ -301,16 +330,29 @@ def area(r: float) -&gt; float:
 </figure>
 <p>Call <code>highlightAll()</code> again after you add code to the page. To re-tune a kind of token, set <code>highlightAll.roles.string = { fg: 0.9, shift: -100 }</code> and call it. A plain <code>::highlight(hl-string)</code> rule of your own also wins, since the script's rules sit in <code>@layer highlight</code>.</p>
 
-<h2 id="settings">Settings</h2>
-<p>Engine settings start with <code>--cfg-</code> and each has one home in the theme layer. The ones you're most likely to change:</p>
+<h2 id="settings">Settings and themes</h2>
+<p>A theme is just a set of settings. Settings start with <code>--cfg-</code>, each has one default in the theme layer, and the engine works everything else out from them on every element. So set one on the root for the whole page, or on any element for the part inside it. The ones you're most likely to change:</p>
 <table>
   <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr><td><code>--hue</code></td><td>255</td><td>The page's hue, set on the root</td></tr>
+    <tr><td><code>--hue</code></td><td>255</td><td>The page's hue</td></tr>
+    <tr><td><code>--cfg-dark</code></td><td>0, or 1 when the system is dark</td><td>Light or dark</td></tr>
+    <tr><td><code>--cfg-lt-*</code>, <code>--cfg-dk-*</code></td><td></td><td><a href="#poles">The poles</a></td></tr>
     <tr><td><code>--cfg-hue-suc</code> … <code>-dgr</code></td><td>145, 255, 75, 25</td><td>The four meaning hues</td></tr>
-    <tr><td><code>--cfg-radius</code></td><td>9px</td><td>The corner of every control and card. <code>data-ui-radius="0"</code> to <code>"3"</code> picks one of four.</td></tr>
+    <tr><td><code>--cfg-radius</code></td><td>9px</td><td>The corner of every control and card</td></tr>
+    <tr><td><code>--cfg-motion</code></td><td>1</td><td>The speed of <a href="state.html#motion">all motion</a></td></tr>
+    <tr><td><code>--cfg-type-size</code></td><td>1</td><td>The size of <a href="type.html#size">all the type</a></td></tr>
+    <tr><td><code>--cfg-font-ui</code>, <code>-display</code>, <code>-mono</code></td><td>Roboto</td><td>The fonts. Set them on the root.</td></tr>
   </tbody>
 </table>
+<p>A whole theme, then:</p>
+<pre><code class="css">:root {
+  --hue: 150;
+  --cfg-radius: 4px;
+  --cfg-motion: 0.6;
+  --cfg-lt-zero: oklch(97% 0.02 0);
+}</code></pre>
+<p>The <code>data-ui-*</code> attributes (<a href="utilities.html#modes">the list</a>) are shorthands that set these and nothing more.</p>
   </article>
   <nav class="b-pager" aria-label="Pages">
     <a href="laws.html"><small>Previous</small>The laws</a>
@@ -328,9 +370,10 @@ def area(r: float) -&gt; float:
     <li><a href="#chroma">Saturation: --chroma</a></li>
     <li><a href="#meaning">Colours that mean something</a></li>
     <li><a href="#theme">Light and dark</a></li>
+    <li><a href="#poles">The poles</a></li>
     <li><a href="#derived">Borders and focus</a></li>
     <li><a href="#code">Code: highlight.js</a></li>
-    <li><a href="#settings">Settings</a></li>
+    <li><a href="#settings">Settings and themes</a></li>
   </ul>
 </aside>
 
@@ -367,9 +410,10 @@ def area(r: float) -&gt; float:
               <li><a href="#chroma">Saturation: --chroma</a></li>
               <li><a href="#meaning">Colours that mean something</a></li>
               <li><a href="#theme">Light and dark</a></li>
+              <li><a href="#poles">The poles</a></li>
               <li><a href="#derived">Borders and focus</a></li>
               <li><a href="#code">Code: highlight.js</a></li>
-              <li><a href="#settings">Settings</a></li>
+              <li><a href="#settings">Settings and themes</a></li>
             </ul>
           </li>
           <li><a href="type.html">Type</a></li>

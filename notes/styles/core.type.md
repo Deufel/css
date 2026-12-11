@@ -39,3 +39,12 @@ Above `font-weight: clamp(`:
 
 optical weight — a function of --type, like size. Climbs only
 above step 0; the clamp floor keeps body/small at base weight.
+
+Above `--_dur-fast: calc(var(--cfg-motion) * 0.12s);`:
+
+THE MOTION SCALE: every transition and animation takes its time from
+these three, so --cfg-motion: 0 stops everything and 10 slows it all
+for a look. Derived on every element (moved from the theme layer,
+2026-12-11), so --cfg-motion set anywhere takes effect below it. A loop
+is a whole multiple of --_dur-slow. tools/check.mjs fails a literal
+duration.

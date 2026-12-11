@@ -32,7 +32,7 @@
 <p>State comes only from the browser's pseudo-classes and ARIA attributes, painted once in the <code>state</code> layer. No state classes. <a href="state.html">State and motion</a> has the details.</p>
 
 <h2 id="motion">7. Motion reads one setting</h2>
-<p>Every duration is <code>var(--_dur-fast)</code>, <code>var(--_dur)</code> or <code>var(--_dur-slow)</code>, all multiples of <code>--cfg-motion</code>. Set it to 0 and everything stops.</p>
+<p>Every duration comes from <code>--cfg-motion</code>, never a time written out. Set it to 0 and everything stops.</p>
 
 <h2 id="hover">8. No hover shifts</h2>
 <p>Hover lives inside <code>@media (hover: hover)</code>, and it only changes colour. Nothing moves, grows or reflows under the pointer.</p>

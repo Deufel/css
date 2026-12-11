@@ -129,14 +129,16 @@
 </example>
 
 <h2 id="modes">Modes and settings</h2>
-<p>A few <code>data-ui-*</code> attributes switch the whole page, or any part of it:</p>
+<p>A few <code>data-ui-*</code> attributes switch the whole page, or any part of it. Each one only sets a <a href="color.html#settings">setting</a>, so writing the setting yourself does the same thing:</p>
 <table>
-  <thead><tr><th>Attribute</th><th>Values</th><th>Does</th></tr></thead>
+  <thead><tr><th>Attribute</th><th>Values</th><th>Sets</th></tr></thead>
   <tbody>
-    <tr><td><code>data-ui-theme</code></td><td><code>light</code>, <code>dark</code></td><td>Forces light or dark. Left off, the page follows the system.</td></tr>
-    <tr><td><code>data-ui-size</code></td><td><code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code></td><td>Scales all the type</td></tr>
-    <tr><td><code>data-ui-radius</code></td><td><code>0</code> to <code>3</code></td><td>Square to very round corners</td></tr>
-    <tr><td><code>data-ui-motion</code></td><td><code>off</code>, <code>on</code>, <code>debug</code></td><td>No motion, normal, or ten times slower</td></tr>
+    <tr><td><code>data-ui-theme</code></td><td><code>light</code>, <code>dark</code></td><td><code>--cfg-dark</code>: 0 or 1. Left off, the page follows the system.</td></tr>
+    <tr><td><code>data-ui-size</code></td><td><code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code></td><td><code>--cfg-type-size</code>: 0.9, 1, 1.1, 1.35</td></tr>
+    <tr><td><code>data-ui-radius</code></td><td><code>0</code> to <code>3</code></td><td><code>--cfg-radius</code>: 0, 6px, 12px, 22px</td></tr>
+    <tr><td><code>data-ui-motion</code></td><td><code>off</code>, <code>on</code>, <code>debug</code></td><td><code>--cfg-motion</code>: 0, 1, 10</td></tr>
+    <tr><td><code>data-ui-skin</code></td><td><code>carbon</code>, <code>material</code></td><td>The colour poles and <code>--cfg-radius</code></td></tr>
+    <tr><td><code>data-ui-font</code></td><td><code>grotesk</code>, <code>neo</code>, <code>serif</code>, <code>techno</code>, <code>humanist</code></td><td><code>--cfg-font-ui</code>, <code>-display</code>, <code>-mono</code></td></tr>
     <tr><td><code>data-ui-mode</code></td><td><code>focus</code></td><td>On <code>.s-app</code>: folds away everything but the main column</td></tr>
   </tbody>
 </table>
