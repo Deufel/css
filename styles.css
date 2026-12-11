@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════════════
-   mike.css v3.5.55 — one file, thirteen cascade positions, four engines.
-   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@v3.5.55/mike.css
+   styles.css — one file, thirteen cascade positions, four engines.
+   https://github.com/Deufel/css · the CDN: cdn.jsdelivr.net/gh/Deufel/css@<tag>/styles.css
 
    THE SPINE (declared once, below; the only place layer order is set)
      reset          the modern reset — no sizes, no colours
@@ -1304,8 +1304,8 @@
      EXEMPT"; "we also have container gates and that is … what we are
      using for reflowing the pg-main grid areas"). A grid of named areas
      that FILLS its cell and never scrolls: what runs long scrolls inside
-     its own area. Before it every page wrote this grid as a blk of its
-     own (EventOS's blk-event, blk-report); it is one word now.
+     its own area. Before it every page wrote this grid as a block of its
+     own; it is one word now.
        --c-wide        the MAP: one grid-template — the areas, each row's
        --c-desktop     lines, the columns — stated where the frame is
        --c-tablet      written, one for each CONTAINER gate (.c-desktop
@@ -3132,8 +3132,8 @@
    SMALL RECIPES — the leftovers of the retired product block, kept
    because each reads as general. Same layer as every other component;
    this block sits later in the file, so on an equal-specificity tie
-   these win. Product-only recipes live in the product's own sheet
-   (EventOS: eventos.css), loaded after this one.
+   these win. Product-only recipes live in the product's own sheet,
+   loaded after this one.
    ════════════════════════════════════════════════════════════════════ */
 @layer block {
 

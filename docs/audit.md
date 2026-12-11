@@ -3,6 +3,8 @@
 What the first sweep found in `mike.css` and `eventos.css`, what it fixed, and
 what's left. Judgment calls are in [conflicts.md](conflicts.md).
 
+_Since 2026-12-11, `eventos.css` is gone from this repo: EventOS keeps its own copy of the stylesheet, so the product-only recipes listed below live there now._
+
 ## How it was checked
 
 - **`tools/check.mjs`** reads the stylesheet and fails on a law break:
