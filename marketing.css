@@ -24,7 +24,7 @@
 
    THE BLOCKS
      .b-hero      headline, lede, actions; media below on `wide`
-     .b-proof     a row of names, or one quote
+     .b-proof     a row of names, or one quote (figure > blockquote + figcaption)
      .b-features  a grid of short points
      .b-split     text beside media; .x-flip puts the media first
      .b-pricing   tiers in a row whose parts line up across cards
@@ -63,6 +63,30 @@
       & > :where(li) { --type: 1; --fg: -0.5; font-weight: 700; letter-spacing: -0.02em; }
     }
     & > :where(blockquote) { grid-column: prose; justify-self: center; }
+  }
+
+  /* a quote in a block: the words large and upright, a mark in the
+     hue, who said it under them. A <figure> holding a <blockquote> and a
+     <figcaption> (an .avatar, a name, a small role), in .b-split or
+     .b-proof alike. Base's tinted italic box is a quote in running text;
+     this one is the picture. */
+  :where(.b-split, .b-proof) :where(figure:has(> blockquote)) {
+    margin: 0; display: flex; flex-direction: column; gap: 0.6lh;
+    & > :where(blockquote) {
+      --type: 2; --fg: -0.9; letter-spacing: -0.01em;
+      padding: 0; background: none; font-style: normal; font-weight: 500;
+      max-inline-size: none; text-wrap: pretty;
+      &::before {
+        content: "\201C"; display: block;
+        font: 400 3em/0.9 Georgia, "Times New Roman", serif;
+        color: var(--focus);
+      }
+    }
+    & > :where(figcaption) {
+      display: flex; align-items: center; gap: 0.6em;
+      & > :where(div) { display: flex; flex-direction: column; }
+      & :where(small) { --fg: -0.6; }
+    }
   }
 
   /* ── .b-features — a grid of points; as many columns as fit ── */
