@@ -20,6 +20,16 @@
 //                 a literal, so --cfg-motion: 0 stops everything
 //   hover         a :hover rule sits inside @media (hover: hover), so a touch
 //                 screen never keeps a stuck hover
+//   layer         one prefix, one layer: a rule that names a prefixed class
+//                 sits in that prefix's layer (.c- .b- block, .l- composition,
+//                 .u- utility, .x- exception, .s- core.shell, .v- visibility
+//                 or mode). Each selector must name a class of the rule's own
+//                 layer, unless the rule is anchored on an element (its
+//                 outermost rule starts with a type selector or names no
+//                 prefixed class at the start): an element's own recipe may
+//                 read any class as a modifier. state, visibility and mode
+//                 are cross-cutting (state paint, display gates, modes) and
+//                 exempt. A law-exception on a rule covers its nested rules.
 //
 // NOTES (printed with --report, never fail)
 //   undefined-var   var(--x) with no fallback, and --x is never set or registered
@@ -178,6 +188,46 @@ function leftover(sel) {
   return s.replace(/[&*>+~\s]/g, "");
 }
 
+// ── layer ownership ──────────────────────────────────────────────────
+
+const PREFIX_LAYERS = { c: ["block"], b: ["block"], l: ["composition"], u: ["utility"], x: ["exception"], s: ["core.shell"], v: ["visibility", "mode"] };
+const CROSS_LAYERS = ["state", "visibility", "mode"];
+const inLayer = (layer, names) => names.some((w) => layer === w || layer.startsWith(w + "."));
+
+function fnGroups(sel, fn) {
+  const out = [];
+  let k = 0;
+  while ((k = sel.indexOf(fn + "(", k)) !== -1) {
+    let d = 0, j = k + fn.length;
+    for (; j < sel.length; j++) { if (sel[j] === "(") d++; else if (sel[j] === ")" && --d === 0) break; }
+    out.push([k, j + 1, sel.slice(k + fn.length + 1, j)]);
+    k = j + 1;
+  }
+  return out;
+}
+function dropFn(sel, fn) {
+  for (const [a, b] of fnGroups(sel, fn).reverse()) sel = sel.slice(0, a) + sel.slice(b);
+  return sel;
+}
+// :where(a, b) x → [a x, b x]: every plain alternative a selector stands for
+function alternatives(sel) {
+  for (const fn of [":where", ":is"]) {
+    const g = fnGroups(sel, fn);
+    if (g.length) {
+      const [a, b, inner] = g[0];
+      return splitList(inner).flatMap((alt) => alternatives(sel.slice(0, a) + alt + sel.slice(b)));
+    }
+  }
+  return [sel];
+}
+const conditionless = (sel) => dropFn(dropFn(sel, ":has"), ":not");
+const firstCompound = (sel) => conditionless(sel).trim().split(/\s*[\s>+~]\s*/)[0];
+const elementAnchored = (sel) => alternatives(sel).every((alt) => { const f = firstCompound(alt); return /^[a-z]/i.test(f) || !/\.[a-z]-/.test(f); });
+function nest(sel, parents) {
+  if (!parents) return [sel];
+  return parents.map((p) => (sel.includes("&") ? sel.replace(/&/g, ":is(" + p + ")") : p + " " + sel));
+}
+
 // ── walk ─────────────────────────────────────────────────────────────
 
 const problems = [];
@@ -238,6 +288,9 @@ for (const file of files) {
           visit(it.items, { ...ctx, inProperty: true });
         } else if (name === "keyframes" || name === "font-face" || name === "page" || name === "counter-style" || name === "font-feature-values") {
           visit(it.items, { ...ctx, inKeyframes: true });
+        } else if (name === "scope") {
+          const m = p.match(/^@scope\s*\(([^)]*)\)/);
+          visit(it.items, { ...ctx, scope: m ? m[1].trim() : ctx.scope });
         } else if (name === "layer") {
           const layer = p.replace(/^@layer\s*/, "").trim();
           if (!ctx.layer && spine.size && !spine.has(layer.split(".")[0]))
@@ -273,7 +326,19 @@ for (const file of files) {
         if (seen.has(prop)) notes.push(["dup-decl", where(d.at), `${prop} (also at line ${lineOf(seen.get(prop))}) in ${short(p)}`]);
         else seen.set(prop, d.at);
       }
-      visit(it.items, { ...ctx, inRule: true });
+      // one prefix, one layer
+      const full = splitList(p).flatMap((sel) => nest(ctx.scope ? sel.replace(/:scope/g, ctx.scope) : sel, ctx.parents));
+      const anchored = ctx.inRule ? ctx.anchored : elementAnchored(full.join(", "));
+      const owned = excused || ctx.owned;
+      if (ctx.layer && !anchored && !owned && !inLayer(ctx.layer, CROSS_LAYERS)) {
+        const stray = new Set();
+        for (const sel of full) for (const alt of alternatives(sel)) {
+          const names = [...conditionless(alt).matchAll(/\.([a-z])-[\w-]+/g)].filter((m) => PREFIX_LAYERS[m[1]]);
+          if (names.length && !names.some((m) => inLayer(ctx.layer, PREFIX_LAYERS[m[1]]))) for (const m of names) stray.add(m[0]);
+        }
+        if (stray.size) problems.push(["layer", where(it.at), `${[...stray].join(" ")} in @layer ${ctx.layer}   (${short(p)})`]);
+      }
+      visit(it.items, { ...ctx, inRule: true, parents: full, anchored, owned });
     }
   }
   // condition context for dup-rule keys

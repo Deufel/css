@@ -107,7 +107,7 @@ like `.page` in a descendant selector, are left out):
    hud, `.tag` in utility): move into the owning component's rule, as a nested
    `&:where(…)` context. That is a straight locality fix.
 
-**Now.** The names are applied (2026-12-11), but these rules still sit outside their prefix's layer: `.c-btn`, `.c-card`, `.c-tag`, `.l-spread`, `.l-row`/`.l-column`, `.c-field`, `.c-hud` and its slots, `.u-grow`/`.u-scroll-y`, the `.s-*` regions, `.c-menu`, `.c-tabs-underline`, the hue locks, plus the number family (`.u-num` … in base) and the modes (`.v-app` … in their own `mode` layer). Moving them changes the cascade, so each needs its own computed-style check.
+**Done (v5.0.0, 2026-12-11).** `tools/check.mjs` now has a `layer` law and CI enforces it: a rule that names a prefixed class sits in that prefix's layer. A rule may restyle another namespace's class inside its own (`.c-menu > .l-row` in block), an element's own recipe (`table`, `label`, `form`) may read any class as a modifier (`th.u-num`), and state, visibility and mode are cross-cutting. What moved: the number family, `.u-vr` and the scroller frame to utility; `.c-focus-fab`, `.c-search`, `.c-hud` and its slots, `.c-oneline`, the `.c-menu` plumbing and the card's table to block (the ones from utility last in block, so they still beat the component recipes); the `.s-app` region paint, the canvas's tone stack and the title reveal to core.shell; `.x-card` and `.x-surface` to exception; `.l-*` contexts (a form in a row, an hr in a row) to composition; the `.c-btn` pointer out of reset. Logged exceptions (`law-exception: C5`): `.u-bg`, `.u-dark` and `.u-light` stay in core.color and theme, because the colour core owns the pocket and the painter class; the scroll fade's default wearers list stays one rule in utility. A computed-style diff of every element on all 15 pages at 5 screens decides each move.
 
 ## C6. Button voices are in the exception layer
 
@@ -121,7 +121,7 @@ Dark mode: `data-ui-theme="dark"` on `:root`, *or* `.dark` / `.light` on any
 element. Motion: `data-ui-motion` on any element, *and* `:root:has([data-ui-motion])`
 to lift it to the root. **Recommend:** one spelling each, the data attribute
 on `:root`; `.dark`/`.light` on a subtree only if a product needs a dark panel
-inside a light page (keep it then, but say so). **Now:** decided 2026-12-11 for dark mode: the page's theme is `data-ui-theme` on `:root`, and `.u-dark` / `.u-light` are local pockets (renamed from `.dark` / `.light`). Both already set `color-scheme`, so native controls and scrollbars follow. Test page: https://claude.ai/artifact/VPovyipBMmq6uFqBNLTbN6. Caveat: in headless Chrome the date and time icons stay dark on a dark surface. Motion is untouched.
+inside a light page (keep it then, but say so). **Now:** decided 2026-12-11 for dark mode: the page's theme is `data-ui-theme` on `:root`, and `.u-dark` / `.u-light` are local pockets (renamed from `.dark` / `.light`). Both already set `color-scheme`, so native controls and scrollbars follow. Test page: https://claude.ai/artifact/VPovyipBMmq6uFqBNLTbN6. The date and time icons follow the pocket too (re-checked 2026-12-11 in Chromium 158 at 3×, both page themes; the earlier "icons stay dark" note was a misread of a 1× screenshot). Motion is untouched.
 
 ## C8. `email.css` cannot follow the laws
 

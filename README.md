@@ -7,8 +7,9 @@ design engine. `email.css` — the micro edition a mail inlines.
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Deufel/css@<tag>/styles.css">
 
-Pin a tag. v4.0.0 and earlier ship the file as `mike.css`, with the old
-class names.
+Pin a tag. v5.0.0 is the first to ship `styles.css` with every class
+prefixed by its layer (`docs/names.md` maps the old names); v4.0.0 and
+earlier ship the file as `mike.css`, with the old class names.
 
 A product commits a copy and owns it from then on. The laws: zero
 specificity, no `!important`, locality — a block's rule holds everything

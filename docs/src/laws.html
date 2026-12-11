@@ -23,6 +23,7 @@
 
 <h2 id="prefix">4. One prefix, one layer</h2>
 <p>A class's first letter names its layer: <code>.s-</code> shell, <code>.l-</code> composition, <code>.c-</code> and <code>.b-</code> block, <code>.u-</code> utility, <code>.x-</code> exception, <code>.v-</code> visibility. Reading the class tells you where its rules are and what it can override. A part that only means something inside one component takes its name: <code>.c-drawer-left</code>, <code>.c-hud-tl</code>.</p>
+<p>The check holds every rule to it: a rule that names a prefixed class sits in that prefix's layer. A component may restyle a layout word inside itself (<code>.c-menu &gt; .l-row</code>, in block) because its own class is in the selector. An element's own recipe (a <code>table</code>, a <code>label</code>, a <code>form</code>) may read any class as a modifier, such as <code>th.u-num</code>. The state, visibility and mode layers reach across everything by design.</p>
 
 <h2 id="locality">5. Locality</h2>
 <p>Everything about a component or block lives in its one rule: its parts, its scroller, its state geometry. There are two exceptions, both by design. Showing and hiding belongs to the gates, so a part wears a gate word in the markup. State paint belongs to the state layer, so every component looks the same when it's pressed or invalid.</p>
@@ -37,7 +38,7 @@
 <p>Hover lives inside <code>@media (hover: hover)</code>, and it only changes colour. Nothing moves, grows or reflows under the pointer.</p>
 
 <h2 id="check">The check</h2>
-<p><code>tools/check.mjs</code> reads a stylesheet and fails on any broken law: a selector with weight, an <code>!important</code>, a rule outside a layer, a layer name the spine doesn't declare, a written-out duration, or a bare <code>:hover</code>. It has no dependencies.</p>
+<p><code>tools/check.mjs</code> reads a stylesheet and fails on any broken law: a selector with weight, an <code>!important</code>, a rule outside a layer, a layer name the spine doesn't declare, a written-out duration, a bare <code>:hover</code>, or a class outside its prefix's layer. It has no dependencies.</p>
 <pre><code>node tools/check.mjs styles.css marketing.css docs/docs.css</code></pre>
 <p>A rule that has to break a law for a reason carries a <code>/* law-exception: C1 */</code> comment. It's listed, not failed, and the reason is written up in <code>docs/conflicts.md</code>.</p>
 

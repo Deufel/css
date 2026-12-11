@@ -154,6 +154,32 @@
 </div>
 </example>
 
+<h3 id="toolbar">Toolbar</h3>
+<p><code>.c-toolbar</code>, with <code>role="toolbar"</code>. Groups of controls (<code>role="group"</code>) with a line between them. The lines are drawn in the gaps, so there's no border on any item: a line separates groups on one line, a dashed line separates wrapped lines, and no line is left hanging at the end of a line when the bar wraps. The lines balance out when it wraps. <code>--rule</code> sets the line between groups and <code>--toolbar-row-rule</code> the line between lines. Browsers without gap decorations show only the gaps. Narrow the window to see it wrap.</p>
+<example>
+<div class="c-toolbar" role="toolbar" aria-label="Formatting">
+  <div role="group" aria-label="Style">
+    <button type="button" class="x-bare" aria-pressed="true"><b>B</b></button>
+    <button type="button" class="x-bare"><i>I</i></button>
+    <button type="button" class="x-bare"><u>U</u></button>
+    <button type="button" class="x-bare"><s>S</s></button>
+  </div>
+  <div role="group" aria-label="Align">
+    <button type="button" class="x-bare">Left</button>
+    <button type="button" class="x-bare">Centre</button>
+    <button type="button" class="x-bare">Right</button>
+  </div>
+  <div role="group" aria-label="Insert">
+    <button type="button" class="x-bare">Link</button>
+    <button type="button" class="x-bare">Image</button>
+  </div>
+  <div role="group" aria-label="History">
+    <button type="button" class="x-bare">Undo</button>
+    <button type="button" class="x-bare">Redo</button>
+  </div>
+</div>
+</example>
+
 <h3 id="icon-button-and-link">Icon button and link</h3>
 <p><code>.c-icon</code>, <code>.c-link</code>. <code>.c-icon</code> is a square button holding only a glyph, so it always needs an <code>aria-label</code>. <code>.c-link</code> makes a button look like a link.</p>
 <example>
