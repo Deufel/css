@@ -8,5 +8,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node tools/check.mjs styles.css marketing.css docs/docs.css
+      - run: node tools/check.mjs styles.css docs/marketing.css docs/docs.css
       - run: node tools/docs.mjs --check
+      - run: node tools/sync.mjs

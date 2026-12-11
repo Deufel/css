@@ -1,0 +1,45 @@
+# CSS
+
+> One stylesheet, a few knobs: a design engine where components are styled semantic HTML themed by inherited custom properties (--hue, --bg, --fg, --lift, --type), with zero specificity, no !important and layered display gates.
+
+Load it with <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Deufel/css@<tag>/styles.css"> and pin a tag. Every class names its layer in a one-letter prefix: .s- shell, .l- layout, .c- component, .b- a product's block, .u- utility, .x- exception, .v- display gate.
+
+## Stylesheet
+
+- [styles.css](https://deufel.github.io/css/styles.css): the whole engine, one file
+- [highlight.js](https://deufel.github.io/css/highlight.js): syntax highlighting coloured by the engine
+- [AGENTS.md](https://github.com/Deufel/css/blob/master/AGENTS.md): how to author on it
+
+## Start
+
+- [Getting started](https://deufel.github.io/css/start.html): CSS is one stylesheet. You write plain, semantic HTML, add a few class words for layout, and set a handful of custom properties to theme it. There's no build step and nothing to install.
+- [The laws](https://deufel.github.io/css/laws.html): A few rules hold everywhere in the stylesheet. The cascade only stays predictable if they hold, so they aren't optional, and your own blocks should keep them too. A script checks them on every push.
+
+## Engines
+
+- [Colour](https://deufel.github.io/css/color.html): You never pick a colour. You say how strong the ink is and what kind it is, and the engine works it out from the surface underneath. Every colour on a page comes from three knobs: --fg for the ink, --hue for the hue, and --bg or --lift for the surface the ink sits on. There are no hex values anywhere in a page.
+- [Type](https://deufel.github.io/css/type.html): Type is also the spacing system. Every gap, padding and control height is written in lh (a line) or em, so when the text gets bigger the room around it grows with it. There's no separate spacing scale to keep in step.
+- [Display gates](https://deufel.github.io/css/gates.html): A gate is a word that shows an element in one context and hides it everywhere else. It works on anything, without knowing what the thing is: a tag, a whole sidebar, a grid.
+
+## Building
+
+- [Shells](https://deufel.github.io/css/shells.html): A shell is the page's frame: which regions it has, where they go at each screen size, and what scrolls. You pick one with a class on <body>. Every shell uses the same region names, so the same markup can move between them.
+- [Layout](https://deufel.github.io/css/layout.html): Layout words arrange their children and do nothing else: no colour, no padding of their own. They all start with .l-. Combine them with components freely: class="c-card l-column" is a card whose children stack.
+- [Components](https://deufel.github.io/css/components.html): Components are styled HTML. Most are a plain element or one .c- word, and their colour and size come from the knobs they inherit, never from variant classes. Every example below is live, and the markup under it is exactly what it's built from.
+- [Blocks](https://deufel.github.io/css/blocks.html): A block is your product's own component: the orders list, the event summary, the pricing table. The framework ships the components; a block is what you build from them for one product. Blocks start with .b- and live in your own stylesheet, in the same block layer as the components.
+- [Utilities and exceptions](https://deufel.github.io/css/utilities.html): Utilities (.u-) are a short, closed list of helpers for the place you use something: a number, a meaning, a scroller. They sit in a later layer than components, so a helper always wins over a component's default. Exceptions (.x-) are the voices and variants that change a component from outside.
+
+## Behaviour
+
+- [State and motion](https://deufel.github.io/css/state.html): Things on a page change: hovered, pressed, current, invalid, open. The stylesheet listens for those changes in only two ways, the browser's own pseudo-classes and ARIA attributes, and paints them all in one place, the state layer. Every animation reads one speed setting.
+
+## Reference
+
+- [Class index](https://deufel.github.io/css/classes.html): Every class in styles.css, by layer prefix, with the page that explains it. Elements, attributes and custom properties take no prefix and are on the pages themselves.
+
+## Optional
+
+- [Home](https://deufel.github.io/css/index.html): the landing page, an s-marketing page
+- [App shell demo](https://deufel.github.io/css/demo.html): every component in the s-app shell
+- [Paper](https://deufel.github.io/css/paper.html): the s-paper shell
+- [Marketing](https://deufel.github.io/css/marketing.html): s-marketing for a made-up product

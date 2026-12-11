@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Components · CSS</title>
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="docs.css">
 <script src="site.js"></script>
-<script src="../highlight.js" defer></script>
+<script src="highlight.js" defer></script>
 <!-- Built by tools/docs.mjs from docs/src/components.html. Edit that file, then run: node tools/docs.mjs -->
 </head>
 <body class="s-document">
@@ -45,7 +45,7 @@
 
 <header class="s-header">
   <button type="button" class="c-icon v-mobile v-tablet" aria-label="Open the docs" commandfor="doc-drawer" command="show-modal"><svg><use href="#i-menu"/></svg></button>
-  <a class="b-brand" href="../index.html">CSS</a>
+  <a class="b-brand" href="index.html">CSS</a>
   <nav class="b-links" aria-label="Site">
     <a href="start.html">Docs</a>
     <a href="components.html" aria-current="true">Components</a>
@@ -55,7 +55,7 @@
 
 <nav class="s-nav" aria-label="Docs">
   <ul class="c-tree">
-    <li><a href="../index.html"><svg><use href="#i-home"/></svg>Home</a></li>
+    <li><a href="index.html"><svg><use href="#i-home"/></svg>Home</a></li>
     <li><small>Start</small>
       <ul>
         <li><a href="start.html">Getting started</a></li>
@@ -81,6 +81,11 @@
     <li><small>Behaviour</small>
       <ul>
         <li><a href="state.html">State and motion</a></li>
+      </ul>
+    </li>
+    <li><small>Reference</small>
+      <ul>
+        <li><a href="classes.html">Class index</a></li>
       </ul>
     </li>
   </ul>
@@ -473,14 +478,12 @@
 </figure>
 
 <h3 id="search">Search</h3>
-<p><code>.c-search</code>, <code>.c-search-trigger</code>. A search input with its glyph and a shortcut hint, and a button that opens a search somewhere else.</p>
+<p><code>.c-search</code>. A search input with its glyph and a shortcut hint, as one bordered control at control height.</p>
 <figure class="b-example">
   <div>
     <label class="c-search"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search orders" aria-label="Search orders"><kbd>/</kbd></label>
-    <button type="button" class="c-search-trigger"><svg><use href="#i-search"/></svg><span class="c-search-trigger-label">Search everything</span><kbd>⌘K</kbd></button>
   </div>
-  <pre><code class="html">&lt;label class="c-search"&gt;&lt;svg&gt;&lt;use href="#i-search"/&gt;&lt;/svg&gt;&lt;input type="search" placeholder="Search orders" aria-label="Search orders"&gt;&lt;kbd&gt;/&lt;/kbd&gt;&lt;/label&gt;
-&lt;button type="button" class="c-search-trigger"&gt;&lt;svg&gt;&lt;use href="#i-search"/&gt;&lt;/svg&gt;&lt;span class="c-search-trigger-label"&gt;Search everything&lt;/span&gt;&lt;kbd&gt;⌘K&lt;/kbd&gt;&lt;/button&gt;</code></pre>
+  <pre><code class="html">&lt;label class="c-search"&gt;&lt;svg&gt;&lt;use href="#i-search"/&gt;&lt;/svg&gt;&lt;input type="search" placeholder="Search orders" aria-label="Search orders"&gt;&lt;kbd&gt;/&lt;/kbd&gt;&lt;/label&gt;</code></pre>
 </figure>
 
 <h2 id="navigation">Navigation</h2>
@@ -762,7 +765,7 @@
 </figure>
 
 <h3 id="hud-and-fabs">HUD and fabs</h3>
-<p><code>.c-hud</code>, <code>.c-fab-1</code> to <code>.c-fab-3</code>, <code>.c-hud-pop</code>. The hud lays controls over the screen in nine slots (<code>.c-hud-tl</code> to <code>.c-hud-br</code>). A glass slot is a pill of floating buttons, like a phone app's toolbar. It belongs to the app shell, so see it working in <a href="../demo.html">demo.html</a>. Here are the three fab weights on their own:</p>
+<p><code>.c-hud</code>, <code>.c-fab-1</code> to <code>.c-fab-3</code>, <code>.c-hud-pop</code>. The hud lays controls over the screen in nine slots (<code>.c-hud-tl</code> to <code>.c-hud-br</code>). A glass slot is a pill of floating buttons, like a phone app's toolbar. It belongs to the app shell, so see it working in <a href="demo.html">demo.html</a>. Here are the three fab weights on their own:</p>
 <figure class="b-example">
   <div>
     <div class="l-row u-start">
@@ -1009,7 +1012,7 @@
   <nav class="l-column" aria-label="Docs">
     <header class="l-spread"><strong>CSS docs</strong><button type="button" class="c-icon" aria-label="Close" commandfor="doc-drawer" command="close"><svg><use href="#i-x"/></svg></button></header>
     <ul class="c-tree">
-      <li><a href="../index.html"><svg><use href="#i-home"/></svg>Home</a></li>
+      <li><a href="index.html"><svg><use href="#i-home"/></svg>Home</a></li>
       <li><small>Start</small>
         <ul>
           <li><a href="start.html">Getting started</a></li>
@@ -1045,6 +1048,11 @@
       <li><small>Behaviour</small>
         <ul>
           <li><a href="state.html">State and motion</a></li>
+        </ul>
+      </li>
+      <li><small>Reference</small>
+        <ul>
+          <li><a href="classes.html">Class index</a></li>
         </ul>
       </li>
     </ul>

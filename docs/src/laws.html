@@ -37,10 +37,18 @@
 <h2 id="hover">8. No hover shifts</h2>
 <p>Hover lives inside <code>@media (hover: hover)</code>, and it only changes colour. Nothing moves, grows or reflows under the pointer.</p>
 
+<h2 id="units">9. Everything scales with --type</h2>
+<p>Set <code>--type</code> on any element and everything inside it grows or shrinks together: the text and the room around it. So a font size never names an absolute unit (<code>px</code>, <code>rem</code>, <code>vh</code>), space along the block axis (above and below) is written in <code>lh</code>, and space along the inline axis (left and right) in <code>em</code>. A margin, padding, inset or gap with one value for both axes is written as two: <code>padding: 0.25lh 0.4em</code>. <code>0</code>, percentages, <code>var()</code>, <code>env()</code> and a 1px hairline are always fine.</p>
+<example class="l-row" style="align-items: start">
+<button type="button" style="--type: -1">Smaller</button>
+<button type="button">Default</button>
+<button type="button" style="--type: 2">Bigger</button>
+</example>
+
 <h2 id="check">The check</h2>
-<p><code>tools/check.mjs</code> reads a stylesheet and fails on any broken law: a selector with weight, an <code>!important</code>, a rule outside a layer, a layer name the spine doesn't declare, a written-out duration, a bare <code>:hover</code>, or a class outside its prefix's layer. It has no dependencies.</p>
-<pre><code>node tools/check.mjs styles.css marketing.css docs/docs.css</code></pre>
-<p>A rule that has to break a law for a reason carries a <code>/* law-exception: C1 */</code> comment. It's listed, not failed, and the reason is written up in <code>docs/conflicts.md</code>.</p>
+<p><code>tools/check.mjs</code> reads a stylesheet and fails on any broken law: a selector with weight, an <code>!important</code>, a rule outside a layer, a layer name the spine doesn't declare, a written-out duration, a bare <code>:hover</code>, a class outside its prefix's layer, or a size that wouldn't scale with <code>--type</code>. It has no dependencies.</p>
+<pre><code>node tools/check.mjs styles.css docs/marketing.css docs/docs.css</code></pre>
+<p>A rule that has to break a law for a reason is listed by its selector in <code>tools/law-exceptions.txt</code> with a code such as C1. It's reported, not failed. The stylesheet itself carries no comments: the reasons behind its rules are kept as notes beside the code, in the repository's <code>notes/</code> folder.</p>
 
 <h2 id="habits">Habits that follow</h2>
 <ul>

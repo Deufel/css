@@ -1,5 +1,25 @@
 # styles.css — the engine, the blocks, the charts
 
+**Before you change anything, read `notes/`.** The stylesheets carry no
+comments: the reasoning behind every rule (history, decisions, gotchas,
+measurements) lives in `notes/`, one file per layer in `notes/styles/`, each
+note under its selector, so `grep -rn <class> notes/` finds it. Keep it
+true: when you change a rule, update its note; when you learn why something
+is the way it is, write it there. You may reorganise `notes/` freely
+(`notes/README.md`). Never put comments back in a stylesheet.
+
+The website is `docs/` (GitHub Pages serves it as is): pages are built from
+`docs/src/` by `node tools/docs.mjs`, which also copies `styles.css` and
+`highlight.js` in and writes `docs/llms.txt`. A class no page explains needs
+a line in `docs/src/classes.txt`. Before you push, run:
+
+    node tools/check.mjs styles.css docs/marketing.css docs/docs.css
+    node tools/docs.mjs --check
+    node tools/sync.mjs
+
+A rule that must break a law is listed in `tools/law-exceptions.txt`
+(file, layer, full selector, code) and explained in `notes/conflicts.md`.
+
 styles.css is a small design **engine**, not a component library. You style
 semantic HTML (button, table, form), compose a handful of layout classes,
 and theme everything by setting a few inherited custom properties. There
@@ -52,7 +72,7 @@ utilities, `.x-` exceptions (voices and variants), `.v-` the gates and
 modes (container gates `.v-c-*`). A part or modifier that only means
 something inside one component takes its name (`.c-drawer-left`,
 `.c-hud-tl`). Elements, attributes and custom properties take no
-prefix. `docs/names.md` maps the old names.
+prefix. `notes/names.md` maps the old names.
 
 THE THREE LAWS. (1) Zero specificity: every selector is `:where()`-
 wrapped; within a layer only source order breaks a tie; a specificity
@@ -106,6 +126,11 @@ Colour is computed, never picked. You never write a hex.
   absolute so steps never compound. Type IS spacing: one step re-rhythms
   text, gaps and control heights. Components never re-type themselves;
   a usage site nudges, through the knob.
+- THE UNITS LAW (checked): everything scales with `--type`. A font-size
+  names no absolute unit; block-axis spacing (margin, padding, inset, gap,
+  scroll-*) is `lh`, inline-axis spacing `em`, and a one-value shorthand
+  is written as both (`padding: 0.25lh 0.4em`). 0, %, var(), env() and a
+  1px hairline are always fine. Exceptions: U1, U2 in `notes/conflicts.md`.
 - THE SCALE IS STATED AT THREE SCREENS (v3.5.0, after utopia.fyi): a
   small screen, the design screen and a large screen —
   `--cfg-type-min-*`, `-mid-*`, `-max-*`, each a width (`-vw`, 360px ·

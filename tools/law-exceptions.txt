@@ -1,0 +1,24 @@
+# Logged law exceptions, read by tools/check.mjs.
+# One per line: <code>  <file>  <layer>  <the rule's full selector, nesting resolved>
+# A listed rule is reported with --report and does not fail. An entry that
+# matches no rule fails the run, so the list stays true.
+# Codes are explained in notes/conflicts.md (C1, C5, ...).
+# To get a rule's line, run: node tools/check.mjs --keys styles.css
+
+C5  styles.css  core.color  :where(.u-bg)
+C5  styles.css  core.color  :where([data-ui-theme], .u-light, .u-dark)
+C5  styles.css  theme  :where(:root[data-ui-theme="dark"]), :where(.u-dark)
+C5  styles.css  theme  :where(:root[data-ui-theme="light"]), :where(.u-light)
+C1  styles.css  block  :is(:where(button, .c-btn)) > svg
+C1  styles.css  block  :is(:where(.c-tag, .c-pill)) > svg
+C1  styles.css  block  :is(:where(.c-nav-item, .c-nav-icon)) > svg
+C1  styles.css  block  :is(:where(.c-nav-item)) > svg
+C1  styles.css  block  :is(:where(.c-nav-icon)) > svg
+C1  styles.css  block  :is(:is(:where(.c-tabs-underline)) > :where(a, button, [role="tab"])) > svg
+C1  styles.css  block  :is(:where(button:has(> svg):has(> small), .c-btn:has(> svg):has(> small)):where(:not(.c-app-icon, .c-nav-item))) > svg
+C1  styles.css  block  :where(button, .c-btn):not(.c-app-icon) > svg
+C1  styles.css  block  :is(:where(select) :where(option)) svg
+C1  styles.css  block  :is(:where(.c-fab-1, .c-fab-2, .c-fab-3)) > svg
+C5  styles.css  utility  :where(.u-scroll-x, .u-scroll-y, .l-track, .c-table-scroll, pre, .u-fade, .s-app > .s-main:not(.u-scroll-y) > section:not(.u-owns-scroll), .l-areas > .c-card > :not(header, nav, footer, dialog, figure, :has(> figure:only-child)), .s-nav > header + :not(footer), .c-drawer > nav > header + :not(footer), .l-hero > :is(.l-hero-left, .l-hero-main, .l-hero-right)):where(:not(.s-app > *))
+U1  styles.css  base  :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select)
+U2  styles.css  base  :where(input[autocomplete="one-time-code"])
