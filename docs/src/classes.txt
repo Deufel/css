@@ -1,0 +1,55 @@
+# One line per class that no docs page explains: <class>  <what it does>.
+# tools/docs.mjs builds the class index from it and from the pages, and
+# --check fails when a class in the stylesheets has neither.
+c-btn-lock  A lock button: its icon's shackle opens when aria-pressed="true".
+c-drawer-wide  A wider left or right drawer.
+c-field  The look of a native field (surface, border, control height) on any element, such as a button that opens a picker.
+c-focus-fab  The expand and collapse button for focus mode, at the bottom right of the main region.
+c-focus-fab-collapse  The icon c-focus-fab shows while focus mode is on.
+c-focus-fab-expand  The icon c-focus-fab shows while focus mode is off.
+c-guide  A section's index page: a reading measure and a generous rhythm of c-guide-part rows.
+c-guide-part  One row of a c-guide: a leading icon and its text.
+c-hud-tc  A c-hud slot: top centre.
+c-hud-tr  A c-hud slot: top right.
+c-hud-cl  A c-hud slot: centre left.
+c-hud-cc  A c-hud slot: centre.
+c-hud-cr  A c-hud slot: centre right.
+c-hud-bl  A c-hud slot: bottom left.
+c-hud-bc  A c-hud slot: bottom centre.
+c-hud-dock  The installed app's permanent dock: a c-hud that becomes its own row of the s-app grid.
+c-mark  A logo: an inline svg sized by --mark-h.
+c-meter-smart  A meter whose bands pick its hue (good, warning, danger) instead of fixed colours.
+c-modal-anchored  A small c-modal pinned beside the thing it edits, flipping to stay on screen.
+c-oneline  A form laid out as one row that never wraps.
+c-otable-text  A button inside a table that reads as text, underlined on focus.
+c-pocket-top  A c-pocket that opens above its anchor.
+c-pocket-left  A c-pocket that opens to the left of its anchor.
+c-pocket-right  A c-pocket that opens to the right of its anchor.
+c-prelines  Keeps the text's own line breaks and wraps long words.
+c-stub-slot  A dashed placeholder box for something not built yet.
+c-tabs-legend  A label that sits above a c-tabs group.
+c-tabs-slide  A c-tabs group whose selected mark slides to the checked tab.
+c-tabs-underline-count  A count badge inside an underline tab.
+c-tabs-underline-toggles  Toggles at the end of a c-tabs-underline row.
+c-toasts  The bottom-right c-hud slot as a scrolling stack of toasts.
+l-flank-start  An l-flank: the first child keeps its size and the last child takes the rest.
+l-hero  A full-height grid of top, left, main, right and bottom areas; the side and main areas scroll.
+l-hero-top  The top area of an l-hero.
+l-hero-left  The left area of an l-hero.
+l-hero-main  The main area of an l-hero.
+l-hero-right  The right area of an l-hero.
+l-hero-bottom  The bottom area of an l-hero.
+l-track  A row of columns that scrolls sideways, each at least --track-min wide.
+s-centered  Centres the s-app shell at a maximum width on very wide screens.
+s-nav-account  The account row in an s-nav.
+s-nav-search  The search field in an s-nav.
+s-nav-version  The version line at the foot of a region.
+s-wash  A fixed, tinted gradient behind the page.
+u-bg  Paints an element's own --bg surface.
+u-bw  Takes the colour out: chroma 0.
+u-clickable  Gives any element the pointer and states of something clickable.
+u-np  Hidden when printed.
+u-vh  Visually hidden, still read by a screen reader.
+u-vr  A vertical rule before an element.
+v-docked  Shown only in the installed app on a touch screen, where the dock is.
+v-undocked  Hidden in the installed app on a touch screen, where the dock is.

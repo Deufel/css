@@ -6,8 +6,10 @@
 //
 // No dependencies. Exits 1 when a law is broken.
 //
-// A rule whose first line carries a comment with "law-exception" is a
-// known, logged exception: it is listed with --report and does not fail.
+// A rule listed in tools/law-exceptions.txt (by layer and full selector)
+// is a known, logged exception: it is listed with --report and does not
+// fail. A listed rule that no longer exists fails the run.
+//   node tools/check.mjs --keys styles.css   prints every rule's key
 //
 // LAWS (fail the run)
 //   specificity   every selector is zero specificity: wrap it in :where()
@@ -30,6 +32,12 @@
 //                 read any class as a modifier. state, visibility and mode
 //                 are cross-cutting (state paint, display gates, modes) and
 //                 exempt. A law-exception on a rule covers its nested rules.
+//   comment       a stylesheet carries no comments: the reasons live in
+//                 notes/ (for agents) and docs/ (for people)
+//   units         everything scales with --type: a font-size names no absolute
+//                 unit (px rem vh …), block-axis spacing (margin, padding,
+//                 inset, gap, scroll-*) is in lh, inline-axis spacing in em.
+//                 0, %, var(), env() and a 1px hairline are always allowed.
 //
 // NOTES (printed with --report, never fail)
 //   undefined-var   var(--x) with no fallback, and --x is never set or registered
@@ -38,14 +46,26 @@
 //   dup-rule        the same selector twice at the top of the same layer
 
 import { readFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const args = process.argv.slice(2);
 const report = args.includes("--report");
 const files = args.filter((a) => !a.startsWith("--"));
+
+// logged exceptions: tools/law-exceptions.txt, "<code>  <file>  <layer>  <selector>"
+const exceptions = new Map();
+const exFile = join(dirname(fileURLToPath(import.meta.url)), "law-exceptions.txt");
+for (const line of readFileSync(exFile, "utf8").split("\n")) {
+  const m = line.match(/^(\w+)\s+(\S+)\s+(\S+)\s+(.+?)\s*$/);
+  if (m && !line.startsWith("#")) exceptions.set(`${m[2]}  ${m[3]}  ${m[4]}`, { code: m[1], file: m[2], used: false });
+}
 if (!files.length) {
   console.error("usage: node tools/check.mjs [--report] file.css …");
   process.exit(2);
 }
+
+function lineOf0(a, b) { let i = 0; while (a[i] === b[i]) i++; return a.slice(0, i).split("\n").length; }
 
 // ── parse ────────────────────────────────────────────────────────────
 // A small CSS reader: enough to walk rules, at-rules and declarations,
@@ -188,6 +208,48 @@ function leftover(sel) {
   return s.replace(/[&*>+~\s]/g, "");
 }
 
+// ── units ────────────────────────────────────────────────────────────
+// Everything scales with --type: set it on any ancestor and the text and
+// the room around it grow together. So a font-size never names an absolute
+// unit, block-axis spacing is in lh and inline-axis spacing in em. Allowed
+// anywhere: 0, %, var(), env(), and a 1px hairline (a border's own unit).
+
+const SPACING = /^(padding|margin|inset|scroll-padding|scroll-margin|gap|row-gap|column-gap|top|bottom|left|right|text-indent)(-[a-z-]+)?$/;
+function topTokens(v) {
+  const out = []; let d = 0, cur = "";
+  for (const c of v) { if (c === "(") d++; if (c === ")") d--; if (/\s/.test(c) && !d) { if (cur) out.push(cur); cur = ""; } else cur += c; }
+  if (cur) out.push(cur);
+  return out;
+}
+function axesOf(prop, n) {
+  if (/^(padding|margin|inset|scroll-padding|scroll-margin)$/.test(prop)) return [["both"], ["block", "inline"], ["block", "inline", "block"], ["block", "inline", "block", "inline"]][n - 1];
+  if (/-block(-start|-end)?$|-(top|bottom)$|^(top|bottom|row-gap)$/.test(prop)) return Array(n).fill("block");
+  if (/-inline(-start|-end)?$|-(left|right)$|^(left|right|column-gap|text-indent)$/.test(prop)) return Array(n).fill("inline");
+  if (prop === "gap") return n === 1 ? ["either"] : ["block", "inline"];
+  return null;
+}
+const WANT = { block: ["lh"], inline: ["em"], either: ["lh", "em"], both: [] };
+function units(decl) {
+  const m = decl.match(/^([a-z-]+)\s*:\s*([\s\S]*)$/);
+  if (!m) return null;
+  const [, prop, val] = m;
+  const lengths = (v) => [...v.matchAll(/(-?\d*\.?\d+)([a-z]+)\b/g)].filter((u) => +u[1] !== 0 && !(u[2] === "px" && Math.abs(+u[1]) === 1)).map((u) => u[2]);
+  if (prop === "font-size") {
+    const bad = lengths(val).filter((u) => u !== "em");
+    return bad.length ? `${short(decl)}   (font-size in ${bad.join(", ")}: use --type or em, so it scales)` : null;
+  }
+  if (!SPACING.test(prop)) return null;
+  const t = topTokens(val.trim());
+  const axes = axesOf(prop, t.length);
+  if (!axes) return null;
+  for (let i = 0; i < t.length; i++) {
+    const want = WANT[axes[i]];
+    const bad = lengths(t[i]).filter((u) => !want.includes(u));
+    if (bad.length) return `${short(decl)}   (${axes[i] === "both" ? "one value for both axes: write the block (lh) and inline (em) values" : axes[i] + " spacing in " + bad.join(", ") + ": use " + want.join(" or ")})`;
+  }
+  return null;
+}
+
 // ── layer ownership ──────────────────────────────────────────────────
 
 const PREFIX_LAYERS = { c: ["block"], b: ["block"], l: ["composition"], u: ["utility"], x: ["exception"], s: ["core.shell"], v: ["visibility", "mode"] };
@@ -240,6 +302,7 @@ const registered = new Set();
 for (const file of files) {
   const raw = readFileSync(file, "utf8");
   const src = blankComments(raw);
+  if (src !== raw) problems.push(["comment", `${file}:${lineOf0(raw, src)}`, "the stylesheet carries no comments: put the note in notes/ or the docs"]);
   const rawLines = raw.split("\n");
   const starts = [0];
   for (let k = 0; k < src.length; k++) if (src[k] === "\n") starts.push(k + 1);
@@ -272,6 +335,7 @@ for (const file of files) {
         if (/!\s*important/i.test(it.text)) problems.push(["important", where(it.at), it.text]);
         if (/^(transition|animation)(-duration|-delay)?\s*:/.test(it.text) && /(^|[\s,(*:])\d*\.?\d+m?s\b/.test(it.text.replace(/^[^:]*:/, " ").replace(/(^|[\s,(*:])0m?s\b/g, " ")))
           problems.push(["motion", where(it.at), `${short(it.text)}   (use var(--_dur-fast|--_dur|--_dur-slow))`]);
+        if (!ctx.owned) { const u = units(it.text); if (u) problems.push(["units", where(it.at), u]); }
         const m = it.text.match(/^(--[\w-]+)\s*:/);
         if (m) push(sets, m[1], where(it.at));
         for (const v of it.text.matchAll(/var\(\s*(--[\w-]+)\s*(,)?/g)) {
@@ -305,9 +369,13 @@ for (const file of files) {
       if (ctx.inKeyframes) continue;
       // a style rule
       if (!ctx.layer) problems.push(["unlayered", where(it.at), short(p)]);
-      // a rule may carry a known, logged exception: a comment on its
-      // first line naming it, e.g. /* law-exception: C1 */ (see docs/conflicts.md)
-      const excused = /law-exception/.test(rawLines[lineOf(it.at) - 1] || "");
+      // a rule may be a known, logged exception, listed by its layer and
+      // full selector in tools/law-exceptions.txt (see notes/conflicts.md)
+      const full = splitList(p).flatMap((sel) => nest(ctx.scope ? sel.replace(/:scope/g, ctx.scope) : sel, ctx.parents));
+      const key = `${basename(file)}  ${ctx.layer || "-"}  ${full.join(", ").replace(/\s+/g, " ")}`;
+      if (args.includes("--keys")) console.log(key);
+      const excused = exceptions.has(key);
+      if (excused) exceptions.get(key).used = true;
       if (/:hover\b/.test(p) && !ctx.hover && !excused)
         problems.push(["hover", where(it.at), `${short(p)}   (wrap it in @media (hover: hover))`]);
       for (const sel of splitList(p)) {
@@ -327,7 +395,6 @@ for (const file of files) {
         else seen.set(prop, d.at);
       }
       // one prefix, one layer
-      const full = splitList(p).flatMap((sel) => nest(ctx.scope ? sel.replace(/:scope/g, ctx.scope) : sel, ctx.parents));
       const anchored = ctx.inRule ? ctx.anchored : elementAnchored(full.join(", "));
       const owned = excused || ctx.owned;
       if (ctx.layer && !anchored && !owned && !inLayer(ctx.layer, CROSS_LAYERS)) {
@@ -382,6 +449,8 @@ function short(s) {
   s = s.replace(/\s+/g, " ");
   return s.length > 80 ? s.slice(0, 77) + "…" : s;
 }
+
+for (const [key, e] of exceptions) if (!e.used && !args.includes("--keys") && files.some((f) => basename(f) === e.file)) problems.push(["exception", "tools/law-exceptions.txt", `${e.code} matches no rule: ${short(key)}`]);
 
 // ── print ────────────────────────────────────────────────────────────
 for (const [kind, at, msg] of problems) console.log(`${at}  ${kind}  ${msg}`);

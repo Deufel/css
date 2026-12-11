@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class index · CSS</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="docs.css">
+<script src="site.js"></script>
+<script src="highlight.js" defer></script>
+<!-- Built by tools/docs.mjs from docs/src/classes.html. Edit that file, then run: node tools/docs.mjs -->
+</head>
+<body class="s-document">
+
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 12 20 3 11V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h0"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h0"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+</defs></svg>
+
+<header class="s-header">
+  <button type="button" class="c-icon v-mobile v-tablet" aria-label="Open the docs" commandfor="doc-drawer" command="show-modal"><svg><use href="#i-menu"/></svg></button>
+  <a class="b-brand" href="index.html">CSS</a>
+  <nav class="b-links" aria-label="Site">
+    <a href="start.html">Docs</a>
+    <a href="components.html">Components</a>
+    <a href="https://github.com/Deufel/css">GitHub</a>
+  </nav>
+</header>
+
+<nav class="s-nav" aria-label="Docs">
+  <ul class="c-tree">
+    <li><a href="index.html"><svg><use href="#i-home"/></svg>Home</a></li>
+    <li><small>Start</small>
+      <ul>
+        <li><a href="start.html">Getting started</a></li>
+        <li><a href="laws.html">The laws</a></li>
+      </ul>
+    </li>
+    <li><small>Engines</small>
+      <ul>
+        <li><a href="color.html">Colour</a></li>
+        <li><a href="type.html">Type</a></li>
+        <li><a href="gates.html">Display gates</a></li>
+      </ul>
+    </li>
+    <li><small>Building</small>
+      <ul>
+        <li><a href="shells.html">Shells</a></li>
+        <li><a href="layout.html">Layout</a></li>
+        <li><a href="components.html">Components</a></li>
+        <li><a href="blocks.html">Blocks</a></li>
+        <li><a href="utilities.html">Utilities and exceptions</a></li>
+      </ul>
+    </li>
+    <li><small>Behaviour</small>
+      <ul>
+        <li><a href="state.html">State and motion</a></li>
+      </ul>
+    </li>
+    <li><small>Reference</small>
+      <ul>
+        <li><a href="classes.html" aria-current="page">Class index</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+<main class="s-main">
+  <article>
+<h1>Class index</h1>
+<p>Every class in styles.css, by layer prefix, with the page that explains it. Elements, attributes and custom properties take no prefix and are on the pages themselves.</p>
+
+<h2 id="s">Shell (.s-)</h2>
+<table>
+  <thead><tr><th>Class</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr><td><code>.s-app</code></td><td>See <a href="start.html">Getting started</a>, <a href="shells.html">Shells</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.s-aside</code></td><td>See <a href="shells.html">Shells</a>.</td></tr>
+    <tr><td><code>.s-banner</code></td><td>See <a href="shells.html">Shells</a>.</td></tr>
+    <tr><td><code>.s-centered</code></td><td>Centres the s-app shell at a maximum width on very wide screens.</td></tr>
+    <tr><td><code>.s-document</code></td><td>See <a href="start.html">Getting started</a>, <a href="shells.html">Shells</a>.</td></tr>
+    <tr><td><code>.s-footer</code></td><td>See <a href="shells.html">Shells</a>.</td></tr>
+    <tr><td><code>.s-header</code></td><td>See <a href="shells.html">Shells</a>.</td></tr>
+    <tr><td><code>.s-main</code></td><td>See <a href="start.html">Getting started</a>, <a href="shells.html">Shells</a>, <a href="blocks.html">Blocks</a>.</td></tr>
+    <tr><td><code>.s-main-aside</code></td><td>See <a href="shells.html">Shells</a>.</td></tr>
+    <tr><td><code>.s-main-footer</code></td><td>See <a href="shells.html">Shells</a>.</td></tr>
+    <tr><td><code>.s-main-header</code></td><td>See <a href="shells.html">Shells</a>.</td></tr>
+    <tr><td><code>.s-main-subheader</code></td><td>See <a href="shells.html">Shells</a>.</td></tr>
+    <tr><td><code>.s-marketing</code></td><td>See <a href="start.html">Getting started</a>, <a href="shells.html">Shells</a>, <a href="blocks.html">Blocks</a>.</td></tr>
+    <tr><td><code>.s-nav</code></td><td>See <a href="shells.html">Shells</a>.</td></tr>
+    <tr><td><code>.s-nav-account</code></td><td>The account row in an s-nav.</td></tr>
+    <tr><td><code>.s-nav-search</code></td><td>The search field in an s-nav.</td></tr>
+    <tr><td><code>.s-nav-version</code></td><td>The version line at the foot of a region.</td></tr>
+    <tr><td><code>.s-paper</code></td><td>See <a href="start.html">Getting started</a>, <a href="shells.html">Shells</a>.</td></tr>
+    <tr><td><code>.s-sheet</code></td><td>See <a href="shells.html">Shells</a>.</td></tr>
+    <tr><td><code>.s-subheader</code></td><td>See <a href="shells.html">Shells</a>.</td></tr>
+    <tr><td><code>.s-toolbar</code></td><td>See <a href="shells.html">Shells</a>.</td></tr>
+    <tr><td><code>.s-wash</code></td><td>A fixed, tinted gradient behind the page.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="l">Layout (.l-)</h2>
+<table>
+  <thead><tr><th>Class</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr><td><code>.l-areas</code></td><td>See <a href="shells.html">Shells</a>, <a href="layout.html">Layout</a>, <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.l-bento</code></td><td>See <a href="layout.html">Layout</a>.</td></tr>
+    <tr><td><code>.l-cell</code></td><td>See <a href="shells.html">Shells</a>, <a href="layout.html">Layout</a>.</td></tr>
+    <tr><td><code>.l-column</code></td><td>See <a href="start.html">Getting started</a>, <a href="color.html">Colour</a>, <a href="type.html">Type</a>, <a href="shells.html">Shells</a>, <a href="layout.html">Layout</a>, <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.l-columns</code></td><td>See <a href="shells.html">Shells</a>, <a href="layout.html">Layout</a>.</td></tr>
+    <tr><td><code>.l-flank</code></td><td>See <a href="layout.html">Layout</a>.</td></tr>
+    <tr><td><code>.l-flank-end</code></td><td>See <a href="layout.html">Layout</a>.</td></tr>
+    <tr><td><code>.l-flank-start</code></td><td>An l-flank: the first child keeps its size and the last child takes the rest.</td></tr>
+    <tr><td><code>.l-frame</code></td><td>See <a href="layout.html">Layout</a>.</td></tr>
+    <tr><td><code>.l-grid</code></td><td>See <a href="start.html">Getting started</a>, <a href="color.html">Colour</a>, <a href="type.html">Type</a>, <a href="layout.html">Layout</a>, <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.l-hero</code></td><td>A full-height grid of top, left, main, right and bottom areas; the side and main areas scroll.</td></tr>
+    <tr><td><code>.l-hero-bottom</code></td><td>The bottom area of an l-hero.</td></tr>
+    <tr><td><code>.l-hero-left</code></td><td>The left area of an l-hero.</td></tr>
+    <tr><td><code>.l-hero-main</code></td><td>The main area of an l-hero.</td></tr>
+    <tr><td><code>.l-hero-right</code></td><td>The right area of an l-hero.</td></tr>
+    <tr><td><code>.l-hero-top</code></td><td>The top area of an l-hero.</td></tr>
+    <tr><td><code>.l-lcr</code></td><td>See <a href="layout.html">Layout</a>.</td></tr>
+    <tr><td><code>.l-ngrid</code></td><td>See <a href="layout.html">Layout</a>.</td></tr>
+    <tr><td><code>.l-rise</code></td><td>See <a href="layout.html">Layout</a>.</td></tr>
+    <tr><td><code>.l-row</code></td><td>See <a href="start.html">Getting started</a>, <a href="laws.html">The laws</a>, <a href="color.html">Colour</a>, <a href="type.html">Type</a>, <a href="gates.html">Display gates</a>, <a href="layout.html">Layout</a>, <a href="components.html">Components</a>, <a href="blocks.html">Blocks</a>, <a href="utilities.html">Utilities and exceptions</a>, <a href="state.html">State and motion</a>.</td></tr>
+    <tr><td><code>.l-row-wide</code></td><td>See <a href="layout.html">Layout</a>.</td></tr>
+    <tr><td><code>.l-span-2</code></td><td>See <a href="layout.html">Layout</a>.</td></tr>
+    <tr><td><code>.l-split</code></td><td>See <a href="layout.html">Layout</a>.</td></tr>
+    <tr><td><code>.l-spread</code></td><td>See <a href="start.html">Getting started</a>, <a href="layout.html">Layout</a>, <a href="components.html">Components</a>, <a href="state.html">State and motion</a>.</td></tr>
+    <tr><td><code>.l-spread-column</code></td><td>See <a href="layout.html">Layout</a>.</td></tr>
+    <tr><td><code>.l-stack</code></td><td>See <a href="layout.html">Layout</a>, <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.l-track</code></td><td>A row of columns that scrolls sideways, each at least --track-min wide.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="c">Components (.c-)</h2>
+<table>
+  <thead><tr><th>Class</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr><td><code>.c-alert</code></td><td>See <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.c-app-icon</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-avatar</code></td><td>See <a href="layout.html">Layout</a>, <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-badge</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-btn</code></td><td>See <a href="components.html">Components</a>, <a href="blocks.html">Blocks</a>.</td></tr>
+    <tr><td><code>.c-btn-lock</code></td><td>A lock button: its icon's shackle opens when aria-pressed="true".</td></tr>
+    <tr><td><code>.c-btn-touch</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-button-group</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-card</code></td><td>See <a href="start.html">Getting started</a>, <a href="color.html">Colour</a>, <a href="type.html">Type</a>, <a href="layout.html">Layout</a>, <a href="components.html">Components</a>, <a href="blocks.html">Blocks</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.c-chart</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-chart-legend</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-chart-title</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-crumbs</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-drawer</code></td><td>See <a href="shells.html">Shells</a>, <a href="components.html">Components</a>, <a href="state.html">State and motion</a>.</td></tr>
+    <tr><td><code>.c-drawer-bottom</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-drawer-grow</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-drawer-left</code></td><td>See <a href="laws.html">The laws</a>, <a href="shells.html">Shells</a>, <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-drawer-right</code></td><td>See <a href="components.html">Components</a>, <a href="state.html">State and motion</a>.</td></tr>
+    <tr><td><code>.c-drawer-top</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-drawer-wide</code></td><td>A wider left or right drawer.</td></tr>
+    <tr><td><code>.c-fab-1</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-fab-2</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-fab-3</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-field</code></td><td>The look of a native field (surface, border, control height) on any element, such as a button that opens a picker.</td></tr>
+    <tr><td><code>.c-focus-fab</code></td><td>The expand and collapse button for focus mode, at the bottom right of the main region.</td></tr>
+    <tr><td><code>.c-focus-fab-collapse</code></td><td>The icon c-focus-fab shows while focus mode is on.</td></tr>
+    <tr><td><code>.c-focus-fab-expand</code></td><td>The icon c-focus-fab shows while focus mode is off.</td></tr>
+    <tr><td><code>.c-guide</code></td><td>A section's index page: a reading measure and a generous rhythm of c-guide-part rows.</td></tr>
+    <tr><td><code>.c-guide-part</code></td><td>One row of a c-guide: a leading icon and its text.</td></tr>
+    <tr><td><code>.c-hud</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-hud-bc</code></td><td>A c-hud slot: bottom centre.</td></tr>
+    <tr><td><code>.c-hud-bl</code></td><td>A c-hud slot: bottom left.</td></tr>
+    <tr><td><code>.c-hud-br</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-hud-cc</code></td><td>A c-hud slot: centre.</td></tr>
+    <tr><td><code>.c-hud-cl</code></td><td>A c-hud slot: centre left.</td></tr>
+    <tr><td><code>.c-hud-cr</code></td><td>A c-hud slot: centre right.</td></tr>
+    <tr><td><code>.c-hud-dock</code></td><td>The installed app's permanent dock: a c-hud that becomes its own row of the s-app grid.</td></tr>
+    <tr><td><code>.c-hud-pop</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-hud-tc</code></td><td>A c-hud slot: top centre.</td></tr>
+    <tr><td><code>.c-hud-tl</code></td><td>See <a href="laws.html">The laws</a>, <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-hud-tr</code></td><td>A c-hud slot: top right.</td></tr>
+    <tr><td><code>.c-icon</code></td><td>See <a href="shells.html">Shells</a>, <a href="components.html">Components</a>, <a href="state.html">State and motion</a>.</td></tr>
+    <tr><td><code>.c-kicker</code></td><td>See <a href="components.html">Components</a>, <a href="blocks.html">Blocks</a>.</td></tr>
+    <tr><td><code>.c-link</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-list-item</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-mark</code></td><td>A logo: an inline svg sized by --mark-h.</td></tr>
+    <tr><td><code>.c-menu</code></td><td>See <a href="laws.html">The laws</a>, <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-meter-smart</code></td><td>A meter whose bands pick its hue (good, warning, danger) instead of fixed colours.</td></tr>
+    <tr><td><code>.c-modal</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-modal-anchored</code></td><td>A small c-modal pinned beside the thing it edits, flipping to stay on screen.</td></tr>
+    <tr><td><code>.c-nav-icon</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-nav-item</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-num-table</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-oneline</code></td><td>A form laid out as one row that never wraps.</td></tr>
+    <tr><td><code>.c-otable</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-otable-cell</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-otable-fold</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-otable-head</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-otable-name</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-otable-node</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-otable-row</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-otable-text</code></td><td>A button inside a table that reads as text, underlined on focus.</td></tr>
+    <tr><td><code>.c-pill</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-pocket</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-pocket-left</code></td><td>A c-pocket that opens to the left of its anchor.</td></tr>
+    <tr><td><code>.c-pocket-right</code></td><td>A c-pocket that opens to the right of its anchor.</td></tr>
+    <tr><td><code>.c-pocket-top</code></td><td>A c-pocket that opens above its anchor.</td></tr>
+    <tr><td><code>.c-prelines</code></td><td>Keeps the text's own line breaks and wraps long words.</td></tr>
+    <tr><td><code>.c-rail-head</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-range</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-search</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-spark</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-stub-slot</code></td><td>A dashed placeholder box for something not built yet.</td></tr>
+    <tr><td><code>.c-surface</code></td><td>See <a href="color.html">Colour</a>, <a href="gates.html">Display gates</a>, <a href="layout.html">Layout</a>, <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-table-reveal</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-table-scroll</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-table-tufte</code></td><td>See <a href="shells.html">Shells</a>, <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-tabs</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-tabs-legend</code></td><td>A label that sits above a c-tabs group.</td></tr>
+    <tr><td><code>.c-tabs-slide</code></td><td>A c-tabs group whose selected mark slides to the checked tab.</td></tr>
+    <tr><td><code>.c-tabs-underline</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-tabs-underline-count</code></td><td>A count badge inside an underline tab.</td></tr>
+    <tr><td><code>.c-tabs-underline-toggles</code></td><td>Toggles at the end of a c-tabs-underline row.</td></tr>
+    <tr><td><code>.c-tag</code></td><td>See <a href="start.html">Getting started</a>, <a href="color.html">Colour</a>, <a href="gates.html">Display gates</a>, <a href="layout.html">Layout</a>, <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.c-toast</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-toasts</code></td><td>The bottom-right c-hud slot as a scrolling stack of toasts.</td></tr>
+    <tr><td><code>.c-toolbar</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-tree</code></td><td>See <a href="shells.html">Shells</a>, <a href="components.html">Components</a>, <a href="state.html">State and motion</a>.</td></tr>
+    <tr><td><code>.c-truncate-reveal</code></td><td>See <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.c-veil</code></td><td>See <a href="layout.html">Layout</a>, <a href="components.html">Components</a>.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="u">Utilities (.u-)</h2>
+<table>
+  <thead><tr><th>Class</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr><td><code>.u-bg</code></td><td>Paints an element's own --bg surface.</td></tr>
+    <tr><td><code>.u-bw</code></td><td>Takes the colour out: chroma 0.</td></tr>
+    <tr><td><code>.u-center</code></td><td>See <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-clickable</code></td><td>Gives any element the pointer and states of something clickable.</td></tr>
+    <tr><td><code>.u-container</code></td><td>See <a href="gates.html">Display gates</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-content-1</code></td><td>See <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-content-2</code></td><td>See <a href="shells.html">Shells</a>, <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.u-content-3</code></td><td>See <a href="shells.html">Shells</a>, <a href="components.html">Components</a>.</td></tr>
+    <tr><td><code>.u-content-4</code></td><td>See <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-dark</code></td><td>See <a href="color.html">Colour</a>.</td></tr>
+    <tr><td><code>.u-delta</code></td><td>See <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-dgr</code></td><td>See <a href="color.html">Colour</a>, <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-est</code></td><td>See <a href="type.html">Type</a>, <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-fade</code></td><td>See <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-far</code></td><td>See <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-fill</code></td><td>See <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-glass</code></td><td>See <a href="shells.html">Shells</a>, <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-grow</code></td><td>See <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-inf</code></td><td>See <a href="color.html">Colour</a>, <a href="gates.html">Display gates</a>, <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-latex</code></td><td>See <a href="shells.html">Shells</a>, <a href="layout.html">Layout</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-light</code></td><td>See <a href="color.html">Colour</a>.</td></tr>
+    <tr><td><code>.u-no-select</code></td><td>See <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-nowrap</code></td><td>See <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-np</code></td><td>Hidden when printed.</td></tr>
+    <tr><td><code>.u-num</code></td><td>See <a href="start.html">Getting started</a>, <a href="laws.html">The laws</a>, <a href="type.html">Type</a>, <a href="layout.html">Layout</a>, <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-num-bad</code></td><td>See <a href="type.html">Type</a>, <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-num-flat</code></td><td>See <a href="type.html">Type</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-num-good</code></td><td>See <a href="type.html">Type</a>, <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-number</code></td><td>See <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-owns-scroll</code></td><td>See <a href="shells.html">Shells</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-past</code></td><td>See <a href="type.html">Type</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-print</code></td><td>See <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-scroll-x</code></td><td>See <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-scroll-y</code></td><td>See <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-start</code></td><td>See <a href="color.html">Colour</a>, <a href="gates.html">Display gates</a>, <a href="layout.html">Layout</a>, <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>, <a href="state.html">State and motion</a>.</td></tr>
+    <tr><td><code>.u-stress</code></td><td>See <a href="gates.html">Display gates</a>.</td></tr>
+    <tr><td><code>.u-suc</code></td><td>See <a href="start.html">Getting started</a>, <a href="color.html">Colour</a>, <a href="layout.html">Layout</a>, <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-truncate</code></td><td>See <a href="layout.html">Layout</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.u-vh</code></td><td>Visually hidden, still read by a screen reader.</td></tr>
+    <tr><td><code>.u-vr</code></td><td>A vertical rule before an element.</td></tr>
+    <tr><td><code>.u-wrn</code></td><td>See <a href="color.html">Colour</a>, <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="x">Exceptions (.x-)</h2>
+<table>
+  <thead><tr><th>Class</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr><td><code>.x-bare</code></td><td>See <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.x-canvas</code></td><td>See <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.x-card</code></td><td>See <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.x-pri</code></td><td>See <a href="start.html">Getting started</a>, <a href="color.html">Colour</a>, <a href="type.html">Type</a>, <a href="layout.html">Layout</a>, <a href="components.html">Components</a>, <a href="blocks.html">Blocks</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.x-sec</code></td><td>See <a href="start.html">Getting started</a>, <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+    <tr><td><code>.x-surface</code></td><td>See <a href="components.html">Components</a>, <a href="utilities.html">Utilities and exceptions</a>.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="v">Display gates (.v-)</h2>
+<table>
+  <thead><tr><th>Class</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr><td><code>.v-app</code></td><td>See <a href="gates.html">Display gates</a>.</td></tr>
+    <tr><td><code>.v-browser</code></td><td>See <a href="gates.html">Display gates</a>.</td></tr>
+    <tr><td><code>.v-c-desktop</code></td><td>See <a href="gates.html">Display gates</a>.</td></tr>
+    <tr><td><code>.v-c-mobile</code></td><td>See <a href="gates.html">Display gates</a>.</td></tr>
+    <tr><td><code>.v-c-tablet</code></td><td>See <a href="gates.html">Display gates</a>.</td></tr>
+    <tr><td><code>.v-coarse</code></td><td>See <a href="start.html">Getting started</a>, <a href="gates.html">Display gates</a>.</td></tr>
+    <tr><td><code>.v-desktop</code></td><td>See <a href="gates.html">Display gates</a>, <a href="shells.html">Shells</a>.</td></tr>
+    <tr><td><code>.v-docked</code></td><td>Shown only in the installed app on a touch screen, where the dock is.</td></tr>
+    <tr><td><code>.v-fine</code></td><td>See <a href="gates.html">Display gates</a>.</td></tr>
+    <tr><td><code>.v-large</code></td><td>See <a href="gates.html">Display gates</a>.</td></tr>
+    <tr><td><code>.v-medium</code></td><td>See <a href="gates.html">Display gates</a>.</td></tr>
+    <tr><td><code>.v-mobile</code></td><td>See <a href="start.html">Getting started</a>, <a href="gates.html">Display gates</a>, <a href="shells.html">Shells</a>.</td></tr>
+    <tr><td><code>.v-small</code></td><td>See <a href="gates.html">Display gates</a>.</td></tr>
+    <tr><td><code>.v-tablet</code></td><td>See <a href="gates.html">Display gates</a>, <a href="shells.html">Shells</a>.</td></tr>
+    <tr><td><code>.v-ultrawide</code></td><td>See <a href="gates.html">Display gates</a>.</td></tr>
+    <tr><td><code>.v-undocked</code></td><td>Hidden in the installed app on a touch screen, where the dock is.</td></tr>
+  </tbody>
+</table>
+  </article>
+  <nav class="b-pager" aria-label="Pages">
+    <a href="state.html"><small>Previous</small>State and motion</a>
+    <span></span>
+  </nav>
+</main>
+
+<aside class="s-aside" aria-label="On this page">
+  <small>On this page</small>
+  <ul class="c-tree">
+    <li><a href="#s">Shell (.s-)</a></li>
+    <li><a href="#l">Layout (.l-)</a></li>
+    <li><a href="#c">Components (.c-)</a></li>
+    <li><a href="#u">Utilities (.u-)</a></li>
+    <li><a href="#x">Exceptions (.x-)</a></li>
+    <li><a href="#v">Display gates (.v-)</a></li>
+  </ul>
+</aside>
+
+<footer class="s-footer">
+  <div class="l-spread">
+    <small>CSS: one stylesheet, a few knobs. These pages are built with it.</small>
+    <div class="c-button-group" role="radiogroup" aria-label="Theme" data-theme-switch>
+      <label class="c-btn"><input type="radio" name="theme" value="" checked> System</label>
+      <label class="c-btn"><input type="radio" name="theme" value="light"> Light</label>
+      <label class="c-btn"><input type="radio" name="theme" value="dark"> Dark</label>
+    </div>
+  </div>
+</footer>
+
+<dialog class="c-drawer c-drawer-left" id="doc-drawer" closedby="any" aria-label="Docs">
+  <nav class="l-column" aria-label="Docs">
+    <header class="l-spread"><strong>CSS docs</strong><button type="button" class="c-icon" aria-label="Close" commandfor="doc-drawer" command="close"><svg><use href="#i-x"/></svg></button></header>
+    <ul class="c-tree">
+      <li><a href="index.html"><svg><use href="#i-home"/></svg>Home</a></li>
+      <li><small>Start</small>
+        <ul>
+          <li><a href="start.html">Getting started</a></li>
+          <li><a href="laws.html">The laws</a></li>
+        </ul>
+      </li>
+      <li><small>Engines</small>
+        <ul>
+          <li><a href="color.html">Colour</a></li>
+          <li><a href="type.html">Type</a></li>
+          <li><a href="gates.html">Display gates</a></li>
+        </ul>
+      </li>
+      <li><small>Building</small>
+        <ul>
+          <li><a href="shells.html">Shells</a></li>
+          <li><a href="layout.html">Layout</a></li>
+          <li><a href="components.html">Components</a></li>
+          <li><a href="blocks.html">Blocks</a></li>
+          <li><a href="utilities.html">Utilities and exceptions</a></li>
+        </ul>
+      </li>
+      <li><small>Behaviour</small>
+        <ul>
+          <li><a href="state.html">State and motion</a></li>
+        </ul>
+      </li>
+      <li><small>Reference</small>
+        <ul>
+          <li><a href="classes.html" aria-current="page">Class index</a>
+            <ul>
+              <li><a href="#s">Shell (.s-)</a></li>
+              <li><a href="#l">Layout (.l-)</a></li>
+              <li><a href="#c">Components (.c-)</a></li>
+              <li><a href="#u">Utilities (.u-)</a></li>
+              <li><a href="#x">Exceptions (.x-)</a></li>
+              <li><a href="#v">Display gates (.v-)</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</dialog>
+
+</body>
+</html>

@@ -10,8 +10,11 @@ the next sweep acts on it.
 
 Entries use the class names of their day. [names.md](names.md) maps the old names to the prefixed ones (2026-12-11).
 
-A rule that knowingly breaks a law carries `/* law-exception: Cn */` on its
-first line, so `tools/check.mjs` lists it under `--report` instead of failing.
+A rule that knowingly breaks a law is listed by its file, layer and full
+selector in `tools/law-exceptions.txt` with its code (C1, C5, U1 …), so
+`tools/check.mjs` lists it under `--report` instead of failing. (Until
+2026-12-11 the marker was a `/* law-exception: Cn */` comment on the rule;
+the stylesheet has no comments now.)
 
 ---
 
@@ -34,7 +37,7 @@ for each pair, which rule is meant to win, and then order them in the source
 different size says so with a knob (`--icon: 1em`) instead of its own `& > svg`
 rule. Then all 14 wrap cleanly.
 
-**Now.** Left as they are, each marked `law-exception: C1`.
+**Now.** Left as they are, each listed as C1 in `tools/law-exceptions.txt`.
 
 ## C2. Hover used to beat "selected" by accident
 
@@ -189,3 +192,35 @@ with a logged exception.
 
 `data-ui-state="on"` and `"off"` stay for now: tags and the roster's filter
 icons use them, and ARIA has no exact word for a filter that is set.
+
+---
+
+## U1. Touch inputs keep a 16px floor
+
+The units law (2026-12-11) says a font size never names an absolute unit, so
+`--type` scales everything. On a coarse pointer, text inputs, textareas and
+selects use `font-size: max(16px, var(--_font-size))`: iOS Safari zooms the
+page into any field whose text is under 16px. Dropping the floor would bring
+that zoom back. **Now.** Kept, listed as U1. Below 16px these fields stop
+shrinking with `--type`; above it they scale.
+
+## U2. The one-time-code input centres glyphs with `ch`
+
+`input[autocomplete="one-time-code"]` draws six boxes and spaces its
+monospace digits into them with `letter-spacing` and a start padding of
+`(cell − 1ch) / 2`. `ch` is the digit's own width, which is what centring
+needs, and it scales with `--type` like `em`. **Now.** Kept, listed as U2.
+
+## The units sweep (2026-12-11)
+
+Mike chose: block spacing in `lh`, inline spacing in `em`, and visual
+changes are fine. 50 values were converted (block `em` → `lh` at ÷1.5,
+inline `lh` → `em` at ×1.5, one-value shorthands split into `Xlh Yem`),
+plus: `padding: 2px` (c-tabs) → `0.08lh 0.12em`, the fab hit pad
+`inset: -4px` → `-0.17lh -0.25em`, c-modal `margin: 4vh` → `1.5lh` (and its
+max height to match), s-document `scroll-padding … + 1rem` → `+ 0.5lh`, the
+coarse-pointer checkbox floor `max(1.4rem, …)` → `1.4em`, the dl `gap` in
+`ch` → `em`, and the mobile hud's `1.15rlh` → `1.15lh`. Sizes (widths,
+heights) are not under the law: `rem` remains in `--document-*`,
+`.c-drawer-wide`, `.l-track`'s `--track-min` and `.c-modal-anchored`'s
+minimum width. Open question for Mike: should sizes follow `--type` too?

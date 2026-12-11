@@ -14,8 +14,8 @@
 <h2 id="s-app">s-app</h2>
 <p>An app frame that fills the screen and never scrolls as a whole. The header, the navigation rail and the toolbar stay where they are, and each region scrolls on its own. On a phone the rail goes, and the header's menu button opens the same navigation in a drawer. This is the full demo of every component, running in the app shell:</p>
 <figure class="b-example" style="--example-h: 40lh;">
-  <iframe src="../demo.html" title="The app shell demo" loading="lazy"></iframe>
-  <figcaption><a href="../demo.html">Open demo.html on its own</a> to try it at any width.</figcaption>
+  <iframe src="demo.html" title="The app shell demo" loading="lazy"></iframe>
+  <figcaption><a href="demo.html">Open demo.html on its own</a> to try it at any width.</figcaption>
 </figure>
 <pre><code class="html">&lt;body&gt;
   &lt;div class="s-app"&gt;
@@ -60,9 +60,9 @@
 <p>Set them on the <code>html</code> element, because it uses the header's height for where a link lands.</p>
 
 <h2 id="s-marketing">s-marketing</h2>
-<p>A landing page made of full-width bands. Each region and each child of <code>.s-main</code> is a band: its background runs edge to edge, and its content sits on one of three widths, <code>full</code>, <code>wide</code> (72rem) or <code>prose</code> (38rem). A band's padding is a number of its own lines, so a bigger <code>--type</code> gives it more room. The <a href="../index.html">home page</a> is built with it:</p>
+<p>A landing page made of full-width bands. Each region and each child of <code>.s-main</code> is a band: its background runs edge to edge, and its content sits on one of three widths, <code>full</code>, <code>wide</code> (72rem) or <code>prose</code> (38rem). A band's padding is a number of its own lines, so a bigger <code>--type</code> gives it more room. The <a href="index.html">home page</a> is built with it:</p>
 <figure class="b-example" style="--example-h: 40lh;">
-  <iframe src="../index.html" title="The home page, an s-marketing page" loading="lazy"></iframe>
+  <iframe src="index.html" title="The home page, an s-marketing page" loading="lazy"></iframe>
   <figcaption>The bands are the <a href="blocks.html">landing-page blocks</a> in <code>marketing.css</code>.</figcaption>
 </figure>
 <pre><code class="html">&lt;body class="s-marketing"&gt;
@@ -85,10 +85,10 @@
 <h2 id="s-paper">s-paper</h2>
 <p>Sheets of a fixed shape. Each <code>.s-sheet</code> is drawn as large as the screen can show it whole, and everything on it grows and shrinks together, like a page in a PDF viewer. A line that ends on a word on a phone ends on the same word on a monitor and on paper. Printed, each sheet is one page.</p>
 <figure class="b-example" style="--example-h: 36lh;">
-  <iframe src="../paper.html" title="The paper shell demo" loading="lazy"></iframe>
-  <figcaption><a href="../paper.html">Open paper.html on its own</a>.</figcaption>
+  <iframe src="paper.html" title="The paper shell demo" loading="lazy"></iframe>
+  <figcaption><a href="paper.html">Open paper.html on its own</a>.</figcaption>
 </figure>
 <pre><code class="html">&lt;body class="s-paper"&gt;
   &lt;article class="s-sheet u-latex"&gt;…&lt;/article&gt;
 &lt;/body&gt;</code></pre>
-<p>The knobs are <code>--paper-w</code> and <code>--paper-h</code> (8.5in by 11in) and <code>--paper-margin</code> (0.5in), set on a sheet or on the body. <code>.u-latex</code> sets text the way LaTeX does: justified and hyphenated. Wrap it in <code>.l-columns</code> for a two-column page, and use a <code>table.c-table-tufte</code> for a table that reads well on paper. The <a href="../paper.html">paper demo</a> shows all three.</p>
+<p>The knobs are <code>--paper-w</code> and <code>--paper-h</code> (8.5in by 11in) and <code>--paper-margin</code> (0.5in), set on a sheet or on the body. <code>.u-latex</code> sets text the way LaTeX does: justified and hyphenated. Wrap it in <code>.l-columns</code> for a two-column page, and use a <code>table.c-table-tufte</code> for a table that reads well on paper. The <a href="paper.html">paper demo</a> shows all three.</p>

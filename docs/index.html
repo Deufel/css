@@ -6,11 +6,11 @@
 <title>CSS: one stylesheet, a few knobs</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="marketing.css">
-<script src="docs/site.js"></script>
+<script src="site.js"></script>
 <!--
   The home page. An s-marketing page built from the blocks in
   marketing.css, with no <style> of its own and no inline style but
-  knobs. The documentation is in docs/ (built by tools/docs.mjs).
+  knobs. The documentation pages beside it are built by tools/docs.mjs.
 -->
 </head>
 <body class="s-marketing" id="top">
@@ -51,20 +51,20 @@
     <a href="#top"><strong>CSS</strong></a>
     <ul class="s-nav v-tablet v-desktop">
       <li><a href="#engines">How it works</a></li>
-      <li><a href="docs/components.html">Components</a></li>
-      <li><a href="docs/shells.html">Shells</a></li>
+      <li><a href="components.html">Components</a></li>
+      <li><a href="shells.html">Shells</a></li>
       <li><a href="https://github.com/Deufel/css">GitHub</a></li>
     </ul>
     <div class="l-row">
-      <a class="c-btn x-pri" href="docs/start.html">Get started</a>
+      <a class="c-btn x-pri" href="start.html">Get started</a>
       <button type="button" class="c-icon v-mobile" aria-label="Menu" popovertarget="site-menu" style="anchor-name: --site-menu;"><svg width="24" height="24"><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
 <div class="c-menu" id="site-menu" popover style="position-anchor: --site-menu;">
   <a href="#engines">How it works</a>
-  <a href="docs/components.html">Components</a>
-  <a href="docs/shells.html">Shells</a>
+  <a href="components.html">Components</a>
+  <a href="shells.html">Shells</a>
   <a href="https://github.com/Deufel/css">GitHub</a>
 </div>
 
@@ -76,8 +76,8 @@
       <h1>Plain HTML that looks right on any screen</h1>
       <p>Write semantic HTML, add a few words for layout, and set a hue. The stylesheet works out the colours, the type and the spacing, from a phone to a 4K monitor.</p>
       <div class="l-row">
-        <a class="c-btn x-pri" href="docs/start.html">Get started</a>
-        <a class="c-btn" href="docs/components.html">See the components</a>
+        <a class="c-btn x-pri" href="start.html">Get started</a>
+        <a class="c-btn" href="components.html">See the components</a>
       </div>
     </header>
     <figure>
@@ -132,7 +132,7 @@
       <small class="c-kicker">Colour</small>
       <h2>Ink from one number</h2>
       <p><code>--fg</code> runs from −1 through 0 to +1. The sign picks neutral ink or ink in the hue, and the size picks how far it stands from the surface underneath: 0 is the surface itself. Text, borders and every mark in an SVG take their colour from it.</p>
-      <p><a href="docs/color.html">Read about colour</a></p>
+      <p><a href="color.html">Read about colour</a></p>
     </div>
     <figure>
       <div class="l-column" style="--gap: 0.5lh;">
@@ -161,7 +161,7 @@
       <small class="c-kicker">Type</small>
       <h2>Type is the spacing</h2>
       <p>Set <code>--type</code> on a box and its text, gaps, padding and buttons all move together. There's no separate spacing scale to keep in step.</p>
-      <p><a href="docs/type.html">Read about type</a></p>
+      <p><a href="type.html">Read about type</a></p>
     </div>
     <figure>
       <div class="l-column" style="--gap: 0.5lh;">
@@ -177,7 +177,7 @@
       <small class="c-kicker">Display gates</small>
       <h2>Show anything, anywhere, with one word</h2>
       <p>A gate hides an element everywhere but its context and hands back its own display there. Resize this window and watch the tag change.</p>
-      <p><a href="docs/gates.html">Read about the gates</a></p>
+      <p><a href="gates.html">Read about the gates</a></p>
     </div>
     <figure>
       <div class="l-row u-start">
@@ -199,7 +199,7 @@
       <details><summary>Does it need a build step or JavaScript?</summary><p>No. It's one CSS file. Dialogs, menus and drawers use the browser's own <code>dialog</code> and <code>popover</code>, so they open without script.</p></details>
       <details><summary>Which browsers does it work in?</summary><p>Current versions of Chrome, Edge, Firefox and Safari. It leans on cascade layers, OKLCH colour, container queries and <code>revert-layer</code>. A few newer features, like lines drawn in gaps, are extras that older browsers simply skip.</p></details>
       <details><summary>Can I use it with React, Go templates or anything else?</summary><p>Yes. It styles HTML, so it works with anything that writes HTML.</p></details>
-      <details><summary>How do I add my own components?</summary><p>Write a block: a <code>.b-</code> class on a semantic element, with one rule in your own stylesheet. <a href="docs/blocks.html">Blocks</a> shows how.</p></details>
+      <details><summary>How do I add my own components?</summary><p>Write a block: a <code>.b-</code> class on a semantic element, with one rule in your own stylesheet. <a href="blocks.html">Blocks</a> shows how.</p></details>
     </div>
   </section>
 
@@ -208,7 +208,7 @@
       <h2>Start with one file</h2>
       <p>Link the stylesheet, write some HTML, set a hue.</p>
       <div class="l-row">
-        <a class="c-btn x-pri" href="docs/start.html">Get started</a>
+        <a class="c-btn x-pri" href="start.html">Get started</a>
         <a class="c-btn" href="https://github.com/Deufel/css">View on GitHub</a>
       </div>
     </header>
@@ -219,9 +219,9 @@
 <footer class="s-footer">
   <div class="l-grid" style="--grid-min: 9rem; --gap: 1lh;">
     <div class="l-column"><strong>CSS</strong><small>One stylesheet, a few knobs. This page is built with it and <code>marketing.css</code>, nothing else.</small></div>
-    <div class="l-column"><strong>Start</strong><a href="docs/start.html">Getting started</a><a href="docs/laws.html">The laws</a></div>
-    <div class="l-column"><strong>Engines</strong><a href="docs/color.html">Colour</a><a href="docs/type.html">Type</a><a href="docs/gates.html">Display gates</a></div>
-    <div class="l-column"><strong>Building</strong><a href="docs/shells.html">Shells</a><a href="docs/layout.html">Layout</a><a href="docs/components.html">Components</a><a href="docs/blocks.html">Blocks</a></div>
+    <div class="l-column"><strong>Start</strong><a href="start.html">Getting started</a><a href="laws.html">The laws</a></div>
+    <div class="l-column"><strong>Engines</strong><a href="color.html">Colour</a><a href="type.html">Type</a><a href="gates.html">Display gates</a></div>
+    <div class="l-column"><strong>Building</strong><a href="shells.html">Shells</a><a href="layout.html">Layout</a><a href="components.html">Components</a><a href="blocks.html">Blocks</a></div>
   </div>
   <div class="l-spread">
     <small><a href="https://github.com/Deufel/css">github.com/Deufel/css</a></small>
