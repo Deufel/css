@@ -168,9 +168,9 @@ These are strong choices that sit on top of the engines. They belong to a produc
 | Paper: letter at half-inch margins, and no action prints | An opt-in kit, with the margins as knobs |
 | Datastar and server-driven habits: forms answer 204, charts are built on the backend | The authoring skill, not the stylesheet |
 
-## EventOS-only
+## EventOS-only (done)
 
-These pieces serve one product and should move into EventOS's own `blocks.css`, or into an `eventos.css` kept beside the engine.
+EventOS keeps its own copy of the stylesheet since 2026-12-11, and this repo has no product-only code left. These pieces were taken out:
 
 - The product-components section (about lines 3272 to 3526): `.county-map`, `.erd-map`, `.il-*`, `.gmap-*`, `.map-dot`, `.place-*`, `.pin-label`, `.wh-mark`, `.chart-host`, `.stub-slot`, `.lab-resize`
 - Kind shifts: `.is-event` (+30) and `.is-activation` (+60)

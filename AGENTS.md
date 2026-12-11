@@ -54,12 +54,9 @@ block's parts and states nest inside its one rule; nothing about a block
 lives anywhere else — visibility is the one exception, by design, because
 a part wears a device or pointer gate and the gate layer owns the only
 two states. A block is ONE layout (v3.2.0): it never rearranges by its
-cell's size. Enforcement is Go (EventOS: `engine_test.go` the laws on
-the copy, `blocks_test.go` locality and the arranger rules,
-`view/dialog_test.go` the dialogs and the page shapes,
-`view/ratchet_test.go` inline geometry and the gap ladder; `prune`
-reports an engine class no lab page wears as UNDEMOED — the fix is a
-specimen, never a deletion).
+cell's size. Enforcement is `node tools/check.mjs mike.css`, run in CI:
+zero specificity, no `!important`, every rule in a declared layer, motion
+from the motion scale, hover only where the device hovers.
 
 ## THE PAINTER MODEL (colour)
 
@@ -108,7 +105,7 @@ Colour is computed, never picked. You never write a hex.
   computes: read them, never redefine them. A focused link (a box with no
   corner of its own) rings at a control's corner in proportion to its own
   type — `--cfg-radius × --_step / --cfg-control-lead`,
-  offset a tenth of its line; radius 0 stays square (v3.2.17, EventOS #1313).
+  offset a tenth of its line; radius 0 stays square (v3.2.17).
 
 Publisher contract: a region, `.bg`, `.card` or `.surface` paints via
 `background-color: var(--_bg)`. Internal `--_` variables are not the
@@ -116,12 +113,11 @@ API; if you reach for `--_sem-ink` you want `--hue-lock` + `--fg`.
 
 ## THE SHELL · THE GATES · THE FRAME · THE PAGE · THE BLOCK
 
-The layout contract, restated by Mike (2026-10-20, EventOS gf-821) after
-the Summary page drifted from it. Five parts, each with one job; a page
+The layout contract, restated by Mike (2026-10-20) after
+a page drifted from it. Five parts, each with one job; a page
 that strays from any of them is the bug.
 
-THE SHELL IS ONE FUNCTION. The product has one shell (EventOS:
-`screenShell(Screen)` in view/layout.templ) that emits the chrome — the
+THE SHELL IS ONE FUNCTION. The product has one shell function that emits the chrome — the
 stacked header (crumbs · title + verbs · filters | actions), the tab
 band, the n3 rail — and then `<main class="pg-main column">` with the
 page's body as its child. Every region it writes is one grid area of
@@ -129,10 +125,8 @@ page's body as its child. Every region it writes is one grid area of
 else writes a region. CHROME IS EVERYTHING AROUND THE THING YOU WORK IN;
 pg-main is the thing, the area that expands. A dynamic layout hides
 chrome explicitly — focus mode collapses the grid; a phone's nav is, in
-a browser tab, the header's menu button and the navigation in a drawer
-(EventOS gf-1085), and in the installed app the hub and the dock — never
-by a page's own rule. THE PAGE'S TITLE (v3.5.1,
-EventOS #1438) is one line and at most half its row (50cqi of the
+a browser tab, the header's menu button and the navigation in a drawer, and in the installed app the hub and the dock — never
+by a page's own rule. THE PAGE'S TITLE (v3.5.1) is one line and at most half its row (50cqi of the
 header), the font's ellipsis past that; the shell writes its whole text
 in its `title` attribute, and where the device hovers, the heading
 hovered lays the whole over the row on the header's surface — nothing
@@ -159,7 +153,7 @@ the same element: `class="mobile show-browser"` is a phone's width in a tab,
 `class="coarse show-app"` a touch device in the app. A part of a block is
 shown or hidden ONLY this way, in the templ — never by the block's own
 `@container` or `@media`.
-WHERE THE DOCK STANDS (v3.5.35, EventOS gf-1236): `.docked` and
+WHERE THE DOCK STANDS (v3.5.35): `.docked` and
 `.undocked`, in the mode's layer — a touch pointer, in the installed app
 or on a phone's screen (under 576px on either side) in a browser tab.
 The dock wears `.docked`; a control that moved into it and stays in the
@@ -176,7 +170,7 @@ Nothing else. A wrapper div, a bare `.column`, a `.grow` on the body are
 the three ways a page has drifted.
 
 THE PAGE ARRANGES. On a filling page the body's one child is the
-ARRANGER — a `.b-page` (EventOS: `.b-event`, `.b-report`) whose rule
+ARRANGER — a `.b-page` (for example `.b-event`, `.b-report`) whose rule
 is a grid of named areas that fills the cell: `block-size: 100%`, strip
 rows `auto`, the rest `minmax(0, 1fr)`, every area named for the block
 it holds, no `overflow: auto` on the arranger. The page should fit with
@@ -210,7 +204,7 @@ grid-template: the areas, each row's lines, the columns — for each
 container gate, inline where the page is written: `--c-desktop`,
 `--c-tablet`, `--c-mobile` (768 and 576 px of the frame's CELL, so a
 rail narrows the map and the viewport does not), and `--c-wide` for a
-cell from 1280px, the design screen's width (v3.5.5, EventOS gf-1066:
+cell from 1280px, the design screen's width (v3.5.5:
 two thirds of it split three ways is a drawing near its drawn size). A
 narrower map falls back to the wider one and the wide map to the desk's,
 so a page that states no wide map is as it was; the wide map has no gate
@@ -237,20 +231,17 @@ keeps it as the label, capitals at step −2 in the hue. The switch is
 the frame's own width (it is a container named `areas`), never a class
 on a card. Where the actions lie over, the rest of the card keeps their
 corner clear by `--_corner` (one action's room or two's), the inline
-padding of what follows the header. A PICTURE BLEEDS (v3.5.1, EventOS
-#1442): a card named outright that shows no title and whose body is a
+padding of what follows the header. A PICTURE BLEEDS (v3.5.1): a card named outright that shows no title and whose body is a
 figure — or a .b-* block that holds that figure alone — is that picture: no
 padding, the figure to the card's edges under its radius, the actions
 over it, and the clearance on the words it holds (a figcaption reads
 `--_corner`), never on the figure. A chart is named by its title and
-keeps the card's inset. A LONE TABLE BLEEDS (v3.5.33,
-EventOS #1768): a card whose body is one table in a plain holder, under
+keeps the card's inset. A LONE TABLE BLEEDS (v3.5.33): a card whose body is one table in a plain holder, under
 its header or alone, drops its padding at the sides and under it — the
 card the table's only frame; a shown title keeps the inset for itself. A
 bordered thing never directly holds a bordered thing; several things in
 a card are borderless tonal surfaces. THE FRAME above is still pg-main and its one section;
-`.areas` is what fills that section (EventOS's lab shows it on a page
-it calls Frame). A page written before v3.4.0 keeps its .b-* arranger
+`.areas` is what fills that section. A page written before v3.4.0 keeps its .b-* arranger
 until it is moved.
 
     <section class="cell owns-scroll">
@@ -261,7 +252,7 @@ until it is moved.
         </section>
         …
 
-THE SHORT-WIDE SCREEN (v3.5.10, EventOS gf-1086: "a layout strategy for
+THE SHORT-WIDE SCREEN (v3.5.10: "a layout strategy for
 … a somewhat smaller device that is in landscape mode … just as much for
 the app mode as it is the browser mode"). A phone on its side passes the
 tablet's or the desk's WIDTH gate while its height holds a phone's lines
@@ -300,10 +291,10 @@ definite track or a region sized by knobs, never flex alone.
 THE BLOCK. `.b-name` on a semantic element (`<section class="b-orders">`,
 never a custom element: the element keeps its meaning) is the component
 and its only hook (DECIDED 2026-12-10; `<blk-*>` tags are retired). ONE FLEX
-LAYOUT, ONE RULE, in the product's own file for it (EventOS:
-`view/blocks/<name>.css`, served as one `blocks.css`, layer `block`,
+LAYOUT, ONE RULE, in the product's own file for it (for example
+`blocks/<name>.css`, served as one `blocks.css`, layer `block`,
 every selector `:where()`-wrapped, no `!important`). CO-LOCATION IS A
-PAIRING, TESTED (EventOS gf-668/669): the file is named for the tag and
+PAIRING: the file is named for the tag and
 opens with a head naming every templ that opens it (`/* .b-orders —
 opened by view/board.templ */`); each such templ names the file in the
 comment of the component that opens it; a templ never styles a block in
@@ -364,7 +355,7 @@ Regions are grid areas on `.page`: pg-banner, pg-header, pg-subheader,
 pg-navigation (n1), pg-toolbar (the n3 rail), pg-main-header, pg-main-
 subheader (tabs, crumbs, strips that must not scroll), pg-main, pg-main-
 aside, pg-main-footer, pg-aside, pg-footer. Set `--bg` on any to repaint.
-THE DOCK'S TILES ARE GLYPHS SINCE v3.5.44 (EventOS gf-1252): what follows
+THE DOCK'S TILES ARE GLYPHS SINCE v3.5.44: what follows
 describes the row and the column, which stand; a tile is a `.nav-icon`,
 its glyph in the touch square on the main's own surface, named by its
 `aria-label`, the one shown (`aria-current`) filled; a `<nav>` of them is
@@ -374,15 +365,15 @@ APP ALONE, on touch: `.docked` asks `(pointer: coarse) and (display-mode:
 standalone)`, `.undocked` its complement; a browser tab has none at any
 size. A main header there may draw its one line inside itself (an `hr`,
 or the underline of tabs it holds) and then draws none at its foot.
-THE PERMANENT DOCK (v3.4.2; every touch device, v3.4.6, EventOS gf-1038:
+THE PERMANENT DOCK (v3.4.2; every touch device, v3.4.6:
 "we want the persistent dock on tablet as well … gated on app vs
 browser"): the dock — `.page > .hud.dock`, shown by its own gates
-(EventOS: `.coarse.show-app`, a touch device — a phone or a tablet at
-any width — in the installed app alone, gf-1085; a dock that shows in a
+(for example `.coarse.show-app`, a touch device — a phone or a tablet at
+any width — in the installed app alone; a dock that shows in a
 browser tab is two floating glass pills and a handle) — is, in the
 installed app (`@media (display-mode: standalone)`, no width), the
 shell's last row ACROSS THE WHOLE WIDTH. THE DOCK'S ROW IS ITS OWN
-(v3.5.9, EventOS gf-1085: "in a dock not overlaying on the page and the
+(v3.5.9: "in a dock not overlaying on the page and the
 toolbar"): area `d`, the last row of the shell's map across every
 column, and NO REGION NAMES IT — the navigation, the toolbar, the main
 and its footer, the asides and the footer end above it by the map
@@ -390,7 +381,7 @@ itself, a region added later too; nothing is told to end above the dock,
 and focus mode's map ends on the same row. On a short-wide screen
 (v3.5.10) the same area is the trailing COLUMN and the pills stand in
 it, turned (THE SHORT-WIDE SCREEN, above). No handle. IT IS THE
-SAME TWO PILLS (v3.5.4, EventOS gf-1065, Mike, after iOS Calendar's
+SAME TWO PILLS (v3.5.4, Mike, after iOS Calendar's
 toolbar: "I want this kind of dock"): the browser's glass pills (THE
 DOCK, under COMPONENTS), one at each end of the row in the hud's own
 one-cell grid, each as tall as its touch-square controls need; the row
@@ -398,7 +389,7 @@ stands on the main's surface (`--cfg-main-bg`, v3.5.6 — the one number
 the main column's regions share) and is `--cfg-dock-inset` tall =
 `--cfg-touch` + 0.5lh (the pill's padding and edge) over
 `--cfg-dock-foot`, the bottom inset less three quarters of a line, half a
-line at least (v3.5.6, EventOS gf-1068: the pills just clear of the home
+line at least (v3.5.6: the pills just clear of the home
 indicator; an iPhone upright about 73px). A pill stands in from the side
 by the side inset and its own inline gutter, and on the foot. An
 `.avatar` in a pill is the account button, a step up, a fab's place in
@@ -430,18 +421,16 @@ the installed app alike (v3.5.4).
 THE FRAME'S GAP (v3.4.4): an `.areas` frame's gap is the engine's normal
 `--gap`, 0.25lh, as `.row` `.column` `.grid` and `.pg-main` have it (it
 was 0.5lh 1.5ch); a page never writes one on a frame.
-THE CARD'S TITLE (v3.4.5, EventOS #1423: "every card that keeps a title
+THE CARD'S TITLE (v3.4.5: "every card that keeps a title
 should be a smaller title"): step 0 at 600, h4's step and weight — a
 step over the body, under a page's h3 (it was step 1); the small map's
 label keeps its own weight.
 Rails are min-width, type-derived and SERVER-DRIVEN (`--pg-navigation-w`
 / `--pg-toolbar-w` stamped once on `.page`; collapse is a stored pref,
-labels drop through the tiers). THE NAVIGATION RAIL IS THREE PARTS (v3.5.3,
-EventOS gf-1064): `nav.pg-navigation` written `<header>` · a div ·
+labels drop through the tiers). THE NAVIGATION RAIL IS THREE PARTS (v3.5.3): `nav.pg-navigation` written `<header>` · a div ·
 `<footer>` — the head and the foot never scroll, the one child between
 them takes what is left and scrolls (a reserved thin gutter, contained);
-the rail itself does not scroll. THE NAVIGATION IN A DRAWER (v3.5.9,
-EventOS gf-1085): a `<nav>` that is a side drawer's child
+the rail itself does not scroll. THE NAVIGATION IN A DRAWER (v3.5.9): a `<nav>` that is a side drawer's child
 (`dialog.drawer.left > nav`) is the same three parts in the drawer's box
 — it fills the drawer, the head and the foot stay, the middle scrolls —
 and a query container (a side drawer's width is declared, as a rail's
@@ -465,15 +454,15 @@ on end), `section.owns-scroll` (the component-scrolled section every
 full-height roster is built on). `.scroll-x` / `.scroll-y` (and
 `.table-scroll`) STOP AT THEIR EDGE on the axis they scroll —
 `overscroll-behavior: none` on that axis only: no bounce, no hand-off to
-the page, the other axis free (v3.2.17, EventOS #1359; `contain` on both
+the page, the other axis free (v3.2.17; `contain` on both
 axes had held a page's vertical scroll over every `.scroll-x` table).
-EVERY SCROLLER FADES (v3.5.54, EventOS #2013): an edge with more beyond
+EVERY SCROLLER FADES (v3.5.54): an edge with more beyond
 it fades, on each axis the box scrolls and at no other edge — `.scroll-x`
 `.scroll-y` `.track` `.table-scroll` `pre`, a card's body, the reading
 section, a rail's middle — with no word; `.fade` puts it on a block's own
 scroller. It is a mask on the scroller lit by its own scroll timelines, so
 nothing joins the layout and a border stays whole; no fade
-lies under a pinned table head (#1767). A region never wears it: a region
+lies under a pinned table head. A region never wears it: a region
 paints, its scrolling child fades (a tab strip in the subheader is
 `.pg-main-subheader > .scroll-x > .tabs-underline`). SEPARATORS (2026-12-10): `--rule` on a `.row` `.column` `.grid` `.spread`
 `.spread-column` draws a line in its gaps (`--rule: 1px solid var(--border)`),
@@ -498,7 +487,7 @@ restores the primitive's display, not a default.
 Focus mode is a stored pref (`data-ui-mode="focus"` on `.page`). Print
 strips every region but pg-main*, surfaces to white, ink to black, and
 no control prints (a `.button-group` with the buttons, v3.4.5). A FRAME
-ON PAPER (v3.4.5, EventOS #1424): an `.areas` keeps its map's areas and
+ON PAPER (v3.4.5): an `.areas` keeps its map's areas and
 columns, but it and its cell grow with what they hold, a row as tall as
 its tallest card; a card prints its whole body — never the window it
 scrolled — a fitted figure at its drawing's aspect, and never splits at
@@ -513,14 +502,14 @@ see THE PAGE ARRANGES), `.surface` (a lift step
 with no line), `.tag` (a label; pair a hue helper), `.pill` (a held
 value — its word, the value strong, a trailing glyph, on one line, the
 ends fully round; a link or a button where it removes what it holds; the
-tag's ink and size, v3.5.55, EventOS #2023), `.avatar`, `.crumbs`
+tag's ink and size, v3.5.55), `.avatar`, `.crumbs`
 (a crumb `<a>` is a bare link), `.tree`, `.tabs` / `.tabs-underline`,
 `.button-group` (a member is a button with aria-pressed OR `<label
 class="btn"><input type="radio"> word</label>` — the dot hidden, the
 checked member pressed, v3.1.17; `.tabs` hides its radios the same way,
 no `.vh`), `.range-pair` (two ranges on ONE track — a low and a high
 thumb, the band between them painted from `--lo`/`--hi` percents the page
-stamps; the page keeps the low below the high, v3.2.6; v3.2.7 the legend at zero specificity; v3.2.17 the pair parts at either end — past the middle the low thumb lies over the high — and a disabled member drains the band, EventOS #1370), `.nav-item`/`.nav-icon`, `.drawer` (+ .left/.right/
+stamps; the page keeps the low below the high, v3.2.6; v3.2.7 the legend at zero specificity; v3.2.17 the pair parts at either end — past the middle the low thumb lies over the high — and a disabled member drains the band), `.nav-item`/`.nav-icon`, `.drawer` (+ .left/.right/
 .top/.bottom, `.glass`; its padding on the edge it hangs from is the
 device's inset where that is more, v3.5.10; a side drawer's `<nav>` is
 the navigation rail's three parts, v3.5.9), `.modal` (a `.content-*` rung; `.content-1` the confirm,
@@ -547,8 +536,7 @@ down past the edge (a translate), and a `.cr` fab is the handle that
 stays. In a browser tab the dock takes no clearance: the canvas runs
 under the pills, the handle is the relief; only the toast pile clears it
 while it is on screen (v3.1.9). In the installed app the same pills stand
-in the shell's last row (THE PERMANENT DOCK, under LAYOUT). THE CURRENT PAGE (v3.4.7,
-EventOS gf-1043: "an active state for the home icon … keep it small
+in the shell's last row (THE PERMANENT DOCK, under LAYOUT). THE CURRENT PAGE (v3.4.7: "an active state for the home icon … keep it small
 though"): a fab that is the page shown wears `aria-current="page"` (any
 truthy value, the nav item's grammar) and sets its glyph on a small soft
 disc — `--bg: 0.25` of its hue a fifth of an em round the glyph, painted by
@@ -558,10 +546,10 @@ pill in a tab and in the app alike.
 
 Dialogs are native `<dialog class="modal">` at a rung of the content
 ladder, opened in HTML — `commandfor="<id>" command="show-modal"` — and
-closed by their head's × (EventOS `dialogHead`: it closes a modal or a
+closed by their head's × (one head helper closes a modal or a
 popover alike) or a bare `command="close"`; `closedby="any"` and
 `data-preserve-attr="open"` are MANDATORY on a live page (a morph would
-close it; EventOS `view/dialog_test.go` refuses a dialog without them, a
+close it; a product's tests should refuse a dialog without them, a
 `.sm`/`.lg` word, or a dialog nested in a form). A verb that posts then
 closes has ONE spelling, `dialogPost(url, form, then…)` — the post, then
 on success the dialog closes; a refusal that answers an error keeps it
@@ -577,13 +565,13 @@ cell in place on hover or focus-within; widths on a `colgroup` from the
 page's own sheet; `.truncate-reveal` is the same on one box (`--clip-at`
 where its one line ends, v3.2.12). A `table.reveal` cell whose text is ONE
 `.truncate-reveal` box shows it whole OVER the rows after it — the cell
-keeps its line, nothing moves (v3.2.15, EventOS #1344); bare text in a
+keeps its line, nothing moves (v3.2.15); bare text in a
 cell can only grow its row. A `.tabs-underline.scroll-x` strip
 scrolls sideways only and never shrinks (v3.2.13); a stepper is a
 `.field.button-group`, its buttons flush on the field's edge (v3.2.13).
 `.modal.anchored` sits by `position-area` off its
 opener. Menus are `popover` + `popovertarget`; a closed `.menu` must be
-`display:none`. A POCKET (v3.5.41; a word since v3.5.43, EventOS gf-1250) is
+`display:none`. A POCKET (v3.5.41; a word since v3.5.43) is
 `<menu class="pocket" popover>`, anchored as a menu is: it slides whole
 out of its opener's edge — `translate` and `clip-path` together, no
 opacity, nothing inside resizing — a step off the opener, at least the
@@ -595,7 +583,7 @@ Anatomy glyphs are DECLARED boxes (`width="24" height="24"`); `.icon`
 self-centres. Know what a word IS before composing it: `.sec` is a
 BUTTON voice — on a wrapper it paints a ghost box.
 
-THE FORM CANON (restored 2026-10-20 — the text gf-610 dropped):
+THE FORM CANON (restored 2026-10-20):
 
 - ANATOMY: `<fieldset>` owns the row; `<label>` owns the field as
   `span` (the word) → `small` (THE STATE SLOT) → the control, in that
@@ -605,15 +593,14 @@ THE FORM CANON (restored 2026-10-20 — the text gf-610 dropped):
   line, so a message never shifts the form), and it carries STATE —
   "saved ✓", "needed", the error — never a caption. A checkbox or radio
   label is `input` then `span`, its small under the span: the line it
-  reserves is a floor, a longer message takes the lines it needs (v3.2.15,
-  EventOS #1348).
+  reserves is a floor, a longer message takes the lines it needs (v3.2.15).
 - A FIELDSET IS ONE ROW: its children share it by `--row-width`, a bare
   number on each child (`style="--row-width: 3"` beside a 1 — a 3:1
   split); it does nothing outside a fieldset. A row with one child is a
   column. `<legend>` names the group; its `small` is the GROUP's state.
 - THE ROWS BREATHE: a form's rows — its fieldsets, the head and the action
   row (`.spread`), a `.tabs` groove, a `details` tail — each breathe 0.35lh
-  after themselves, the last one excepted (v3.2.15, EventOS #1347 #1349;
+  after themselves, the last one excepted (v3.2.15;
   the seam was the fieldset's alone).
 - EVERYTHING FILLS THE WIDTH; a button in a fieldset hugs its word.
   `required` draws the asterisk — never typed. `[role="form"]` is the
@@ -634,7 +621,7 @@ THE FORM CANON (restored 2026-10-20 — the text gf-610 dropped):
   the fields fall back to their stored values, no seed strings), the
   verb right. Datastar submits (`data-on:submit__prevent="@post(…,
   {contentType: 'form'})"`), handlers answer 204 and the morph re-lands.
-- THE EDIT CARD (EventOS `editCard`) is the one record-form shape: h3 +
+- THE EDIT CARD is the one record-form shape: h3 +
   pencil unlocks, Cancel a native reset, Save posts. The lab's Forms
   page is the practice bench; every specimen there is the canon.
 
@@ -692,7 +679,7 @@ states, a single series gets no legend, sorted marks wherever order is
 free, ONE axis always — two measures are two charts. Never `<progress>`
 for a chart. The lab's Charts page is the shelf to copy from.
 
-LABELS NEVER COLLIDE (EventOS, 2026-10-19: a long product name wrapped
+LABELS NEVER COLLIDE (2026-10-19: a long product name wrapped
 inside a 16-unit foreignObject and printed over the next row). A label's
 box is the space it OWNS, never a guess: a row label owns its row's
 height, a column label its column's width (`step`, not a constant), a
@@ -730,7 +717,7 @@ transform and opacity driven by signals, under a second.
 
 - Theme with the knobs, never a class; never a hex, an ID selector or
   `!important`; never fight specificity.
-- Compose the primitives; NO NEW CSS CLASSES (gf-185): a thing
+- Compose the primitives; NO NEW CSS CLASSES: a thing
   composition cannot express is a conversation at the lab bench, never a
   silent class. A product's component is a `.b-*` rule in blocks.css.
 - Inline `style=` carries ONLY knobs or anchor plumbing; the geometry
@@ -743,7 +730,7 @@ transform and opacity driven by signals, under a second.
 
 ## The FOUC ledger (do not relearn)
 
-Cross-document view transitions are OFF (gf-200: a ~4 s stall on every
+Cross-document view transitions are OFF (a ~4 s stall on every
 same-origin navigation, measured); the opt-in stays commented in the
 exception layer with the `html[data-vt-ran]` probe armed. Assets are
 VERSIONED (`av()` stamps `?v=`; immutable caches) so HTML never pairs
@@ -756,7 +743,7 @@ caches assets at boot.
 PRINT (the media layer, v3.1.2): the sheet is letter with half-inch
 margins; `.page` prints as a block, the main runs auto-high, and a main's
 `section.cell` gets the sheet's height less the head — a size container
-under a block page has no height and printed nothing (EventOS gf-687).
+under a block page has no height and printed nothing ().
 Every region but pg-main* is stripped — the subheader (the tabs) with
 them — and PAPER TAKES NO ACTION (v3.1.3): no button, popover, crumb
 trail, tab or fab prints; surfaces go white, ink black.
