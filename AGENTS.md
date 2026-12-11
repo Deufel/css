@@ -4,7 +4,7 @@ styles.css is a small design **engine**, not a component library. You style
 semantic HTML (button, table, form), compose a handful of layout classes,
 and theme everything by setting a few inherited custom properties. There
 are no variant classes. A button is a button; its look comes from the
-`--bg`/`--fg`/`--hue` it inherits. The source is the `Deufel/css` repo
+`--fg`/`--hue`/`--bg` it inherits. The source is the `Deufel/css` repo
 (`styles.css`, `email.css`, AGENTS.md — this text — and a README); a
 product commits a copy (for example `static/styles.css`) and owns it
 from then on.
@@ -80,12 +80,24 @@ Colour is computed, never picked. You never write a hex.
 - `--hue` (0–360) sets a subtree's hue; `--hue-shift` nudges it
   relative to context; `--hue-lock` pins it absolutely — ONLY for
   semantics (`.u-suc .u-inf .u-wrn .u-dgr`), never as a colouring tool.
-- `--bg` is an ABSOLUTE surface position on a −1…+1 walk through three
-  anchors (−1 neutral floor, 0 paper, +1 full chroma). `--lift` is a
-  RELATIVE surface, N above the host. `--chroma` scales saturation.
-- `--fg` is the INK: sign picks neutral (−) or chromatic (+), magnitude
-  the strength. `--fg: -1` full neutral ink; `--fg: 0.85` vivid ink at
-  the hue (how coloured numbers glow); `-0.5…-0.6` quiet.
+- `--fg` IS THE CORE: the INK, a walk from −1 through 0 to +1 that
+  states the ink's intent. The sign picks neutral (−) or chromatic (+);
+  the magnitude is how far the ink stands from the surface under it — it
+  is mixed from that surface toward the ink pole, so 0 IS the surface
+  (invisible) and ±1 the pole. The poles turn light on a dark surface and
+  dark on a light one; the strength is always --fg's. `--fg: -1` full
+  neutral ink; `-0.85` body text (the default); `-0.5…-0.6` quiet;
+  `0.85` vivid ink at the hue (links, coloured numbers). Measured: on
+  paper −1 is 18.8:1 and 0.85 is 5.1:1; on the full-hue surface (`--bg:
+  1`) −1 is 5.0:1 and +1 only 3.0:1 — text on a strong surface takes
+  neutral ink. AN SVG HAS NO BACKGROUND: every mark is `currentColor`
+  and `--fg` alone colours it, mixed from whatever surface is behind.
+- `--bg` is the SURFACE the ink is measured from: an ABSOLUTE position
+  on a −1…+1 walk through three anchors (−1 neutral floor, 0 paper, +1
+  full chroma). `--lift` is a RELATIVE surface, N above the host (cards,
+  buttons, fields). Setting `--bg` moves the surface only; a strong
+  surface states its ink too (`.x-pri` is `--bg: 1; --fg: -1`).
+  `--chroma` scales saturation.
 - `--type` is a STEP on the type scale and inherits; the scale is
   absolute so steps never compound. Type IS spacing: one step re-rhythms
   text, gaps and control heights. Components never re-type themselves;

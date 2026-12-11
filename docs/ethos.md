@@ -8,7 +8,7 @@ The project is called CSS and the stylesheet is `styles.css`, with no brand name
 
 | Engine | Status | What a product supplies | What the engine guarantees |
 | --- | --- | --- | --- |
-| Colour | Settled | `--hue`, `--bg`, `--lift`, `--fg` | Surfaces and ink that harmonise automatically |
+| Colour | Settled | `--fg` (the ink), `--hue`, and `--bg` / `--lift` (the surface it sits on) | Ink and surfaces that harmonise automatically |
 | Type | Settled | A step (`--type`) and the size | Correct type and spacing on any screen, within reason |
 | Display gates | Settled | A word on the element (`.v-mobile`, `.v-c-tablet`, `.v-coarse`, …) | It shows in that context and hands back its own display everywhere else, without knowing any class |
 | Shell | Open | A body class: s-app, s-paper, s-document, s-marketing or s-scroller | Should be: correct regions, scrolling and insets for any product's map |
@@ -28,7 +28,7 @@ One check, as of v3.5.55: `.org-mark svg` (line 3282) and `.nav-item > .org-mark
 
 Each engine owns one concern, reads nothing from the others, and is driven entirely by inherited custom properties or a class word. That is the level of abstraction to aim for.
 
-- **Colour is computed, never picked.** `--hue` sets a subtree's hue, `--bg` and `--lift` place a surface on a walk from the neutral floor to full chroma, and `--fg` sets ink strength and whether it's neutral or chromatic. A product sets a hue and some positions. The engine guarantees contrast and harmony. Hue locks (`.suc .inf .wrn .dgr`) are for meaning, never for decoration.
+- **Colour is computed, never picked.** `--fg` is the core: a walk from −1 through 0 to +1 that states the ink's intent. Its sign picks neutral or chromatic ink, and its size is how far the ink stands from the surface underneath (0 is the surface itself). `--hue` sets a subtree's hue. `--bg` and `--lift` place the surface the ink is measured from, on a walk from the neutral floor to full chroma. An SVG has no background, so its marks are `currentColor` and `--fg` alone colours them. A product sets a hue and states its ink; the engine keeps every surface, ink, border and focus ring in harmony. Hue locks (`.u-suc .u-inf .u-wrn .u-dgr`) are for meaning, never for decoration.
 - **Type is spacing, stated at three screens.** `--type` is a step on one absolute scale, interpolated between a small, a design and a large screen. Gaps, control heights and widths follow because space is written in `lh` and widths in `ch`. A product picks steps and a size. The engine keeps it correct from a phone to a 4K screen.
 - **The display gates.** A gate word sets `display: none`, and its matching query sets `display: revert-layer`, which hands back whatever display a lower layer gave the element. So any element, however complex, is shown or hidden by context with one word, and the gate never needs to know the component. Each family (viewport, container, density, pointer, display mode) is its own layer: words from different families AND together, and words from the same family union.
 
