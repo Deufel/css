@@ -2,7 +2,7 @@
    marketing.css — the landing-page blocks, an opt-in kit.
    Load it after the stylesheet, on a <body class="s-marketing"> page:
 
-     <link rel="stylesheet" href="mike.css">
+     <link rel="stylesheet" href="styles.css">
      <link rel="stylesheet" href="marketing.css">
 
    It adds no layer of its own: every rule joins one the stylesheet
@@ -48,7 +48,7 @@
     --type: 1; --marketing-rhythm: 3;
     & > :where(header) { gap: 0.5lh; }
     & :where(h1) { --type: 5; letter-spacing: -0.03em; }
-    & :where(.row) { justify-content: center; --gap: 0.5em; margin-block-start: 0.3lh; }
+    & :where(.l-row) { justify-content: center; --gap: 0.5em; margin-block-start: 0.3lh; }
     & > :where(figure) { margin: 0; margin-block-start: 1lh; }
   }
 
@@ -137,7 +137,7 @@
       }
       & :where(.b-pricing-price) { --type: 3; font-weight: 700; letter-spacing: -0.02em; }
       & :where(.b-pricing-price) > :where(small) { --type: -1; font-weight: 400; --fg: -0.6; letter-spacing: 0; }
-      & > :where(li) > :where(.btn) { align-self: end; }
+      & > :where(li) > :where(.c-btn) { align-self: end; }
     }
   }
 
@@ -163,7 +163,7 @@
   :where(.b-cta) {
     --marketing-rhythm: 3;
     & > :where(header) > :where(h2) { --type: 3; }
-    & :where(.row) { justify-content: center; --gap: 0.5em; margin-block-start: 0.3lh; }
+    & :where(.l-row) { justify-content: center; --gap: 0.5em; margin-block-start: 0.3lh; }
   }
 }
 

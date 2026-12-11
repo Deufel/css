@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>s-marketing — the landing-page shell</title>
-<link rel="stylesheet" href="mike.css">
+<link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="marketing.css">
 </head>
 <body class="s-marketing" id="top">
@@ -26,23 +26,23 @@
   <p>Acme Ledger 2.0 is out: shared budgets and a faster import. <a href="#features">See what's new</a></p>
 </aside>
 
-<header class="s-header glass">
-  <div class="spread">
+<header class="s-header u-glass">
+  <div class="l-spread">
     <a href="#top"><strong>Acme Ledger</strong></a>
-    <ul class="s-nav tablet desktop">
+    <ul class="s-nav v-tablet v-desktop">
       <li><a href="#features">Features</a></li>
       <li><a href="#how">How it works</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <div class="row">
-      <button type="button" class="tablet desktop" commandfor="sign-in" command="show-modal">Sign in</button>
-      <button type="button" class="pri" commandfor="sign-up" command="show-modal">Start free</button>
-      <button type="button" class="icon mobile" aria-label="Menu" popovertarget="site-menu" style="anchor-name: --site-menu;"><svg width="24" height="24"><use href="#i-menu"/></svg></button>
+    <div class="l-row">
+      <button type="button" class="v-tablet v-desktop" commandfor="sign-in" command="show-modal">Sign in</button>
+      <button type="button" class="x-pri" commandfor="sign-up" command="show-modal">Start free</button>
+      <button type="button" class="c-icon v-mobile" aria-label="Menu" popovertarget="site-menu" style="anchor-name: --site-menu;"><svg width="24" height="24"><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
-<div class="menu" id="site-menu" popover style="position-anchor: --site-menu;">
+<div class="c-menu" id="site-menu" popover style="position-anchor: --site-menu;">
   <a href="#features">Features</a>
   <a href="#how">How it works</a>
   <a href="#pricing">Pricing</a>
@@ -51,22 +51,22 @@
   <button type="button" commandfor="sign-in" command="show-modal">Sign in</button>
 </div>
 
-<dialog class="modal glass content-1" id="sign-in" closedby="any" aria-labelledby="sign-in-title">
-  <form class="column" method="dialog">
-    <div class="spread"><h3 id="sign-in-title">Sign in to Acme Ledger</h3><button type="button" class="icon" aria-label="Close" commandfor="sign-in" command="close"><svg><use href="#i-x"/></svg></button></div>
+<dialog class="c-modal u-glass u-content-1" id="sign-in" closedby="any" aria-labelledby="sign-in-title">
+  <form class="l-column" method="dialog">
+    <div class="l-spread"><h3 id="sign-in-title">Sign in to Acme Ledger</h3><button type="button" class="c-icon" aria-label="Close" commandfor="sign-in" command="close"><svg><use href="#i-x"/></svg></button></div>
     <fieldset>
       <label><span>Email</span><small></small><input type="email" autocomplete="email" required></label>
     </fieldset>
     <fieldset>
       <label><span>Password</span><small></small><input type="password" autocomplete="current-password" required></label>
     </fieldset>
-    <div class="spread"><a href="#top">Forgot password?</a><button type="submit" class="pri">Sign in</button></div>
+    <div class="l-spread"><a href="#top">Forgot password?</a><button type="submit" class="x-pri">Sign in</button></div>
   </form>
 </dialog>
 
-<dialog class="modal glass content-1" id="sign-up" closedby="any" aria-labelledby="sign-up-title">
-  <form class="column" method="dialog">
-    <div class="spread"><h3 id="sign-up-title">Start your free month</h3><button type="button" class="icon" aria-label="Close" commandfor="sign-up" command="close"><svg><use href="#i-x"/></svg></button></div>
+<dialog class="c-modal u-glass u-content-1" id="sign-up" closedby="any" aria-labelledby="sign-up-title">
+  <form class="l-column" method="dialog">
+    <div class="l-spread"><h3 id="sign-up-title">Start your free month</h3><button type="button" class="c-icon" aria-label="Close" commandfor="sign-up" command="close"><svg><use href="#i-x"/></svg></button></div>
     <p>Thirty days on any plan. No card needed.</p>
     <fieldset>
       <label><span>Company</span><small></small><input type="text" autocomplete="organization" required></label>
@@ -78,7 +78,7 @@
       <label style="--row-width: 2;"><span>Password</span><small></small><input type="password" autocomplete="new-password" required></label>
       <label style="--row-width: 1;"><span>Plan</span><small></small><select><option>Starter</option><option selected>Team</option><option>Firm</option></select></label>
     </fieldset>
-    <div class="spread"><button type="button" commandfor="sign-up" command="close">Cancel</button><button type="submit" class="pri">Start free</button></div>
+    <div class="l-spread"><button type="button" commandfor="sign-up" command="close">Cancel</button><button type="submit" class="x-pri">Start free</button></div>
   </form>
 </dialog>
 
@@ -86,24 +86,24 @@
 
   <section class="b-hero">
     <header>
-      <small class="kicker">Bookkeeping for small teams</small>
+      <small class="c-kicker">Bookkeeping for small teams</small>
       <h1>Know where every dollar went</h1>
       <p>Acme Ledger reads your bank feeds, sorts each transaction and closes the month for you. You check the numbers. It does the typing.</p>
-      <div class="row">
-        <button type="button" class="pri" commandfor="sign-up" command="show-modal">Start free for 30 days</button>
-        <a class="btn" href="#how">See how it works</a>
+      <div class="l-row">
+        <button type="button" class="x-pri" commandfor="sign-up" command="show-modal">Start free for 30 days</button>
+        <a class="c-btn" href="#how">See how it works</a>
       </div>
     </header>
     <figure>
-      <div class="card" style="--bg: 0.04;">
-        <div class="spread">
+      <div class="c-card" style="--bg: 0.04;">
+        <div class="l-spread">
           <strong>November</strong>
-          <span class="tag suc">Closed</span>
+          <span class="c-tag u-suc">Closed</span>
         </div>
-        <div class="grid" style="--grid-min: 10rem; --gap: 0.5lh; margin-block-start: 0.5lh;">
-          <div class="surface" style="padding: 0.4lh 0.6em;"><small>Income</small><div class="num" style="--type: 2;">$48,210</div></div>
-          <div class="surface" style="padding: 0.4lh 0.6em;"><small>Spend</small><div class="num" style="--type: 2;">$31,904</div></div>
-          <div class="surface" style="padding: 0.4lh 0.6em;"><small>Uncategorised</small><div class="num" style="--type: 2;">0</div></div>
+        <div class="l-grid" style="--grid-min: 10rem; --gap: 0.5lh; margin-block-start: 0.5lh;">
+          <div class="c-surface" style="padding: 0.4lh 0.6em;"><small>Income</small><div class="u-num" style="--type: 2;">$48,210</div></div>
+          <div class="c-surface" style="padding: 0.4lh 0.6em;"><small>Spend</small><div class="u-num" style="--type: 2;">$31,904</div></div>
+          <div class="c-surface" style="padding: 0.4lh 0.6em;"><small>Uncategorised</small><div class="u-num" style="--type: 2;">0</div></div>
         </div>
       </div>
     </figure>
@@ -121,7 +121,7 @@
 
   <section class="b-features" id="features">
     <header>
-      <small class="kicker">Features</small>
+      <small class="c-kicker">Features</small>
       <h2>Everything a small finance team does by hand</h2>
       <p>Six things Acme Ledger takes off your plate on day one.</p>
     </header>
@@ -137,25 +137,25 @@
 
   <section class="b-split" id="how" style="--bg: 0.06;">
     <div>
-      <small class="kicker">How it works</small>
+      <small class="c-kicker">How it works</small>
       <h2>Connect, check, close</h2>
       <p>Link your bank and card accounts. Each morning the new transactions are sorted and waiting. Fix the few it isn't sure about, and when the month balances, close it.</p>
       <p><a href="#pricing">Try it with your own accounts</a></p>
     </div>
     <figure>
-      <div class="card">
-        <div class="spread"><span>Coffee supplies</span><span class="num">−$84.20</span></div>
+      <div class="c-card">
+        <div class="l-spread"><span>Coffee supplies</span><span class="u-num">−$84.20</span></div>
         <hr>
-        <div class="spread"><span>Client payment</span><span class="num num-good">+$2,400.00</span></div>
+        <div class="l-spread"><span>Client payment</span><span class="u-num u-num-good">+$2,400.00</span></div>
         <hr>
-        <div class="spread"><span>Software</span><span class="num">−$49.00</span></div>
+        <div class="l-spread"><span>Software</span><span class="u-num">−$49.00</span></div>
       </div>
     </figure>
   </section>
 
   <section class="b-split x-flip" style="--bg: 0.06;">
     <div>
-      <small class="kicker">Reports</small>
+      <small class="c-kicker">Reports</small>
       <h2>Numbers your accountant will trust</h2>
       <p>Every figure links back to the transactions behind it. Share a read-only view at year end instead of exporting spreadsheets.</p>
     </div>
@@ -167,28 +167,28 @@
 
   <section class="b-pricing" id="pricing">
     <header>
-      <small class="kicker">Pricing</small>
+      <small class="c-kicker">Pricing</small>
       <h2>One price per company, not per seat</h2>
       <p>Every plan starts with 30 days free. No card needed.</p>
     </header>
     <ul>
-      <li class="card">
+      <li class="c-card">
         <h3>Starter</h3>
         <p class="b-pricing-price">$12 <small>a month</small></p>
         <ul><li>One bank account</li><li>Monthly reports</li><li>Email support</li></ul>
         <button type="button" commandfor="sign-up" command="show-modal">Start free</button>
       </li>
-      <li class="card" style="--bg: 0.85;">
+      <li class="c-card" style="--bg: 0.85;">
         <h3>Team</h3>
         <p class="b-pricing-price">$39 <small>a month</small></p>
         <ul><li>Unlimited accounts</li><li>Live reports and budgets</li><li>Month-end close</li><li>Chat support</li></ul>
         <button type="button" commandfor="sign-up" command="show-modal">Start free</button>
       </li>
-      <li class="card">
+      <li class="c-card">
         <h3>Firm</h3>
         <p class="b-pricing-price">$99 <small>a month</small></p>
         <ul><li>Everything in Team</li><li>Up to 20 companies</li><li>Accountant access</li></ul>
-        <a class="btn" href="#top">Talk to us</a>
+        <a class="c-btn" href="#top">Talk to us</a>
       </li>
     </ul>
   </section>
@@ -209,8 +209,8 @@
     <header>
       <h2>Close your next month in a day</h2>
       <p>Thirty days free. Bring your own bank accounts.</p>
-      <div class="row">
-        <button type="button" class="pri" commandfor="sign-up" command="show-modal">Start free</button>
+      <div class="l-row">
+        <button type="button" class="x-pri" commandfor="sign-up" command="show-modal">Start free</button>
       </div>
     </header>
   </section>
@@ -218,18 +218,18 @@
 </main>
 
 <footer class="s-footer">
-  <div class="grid" style="--grid-min: 9rem; --gap: 1lh;">
-    <div class="column"><strong>Acme Ledger</strong><small>A demo page for the s-marketing shell. The product is made up.</small></div>
-    <div class="column"><strong>Product</strong><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
-    <div class="column"><strong>Company</strong><a href="#top">About</a><a href="#top">Careers</a><a href="#top">Contact</a></div>
-    <div class="column"><strong>Legal</strong><a href="#top">Privacy</a><a href="#top">Terms</a></div>
+  <div class="l-grid" style="--grid-min: 9rem; --gap: 1lh;">
+    <div class="l-column"><strong>Acme Ledger</strong><small>A demo page for the s-marketing shell. The product is made up.</small></div>
+    <div class="l-column"><strong>Product</strong><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    <div class="l-column"><strong>Company</strong><a href="#top">About</a><a href="#top">Careers</a><a href="#top">Contact</a></div>
+    <div class="l-column"><strong>Legal</strong><a href="#top">Privacy</a><a href="#top">Terms</a></div>
   </div>
-  <div class="spread">
+  <div class="l-spread">
     <small>© 2026 Acme Ledger</small>
-    <div class="button-group" role="radiogroup" aria-label="Theme" id="theme">
-      <label class="btn"><input type="radio" name="theme" value="" checked> System</label>
-      <label class="btn"><input type="radio" name="theme" value="light"> Light</label>
-      <label class="btn"><input type="radio" name="theme" value="dark"> Dark</label>
+    <div class="c-button-group" role="radiogroup" aria-label="Theme" id="theme">
+      <label class="c-btn"><input type="radio" name="theme" value="" checked> System</label>
+      <label class="c-btn"><input type="radio" name="theme" value="light"> Light</label>
+      <label class="c-btn"><input type="radio" name="theme" value="dark"> Dark</label>
     </div>
   </div>
 </footer>

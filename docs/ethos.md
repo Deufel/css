@@ -10,7 +10,7 @@ The project is called CSS and the stylesheet is `styles.css`, with no brand name
 | --- | --- | --- | --- |
 | Colour | Settled | `--hue`, `--bg`, `--lift`, `--fg` | Surfaces and ink that harmonise automatically |
 | Type | Settled | A step (`--type`) and the size | Correct type and spacing on any screen, within reason |
-| Display gates | Settled | A word on the element (`.mobile`, `.c-tablet`, `.coarse`, …) | It shows in that context and hands back its own display everywhere else, without knowing any class |
+| Display gates | Settled | A word on the element (`.v-mobile`, `.v-c-tablet`, `.v-coarse`, …) | It shows in that context and hands back its own display everywhere else, without knowing any class |
 | Shell | Open | A body class: s-app, s-paper, s-document, s-marketing or s-scroller | Should be: correct regions, scrolling and insets for any product's map |
 
 ## The laws
@@ -58,19 +58,19 @@ The `s-scroller` row is my reading of the name. With this model, EventOS's dock,
 
 ## Naming: one letter per layer
 
-Every class carries a one-letter prefix for its layer, and **one prefix means one layer** (decided). Everything sharing a prefix lives in that layer or in one of its sub-layers, so the class name tells you where its rules are and what beats what. Elements and custom properties take no prefix.
+Every class carries a one-letter prefix for its layer, and **one prefix means one layer** (decided, and applied on 2026-12-11: [names.md](names.md) has the full map from the old names). Everything sharing a prefix lives in that layer or in one of its sub-layers, so the class name tells you where its rules are and what beats what. Elements and custom properties take no prefix.
 
-| Prefix | Layer | Status | Today | Becomes |
+| Prefix | Layer | Status | Was | Now |
 | --- | --- | --- | --- | --- |
 | `.v-` | visibility (and its sub-layers) | Decided | `.mobile`, `.c-tablet`, `.coarse`, `.small`, `.show-app`, `.docked` | `.v-mobile`, `.v-c-tablet`, `.v-coarse`, `.v-small`, `.v-app`, `.v-docked` |
 | `.u-` | utility | Decided | `.num`, `.suc`, `.truncate`, `.scroll-x`, `.content-2` | `.u-num`, `.u-suc`, `.u-truncate`, `.u-scroll-x`, `.u-content-2` |
 | `.c-` | component (the framework's components) | Decided | `.card`, `.tag`, `.menu`, `.modal` | `.c-card`, `.c-tag`, `.c-menu`, `.c-modal` |
 | `.b-` | block (a product's own blocks) | Decided | `<blk-orders>`, `<blk-event>` custom elements | `<section class="b-orders">`, `<article class="b-event">` |
-| `.l-` | composition | Proposed | `.row`, `.column`, `.stack`, `.areas` | `.l-row`, `.l-column`, `.l-stack`, `.l-areas` |
-| `.s-` | core.shell | Decided | `.page`, `.pg-main`, `.pg-navigation` | `<body class="s-app">`, `.s-main`, `.s-nav` |
-| `.x-` | exception | Proposed | `.print`, `.bare`, `.pri`, `.sec` | `.x-print`, `.x-bare`, `.x-pri`, `.x-sec` |
+| `.l-` | composition | Decided | `.row`, `.column`, `.stack`, `.areas` | `.l-row`, `.l-column`, `.l-stack`, `.l-areas` |
+| `.s-` | core.shell | Decided | `.page`, `.pg-main`, `.pg-navigation` | `.s-app`, `.s-main`, `.s-nav` (every `pg-*` region is `.s-*`) |
+| `.x-` | exception | Decided | `.bare`, `.pri`, `.sec`, `.canvas`, `.Card`, `.Surface` | `.x-bare`, `.x-pri`, `.x-sec`, `.x-canvas`, `.x-card`, `.x-surface` |
 
-`.c-` is free for components because the container gates move to `.v-c-*`.
+`.c-` is free for components because the container gates moved to `.v-c-*`. The class names are applied, but some classes still have rules outside their prefix's layer (the list below). Moving those rules changes the cascade, so each one needs its own computed-style check.
 
 **Product blocks are classes on semantic elements (decided).** The `<blk-*>` custom elements were only styling hooks, and they hid what the thing is. A block is now a `section`, `article`, `nav` or `aside` with a `.b-` class, so the accessibility tree keeps its meaning and the prefix still marks it as product code. Because one prefix means one layer, the framework's components and a product's blocks need two layers. I suggest renaming today's `block` layer to `component` for `.c-` and keeping `block` for `.b-`, after it, so a product's block can always restyle a framework component it holds.
 
@@ -90,28 +90,36 @@ Every class carries a one-letter prefix for its layer, and **one prefix means on
 | Kind | Rule | Examples |
 | --- | --- | --- |
 | Public knobs | Bare, short, inherited | `--hue`, `--bg`, `--fg`, `--lift`, `--type` |
-| Internal | Start with `--_`. Not part of the API. | `--_bg`, and today's `--surf`, `--lt-*`, `--dk-*` and `--st-*` become `--_surf` and so on |
-| Configuration | Start with `--cfg-`, one home in the theme layer | `--cfg-radius`, and today's `--font-ui` and `--hue-suc` become `--cfg-font-ui` and `--cfg-hue-suc` |
+| Internal | Start with `--_`. Not part of the API. | `--_bg`, `--_surf`, `--_flip`, `--_st-neut`, `--_anchor-*` (values derived per element) |
+| Configuration | Start with `--cfg-`, one home in the theme layer | `--cfg-radius`, `--cfg-font-ui`, `--cfg-hue-suc`, the colour anchors `--cfg-lt-*` / `--cfg-dk-*`, the hover tuning `--cfg-st-hover` / `--cfg-st-fg-gain` |
 | Component parameters | Named after their block | `--menu-min`, and today's `--lo` / `--hi` become `--range-lo` / `--range-hi` |
 
-The rule will be applied in the same pass as the class rename.
+Applied with the class rename: `--areas-*`, `--range-lo`/`--range-hi`, `--s-nav-w`, `--s-toolbar-w`.
 
 ## Components
 
 The framework branch (after the EventOS move) has 40 components with their own rules in the block layer, plus a few written in base. Each one becomes `.c-{thing}`. Parts listed in brackets only mean something inside their component, so they become `.c-{thing}-{part}`, or a plain element where one fits.
 
-| Group | Today | Becomes |
+| Group | Was | Now |
 | --- | --- | --- |
 | Surfaces | `.card` / `.Card`, `.surface` / `.Surface`, `.veil`, `.alert`, `.toast` | `.c-card`, `.c-surface`, `.c-veil`, `.c-alert`, `.c-toast`. The capitalised voiced-edge variants become a knob or `.x-` |
 | Labels and values | `.tag`, `.pill`, `.badge`, `.avatar`, `.kicker`, `.app-icon`, `.org-mark` | `.c-tag`, `.c-pill`, `.c-badge`, `.c-avatar`, `.c-kicker`, `.c-app-icon`, `.c-mark` |
 | Controls | `.btn`, `.btn-touch`, `.button-group`, `.icon`, `.link`, `.field`, `.range-pair`, `.search-box`, `.gs-trigger` | `.c-btn`, `.c-btn-touch`, `.c-button-group`, `.c-icon`, `.c-link`, `.c-field`, `.c-range`, `.c-search`, `.c-search-trigger` |
 | Navigation | `.crumbs`, `.tabs`, `.tabs-underline`, `.nav-item`, `.nav-icon`, `.rail-head`, `.tree`, `.list-item` | `.c-crumbs`, `.c-tabs`, `.c-tabs-underline`, `.c-nav-item`, `.c-nav-icon`, `.c-rail-head`, `.c-tree`, `.c-list-item` |
-| Overlays | `.modal`, `.menu`, `.drawer` \[`.left` `.right`\], `.drawer-grow`, `.pocket`, `.hud` \[`.hud-pop`, `.fab-1/2/3`\] | `.c-modal`, `.c-menu`, `.c-drawer` (side as a modifier), `.c-drawer-grow`, `.c-pocket`, `.c-hud`, `.c-hud-pop`, `.c-fab` |
+| Overlays | `.modal`, `.menu`, `.drawer` \[`.left` `.right`\], `.drawer-grow`, `.pocket`, `.hud` \[`.hud-pop`, `.fab-1/2/3`\] | `.c-modal`, `.c-menu`, `.c-drawer` (sides `.c-drawer-left` …), `.c-drawer-grow`, `.c-pocket`, `.c-hud` (slots `.c-hud-tl` … `.c-hud-br`), `.c-hud-pop`, `.c-fab-1/2/3` |
 | Data | `.otable` \[`-row` `-cell` `-name` `-text` `-fold`\], `.table-scroll`, `.truncate-reveal`, `.chart-host` | `.c-otable` and its parts, `.c-table-scroll`, `.c-truncate-reveal`, `.c-chart` |
 | Guide | `.guide` \[`.guide-part`\] | `.c-guide`, `.c-guide-part` |
-| Leftovers to decide | `.stub-slot`, `.oneline`, `.prelines` | Probably `.u-` (they're text helpers) or delete |
+| Leftovers to decide | `.stub-slot`, `.oneline`, `.prelines` | `.c-stub-slot`, `.c-oneline`, `.c-prelines` for now. Probably `.u-` (they're text helpers) or delete |
 
 The calendar and the command palette are being removed. `.drawer-grow`, `.pocket` and `.hud` are `s-app` chrome, so they may move with that shell instead of staying general components.
+
+### The card, the one compound (proposed, waiting on the preview)
+
+A component normally either paints (a surface) or holds (a layout). A **compound** does both and has fixed slots. `.c-card` is the only compound, and it's named here so it doesn't become a loophole.
+
+- **Fixed slots, chosen by element, not by class.** A `header` holds a title (`h2`–`h4`), an optional subtitle (`p`), toolbar actions (`menu`) and a close button (`button[aria-label]`). Next comes the body, as any other child. Last, a `footer` for the action row.
+- **`.surface` folds in.** A card with only a body is a surface. `.surface` goes away, or survives as a paint-only `.u-surface` for things that only need a raised background.
+- **Modal and drawer reuse the anatomy.** A `dialog.c-modal` and a `.c-drawer` hold the same header, body and footer, so every panel in a product reads the same way, to people and to agents.
 
 ## State and motion
 
@@ -137,6 +145,8 @@ Motion: 35 transition and animation declarations. 24 multiply `--cfg-motion` dir
 5. **Hover only where hover exists.** Every `:hover` rule goes inside `@media (hover: hover)`.
 6. **Checked by script.** The law-check flags any `transition` or `animation` whose duration doesn't come from `--_dur*`, any `:hover` outside the hover query, and any state class.
 
+**As built (state PR):** `@layer state` sits after `exception`, so a state beats any variant (`.bare`, `.pri`), and only the gates come later. A pressed toggle (`aria-pressed="true"`) takes the full-blast position that `data-ui-state="active"` had, so the two pressed looks are now one. A highlighted option is `[role="option"][aria-selected="true"]`, replacing `.active`. Page focus is `data-ui-mode="focus"`. `data-ui-state="on"` and `"off"` are kept for now, because tags and the filter icons use them and ARIA has no exact word.
+
 **Conflict with the locality law.** Law 3 says a block's states live in its own rule. A shared state layer goes against that. Decided (Mike, 10 Dec): the law gets an exception: *state paint is global and lives in the state layer; state geometry is local and stays in the block.* The layer would sit between utility and exception, and it needs no class prefix because its hooks are attributes and pseudo-classes.
 
 ### Full ARIA on every component?
@@ -158,9 +168,9 @@ These are strong choices that sit on top of the engines. They belong to a produc
 | Paper: letter at half-inch margins, and no action prints | An opt-in kit, with the margins as knobs |
 | Datastar and server-driven habits: forms answer 204, charts are built on the backend | The authoring skill, not the stylesheet |
 
-## EventOS-only
+## EventOS-only (done)
 
-These pieces serve one product and should move into EventOS's own `blocks.css`, or into an `eventos.css` kept beside the engine.
+EventOS keeps its own copy of the stylesheet since 2026-12-11, and this repo has no product-only code left. These pieces were taken out:
 
 - The product-components section (about lines 3272 to 3526): `.county-map`, `.erd-map`, `.il-*`, `.gmap-*`, `.map-dot`, `.place-*`, `.pin-label`, `.wh-mark`, `.chart-host`, `.stub-slot`, `.lab-resize`
 - Kind shifts: `.is-event` (+30) and `.is-activation` (+60)

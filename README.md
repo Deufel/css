@@ -1,17 +1,20 @@
 # css
 
-`mike.css` — one file, twelve cascade positions, four engines: the design
-engine EventOS runs on. `mike-email.css` — the micro edition a mail inlines.
-`AGENTS.md` — how to author on it (the same text ships as the `mike-css`
-skill in a product). `docs/` holds the rest, starting with
+`styles.css` — one file, twelve cascade positions, four engines: a general
+design engine. `email.css` — the micro edition a mail inlines.
+`AGENTS.md` — how to author on it. `docs/` holds the rest, starting with
 [the ethos](docs/ethos.md).
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Deufel/css@v3.1.0/mike.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Deufel/css@<tag>/styles.css">
 
-A product commits a copy and never edits it in place; a change is a
-commit here, a tag, a copy there. The laws: zero specificity, no
-`!important`, locality — a block's rule holds everything about the block.
+Pin a tag. v4.0.0 and earlier ship the file as `mike.css`, with the old
+class names.
+
+A product commits a copy and owns it from then on. The laws: zero
+specificity, no `!important`, locality — a block's rule holds everything
+about the block. `node tools/check.mjs styles.css` checks them, and CI runs it.
 
 ## The demo
 
-`demo.html` — the cell, the shape, the block: five short lessons, each live beside the lines that make it. Open it from a clone (it links `mike.css` relatively); no script.
+`demo.html` — the app shell with every component on one page. `paper.html` — the
+s-paper shell. Open them from a clone (they link `styles.css` relatively).

@@ -4,38 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CSS demo — the app shell and the components</title>
-<link rel="stylesheet" href="mike.css">
+<link rel="stylesheet" href="styles.css">
 <script type="module" src="https://cdn.jsdelivr.net/gh/starfederation/datastar@1.0.2/bundles/datastar.js"></script>
 <!--
-  THE DEMO PAGE. One shell (the app shell, today's .page) and every
-  component on the framework branch, written with the class names that
-  work today. Nothing here is styled by the page itself: no <style>, no
+  THE DEMO PAGE. One shell (the app shell, .s-app) and every
+  component on the framework branch, written with the prefixed class names. Nothing here is styled by the page itself: no <style>, no
   inline style but knobs (--hue, --bg, --type, --area …).
 
-  THE RENAME MAP. Every class this page uses that changes name in the
-  rename pass, so one search-and-replace pass updates the page. Each
-  card also shows its own "today → becomes" line.
-
-    shell      .page → .s-app (on <body>)   .pg-banner → .s-banner
-               .pg-navigation → .s-nav      .pg-main-header → .s-header
-               .pg-main → .s-main           .pg-main-footer → .s-footer
-               .pg-main-subheader, .pg-aside: to be decided with the shell
-    gates      .mobile .tablet .desktop → .v-mobile .v-tablet .v-desktop
-               .show-app .show-browser → .v-app .v-browser
-    layout     .row .column .grid .spread .stack .areas → .l-*
-    utility    .suc .inf .wrn .dgr .num .truncate .scroll-x .scroll-y
-               .content-2 .content-3 .grow .glass → .u-*
-    exception  .sec .pri → .x-sec .x-pri
-    components .card .surface .veil .alert .toast .tag .pill .badge
-               .avatar .kicker .app-icon .btn .btn-touch .button-group
-               .icon .link .field .range-pair .search-box .gs-trigger
-               .crumbs .tabs .tabs-underline .nav-item .nav-icon
-               .rail-head .tree .list-item .modal .menu .drawer
-               .drawer-grow .pocket .hud .hud-pop .fab-* .otable
-               .table-scroll .truncate-reveal .chart-host .guide
-               → .c-{same}, except .range-pair → .c-range,
-               .search-box → .c-search, .gs-trigger → .c-search-trigger,
-               .org-mark → .c-mark, .fab-1/2/3 → .c-fab
+  THE NAMES. Every class carries a one-letter prefix for its layer:
+    .s-  the shell and its regions      .l-  layout (composition)
+    .c-  framework components           .b-  a product's own blocks
+    .u-  utilities                      .x-  exceptions (voices, skins)
+    .v-  visibility gates and modes
 -->
 </head>
 <body>
@@ -67,60 +47,60 @@
   </defs>
 </svg>
 
-<div class="page">
+<div class="s-app">
 
   <!-- ── banner: the one full-width band ── -->
-  <div class="pg-banner row" style="--bg: 0.2;">
-    <small style="flex: 1;">A preview of the <strong>framework</strong> branch. Class names are today's; each card says what it becomes.</small>
-    <button type="button" class="icon" aria-label="Dismiss" id="banner-dismiss"><svg><use href="#i-x"/></svg></button>
+  <div class="s-banner l-row" style="--bg: 0.2;">
+    <small style="flex: 1;">A preview of the <strong>framework</strong> branch. Every class carries its layer prefix; each card names its class.</small>
+    <button type="button" class="c-icon" aria-label="Dismiss" id="banner-dismiss"><svg><use href="#i-x"/></svg></button>
   </div>
 
   <!-- ── navigation rail: a head, a middle that scrolls, a foot ── -->
-  <nav class="pg-navigation column tablet desktop" aria-label="Sections">
-    <header class="column">
-      <a class="nav-item" href="#top"><span class="avatar" style="--hue: 200;">C</span><span class="medium large">CSS demo</span></a>
+  <nav class="s-nav l-column v-tablet v-desktop" aria-label="Sections">
+    <header class="l-column">
+      <a class="c-nav-item" href="#top"><span class="c-avatar" style="--hue: 200;">C</span><span class="v-medium v-large">CSS demo</span></a>
     </header>
-    <div class="column">
-      <span class="rail-head medium large">Components</span>
-      <a class="nav-item" href="#surfaces" aria-current="page"><svg><use href="#i-box"/></svg><span class="medium large">Surfaces</span></a>
-      <a class="nav-item" href="#labels"><svg><use href="#i-tag"/></svg><span class="medium large">Labels and values</span></a>
-      <a class="nav-item" href="#controls"><svg><use href="#i-sliders"/></svg><span class="medium large">Controls</span></a>
-      <a class="nav-item" href="#navigation"><svg><use href="#i-compass"/></svg><span class="medium large">Navigation</span></a>
-      <a class="nav-item" href="#overlays"><svg><use href="#i-layers"/></svg><span class="medium large">Overlays</span></a>
-      <a class="nav-item" href="#data"><svg><use href="#i-table"/></svg><span class="medium large">Data</span></a>
-      <a class="nav-item" href="#guide"><svg><use href="#i-book"/></svg><span class="medium large">Guide</span></a>
-      <span class="rail-head medium large">Engines</span>
-      <a class="nav-item" href="#gates"><svg><use href="#i-gear"/></svg><span class="medium large">Gates and knobs</span></a>
+    <div class="l-column">
+      <span class="c-rail-head v-medium v-large">Components</span>
+      <a class="c-nav-item" href="#surfaces" aria-current="page"><svg><use href="#i-box"/></svg><span class="v-medium v-large">Surfaces</span></a>
+      <a class="c-nav-item" href="#labels"><svg><use href="#i-tag"/></svg><span class="v-medium v-large">Labels and values</span></a>
+      <a class="c-nav-item" href="#controls"><svg><use href="#i-sliders"/></svg><span class="v-medium v-large">Controls</span></a>
+      <a class="c-nav-item" href="#navigation"><svg><use href="#i-compass"/></svg><span class="v-medium v-large">Navigation</span></a>
+      <a class="c-nav-item" href="#overlays"><svg><use href="#i-layers"/></svg><span class="v-medium v-large">Overlays</span></a>
+      <a class="c-nav-item" href="#data"><svg><use href="#i-table"/></svg><span class="v-medium v-large">Data</span></a>
+      <a class="c-nav-item" href="#guide"><svg><use href="#i-book"/></svg><span class="v-medium v-large">Guide</span></a>
+      <span class="c-rail-head v-medium v-large">Engines</span>
+      <a class="c-nav-item" href="#gates"><svg><use href="#i-gear"/></svg><span class="v-medium v-large">Gates and knobs</span></a>
     </div>
-    <footer class="column">
-      <a class="nav-item" href="#top"><span class="avatar" style="--hue: 30;">M</span><span class="medium large">Account</span></a>
+    <footer class="l-column">
+      <a class="c-nav-item" href="#top"><span class="c-avatar" style="--hue: 30;">M</span><span class="v-medium v-large">Account</span></a>
     </footer>
   </nav>
 
   <!-- ── main header: the title row, never more than one line ── -->
-  <header class="pg-main-header column">
-    <div class="spread">
+  <header class="s-main-header l-column">
+    <div class="l-spread">
       <div>
         <hgroup>
           <small>Demo</small>
           <h1 title="The app shell and its components">The app shell and its components</h1>
         </hgroup>
       </div>
-      <div class="row">
-        <span class="tag inf mobile">phone</span>
-        <span class="tag inf tablet">tablet</span>
-        <span class="tag inf desktop">desktop</span>
-        <button type="button" class="icon" aria-label="Notifications" commandfor="feed" command="show-modal"><svg><use href="#i-bell"/></svg><i class="badge">3</i></button>
-        <button type="button" class="pri" commandfor="new-item" command="show-modal"><svg><use href="#i-plus"/></svg><span class="tablet desktop">New</span></button>
-        <button type="button" class="icon mobile" aria-label="Open the sections" commandfor="nav-drawer" command="show-modal"><svg><use href="#i-menu"/></svg></button>
+      <div class="l-row">
+        <span class="c-tag u-inf v-mobile">phone</span>
+        <span class="c-tag u-inf v-tablet">tablet</span>
+        <span class="c-tag u-inf v-desktop">desktop</span>
+        <button type="button" class="c-icon" aria-label="Notifications" commandfor="feed" command="show-modal"><svg><use href="#i-bell"/></svg><i class="c-badge">3</i></button>
+        <button type="button" class="x-pri" commandfor="new-item" command="show-modal"><svg><use href="#i-plus"/></svg><span class="v-tablet v-desktop">New</span></button>
+        <button type="button" class="c-icon v-mobile" aria-label="Open the sections" commandfor="nav-drawer" command="show-modal"><svg><use href="#i-menu"/></svg></button>
       </div>
     </div>
   </header>
 
   <!-- ── main subheader: a strip that must not scroll with the page ── -->
-  <div class="pg-main-subheader">
-    <div class="scroll-x">
-      <nav class="tabs-underline" aria-label="Groups">
+  <div class="s-main-subheader">
+    <div class="u-scroll-x">
+      <nav class="c-tabs-underline" aria-label="Groups">
         <a href="#surfaces" aria-current="page">Surfaces</a>
         <a href="#labels">Labels</a>
         <a href="#controls">Controls</a>
@@ -134,55 +114,55 @@
   </div>
 
   <!-- ── main: the frame. Its one section is the reading column and scrolls itself ── -->
-  <main class="pg-main column" id="top">
-    <section class="column content-3">
+  <main class="s-main l-column" id="top">
+    <section class="l-column u-content-3">
 
       <!-- ═══════════ SURFACES ═══════════ -->
       <h2 id="surfaces">Surfaces</h2>
-      <div class="grid" style="--grid-min: 34ch;">
+      <div class="l-grid" style="--grid-min: 34ch;">
 
-        <article class="card column">
-          <hgroup><h3>Card</h3><small>.card → .c-card</small></hgroup>
+        <article class="c-card l-column">
+          <hgroup><h3>Card</h3><small>.c-card</small></hgroup>
           <p>A lifted panel with a line round it. Most things on a page sit in one.</p>
-          <div class="card"><small>A card never holds a bordered card in real use. This one is only here to show the edge.</small></div>
+          <div class="c-card"><small>A card never holds a bordered card in real use. This one is only here to show the edge.</small></div>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Surface</h3><small>.surface → .c-surface</small></hgroup>
+        <article class="c-card l-column">
+          <hgroup><h3>Surface</h3><small>.c-surface</small></hgroup>
           <p>A lift step with no line, for grouping inside a card.</p>
-          <div class="surface">A surface, one step up.</div>
-          <div class="Surface">A <code>.Surface</code>, two steps up.</div>
+          <div class="c-surface">A surface, one step up.</div>
+          <div class="x-surface">A <code>.x-surface</code>, two steps up.</div>
         </article>
 
-        <article class="card column">
-          <header class="spread" data-signals="{veil: true}">
-            <hgroup><h3>Veil</h3><small>.veil → .c-veil</small></hgroup>
-            <label class="row"><small>Veil</small><input type="checkbox" role="switch" switch data-bind="veil"></label>
+        <article class="c-card l-column">
+          <header class="l-spread" data-signals="{veil: true}">
+            <hgroup><h3>Veil</h3><small>.c-veil</small></hgroup>
+            <label class="l-row"><small>Veil</small><input type="checkbox" role="switch" switch data-bind="veil"></label>
           </header>
-          <p>A glass card laid over its <code>.stack</code> sibling. The switch shows and hides it with two Datastar attributes.</p>
-          <div class="stack">
-            <ul class="column" style="--gap: 0;">
+          <p>A glass card laid over its <code>.l-stack</code> sibling. The switch shows and hides it with two Datastar attributes.</p>
+          <div class="l-stack">
+            <ul class="l-column" style="--gap: 0;">
               <li>Northwind — 42 orders</li><li>Contoso — 17 orders</li><li>Fabrikam — 9 orders</li><li>Tailspin — 3 orders</li>
             </ul>
-            <div class="veil" data-show="$veil"><strong>Nothing here yet</strong><small>Connect a source to see orders.</small></div>
+            <div class="c-veil" data-show="$veil"><strong>Nothing here yet</strong><small>Connect a source to see orders.</small></div>
           </div>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Alert</h3><small>.alert → .c-alert</small></hgroup>
-          <div class="alert inf"><svg><use href="#i-info"/></svg><div>The import runs every hour.</div></div>
-          <div class="alert suc"><svg><use href="#i-check"/></svg><div>Saved. Everyone sees the change now.</div></div>
-          <div class="alert wrn"><svg><use href="#i-alert"/></svg><div>Two rows are missing a date.</div></div>
-          <div class="alert dgr"><svg><use href="#i-alert"/></svg><div>The upload failed. Try again.</div></div>
+        <article class="c-card l-column">
+          <hgroup><h3>Alert</h3><small>.c-alert</small></hgroup>
+          <div class="c-alert u-inf"><svg><use href="#i-info"/></svg><div>The import runs every hour.</div></div>
+          <div class="c-alert u-suc"><svg><use href="#i-check"/></svg><div>Saved. Everyone sees the change now.</div></div>
+          <div class="c-alert u-wrn"><svg><use href="#i-alert"/></svg><div>Two rows are missing a date.</div></div>
+          <div class="c-alert u-dgr"><svg><use href="#i-alert"/></svg><div>The upload failed. Try again.</div></div>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Toast</h3><small>.toast → .c-toast</small></hgroup>
+        <article class="c-card l-column">
+          <hgroup><h3>Toast</h3><small>.c-toast</small></hgroup>
           <p>A notice that slides in at the corner. Shown in place here; the bell in the header opens a feed of them.</p>
-          <div class="toast glass card" data-ui-state="unread">
-            <header><svg><use href="#i-check"/></svg><strong>Report ready</strong><menu><button type="button" class="icon" aria-label="Dismiss"><svg><use href="#i-x"/></svg></button></menu></header>
+          <div class="c-toast u-glass c-card" data-ui-state="unread">
+            <header><svg><use href="#i-check"/></svg><strong>Report ready</strong><menu><button type="button" class="c-icon" aria-label="Dismiss"><svg><use href="#i-x"/></svg></button></menu></header>
           </div>
-          <div class="toast glass card" data-ui-state="read">
+          <div class="c-toast u-glass c-card" data-ui-state="read">
             <header><svg><use href="#i-info"/></svg><strong>Two people joined the project</strong></header>
           </div>
         </article>
@@ -190,118 +170,118 @@
 
       <!-- ═══════════ LABELS AND VALUES ═══════════ -->
       <h2 id="labels">Labels and values</h2>
-      <div class="grid" style="--grid-min: 34ch;">
+      <div class="l-grid" style="--grid-min: 34ch;">
 
-        <article class="card column">
-          <hgroup><h3>Tag</h3><small>.tag → .c-tag</small></hgroup>
-          <div class="row start" style="flex-wrap: wrap;">
-            <span class="tag">Draft</span>
-            <span class="tag suc">Paid</span>
-            <span class="tag inf">Sent</span>
-            <span class="tag wrn">Due soon</span>
-            <span class="tag dgr">Overdue</span>
-            <span class="tag" data-ui-state="off">Archived</span>
+        <article class="c-card l-column">
+          <hgroup><h3>Tag</h3><small>.c-tag</small></hgroup>
+          <div class="l-row u-start" style="flex-wrap: wrap;">
+            <span class="c-tag">Draft</span>
+            <span class="c-tag u-suc">Paid</span>
+            <span class="c-tag u-inf">Sent</span>
+            <span class="c-tag u-wrn">Due soon</span>
+            <span class="c-tag u-dgr">Overdue</span>
+            <span class="c-tag" data-ui-state="off">Archived</span>
           </div>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Pill</h3><small>.pill → .c-pill</small></hgroup>
+        <article class="c-card l-column">
+          <hgroup><h3>Pill</h3><small>.c-pill</small></hgroup>
           <p>A held value, like an active filter. The × removes it.</p>
-          <div class="row start" style="flex-wrap: wrap;">
-            <button type="button" class="pill">Status <strong>Open</strong><svg><use href="#i-x"/></svg></button>
-            <button type="button" class="pill">Owner <strong>Mike</strong><svg><use href="#i-x"/></svg></button>
-            <span class="pill">Year <strong>2026</strong></span>
+          <div class="l-row u-start" style="flex-wrap: wrap;">
+            <button type="button" class="c-pill">Status <strong>Open</strong><svg><use href="#i-x"/></svg></button>
+            <button type="button" class="c-pill">Owner <strong>Mike</strong><svg><use href="#i-x"/></svg></button>
+            <span class="c-pill">Year <strong>2026</strong></span>
           </div>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Badge</h3><small>.badge → .c-badge</small></hgroup>
+        <article class="c-card l-column">
+          <hgroup><h3>Badge</h3><small>.c-badge</small></hgroup>
           <p>A count or a dot on its parent's corner.</p>
-          <div class="row start">
-            <button type="button" class="icon" aria-label="Inbox, 12 new"><svg><use href="#i-bell"/></svg><i class="badge">12</i></button>
-            <button type="button" class="icon" aria-label="Unread"><svg><use href="#i-file"/></svg><i class="badge"></i></button>
-            <button type="button">Messages<i class="badge inf">4</i></button>
+          <div class="l-row u-start">
+            <button type="button" class="c-icon" aria-label="Inbox, 12 new"><svg><use href="#i-bell"/></svg><i class="c-badge">12</i></button>
+            <button type="button" class="c-icon" aria-label="Unread"><svg><use href="#i-file"/></svg><i class="c-badge"></i></button>
+            <button type="button">Messages<i class="c-badge u-inf">4</i></button>
           </div>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Avatar</h3><small>.avatar → .c-avatar</small></hgroup>
-          <div class="row start">
-            <span class="avatar">MD</span>
-            <span class="avatar" style="--hue: 145; --bg: 0.3;">AK</span>
-            <span class="avatar" style="--hue: 25; --bg: 0.6; --fg: -1;">JP</span>
-            <span class="avatar"><svg><use href="#i-home"/></svg></span>
+        <article class="c-card l-column">
+          <hgroup><h3>Avatar</h3><small>.c-avatar</small></hgroup>
+          <div class="l-row u-start">
+            <span class="c-avatar">MD</span>
+            <span class="c-avatar" style="--hue: 145; --bg: 0.3;">AK</span>
+            <span class="c-avatar" style="--hue: 25; --bg: 0.6; --fg: -1;">JP</span>
+            <span class="c-avatar"><svg><use href="#i-home"/></svg></span>
           </div>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Kicker</h3><small>.kicker → .c-kicker</small></hgroup>
+        <article class="c-card l-column">
+          <hgroup><h3>Kicker</h3><small>.c-kicker</small></hgroup>
           <div>
-            <div class="kicker">This week</div>
-            <ul class="column" style="--gap: 0;"><li>Review the invoices</li><li>Plan the offsite</li></ul>
+            <div class="c-kicker">This week</div>
+            <ul class="l-column" style="--gap: 0;"><li>Review the invoices</li><li>Plan the offsite</li></ul>
           </div>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>App icon</h3><small>.app-icon → .c-app-icon</small></hgroup>
-          <div class="grid" style="--grid-min: 5em; --gap: 0.5lh;">
-            <a class="app-icon" href="#surfaces" aria-current="page"><svg><use href="#i-home"/></svg><small>Home</small></a>
-            <a class="app-icon" href="#data"><svg><use href="#i-table"/></svg><small>Reports</small></a>
-            <a class="app-icon" href="#controls" style="--hue: 145;"><svg><use href="#i-sliders"/></svg><small>Settings</small><i class="badge">2</i></a>
+        <article class="c-card l-column">
+          <hgroup><h3>App icon</h3><small>.c-app-icon</small></hgroup>
+          <div class="l-grid" style="--grid-min: 5em; --gap: 0.5lh;">
+            <a class="c-app-icon" href="#surfaces" aria-current="page"><svg><use href="#i-home"/></svg><small>Home</small></a>
+            <a class="c-app-icon" href="#data"><svg><use href="#i-table"/></svg><small>Reports</small></a>
+            <a class="c-app-icon" href="#controls" style="--hue: 145;"><svg><use href="#i-sliders"/></svg><small>Settings</small><i class="c-badge">2</i></a>
           </div>
         </article>
       </div>
 
       <!-- ═══════════ CONTROLS ═══════════ -->
       <h2 id="controls">Controls</h2>
-      <div class="grid" style="--grid-min: 34ch;">
+      <div class="l-grid" style="--grid-min: 34ch;">
 
-        <article class="card column">
-          <hgroup><h3>Button</h3><small>.btn, button → .c-btn</small></hgroup>
-          <div class="row start" style="flex-wrap: wrap;">
-            <button type="button" class="pri">Save</button>
+        <article class="c-card l-column">
+          <hgroup><h3>Button</h3><small>.c-btn</small></hgroup>
+          <div class="l-row u-start" style="flex-wrap: wrap;">
+            <button type="button" class="x-pri">Save</button>
             <button type="button">Cancel</button>
-            <button type="button" class="sec">Later</button>
-            <a class="btn" href="#controls">A link as a button</a>
-            <button type="button" class="dgr">Delete</button>
+            <button type="button" class="x-sec">Later</button>
+            <a class="c-btn" href="#controls">A link as a button</a>
+            <button type="button" class="u-dgr">Delete</button>
             <button type="button" disabled>Off</button>
           </div>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Touch button</h3><small>.btn-touch → .c-btn-touch</small></hgroup>
+        <article class="c-card l-column">
+          <hgroup><h3>Touch button</h3><small>.c-btn-touch</small></hgroup>
           <p>A square icon button that never drops under the 44px touch target.</p>
-          <div class="row start"><button type="button" class="btn-touch pri" aria-label="Add"><svg><use href="#i-plus"/></svg></button><button type="button" class="btn-touch" aria-label="Search"><svg><use href="#i-search"/></svg></button><button type="button" class="icon" aria-label="Search"><svg><use href="#i-search"/></svg></button></div>
-          <small>The last one is a plain <code>.icon</code>, for comparison.</small>
+          <div class="l-row u-start"><button type="button" class="c-btn-touch x-pri" aria-label="Add"><svg><use href="#i-plus"/></svg></button><button type="button" class="c-btn-touch" aria-label="Search"><svg><use href="#i-search"/></svg></button><button type="button" class="c-icon" aria-label="Search"><svg><use href="#i-search"/></svg></button></div>
+          <small>The last one is a plain <code>.c-icon</code>, for comparison.</small>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Button group</h3><small>.button-group → .c-button-group</small></hgroup>
-          <div class="button-group" role="group" aria-label="View">
+        <article class="c-card l-column">
+          <hgroup><h3>Button group</h3><small>.c-button-group</small></hgroup>
+          <div class="c-button-group" role="group" aria-label="View">
             <button type="button" aria-pressed="true">List</button>
             <button type="button" aria-pressed="false">Board</button>
             <button type="button" aria-pressed="false">Map</button>
           </div>
-          <div class="button-group" role="radiogroup" aria-label="Period">
-            <label class="btn"><input type="radio" name="period" checked> Day</label>
-            <label class="btn"><input type="radio" name="period"> Week</label>
-            <label class="btn"><input type="radio" name="period"> Month</label>
+          <div class="c-button-group" role="radiogroup" aria-label="Period">
+            <label class="c-btn"><input type="radio" name="period" checked> Day</label>
+            <label class="c-btn"><input type="radio" name="period"> Week</label>
+            <label class="c-btn"><input type="radio" name="period"> Month</label>
           </div>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Icon button and link</h3><small>.icon, .link → .c-icon, .c-link</small></hgroup>
-          <div class="row start">
-            <button type="button" class="icon" aria-label="Search"><svg><use href="#i-search"/></svg></button>
-            <button type="button" class="icon" aria-label="Add"><svg><use href="#i-plus"/></svg></button>
-            <button type="button" class="icon" aria-label="More"><svg><use href="#i-more"/></svg></button>
+        <article class="c-card l-column">
+          <hgroup><h3>Icon button and link</h3><small>.c-icon, .c-link</small></hgroup>
+          <div class="l-row u-start">
+            <button type="button" class="c-icon" aria-label="Search"><svg><use href="#i-search"/></svg></button>
+            <button type="button" class="c-icon" aria-label="Add"><svg><use href="#i-plus"/></svg></button>
+            <button type="button" class="c-icon" aria-label="More"><svg><use href="#i-more"/></svg></button>
           </div>
-          <p>A <button type="button" class="link">button that reads as a link</button> keeps its honest element.</p>
+          <p>A <button type="button" class="c-link">button that reads as a link</button> keeps its honest element.</p>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Field</h3><small>.field and the form canon → .c-field</small></hgroup>
-          <form class="column" onsubmit="return false">
+        <article class="c-card l-column">
+          <hgroup><h3>Field</h3><small>.c-field</small></hgroup>
+          <form class="l-column" onsubmit="return false">
             <fieldset>
               <label style="--row-width: 2;"><span>Name</span><small></small><input type="text" value="Northwind" required></label>
               <label style="--row-width: 1;"><span>Code</span><small></small><input type="text" value="NW"></label>
@@ -310,79 +290,79 @@
               <label><span>Email</span><small>needs an @</small><input type="email" value="northwind.example" aria-invalid="true"></label>
             </fieldset>
             <fieldset>
-              <label class="suc"><span>Plan</span><small>saved</small><select><option>Team</option><option>Business</option></select></label>
+              <label class="u-suc"><span>Plan</span><small>saved</small><select><option>Team</option><option>Business</option></select></label>
             </fieldset>
             <fieldset>
               <label><input type="checkbox" checked><span>Send a weekly summary</span><small></small></label>
             </fieldset>
-            <div class="spread"><button type="reset">Cancel</button><button type="submit" class="pri">Save</button></div>
+            <div class="l-spread"><button type="reset">Cancel</button><button type="submit" class="x-pri">Save</button></div>
           </form>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Range pair</h3><small>.range-pair → .c-range</small></hgroup>
-          <p>Two thumbs on one track. The page stamps <code>--lo</code> and <code>--hi</code>.</p>
-          <div class="range-pair" style="--lo: 20; --hi: 70;">
+        <article class="c-card l-column">
+          <hgroup><h3>Range pair</h3><small>.c-range</small></hgroup>
+          <p>Two thumbs on one track. The page stamps <code>--range-lo</code> and <code>--range-hi</code>.</p>
+          <div class="c-range" style="--range-lo: 20; --range-hi: 70;">
             <input type="range" min="0" max="100" value="20" aria-label="Lowest price">
             <input type="range" min="0" max="100" value="70" aria-label="Highest price">
           </div>
-          <div class="spread"><small class="num">$20</small><small class="num">$70</small></div>
+          <div class="l-spread"><small class="u-num">$20</small><small class="u-num">$70</small></div>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Search box</h3><small>.search-box → .c-search</small></hgroup>
-          <label class="search-box"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search orders" aria-label="Search orders"><kbd>/</kbd></label>
-          <hgroup><h3>Search trigger</h3><small>.gs-trigger → .c-search-trigger</small></hgroup>
-          <button type="button" class="gs-trigger"><svg><use href="#i-search"/></svg><span class="gs-tlabel">Search everything</span><kbd>⌘K</kbd></button>
+        <article class="c-card l-column">
+          <hgroup><h3>Search box</h3><small>.c-search</small></hgroup>
+          <label class="c-search"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search orders" aria-label="Search orders"><kbd>/</kbd></label>
+          <hgroup><h3>Search trigger</h3><small>.c-search-trigger</small></hgroup>
+          <button type="button" class="c-search-trigger"><svg><use href="#i-search"/></svg><span class="c-search-trigger-label">Search everything</span><kbd>⌘K</kbd></button>
         </article>
       </div>
 
       <!-- ═══════════ NAVIGATION ═══════════ -->
       <h2 id="navigation">Navigation</h2>
-      <div class="grid" style="--grid-min: 34ch;">
+      <div class="l-grid" style="--grid-min: 34ch;">
 
-        <article class="card column">
-          <hgroup><h3>Crumbs</h3><small>.crumbs → .c-crumbs</small></hgroup>
-          <nav class="crumbs" aria-label="Breadcrumb">
+        <article class="c-card l-column">
+          <hgroup><h3>Crumbs</h3><small>.c-crumbs</small></hgroup>
+          <nav class="c-crumbs" aria-label="Breadcrumb">
             <a href="#navigation"><svg><use href="#i-home"/></svg>Home</a>
             <a href="#navigation">Customers</a>
             <a href="#navigation" aria-current="page">Northwind</a>
           </nav>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Tabs</h3><small>.tabs, .tabs-underline → .c-tabs, .c-tabs-underline</small></hgroup>
-          <div class="tabs" role="radiogroup" aria-label="Show">
+        <article class="c-card l-column">
+          <hgroup><h3>Tabs</h3><small>.c-tabs, .c-tabs-underline</small></hgroup>
+          <div class="c-tabs" role="radiogroup" aria-label="Show">
             <label><input type="radio" name="show" checked> All</label>
             <label><input type="radio" name="show"> Open</label>
             <label><input type="radio" name="show"> Closed</label>
           </div>
-          <nav class="tabs-underline" aria-label="Record">
+          <nav class="c-tabs-underline" aria-label="Record">
             <a href="#navigation" aria-current="page">Overview</a>
             <a href="#navigation">Orders</a>
             <a href="#navigation">Notes</a>
           </nav>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Nav item and nav icon</h3><small>.nav-item, .nav-icon, .rail-head → .c-nav-item, .c-nav-icon, .c-rail-head</small></hgroup>
-          <div class="column" style="--gap: 0.1lh;">
-            <span class="rail-head">Workspace</span>
-            <a class="nav-item" href="#navigation" aria-current="page"><svg><use href="#i-home"/></svg><span>Home</span></a>
-            <a class="nav-item" href="#navigation"><svg><use href="#i-table"/></svg><span>Reports</span><span class="tag">New</span></a>
-            <a class="nav-item" href="#navigation"><svg><use href="#i-gear"/></svg><span>Settings</span></a>
+        <article class="c-card l-column">
+          <hgroup><h3>Nav item and nav icon</h3><small>.c-nav-item, .c-nav-icon, .c-rail-head</small></hgroup>
+          <div class="l-column" style="--gap: 0.1lh;">
+            <span class="c-rail-head">Workspace</span>
+            <a class="c-nav-item" href="#navigation" aria-current="page"><svg><use href="#i-home"/></svg><span>Home</span></a>
+            <a class="c-nav-item" href="#navigation"><svg><use href="#i-table"/></svg><span>Reports</span><span class="c-tag">New</span></a>
+            <a class="c-nav-item" href="#navigation"><svg><use href="#i-gear"/></svg><span>Settings</span></a>
           </div>
-          <nav class="row start" aria-label="Places">
-            <a class="nav-icon" href="#navigation" aria-current="page" aria-label="Home"><svg><use href="#i-home"/></svg></a>
-            <a class="nav-icon" href="#navigation" aria-label="Reports"><svg><use href="#i-table"/></svg></a>
-            <a class="nav-icon" href="#navigation" aria-label="Settings"><svg><use href="#i-gear"/></svg></a>
+          <nav class="l-row u-start" aria-label="Places">
+            <a class="c-nav-icon" href="#navigation" aria-current="page" aria-label="Home"><svg><use href="#i-home"/></svg></a>
+            <a class="c-nav-icon" href="#navigation" aria-label="Reports"><svg><use href="#i-table"/></svg></a>
+            <a class="c-nav-icon" href="#navigation" aria-label="Settings"><svg><use href="#i-gear"/></svg></a>
           </nav>
           <small>A nav icon with a word under it sizes to its word, so loose tiles come out uneven. The worded tiles are shown in the pocket under Overlays, which gives them one size.</small>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Tree</h3><small>.tree → .c-tree</small></hgroup>
-          <ul class="tree">
+        <article class="c-card l-column">
+          <hgroup><h3>Tree</h3><small>.c-tree</small></hgroup>
+          <ul class="c-tree">
             <li><a href="#navigation"><svg><use href="#i-folder"/></svg>Settings</a>
               <ul>
                 <li><a href="#navigation"><svg><use href="#i-file"/></svg>Profile</a></li>
@@ -394,12 +374,12 @@
           </ul>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>List item</h3><small>.list-item → .c-list-item</small></hgroup>
-          <div class="column" style="--gap: 0.2lh;">
-            <div class="list-item"><span><a href="#navigation">Invoice 1042</a> · Northwind</span><span class="tag suc">Paid</span></div>
-            <div class="list-item"><span><a href="#navigation">Invoice 1043</a> · Contoso</span><span class="tag wrn">Due</span></div>
-            <div class="list-item"><span><a href="#navigation">Invoice 1044</a> · Fabrikam, a long name that has to shrink</span><button type="button" class="icon" aria-label="More"><svg><use href="#i-more"/></svg></button></div>
+        <article class="c-card l-column">
+          <hgroup><h3>List item</h3><small>.c-list-item</small></hgroup>
+          <div class="l-column" style="--gap: 0.2lh;">
+            <div class="c-list-item"><span><a href="#navigation">Invoice 1042</a> · Northwind</span><span class="c-tag u-suc">Paid</span></div>
+            <div class="c-list-item"><span><a href="#navigation">Invoice 1043</a> · Contoso</span><span class="c-tag u-wrn">Due</span></div>
+            <div class="c-list-item"><span><a href="#navigation">Invoice 1044</a> · Fabrikam, a long name that has to shrink</span><button type="button" class="c-icon" aria-label="More"><svg><use href="#i-more"/></svg></button></div>
           </div>
         </article>
       </div>
@@ -407,109 +387,109 @@
       <!-- ═══════════ OVERLAYS ═══════════ -->
       <h2 id="overlays">Overlays</h2>
       <p>Each button opens the real thing. Native <code>dialog</code> and <code>popover</code>, no script.</p>
-      <div class="grid" style="--grid-min: 34ch;">
+      <div class="l-grid" style="--grid-min: 34ch;">
 
-        <article class="card column">
-          <hgroup><h3>Modal</h3><small>.modal → .c-modal</small></hgroup>
+        <article class="c-card l-column">
+          <hgroup><h3>Modal</h3><small>.c-modal</small></hgroup>
           <p>A dialog at a width on the content ladder.</p>
-          <div class="row start" style="flex-wrap: wrap;">
+          <div class="l-row u-start" style="flex-wrap: wrap;">
             <button type="button" commandfor="confirm" command="show-modal">Confirm (content-1)</button>
             <button type="button" commandfor="new-item" command="show-modal">Form (content-2)</button>
           </div>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Menu</h3><small>.menu → .c-menu</small></hgroup>
+        <article class="c-card l-column">
+          <hgroup><h3>Menu</h3><small>.c-menu</small></hgroup>
           <p>A popover anchored to its opener. It opens toward the middle of the page.</p>
-          <div class="row start">
+          <div class="l-row u-start">
             <button type="button" popovertarget="row-menu" style="anchor-name: --row-menu;"><svg><use href="#i-more"/></svg>Actions</button>
           </div>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Drawer</h3><small>.drawer, .drawer-grow → .c-drawer, .c-drawer-grow</small></hgroup>
+        <article class="c-card l-column">
+          <hgroup><h3>Drawer</h3><small>.c-drawer, .c-drawer-grow</small></hgroup>
           <p>Slides in from an edge. The grow drawer is as tall as its content, up to 80% of the screen.</p>
-          <div class="row start" style="flex-wrap: wrap;">
+          <div class="l-row u-start" style="flex-wrap: wrap;">
             <button type="button" commandfor="nav-drawer" command="show-modal">Left</button>
             <button type="button" commandfor="right-drawer" command="show-modal">Right</button>
             <button type="button" commandfor="feed" command="show-modal">Bottom, grows</button>
           </div>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Pocket</h3><small>.pocket → .c-pocket</small></hgroup>
+        <article class="c-card l-column">
+          <hgroup><h3>Pocket</h3><small>.c-pocket</small></hgroup>
           <p>A column of tiles that slides out of its opener's edge.</p>
-          <div class="row start">
-            <button type="button" class="nav-icon" popovertarget="pocket-1" style="anchor-name: --pocket-1;"><svg><use href="#i-layers"/></svg><small>More</small></button>
+          <div class="l-row u-start">
+            <button type="button" class="c-nav-icon" popovertarget="pocket-1" style="anchor-name: --pocket-1;"><svg><use href="#i-layers"/></svg><small>More</small></button>
           </div>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>HUD and fabs</h3><small>.hud, .fab-1/2/3, .hud-pop → .c-hud, .c-fab, .c-hud-pop</small></hgroup>
+        <article class="c-card l-column">
+          <hgroup><h3>HUD and fabs</h3><small>.c-hud, .c-fab, .c-hud-pop</small></hgroup>
           <p>The glass pill at the bottom right of the screen is a hud slot holding three fabs. The plus opens a hud pop.</p>
-          <div class="row start">
-            <button type="button" class="fab-1" aria-label="Fab 1"><svg width="24" height="24"><use href="#i-home"/></svg></button>
-            <button type="button" class="fab-2" aria-label="Fab 2"><svg width="24" height="24"><use href="#i-search"/></svg></button>
-            <button type="button" class="fab-3" aria-label="Fab 3"><svg width="24" height="24"><use href="#i-plus"/></svg></button>
+          <div class="l-row u-start">
+            <button type="button" class="c-fab-1" aria-label="Fab 1"><svg width="24" height="24"><use href="#i-home"/></svg></button>
+            <button type="button" class="c-fab-2" aria-label="Fab 2"><svg width="24" height="24"><use href="#i-search"/></svg></button>
+            <button type="button" class="c-fab-3" aria-label="Fab 3"><svg width="24" height="24"><use href="#i-plus"/></svg></button>
           </div>
         </article>
       </div>
 
       <!-- ═══════════ DATA ═══════════ -->
       <h2 id="data">Data</h2>
-      <div class="grid" style="--grid-min: 46ch;">
+      <div class="l-grid" style="--grid-min: 46ch;">
 
-        <article class="card column">
-          <hgroup><h3>Outline table</h3><small>.otable → .c-otable</small></hgroup>
-          <div class="otable" role="table" style="--cols: 2;">
-            <div class="otable-head" role="row"><span role="columnheader">Account</span><span role="columnheader" class="num">Orders</span><span role="columnheader" class="num">Revenue</span></div>
-            <details class="otable-node" open>
-              <summary class="otable-row" style="--depth: 0;"><span class="otable-name"><span class="otable-fold"><svg><use href="#i-chev"/></svg></span><span>Northwind</span></span><span class="otable-cell"><span class="num">42</span></span><span class="otable-cell"><span class="num">$18,400</span></span></summary>
-              <div class="otable-row" style="--depth: 1;"><span class="otable-name"><span>East</span></span><span class="otable-cell"><span class="num">30</span></span><span class="otable-cell"><span class="num">$12,900</span></span></div>
-              <div class="otable-row" style="--depth: 1;"><span class="otable-name"><span>West</span></span><span class="otable-cell"><span class="num">12</span></span><span class="otable-cell"><span class="num">$5,500</span></span></div>
+        <article class="c-card l-column">
+          <hgroup><h3>Outline table</h3><small>.c-otable</small></hgroup>
+          <div class="c-otable" role="table" style="--cols: 2;">
+            <div class="c-otable-head" role="row"><span role="columnheader">Account</span><span role="columnheader" class="u-num">Orders</span><span role="columnheader" class="u-num">Revenue</span></div>
+            <details class="c-otable-node" open>
+              <summary class="c-otable-row" style="--depth: 0;"><span class="c-otable-name"><span class="c-otable-fold"><svg><use href="#i-chev"/></svg></span><span>Northwind</span></span><span class="c-otable-cell"><span class="u-num">42</span></span><span class="c-otable-cell"><span class="u-num">$18,400</span></span></summary>
+              <div class="c-otable-row" style="--depth: 1;"><span class="c-otable-name"><span>East</span></span><span class="c-otable-cell"><span class="u-num">30</span></span><span class="c-otable-cell"><span class="u-num">$12,900</span></span></div>
+              <div class="c-otable-row" style="--depth: 1;"><span class="c-otable-name"><span>West</span></span><span class="c-otable-cell"><span class="u-num">12</span></span><span class="c-otable-cell"><span class="u-num">$5,500</span></span></div>
             </details>
-            <details class="otable-node">
-              <summary class="otable-row" style="--depth: 0;"><span class="otable-name"><span class="otable-fold"><svg><use href="#i-chev"/></svg></span><span>Contoso</span></span><span class="otable-cell"><span class="num">17</span></span><span class="otable-cell"><span class="num">$6,120</span></span></summary>
-              <div class="otable-row" style="--depth: 1;"><span class="otable-name"><span>Head office</span></span><span class="otable-cell"><span class="num">17</span></span><span class="otable-cell"><span class="num">$6,120</span></span></div>
+            <details class="c-otable-node">
+              <summary class="c-otable-row" style="--depth: 0;"><span class="c-otable-name"><span class="c-otable-fold"><svg><use href="#i-chev"/></svg></span><span>Contoso</span></span><span class="c-otable-cell"><span class="u-num">17</span></span><span class="c-otable-cell"><span class="u-num">$6,120</span></span></summary>
+              <div class="c-otable-row" style="--depth: 1;"><span class="c-otable-name"><span>Head office</span></span><span class="c-otable-cell"><span class="u-num">17</span></span><span class="c-otable-cell"><span class="u-num">$6,120</span></span></div>
             </details>
           </div>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Table scroll</h3><small>.table-scroll → .c-table-scroll</small></hgroup>
+        <article class="c-card l-column">
+          <hgroup><h3>Table scroll</h3><small>.c-table-scroll</small></hgroup>
           <p>A wide table scrolls sideways inside its own box and fades the edge with more beyond it.</p>
-          <div class="table-scroll">
-            <table class="num-table">
+          <div class="c-table-scroll">
+            <table class="c-num-table">
               <thead><tr><th>Month</th><th>Orders</th><th>Revenue</th><th>Refunds</th><th>Net</th><th>Change</th><th>Customers</th><th>New</th></tr></thead>
               <tbody>
-                <tr><td>September</td><td class="num">112</td><td class="num">$41,200</td><td class="num">$800</td><td class="num">$40,400</td><td class="num num-good">+6%</td><td class="num">88</td><td class="num">12</td></tr>
-                <tr><td>October</td><td class="num">128</td><td class="num">$46,900</td><td class="num">$1,100</td><td class="num">$45,800</td><td class="num num-good">+13%</td><td class="num">94</td><td class="num">9</td></tr>
-                <tr><td>November</td><td class="num">119</td><td class="num">$43,000</td><td class="num">$2,300</td><td class="num">$40,700</td><td class="num num-bad">−11%</td><td class="num">91</td><td class="num">4</td></tr>
-                <tr><td>December</td><td class="num est">130</td><td class="num est">$48,000</td><td class="num est">$900</td><td class="num est">$47,100</td><td class="num num-good est">+16%</td><td class="num est">97</td><td class="num est">8</td></tr>
+                <tr><td>September</td><td class="u-num">112</td><td class="u-num">$41,200</td><td class="u-num">$800</td><td class="u-num">$40,400</td><td class="u-num u-num-good">+6%</td><td class="u-num">88</td><td class="u-num">12</td></tr>
+                <tr><td>October</td><td class="u-num">128</td><td class="u-num">$46,900</td><td class="u-num">$1,100</td><td class="u-num">$45,800</td><td class="u-num u-num-good">+13%</td><td class="u-num">94</td><td class="u-num">9</td></tr>
+                <tr><td>November</td><td class="u-num">119</td><td class="u-num">$43,000</td><td class="u-num">$2,300</td><td class="u-num">$40,700</td><td class="u-num u-num-bad">−11%</td><td class="u-num">91</td><td class="u-num">4</td></tr>
+                <tr><td>December</td><td class="u-num u-est">130</td><td class="u-num u-est">$48,000</td><td class="u-num u-est">$900</td><td class="u-num u-est">$47,100</td><td class="u-num u-num-good u-est">+16%</td><td class="u-num u-est">97</td><td class="u-num u-est">8</td></tr>
               </tbody>
             </table>
           </div>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Truncate reveal</h3><small>.truncate-reveal → .c-truncate-reveal</small></hgroup>
-          <p>Its real home is a <code>table.reveal</code>: every cell stays on one line, and hovering or tabbing to a long one lays the whole text over the rows below. The table doesn't move.</p>
-          <table class="reveal">
+        <article class="c-card l-column">
+          <hgroup><h3>Truncate reveal</h3><small>.c-truncate-reveal</small></hgroup>
+          <p>Its real home is a <code>table.c-table-reveal</code>: every cell stays on one line, and hovering or tabbing to a long one lays the whole text over the rows below. The table doesn't move.</p>
+          <table class="c-table-reveal">
               <thead><tr><th>Customer</th><th>Address</th><th>Note</th></tr></thead>
               <tbody>
-                <tr><td>Northwind</td><td><span class="truncate-reveal" tabindex="0">1200 Harbour Street, Suite 400, Seattle, Washington 98101, United States</span></td><td><span class="truncate-reveal" tabindex="0">Deliveries go to the loading dock on the north side, not the front desk</span></td></tr>
-                <tr><td>Contoso</td><td><span class="truncate-reveal" tabindex="0">88 Rue de Rivoli, 4th floor, 75004 Paris, France</span></td><td><span class="truncate-reveal" tabindex="0">Invoices in euros, net 30, copy accounts payable on every one</span></td></tr>
-                <tr><td>Fabrikam</td><td><span class="truncate-reveal" tabindex="0">5 Market Square</span></td><td><span class="truncate-reveal" tabindex="0">None</span></td></tr>
-                <tr><td>Tailspin</td><td><span class="truncate-reveal" tabindex="0">Unit 12, Airport Business Park, Dublin</span></td><td><span class="truncate-reveal" tabindex="0">Ask for Siobhán in purchasing</span></td></tr>
+                <tr><td>Northwind</td><td><span class="c-truncate-reveal" tabindex="0">1200 Harbour Street, Suite 400, Seattle, Washington 98101, United States</span></td><td><span class="c-truncate-reveal" tabindex="0">Deliveries go to the loading dock on the north side, not the front desk</span></td></tr>
+                <tr><td>Contoso</td><td><span class="c-truncate-reveal" tabindex="0">88 Rue de Rivoli, 4th floor, 75004 Paris, France</span></td><td><span class="c-truncate-reveal" tabindex="0">Invoices in euros, net 30, copy accounts payable on every one</span></td></tr>
+                <tr><td>Fabrikam</td><td><span class="c-truncate-reveal" tabindex="0">5 Market Square</span></td><td><span class="c-truncate-reveal" tabindex="0">None</span></td></tr>
+                <tr><td>Tailspin</td><td><span class="c-truncate-reveal" tabindex="0">Unit 12, Airport Business Park, Dublin</span></td><td><span class="c-truncate-reveal" tabindex="0">Ask for Siobhán in purchasing</span></td></tr>
               </tbody>
             </table>
         </article>
 
-        <article class="card column">
-          <hgroup><h3>Chart host</h3><small>.chart-host → .c-chart</small></hgroup>
-          <figure class="chart-host" style="margin: 0;">
-            <strong class="chart-title"><small>Orders by month</small></strong>
-            <div class="chart-legend column"><small class="row"><span style="--fg: 1;">●</span>2026</small><small class="row"><span style="--fg: 1; --hue-shift: 120;">●</span>2025</small></div>
+        <article class="c-card l-column">
+          <hgroup><h3>Chart host</h3><small>.c-chart</small></hgroup>
+          <figure class="c-chart" style="margin: 0;">
+            <strong class="c-chart-title"><small>Orders by month</small></strong>
+            <div class="c-chart-legend l-column"><small class="l-row"><span style="--fg: 1;">●</span>2026</small><small class="l-row"><span style="--fg: 1; --hue-shift: 120;">●</span>2025</small></div>
             <svg viewBox="0 0 320 160" width="100%" role="img" aria-label="Orders rose from 80 in January to 130 in December">
               <g style="--fg: -0.2;" stroke="currentColor" stroke-width="0.5" opacity="0.4"><path d="M20 140H310M20 100H310M20 60H310"/></g>
               <polyline style="--fg: 1; --hue-shift: 120;" fill="none" stroke="currentColor" stroke-width="2" points="20,130 70,124 120,118 170,112 220,102 270,98 310,90"/>
@@ -521,52 +501,52 @@
 
       <!-- ═══════════ GUIDE ═══════════ -->
       <h2 id="guide">Guide</h2>
-      <article class="card">
-        <hgroup><h3>Guide</h3><small>.guide, .guide-part → .c-guide, .c-guide-part</small></hgroup>
-        <div class="guide" style="padding-block: 0.5lh;">
-          <div class="guide-part"><svg width="20" height="20"><use href="#i-table"/></svg><div><strong>Reports</strong><p>Orders, revenue and refunds by month, with the estimate for the month that isn't over.</p></div></div>
-          <div class="guide-part"><svg width="20" height="20"><use href="#i-sliders"/></svg><div><strong>Settings</strong><p>Who can see what, the plan, and where the weekly summary goes.</p></div></div>
-          <div class="guide-part"><svg width="20" height="20"><use href="#i-book"/></svg><div><strong>Help</strong><p>How each page works, in plain words.</p></div></div>
+      <article class="c-card">
+        <hgroup><h3>Guide</h3><small>.c-guide, .c-guide-part</small></hgroup>
+        <div class="c-guide" style="padding-block: 0.5lh;">
+          <div class="c-guide-part"><svg width="20" height="20"><use href="#i-table"/></svg><div><strong>Reports</strong><p>Orders, revenue and refunds by month, with the estimate for the month that isn't over.</p></div></div>
+          <div class="c-guide-part"><svg width="20" height="20"><use href="#i-sliders"/></svg><div><strong>Settings</strong><p>Who can see what, the plan, and where the weekly summary goes.</p></div></div>
+          <div class="c-guide-part"><svg width="20" height="20"><use href="#i-book"/></svg><div><strong>Help</strong><p>How each page works, in plain words.</p></div></div>
         </div>
       </article>
 
       <!-- ═══════════ GATES AND KNOBS ═══════════ -->
       <h2 id="gates">Gates and knobs</h2>
-      <div class="grid" style="--grid-min: 34ch;">
+      <div class="l-grid" style="--grid-min: 34ch;">
 
-        <article class="card column">
-          <hgroup><h3>Display gates</h3><small>.mobile .tablet .desktop → .v-*</small></hgroup>
+        <article class="c-card l-column">
+          <hgroup><h3>Display gates</h3><small>.v-*</small></hgroup>
           <p>One word shows an element in that context and hides it everywhere else. Resize the window.</p>
-          <div class="row start" style="flex-wrap: wrap;">
-            <span class="tag mobile">You're on a phone</span>
-            <span class="tag tablet">You're on a tablet</span>
-            <span class="tag desktop">You're on a desktop</span>
-            <span class="tag fine">Mouse</span>
-            <span class="tag coarse">Touch</span>
-            <span class="tag show-app">Installed app</span>
-            <span class="tag show-browser">Browser tab</span>
+          <div class="l-row u-start" style="flex-wrap: wrap;">
+            <span class="c-tag v-mobile">You're on a phone</span>
+            <span class="c-tag v-tablet">You're on a tablet</span>
+            <span class="c-tag v-desktop">You're on a desktop</span>
+            <span class="c-tag v-fine">Mouse</span>
+            <span class="c-tag v-coarse">Touch</span>
+            <span class="c-tag v-app">Installed app</span>
+            <span class="c-tag v-browser">Browser tab</span>
           </div>
           <p>Container gates ask the box, not the screen:</p>
-          <div class="row start"><span class="tag inf c-mobile">narrow box</span><span class="tag inf c-tablet">medium box</span><span class="tag inf c-desktop">wide box</span></div>
+          <div class="l-row u-start"><span class="c-tag u-inf v-c-mobile">narrow box</span><span class="c-tag u-inf v-c-tablet">medium box</span><span class="c-tag u-inf v-c-desktop">wide box</span></div>
         </article>
 
-        <article class="card column">
+        <article class="c-card l-column">
           <hgroup><h3>Colour</h3><small>--hue --bg --fg stay bare</small></hgroup>
           <p>Every colour on the page comes from one hue. Change it, or the theme:</p>
           <label><span>Hue</span><small></small><input type="range" min="0" max="360" value="255" id="hue" aria-label="Hue"></label>
-          <div class="button-group" role="radiogroup" aria-label="Theme" id="theme">
-            <label class="btn"><input type="radio" name="theme" value="" checked> System</label>
-            <label class="btn"><input type="radio" name="theme" value="light"> Light</label>
-            <label class="btn"><input type="radio" name="theme" value="dark"> Dark</label>
+          <div class="c-button-group" role="radiogroup" aria-label="Theme" id="theme">
+            <label class="c-btn"><input type="radio" name="theme" value="" checked> System</label>
+            <label class="c-btn"><input type="radio" name="theme" value="light"> Light</label>
+            <label class="c-btn"><input type="radio" name="theme" value="dark"> Dark</label>
           </div>
-          <div class="row start" style="flex-wrap: wrap;">
-            <span class="surface" style="--lift: initial; --bg: -0.6;">--bg −0.6</span>
-            <span class="surface" style="--lift: initial; --bg: 0;">0</span>
-            <span class="surface" style="--lift: initial; --bg: 0.3;">0.3</span>
-            <span class="surface" style="--lift: initial; --bg: 0.6; --fg: -1;">0.6</span>
-            <span class="surface" style="--lift: initial; --bg: 1; --fg: -1;">1</span>
+          <div class="l-row u-start" style="flex-wrap: wrap;">
+            <span class="c-surface" style="--lift: initial; --bg: -0.6;">--bg −0.6</span>
+            <span class="c-surface" style="--lift: initial; --bg: 0;">0</span>
+            <span class="c-surface" style="--lift: initial; --bg: 0.3;">0.3</span>
+            <span class="c-surface" style="--lift: initial; --bg: 0.6; --fg: -1;">0.6</span>
+            <span class="c-surface" style="--lift: initial; --bg: 1; --fg: -1;">1</span>
           </div>
-          <div class="row start" style="flex-wrap: wrap;">
+          <div class="l-row u-start" style="flex-wrap: wrap;">
             <span style="--fg: -1;">--fg −1</span>
             <span style="--fg: -0.55;">−0.55</span>
             <span style="--fg: 0.5;">0.5</span>
@@ -574,48 +554,48 @@
           </div>
         </article>
 
-        <article class="card column">
+        <article class="c-card l-column">
           <hgroup><h3>Type</h3><small>--type is a step on one scale</small></hgroup>
           <p style="--type: 3; margin: 0;">Step 3</p>
           <p style="--type: 1; margin: 0;">Step 1</p>
           <p style="--type: 0; margin: 0;">Step 0, the body</p>
           <p style="--type: -2; margin: 0;">Step −2</p>
-          <p>Numbers: <span class="num num-good">+12%</span> · <span class="num num-bad">−3%</span> · <span class="num est">~140</span> · <span class="num past">118 last year</span></p>
+          <p>Numbers: <span class="u-num u-num-good">+12%</span> · <span class="u-num u-num-bad">−3%</span> · <span class="u-num u-est">~140</span> · <span class="u-num u-past">118 last year</span></p>
         </article>
       </div>
 
-      <p><small>Not shown: the calendar and the command palette (being removed), and the EventOS-only pieces that moved to eventos.css.</small></p>
+      <p><small>Not shown: the calendar and the command palette (being removed).</small></p>
     </section>
   </main>
 
   <!-- ── main footer ── -->
-  <footer class="pg-main-footer row">
-    <small class="spread grow"><span>framework branch · mike.css</span><span class="tablet desktop">The other shells (s-page, s-document, s-marketing, s-scroller) aren't built yet.</span></small>
+  <footer class="s-main-footer l-row">
+    <small class="l-spread u-grow"><span>framework branch · styles.css</span><span class="v-tablet v-desktop">The other shells (s-page, s-document, s-marketing, s-scroller) aren't built yet.</span></small>
   </footer>
 </div>
 
 <!-- ── the hud: a glass pill of fabs at the bottom left, and the toasts at the bottom right ── -->
-<div class="hud">
-  <div class="br row glass">
-    <a class="btn fab-1" href="#top" aria-label="Top" aria-current="page"><svg width="24" height="24"><use href="#i-home"/></svg></a>
-    <button type="button" class="fab-1" aria-label="Search" commandfor="right-drawer" command="show-modal"><svg width="24" height="24"><use href="#i-search"/></svg></button>
-    <button type="button" class="fab-1" aria-label="Add" popovertarget="hud-pop" style="anchor-name: --hud-add;"><svg width="24" height="24"><use href="#i-plus"/></svg></button>
+<div class="c-hud">
+  <div class="c-hud-br l-row u-glass">
+    <a class="c-btn c-fab-1" href="#top" aria-label="Top" aria-current="page"><svg width="24" height="24"><use href="#i-home"/></svg></a>
+    <button type="button" class="c-fab-1" aria-label="Search" commandfor="right-drawer" command="show-modal"><svg width="24" height="24"><use href="#i-search"/></svg></button>
+    <button type="button" class="c-fab-1" aria-label="Add" popovertarget="hud-pop" style="anchor-name: --hud-add;"><svg width="24" height="24"><use href="#i-plus"/></svg></button>
   </div>
 </div>
 
 <!-- ══════════════ the overlays ══════════════ -->
 
-<dialog class="modal glass content-1" id="confirm" closedby="any">
-  <div class="column">
+<dialog class="c-modal u-glass u-content-1" id="confirm" closedby="any">
+  <div class="l-column">
     <h3>Delete this invoice?</h3>
     <p>Invoice 1044 goes away for everyone. This can't be undone.</p>
-    <div class="spread"><button type="button" commandfor="confirm" command="close">Cancel</button><button type="button" class="dgr" commandfor="confirm" command="close">Delete</button></div>
+    <div class="l-spread"><button type="button" commandfor="confirm" command="close">Cancel</button><button type="button" class="u-dgr" commandfor="confirm" command="close">Delete</button></div>
   </div>
 </dialog>
 
-<dialog class="modal glass content-2" id="new-item" closedby="any">
-  <form class="column" method="dialog">
-    <div class="spread"><h3>New customer</h3><button type="button" class="icon" aria-label="Close" commandfor="new-item" command="close"><svg><use href="#i-x"/></svg></button></div>
+<dialog class="c-modal u-glass u-content-2" id="new-item" closedby="any">
+  <form class="l-column" method="dialog">
+    <div class="l-spread"><h3>New customer</h3><button type="button" class="c-icon" aria-label="Close" commandfor="new-item" command="close"><svg><use href="#i-x"/></svg></button></div>
     <fieldset>
       <label><span>Name</span><small></small><input type="text" required></label>
     </fieldset>
@@ -623,65 +603,65 @@
       <label style="--row-width: 2;"><span>Email</span><small></small><input type="email"></label>
       <label style="--row-width: 1;"><span>Plan</span><small></small><select><option>Team</option><option>Business</option></select></label>
     </fieldset>
-    <div class="spread"><button type="reset" commandfor="new-item" command="close">Cancel</button><button type="submit" class="pri">Add</button></div>
+    <div class="l-spread"><button type="reset" commandfor="new-item" command="close">Cancel</button><button type="submit" class="x-pri">Add</button></div>
   </form>
 </dialog>
 
-<dialog class="drawer left" id="nav-drawer" closedby="any">
-  <nav class="column" aria-label="Sections">
-    <header class="spread"><strong>CSS demo</strong><button type="button" class="icon" aria-label="Close" commandfor="nav-drawer" command="close"><svg><use href="#i-x"/></svg></button></header>
-    <div class="column">
-      <a class="nav-item" href="#surfaces" aria-current="page"><svg><use href="#i-box"/></svg><span>Surfaces</span></a>
-      <a class="nav-item" href="#labels"><svg><use href="#i-tag"/></svg><span>Labels and values</span></a>
-      <a class="nav-item" href="#controls"><svg><use href="#i-sliders"/></svg><span>Controls</span></a>
-      <a class="nav-item" href="#navigation"><svg><use href="#i-compass"/></svg><span>Navigation</span></a>
-      <a class="nav-item" href="#overlays"><svg><use href="#i-layers"/></svg><span>Overlays</span></a>
-      <a class="nav-item" href="#data"><svg><use href="#i-table"/></svg><span>Data</span></a>
-      <a class="nav-item" href="#guide"><svg><use href="#i-book"/></svg><span>Guide</span></a>
-      <a class="nav-item" href="#gates"><svg><use href="#i-gear"/></svg><span>Gates and knobs</span></a>
+<dialog class="c-drawer c-drawer-left" id="nav-drawer" closedby="any">
+  <nav class="l-column" aria-label="Sections">
+    <header class="l-spread"><strong>CSS demo</strong><button type="button" class="c-icon" aria-label="Close" commandfor="nav-drawer" command="close"><svg><use href="#i-x"/></svg></button></header>
+    <div class="l-column">
+      <a class="c-nav-item" href="#surfaces" aria-current="page"><svg><use href="#i-box"/></svg><span>Surfaces</span></a>
+      <a class="c-nav-item" href="#labels"><svg><use href="#i-tag"/></svg><span>Labels and values</span></a>
+      <a class="c-nav-item" href="#controls"><svg><use href="#i-sliders"/></svg><span>Controls</span></a>
+      <a class="c-nav-item" href="#navigation"><svg><use href="#i-compass"/></svg><span>Navigation</span></a>
+      <a class="c-nav-item" href="#overlays"><svg><use href="#i-layers"/></svg><span>Overlays</span></a>
+      <a class="c-nav-item" href="#data"><svg><use href="#i-table"/></svg><span>Data</span></a>
+      <a class="c-nav-item" href="#guide"><svg><use href="#i-book"/></svg><span>Guide</span></a>
+      <a class="c-nav-item" href="#gates"><svg><use href="#i-gear"/></svg><span>Gates and knobs</span></a>
     </div>
     <footer><small>A side drawer holding the same rail.</small></footer>
   </nav>
 </dialog>
 
-<dialog class="drawer right" id="right-drawer" closedby="any">
-  <div class="column">
-    <div class="spread"><h3>Filters</h3><button type="button" class="icon" aria-label="Close" commandfor="right-drawer" command="close"><svg><use href="#i-x"/></svg></button></div>
-    <label class="search-box"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search" aria-label="Search"></label>
-    <div class="row start" style="flex-wrap: wrap;">
-      <button type="button" class="pill">Status <strong>Open</strong><svg><use href="#i-x"/></svg></button>
-      <button type="button" class="pill">Year <strong>2026</strong><svg><use href="#i-x"/></svg></button>
+<dialog class="c-drawer c-drawer-right" id="right-drawer" closedby="any">
+  <div class="l-column">
+    <div class="l-spread"><h3>Filters</h3><button type="button" class="c-icon" aria-label="Close" commandfor="right-drawer" command="close"><svg><use href="#i-x"/></svg></button></div>
+    <label class="c-search"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search" aria-label="Search"></label>
+    <div class="l-row u-start" style="flex-wrap: wrap;">
+      <button type="button" class="c-pill">Status <strong>Open</strong><svg><use href="#i-x"/></svg></button>
+      <button type="button" class="c-pill">Year <strong>2026</strong><svg><use href="#i-x"/></svg></button>
     </div>
   </div>
 </dialog>
 
-<dialog class="drawer bottom drawer-grow" id="feed" closedby="any">
-  <div class="spread"><h3>Notifications</h3><button type="button" class="icon" aria-label="Close" commandfor="feed" command="close"><svg><use href="#i-x"/></svg></button></div>
-  <div class="column">
-    <div class="column grow scroll-y" style="--gap: 0.2lh;">
-      <div class="list-item"><span><a href="#top">Report ready</a> · just now</span><span class="tag suc">Done</span></div>
-      <div class="list-item"><span><a href="#top">Two people joined</a> · 1 hour ago</span><span class="tag inf">Team</span></div>
-      <div class="list-item"><span><a href="#top">Invoice 1043 is due</a> · today</span><span class="tag wrn">Due</span></div>
+<dialog class="c-drawer c-drawer-bottom c-drawer-grow" id="feed" closedby="any">
+  <div class="l-spread"><h3>Notifications</h3><button type="button" class="c-icon" aria-label="Close" commandfor="feed" command="close"><svg><use href="#i-x"/></svg></button></div>
+  <div class="l-column">
+    <div class="l-column u-grow u-scroll-y" style="--gap: 0.2lh;">
+      <div class="c-list-item"><span><a href="#top">Report ready</a> · just now</span><span class="c-tag u-suc">Done</span></div>
+      <div class="c-list-item"><span><a href="#top">Two people joined</a> · 1 hour ago</span><span class="c-tag u-inf">Team</span></div>
+      <div class="c-list-item"><span><a href="#top">Invoice 1043 is due</a> · today</span><span class="c-tag u-wrn">Due</span></div>
     </div>
   </div>
 </dialog>
 
-<div class="menu" id="row-menu" popover style="position-anchor: --row-menu;">
+<div class="c-menu" id="row-menu" popover style="position-anchor: --row-menu;">
   <button type="button">Edit</button>
   <button type="button">Duplicate</button>
   <button type="button">Export as CSV</button>
   <hr>
-  <button type="button" class="dgr">Delete</button>
+  <button type="button" class="u-dgr">Delete</button>
 </div>
 
-<menu class="pocket" id="pocket-1" popover style="position-anchor: --pocket-1;">
-  <a class="nav-icon" href="#data"><svg><use href="#i-table"/></svg><small>Reports</small></a>
-  <a class="nav-icon" href="#guide"><svg><use href="#i-book"/></svg><small>Help</small></a>
-  <a class="nav-icon" href="#gates"><svg><use href="#i-gear"/></svg><small>Settings</small></a>
+<menu class="c-pocket" id="pocket-1" popover style="position-anchor: --pocket-1;">
+  <a class="c-nav-icon" href="#data"><svg><use href="#i-table"/></svg><small>Reports</small></a>
+  <a class="c-nav-icon" href="#guide"><svg><use href="#i-book"/></svg><small>Help</small></a>
+  <a class="c-nav-icon" href="#gates"><svg><use href="#i-gear"/></svg><small>Settings</small></a>
 </menu>
 
-<div class="hud-pop" id="hud-pop" popover style="position-anchor: --hud-add;">
-  <div class="card glass column">
+<div class="c-hud-pop" id="hud-pop" popover style="position-anchor: --hud-add;">
+  <div class="c-card u-glass l-column">
     <strong>Quick add</strong>
     <button type="button">Customer</button>
     <button type="button">Invoice</button>
@@ -691,7 +671,7 @@
 <!-- The hue slider and the theme switch on the Gates and knobs card. (Datastar, loaded in the head, runs the veil tabs.) -->
 <script>
   const root = document.documentElement;
-  document.getElementById('banner-dismiss').addEventListener('click', e => e.currentTarget.closest('.pg-banner').remove());
+  document.getElementById('banner-dismiss').addEventListener('click', e => e.currentTarget.closest('.s-banner').remove());
   document.getElementById('hue').addEventListener('input', e => root.style.setProperty('--hue', e.target.value));
   document.getElementById('theme').addEventListener('change', e => {
     if (e.target.value) root.dataset.uiTheme = e.target.value; else delete root.dataset.uiTheme;
