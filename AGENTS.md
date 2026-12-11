@@ -71,6 +71,12 @@ from the motion scale, hover only where the device hovers.
 
 Colour is computed, never picked. You never write a hex.
 
+- THE THEME: the page's light or dark is `data-ui-theme="light|dark"` on
+  `<html>` (unset follows the OS). `.u-dark` / `.u-light` make a local
+  pocket in the other theme (a dark band on a light page). Both set
+  `color-scheme`, so scrollbars, inputs, the select and the file button
+  follow. Seen in headless Chrome: the date and time inputs' calendar
+  and clock icons stay dark on a dark surface; check them in a real browser.
 - `--hue` (0–360) sets a subtree's hue; `--hue-shift` nudges it
   relative to context; `--hue-lock` pins it absolutely — ONLY for
   semantics (`.u-suc .u-inf .u-wrn .u-dgr`), never as a colouring tool.

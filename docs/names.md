@@ -237,6 +237,15 @@ Parts and modifiers that only mean something inside one component take its name:
 | `.sec` | `.x-sec` |
 | `.Surface` | `.x-surface` |
 
+## Theme
+
+| Was | Now |
+| --- | --- |
+| `.dark` | `.u-dark` |
+| `.light` | `.u-light` |
+
+They still live in core.color and theme, next to the page-level `data-ui-theme` rules they share.
+
 ## Custom properties
 
 | Was | Now |
@@ -248,5 +257,4 @@ Parts and modifiers that only mean something inside one component take its name:
 
 ## Not renamed
 
-- `.dark` and `.light` (theme): C7 asks whether they stay at all, so they wait for that.
 - `.x-card` and `.x-surface` are still a card and a surface on their own, as `.Card` and `.Surface` were. Making them modifiers of `.c-card` and `.c-surface` changes print and focus-mode output, so it's left for the card anatomy work.
