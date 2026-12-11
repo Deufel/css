@@ -92,8 +92,8 @@
           <div class="u-num" style="--type: 2;">$48,210</div>
           <small><span class="u-num u-num-good">+12%</span> on October</small>
         </article>
-        <article class="c-card l-column" style="--hue: 30; --bg: 0.9;">
-          <div class="l-spread"><strong>--bg: 0.9</strong><span class="c-tag">Ink flips</span></div>
+        <article class="c-card l-column" style="--hue: 30; --bg: 0.9; --fg: -1;">
+          <div class="l-spread"><strong>--fg: -1</strong><span class="c-tag">On --bg: 0.9</span></div>
           <div class="u-num" style="--type: 2;">$48,210</div>
           <small><span class="u-num">+12%</span> on October</small>
         </article>
@@ -118,7 +118,7 @@
       <p>Four engines each turn a knob or a word into the right result, without knowing anything about the page they're on.</p>
     </header>
     <ul>
-      <li><svg><use href="#i-sun"/></svg><h3>Colour</h3><p>Set a hue and a position. Surfaces, ink, borders and focus rings come out matched and readable, in light and dark.</p></li>
+      <li><svg><use href="#i-sun"/></svg><h3>Colour</h3><p>Say how strong the ink is and set a hue. Ink, surfaces, borders and focus rings come out matched, in light and dark.</p></li>
       <li><svg><use href="#i-book"/></svg><h3>Type</h3><p>One scale that's right on any screen. Spacing is measured in lines, so it grows with the text.</p></li>
       <li><svg><use href="#i-layers"/></svg><h3>Display gates</h3><p>One word shows anything on a phone, a tablet, a desktop, under a finger or in the installed app.</p></li>
       <li><svg><use href="#i-box"/></svg><h3>Shells</h3><p>One class on the body: an app, a docs site, a landing page or sheets of paper.</p></li>
@@ -130,18 +130,28 @@
   <section class="b-split" style="--bg: 0.06;">
     <div>
       <small class="c-kicker">Colour</small>
-      <h2>Every colour from one number</h2>
-      <p><code>--bg</code> places a surface on one walk, from the neutral floor through paper to the full hue. The ink on top flips by itself when the surface gets dark.</p>
+      <h2>Ink from one number</h2>
+      <p><code>--fg</code> runs from −1 through 0 to +1. The sign picks neutral ink or ink in the hue, and the size picks how far it stands from the surface underneath: 0 is the surface itself. Text, borders and every mark in an SVG take their colour from it.</p>
       <p><a href="docs/color.html">Read about colour</a></p>
     </div>
     <figure>
-      <div class="l-grid" style="--grid-min: 5rem; --gap: 0.5em;">
-        <div class="c-surface" style="--lift: initial; --bg: -1;">−1</div>
-        <div class="c-surface" style="--lift: initial; --bg: -0.5;">−0.5</div>
-        <div class="c-surface" style="--lift: initial; --bg: 0;">0</div>
-        <div class="c-surface" style="--lift: initial; --bg: 0.3;">0.3</div>
-        <div class="c-surface" style="--lift: initial; --bg: 0.6;">0.6</div>
-        <div class="c-surface" style="--lift: initial; --bg: 1;">1</div>
+      <div class="l-column" style="--gap: 0.5lh;">
+        <div class="l-spread" style="--type: 1;">
+          <strong style="--fg: -1;">−1</strong>
+          <strong style="--fg: -0.5;">−0.5</strong>
+          <strong style="--fg: -0.2;">−0.2</strong>
+          <strong style="--fg: 0.2;">0.2</strong>
+          <strong style="--fg: 0.5;">0.5</strong>
+          <strong style="--fg: 1;">1</strong>
+        </div>
+        <svg viewBox="0 0 300 50" width="100%" role="img" aria-label="Six circles from neutral ink to full hue">
+          <circle cx="25" cy="25" r="20" fill="currentColor" style="--fg: -1;"/>
+          <circle cx="75" cy="25" r="20" fill="currentColor" style="--fg: -0.5;"/>
+          <circle cx="125" cy="25" r="20" fill="currentColor" style="--fg: -0.2;"/>
+          <circle cx="175" cy="25" r="20" fill="currentColor" style="--fg: 0.2;"/>
+          <circle cx="225" cy="25" r="20" fill="currentColor" style="--fg: 0.5;"/>
+          <circle cx="275" cy="25" r="20" fill="currentColor" style="--fg: 1;"/>
+        </svg>
       </div>
     </figure>
   </section>

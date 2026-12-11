@@ -88,10 +88,75 @@
 <main class="s-main">
   <article>
 <h1>Colour</h1>
-<p>You never pick a colour. You set a hue and a few positions, and the engine works out every surface, every ink, every border and the focus ring so they stay readable and match each other. There are no hex values anywhere in a page.</p>
+<p>You never pick a colour. You say how strong the ink is and what kind it is, and the engine works it out from the surface underneath. Every colour on a page comes from three knobs: <code>--fg</code> for the ink, <code>--hue</code> for the hue, and <code>--bg</code> or <code>--lift</code> for the surface the ink sits on. There are no hex values anywhere in a page.</p>
+
+<h2 id="ink">Ink: --fg</h2>
+<p><code>--fg</code> is the core of the colour model. It's a walk from −1 through 0 to +1, and it sets the intent of the ink:</p>
+<ul>
+  <li><strong>The sign picks the kind of ink.</strong> Negative is neutral ink, grey to black. Positive is ink in the hue.</li>
+  <li><strong>The size picks the strength.</strong> The ink is mixed from the surface toward full-strength ink, so 0 is the surface itself and can't be seen, and ±1 stands furthest from it.</li>
+</ul>
+<figure class="b-example">
+  <div>
+    <div class="l-row u-start" style="--gap: 1em;">
+      <span style="--fg: -1;">−1</span>
+      <span style="--fg: -0.85;">−0.85</span>
+      <span style="--fg: -0.5;">−0.5</span>
+      <span style="--fg: -0.25;">−0.25</span>
+      <span style="--fg: 0;">0</span>
+      <span style="--fg: 0.25;">0.25</span>
+      <span style="--fg: 0.5;">0.5</span>
+      <span style="--fg: 0.85;">0.85</span>
+      <span style="--fg: 1;">1</span>
+    </div>
+  </div>
+  <pre><code>&lt;div class="l-row u-start" style="--gap: 1em;"&gt;
+  &lt;span style="--fg: -1;"&gt;−1&lt;/span&gt;
+  &lt;span style="--fg: -0.85;"&gt;−0.85&lt;/span&gt;
+  &lt;span style="--fg: -0.5;"&gt;−0.5&lt;/span&gt;
+  &lt;span style="--fg: -0.25;"&gt;−0.25&lt;/span&gt;
+  &lt;span style="--fg: 0;"&gt;0&lt;/span&gt;
+  &lt;span style="--fg: 0.25;"&gt;0.25&lt;/span&gt;
+  &lt;span style="--fg: 0.5;"&gt;0.5&lt;/span&gt;
+  &lt;span style="--fg: 0.85;"&gt;0.85&lt;/span&gt;
+  &lt;span style="--fg: 1;"&gt;1&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+<p>The usual values: <code>−1</code> for the strongest text, <code>−0.85</code> for body text (the default), <code>−0.5</code> to <code>−0.6</code> for quiet text, and <code>0.85</code> for links and coloured numbers.</p>
+<p>The ink is always measured from the surface it sits on, and its two ends turn light on a dark surface and dark on a light one. So <code>--fg: -1</code> means "as strong as neutral ink gets here", whatever the surface is. Measured on this page's paper and on the full-hue surface:</p>
+<table>
+  <thead><tr><th>--fg</th><th>−1</th><th>−0.85</th><th>−0.5</th><th>−0.25</th><th>0</th><th>0.25</th><th>0.5</th><th>0.85</th><th>1</th></tr></thead>
+  <tbody>
+    <tr><td>Contrast on paper (<code>--bg: 0</code>)</td><td>18.8</td><td>14.0</td><td>4.3</td><td>1.9</td><td>1.0</td><td>1.5</td><td>2.4</td><td>5.1</td><td>7.2</td></tr>
+    <tr><td>Contrast on the full hue (<code>--bg: 1</code>)</td><td>5.0</td><td>4.1</td><td>2.4</td><td>1.6</td><td>1.0</td><td>1.4</td><td>1.8</td><td>2.6</td><td>3.0</td></tr>
+  </tbody>
+</table>
+<p>On a strong surface, ink in the hue has little room left to stand out, so text there takes neutral ink: <code>--fg: -1</code>.</p>
+
+<h2 id="svg">SVG: ink and nothing else</h2>
+<p>A drawing has no background and foreground, only marks. So in an SVG, <code>--fg</code> is the whole story. Draw every mark in <code>currentColor</code> and set <code>--fg</code> on the mark or its group. The mark is mixed from whatever surface is behind the drawing, the same as text.</p>
+<figure class="b-example">
+  <div>
+    <svg viewBox="0 0 220 40" width="100%" role="img" aria-label="Five circles from neutral to full hue">
+      <circle cx="20" cy="20" r="16" fill="currentColor" style="--fg: -1;"/>
+      <circle cx="65" cy="20" r="16" fill="currentColor" style="--fg: -0.4;"/>
+      <circle cx="110" cy="20" r="16" fill="currentColor" style="--fg: 0.15;"/>
+      <circle cx="155" cy="20" r="16" fill="currentColor" style="--fg: 0.5;"/>
+      <circle cx="200" cy="20" r="16" fill="currentColor" style="--fg: 1;"/>
+    </svg>
+  </div>
+  <pre><code>&lt;svg viewBox="0 0 220 40" width="100%" role="img" aria-label="Five circles from neutral to full hue"&gt;
+  &lt;circle cx="20" cy="20" r="16" fill="currentColor" style="--fg: -1;"/&gt;
+  &lt;circle cx="65" cy="20" r="16" fill="currentColor" style="--fg: -0.4;"/&gt;
+  &lt;circle cx="110" cy="20" r="16" fill="currentColor" style="--fg: 0.15;"/&gt;
+  &lt;circle cx="155" cy="20" r="16" fill="currentColor" style="--fg: 0.5;"/&gt;
+  &lt;circle cx="200" cy="20" r="16" fill="currentColor" style="--fg: 1;"/&gt;
+&lt;/svg&gt;</code></pre>
+</figure>
+<p>That's how the charts are coloured: faint gridlines at <code>−0.13</code>, axes at <code>−0.4</code>, labels at <code>−0.8</code>, the data at <code>1</code>. Each series steps <code>--hue-shift</code> round the wheel.</p>
 
 <h2 id="hue">The hue</h2>
-<p><code>--hue</code> is an angle from 0 to 360. It's inherited, so setting it on one element turns everything inside. Drag the slider to turn this page.</p>
+<p><code>--hue</code> is an angle from 0 to 360. It's inherited, so setting it on one element turns everything inside: ink in the hue, surfaces in the hue, focus rings. Drag the slider to turn this page.</p>
 <figure class="b-example">
   <div>
     <label><span>--hue</span><small><output>255</output></small><input type="range" min="0" max="360" value="255" data-knob="--hue"></label>
@@ -99,7 +164,7 @@
       <button type="button" class="x-pri">Primary</button>
       <button type="button">Plain</button>
       <a href="#hue">A link</a>
-      <span class="c-tag">A tag</span>
+      <span style="--fg: 0.85;">Ink at 0.85</span>
     </div>
   </div>
   <pre><code>&lt;label&gt;&lt;span&gt;--hue&lt;/span&gt;&lt;small&gt;&lt;output&gt;255&lt;/output&gt;&lt;/small&gt;&lt;input type="range" min="0" max="360" value="255" data-knob="--hue"&gt;&lt;/label&gt;
@@ -107,13 +172,14 @@
   &lt;button type="button" class="x-pri"&gt;Primary&lt;/button&gt;
   &lt;button type="button"&gt;Plain&lt;/button&gt;
   &lt;a href="#hue"&gt;A link&lt;/a&gt;
-  &lt;span class="c-tag"&gt;A tag&lt;/span&gt;
+  &lt;span style="--fg: 0.85;"&gt;Ink at 0.85&lt;/span&gt;
 &lt;/div&gt;</code></pre>
 </figure>
-<p><code>--hue-shift</code> turns a subtree relative to its parent instead, which is how a chart steps its series round the wheel: <code>style="--hue-shift: 30"</code>, then 60, and so on.</p>
+<p><code>--hue-shift</code> turns a subtree relative to its parent instead, which is how a chart steps its series: <code>style="--hue-shift: 30"</code>, then 60, and so on.</p>
 
 <h2 id="surfaces">Surfaces: --bg and --lift</h2>
-<p><code>--bg</code> places a surface on one walk from −1 to +1. Minus one is the neutral floor, zero is paper, and plus one is the hue at full strength. The ink on top flips by itself when the surface gets dark.</p>
+<p>The surface is the background the ink is measured from. <code>--bg</code> places it on the same kind of walk, from −1 (the neutral floor) through 0 (paper) to +1 (the hue at full strength). <code>--lift</code> places it relative to its parent: a number of steps above whatever holds it. A card, a button and a field are each a lift above where they sit.</p>
+<p>Setting <code>--bg</code> moves the surface; the ink is still whatever <code>--fg</code> says. So when you place a strong surface, also say what ink it carries. A primary button is exactly that pair: <code>.x-pri</code> sets <code>--bg: 1; --fg: -1</code>.</p>
 <figure class="b-example">
   <div>
     <div class="l-grid" style="--grid-min: 7rem;">
@@ -121,8 +187,8 @@
       <div class="c-surface" style="--lift: initial; --bg: -0.5;">−0.5</div>
       <div class="c-surface" style="--lift: initial; --bg: 0;">0</div>
       <div class="c-surface" style="--lift: initial; --bg: 0.3;">0.3</div>
-      <div class="c-surface" style="--lift: initial; --bg: 0.6;">0.6</div>
-      <div class="c-surface" style="--lift: initial; --bg: 1;">1</div>
+      <div class="c-surface" style="--lift: initial; --bg: 0.6; --fg: -1;">0.6, --fg: −1</div>
+      <div class="c-surface" style="--lift: initial; --bg: 1; --fg: -1;">1, --fg: −1</div>
     </div>
   </div>
   <pre><code>&lt;div class="l-grid" style="--grid-min: 7rem;"&gt;
@@ -130,45 +196,25 @@
   &lt;div class="c-surface" style="--lift: initial; --bg: -0.5;"&gt;−0.5&lt;/div&gt;
   &lt;div class="c-surface" style="--lift: initial; --bg: 0;"&gt;0&lt;/div&gt;
   &lt;div class="c-surface" style="--lift: initial; --bg: 0.3;"&gt;0.3&lt;/div&gt;
-  &lt;div class="c-surface" style="--lift: initial; --bg: 0.6;"&gt;0.6&lt;/div&gt;
-  &lt;div class="c-surface" style="--lift: initial; --bg: 1;"&gt;1&lt;/div&gt;
+  &lt;div class="c-surface" style="--lift: initial; --bg: 0.6; --fg: -1;"&gt;0.6, --fg: −1&lt;/div&gt;
+  &lt;div class="c-surface" style="--lift: initial; --bg: 1; --fg: -1;"&gt;1, --fg: −1&lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </figure>
-<p><code>--lift</code> is relative: a number of steps above whatever surface holds it. A card is a lift step, so a card inside a tinted band still reads as raised. Use <code>--bg</code> when you mean a place on the walk and <code>--lift</code> when you mean "a bit above my parent".</p>
 <figure class="b-example">
   <div>
     <div class="c-card l-column" style="--hue: 200; --bg: 0.15;">
       <strong>A tinted band, --bg: 0.15</strong>
       <div class="c-surface">A surface inside it, one lift step up</div>
+      <span style="--fg: 0.85;">Ink in the hue, measured from the band</span>
     </div>
   </div>
   <pre><code>&lt;div class="c-card l-column" style="--hue: 200; --bg: 0.15;"&gt;
   &lt;strong&gt;A tinted band, --bg: 0.15&lt;/strong&gt;
   &lt;div class="c-surface"&gt;A surface inside it, one lift step up&lt;/div&gt;
+  &lt;span style="--fg: 0.85;"&gt;Ink in the hue, measured from the band&lt;/span&gt;
 &lt;/div&gt;</code></pre>
 </figure>
 <p>Only some things paint their background: the shell's regions, <code>.c-card</code>, <code>.c-surface</code>, controls, and anything wearing <code>.u-bg</code>. On anything else, <code>--bg</code> changes nothing until you add <code>.u-bg</code>.</p>
-
-<h2 id="ink">Ink: --fg</h2>
-<p><code>--fg</code> sets the text colour. Its sign picks the kind of ink and its size picks the strength. Negative is neutral grey ink, positive is ink in the hue.</p>
-<figure class="b-example">
-  <div>
-    <div class="l-column">
-      <span style="--fg: -1;">--fg: −1, full neutral ink</span>
-      <span style="--fg: -0.85;">−0.85, the default</span>
-      <span style="--fg: -0.55;">−0.55, quiet</span>
-      <span style="--fg: 0.5;">0.5, a soft colour</span>
-      <span style="--fg: 0.85;">0.85, vivid, how links and coloured numbers look</span>
-    </div>
-  </div>
-  <pre><code>&lt;div class="l-column"&gt;
-  &lt;span style="--fg: -1;"&gt;--fg: −1, full neutral ink&lt;/span&gt;
-  &lt;span style="--fg: -0.85;"&gt;−0.85, the default&lt;/span&gt;
-  &lt;span style="--fg: -0.55;"&gt;−0.55, quiet&lt;/span&gt;
-  &lt;span style="--fg: 0.5;"&gt;0.5, a soft colour&lt;/span&gt;
-  &lt;span style="--fg: 0.85;"&gt;0.85, vivid, how links and coloured numbers look&lt;/span&gt;
-&lt;/div&gt;</code></pre>
-</figure>
 
 <h2 id="chroma">Saturation: --chroma</h2>
 <p><code>--chroma</code> scales how strong every colour is. <code>.u-bw</code> sets it to zero for a black and white subtree.</p>
@@ -250,9 +296,10 @@
 <aside class="s-aside" aria-label="On this page">
   <small>On this page</small>
   <ul class="c-tree">
+    <li><a href="#ink">Ink: --fg</a></li>
+    <li><a href="#svg">SVG: ink and nothing else</a></li>
     <li><a href="#hue">The hue</a></li>
     <li><a href="#surfaces">Surfaces: --bg and --lift</a></li>
-    <li><a href="#ink">Ink: --fg</a></li>
     <li><a href="#chroma">Saturation: --chroma</a></li>
     <li><a href="#meaning">Colours that mean something</a></li>
     <li><a href="#theme">Light and dark</a></li>
@@ -287,9 +334,10 @@
         <ul>
           <li><a href="color.html" aria-current="page">Colour</a>
             <ul>
+              <li><a href="#ink">Ink: --fg</a></li>
+              <li><a href="#svg">SVG: ink and nothing else</a></li>
               <li><a href="#hue">The hue</a></li>
               <li><a href="#surfaces">Surfaces: --bg and --lift</a></li>
-              <li><a href="#ink">Ink: --fg</a></li>
               <li><a href="#chroma">Saturation: --chroma</a></li>
               <li><a href="#meaning">Colours that mean something</a></li>
               <li><a href="#theme">Light and dark</a></li>
