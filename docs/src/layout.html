@@ -1,0 +1,67 @@
+<h1>Layout</h1>
+<p>Layout words arrange their children and do nothing else: no colour, no padding of their own. They all start with <code>.l-</code>. Combine them with components freely: <code>class="c-card l-column"</code> is a card whose children stack.</p>
+
+<h2 id="gap">Gaps and separators</h2>
+<p>Every layout word reads <code>--gap</code>, which defaults to a quarter line. Use only these steps, so spacing stays consistent across a product: <code>0</code>, <code>0.25lh</code>, <code>0.5lh</code> or <code>1lh</code> between rows, and <code>0.25em</code>, <code>0.5em</code> or <code>1em</code> between things in a row.</p>
+<p><code>--rule</code> draws a line in the gaps, like <code>--rule: 1px solid var(--border)</code>. No border goes on the items, and nothing dangles when they wrap. Browsers that can't draw lines in gaps yet just show the gap.</p>
+<example>
+  <div class="l-row" style="--gap: 1em; --rule: 1px solid var(--border);">
+    <span>Overview</span><span>Orders</span><span>Customers</span><span>Reports</span>
+  </div>
+</example>
+
+<h2 id="row-column">Row and column</h2>
+<p><code>.l-row</code> lays its children in a line, centred, and wraps. Add <code>.u-start</code> to align them to the top. <code>.l-column</code> stacks them.</p>
+<example>
+  <div class="l-row"><span class="c-avatar">MD</span><strong>Mike</strong><span class="c-tag u-suc">Online</span></div>
+  <div class="l-column"><strong>Column</strong><span>One</span><span>Two</span></div>
+</example>
+
+<h2 id="spread">Spread</h2>
+<p><code>.l-spread</code> pushes its children to the two ends. It's the usual shape for a title with its actions, or a form's Cancel and Save.</p>
+<example>
+  <div class="l-spread"><strong>Invoices</strong><button type="button" class="x-pri">New invoice</button></div>
+</example>
+<p><code>.l-spread-column</code> does the same top to bottom. <code>.l-lcr</code> is three slots: start, centre and end.</p>
+
+<h2 id="flank">Flank</h2>
+<p><code>.l-flank</code> keeps its first child at its own size and gives the rest of the row to the last. <code>.l-flank-end</code> is the other way round.</p>
+<example>
+  <div class="l-flank"><span class="c-avatar">AK</span><span class="u-truncate">Anna Kowalski, a long name that gets cut off before it pushes anything</span></div>
+  <div class="l-flank-end"><span class="u-truncate">A long line of text that takes what's left</span><button type="button">Edit</button></div>
+</example>
+
+<h2 id="grid">Grid</h2>
+<p><code>.l-grid</code> fits as many columns as it can, each at least <code>--grid-min</code> wide (16rem by default). No breakpoints.</p>
+<example>
+  <div class="l-grid" style="--grid-min: 10rem;">
+    <div class="c-surface">One</div><div class="c-surface">Two</div><div class="c-surface">Three</div><div class="c-surface">Four</div>
+  </div>
+</example>
+<p><code>.l-split</code> is two equal columns. <code>.l-ngrid</code> is a fixed <code>--cols</code> by <code>--rows</code> grid. <code>.l-bento</code> is a dense grid of cells where <code>.l-span-2</code> takes two columns and <code>.l-row-wide</code> a whole row.</p>
+
+<h2 id="stack">Stack and frame</h2>
+<p><code>.l-stack</code> lays its children on top of each other, in one grid cell. <code>.l-frame</code> is a box at a ratio (<code>--ratio</code>, 16 / 9 by default) that its one child fills.</p>
+<example>
+  <div class="l-frame" style="--ratio: 21 / 9;">
+    <div class="l-stack u-bg" style="--bg: 0.5;">
+      <div class="c-veil"><strong>Laid over</strong><small>A veil on top of its stack sibling</small></div>
+    </div>
+  </div>
+</example>
+
+<h2 id="areas">Areas: the page map</h2>
+<p><code>.l-areas</code> is a whole page's arrangement: a grid of named areas that fills its box and never scrolls. You write one map per width as a knob, and each child names its area. Here the example's box has a set height (<code>--example-h</code>, a knob of these docs) and the map fills it. Long content scrolls inside its own area, so the page fits on one screen.</p>
+<example style="--example-h: 24lh;">
+  <div class="l-areas" style='--areas-desktop: "stats chart" minmax(0, 5lh) "list chart" minmax(0, 1fr) / 1fr 2fr; --areas-mobile: "stats" minmax(0, 5lh) "chart" minmax(0, 1fr) "list" minmax(0, 1fr) / 1fr;'>
+    <section class="c-card" style="--area: stats;" aria-label="Stats"><dl><dt>Orders</dt><dd class="u-num">1,204</dd></dl></section>
+    <section class="c-card" style="--area: chart;" aria-labelledby="chart-t"><header><hgroup><h3 id="chart-t">Sales</h3></hgroup></header><p>A chart fills this card.</p></section>
+    <section class="c-card" style="--area: list;" aria-labelledby="list-t"><header><hgroup><h3 id="list-t">Latest</h3></hgroup></header><ul><li>Northwind</li><li>Contoso</li><li>Fabrikam</li><li>Tailspin</li><li>Wingtip</li><li>Adatum</li></ul></section>
+  </div>
+</example>
+<p>The maps are <code>--areas-wide</code> (a box 1280px and up), <code>--areas-desktop</code>, <code>--areas-tablet</code> (under 768px), <code>--areas-mobile</code> (under 576px) and <code>--areas-short</code> (wide but under 576px tall). A narrower map falls back to the next wider one. The widths are the box's, not the screen's, so a sidebar narrows the map.</p>
+<p>A <code>.c-card</code> that's a child of <code>.l-areas</code> becomes the card for its area: a header, one body that scrolls, and an optional footer. The block inside sizes itself to the card, not the screen.</p>
+
+<h2 id="cell">Cell and rise</h2>
+<p><code>.l-cell</code> is a box whose size comes from outside, like a grid track or a region. Things inside it can ask its width and height. Give it a definite size: inside a box whose height comes from its content, it collapses to nothing.</p>
+<p><code>.l-rise</code> takes at least <code>--rise</code> hundredths of the screen's height (50 by default) and grows past that if its content needs it.</p>

@@ -1,0 +1,58 @@
+<h1>Display gates</h1>
+<p>A gate is a word that shows an element in one context and hides it everywhere else. It works on anything, without knowing what the thing is: a tag, a whole sidebar, a grid.</p>
+
+<h2 id="how">How a gate works</h2>
+<p>A gate word sets <code>display: none</code>. The matching condition sets <code>display: revert-layer</code>, which gives the element back whatever display it had before: flex, grid, inline. So a gate never has to know that a <code>.l-row</code> is a flex box. The gates sit in the last layer, so they beat every display a component sets.</p>
+<p>Resize the window. One of these tags is always showing.</p>
+<example>
+  <div class="l-row u-start">
+    <span class="c-tag u-inf v-mobile">You're on a phone</span>
+    <span class="c-tag u-inf v-tablet">You're on a tablet</span>
+    <span class="c-tag u-inf v-desktop">You're on a desktop</span>
+    <span class="c-tag v-fine">Mouse or trackpad</span>
+    <span class="c-tag v-coarse">Touch</span>
+    <span class="c-tag v-browser">In a browser tab</span>
+    <span class="c-tag v-app">Installed app</span>
+  </div>
+</example>
+
+<h2 id="families">The families</h2>
+<table>
+  <thead><tr><th>Family</th><th>Words</th><th>Asks</th></tr></thead>
+  <tbody>
+    <tr><td>Viewport</td><td><code>.v-mobile</code> <code>.v-tablet</code> <code>.v-desktop</code> <code>.v-ultrawide</code></td><td>Which device is this? Under 576px wide or tall is a phone, 576 to 768px wide a tablet, 768px and up a desktop. Ultrawide is 1920px and up at 2:1 or wider.</td></tr>
+    <tr><td>Container</td><td><code>.v-c-mobile</code> <code>.v-c-tablet</code> <code>.v-c-desktop</code></td><td>The same widths, measured on the nearest container instead of the screen</td></tr>
+    <tr><td>Tier</td><td><code>.v-small</code> <code>.v-medium</code> <code>.v-large</code></td><td>How much room the container has: under 8rem, 8 to 20rem, 20rem and up</td></tr>
+    <tr><td>Pointer</td><td><code>.v-fine</code> <code>.v-coarse</code></td><td>A mouse or a finger</td></tr>
+    <tr><td>Display mode</td><td><code>.v-app</code> <code>.v-browser</code></td><td>The installed app or a browser tab</td></tr>
+  </tbody>
+</table>
+<p>A phone on its side is still a phone: a screen under 576px tall shows <code>.v-mobile</code> however wide it is.</p>
+
+<h2 id="combining">Combining words</h2>
+<p>Words from the same family mean "or": <code>class="v-tablet v-desktop"</code> shows on a tablet or a desktop. Words from different families mean "and": <code>class="v-mobile v-coarse"</code> shows on a phone-sized screen that's also touch. To say "or" across families, use two elements.</p>
+<example>
+  <div class="l-row u-start">
+    <span class="c-tag v-tablet v-desktop">Tablet or desktop</span>
+    <span class="c-tag v-desktop v-fine">Desktop with a mouse</span>
+  </div>
+</example>
+
+<h2 id="containers">Asking the box, not the screen</h2>
+<p>Container gates measure the nearest container. That's what you want inside a sidebar or a card, where the room you have isn't the screen's width. The box below is a container you can resize from its corner.</p>
+<example>
+  <div class="u-container u-stress c-surface">
+    <div class="l-row u-start">
+      <span class="c-tag u-inf v-c-mobile">Narrow box</span>
+      <span class="c-tag u-inf v-c-tablet">Medium box</span>
+      <span class="c-tag u-inf v-c-desktop">Wide box</span>
+    </div>
+  </div>
+</example>
+<p>The tiers do the same for very small boxes, like a rail that collapses to icons. The idiom is "this size and up": <code>class="v-medium v-large"</code> on a label hides it when the rail shrinks to its glyphs.</p>
+
+<h2 id="rules">Two rules</h2>
+<ul>
+  <li>Put a gate on an element that also has its layout word, like <code>class="l-row v-desktop"</code>. The gate hands back that layout's display.</li>
+  <li>A component never shows or hides its own parts with its own <code>@media</code> or <code>@container</code>. The markup says what shows where, with gate words.</li>
+</ul>

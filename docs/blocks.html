@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blocks · CSS</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../marketing.css">
+<link rel="stylesheet" href="docs.css">
+<script src="site.js"></script>
+<!-- Built by tools/docs.mjs from docs/src/blocks.html. Edit that file, then run: node tools/docs.mjs -->
+</head>
+<body class="s-document">
+
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 12 20 3 11V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h0"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h0"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+</defs></svg>
+
+<header class="s-header">
+  <button type="button" class="c-icon v-mobile v-tablet" aria-label="Open the docs" commandfor="doc-drawer" command="show-modal"><svg><use href="#i-menu"/></svg></button>
+  <a class="b-brand" href="../index.html">CSS</a>
+  <nav class="b-links" aria-label="Site">
+    <a href="start.html">Docs</a>
+    <a href="components.html">Components</a>
+    <a href="https://github.com/Deufel/css">GitHub</a>
+  </nav>
+</header>
+
+<nav class="s-nav" aria-label="Docs">
+  <ul class="c-tree">
+    <li><a href="../index.html"><svg><use href="#i-home"/></svg>Home</a></li>
+    <li><small>Start</small>
+      <ul>
+        <li><a href="start.html">Getting started</a></li>
+        <li><a href="laws.html">The laws</a></li>
+      </ul>
+    </li>
+    <li><small>Engines</small>
+      <ul>
+        <li><a href="color.html">Colour</a></li>
+        <li><a href="type.html">Type</a></li>
+        <li><a href="gates.html">Display gates</a></li>
+      </ul>
+    </li>
+    <li><small>Building</small>
+      <ul>
+        <li><a href="shells.html">Shells</a></li>
+        <li><a href="layout.html">Layout</a></li>
+        <li><a href="components.html">Components</a></li>
+        <li><a href="blocks.html" aria-current="page">Blocks</a></li>
+        <li><a href="utilities.html">Utilities and exceptions</a></li>
+      </ul>
+    </li>
+    <li><small>Behaviour</small>
+      <ul>
+        <li><a href="state.html">State and motion</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+<main class="s-main">
+  <article>
+<h1>Blocks</h1>
+<p>A block is your product's own component: the orders list, the event summary, the pricing table. The framework ships the <a href="components.html">components</a>; a block is what you build from them for one product. Blocks start with <code>.b-</code> and live in your own stylesheet, in the same <code>block</code> layer as the components.</p>
+
+<h2 id="shape">The shape of a block</h2>
+<p>A block is a class on a semantic element, never a custom tag, so the element keeps its meaning: <code>&lt;section class="b-orders"&gt;</code>, <code>&lt;article class="b-event"&gt;</code>, <code>&lt;nav class="b-pager"&gt;</code>. Everything about it is in one rule:</p>
+<pre><code>@layer block {
+  :where(.b-orders) {
+    display: flex; flex-direction: column; gap: 0.25lh;
+    &amp; &gt; :where(header) { … }                     /* its parts, by element */
+    &amp; &gt; :where(ul) { flex: 1 1 auto; min-block-size: 0; overflow: auto; }   /* the part that may run long */
+  }
+}</code></pre>
+<ul>
+  <li>Its parts are elements (<code>header</code>, <code>ul</code>, <code>time</code>, <code>small</code>), nested inside the one rule. A part class like <code>.b-pricing-price</code> only when no element fits.</li>
+  <li>It fills the box it's given and never rearranges itself: no <code>@media</code> or <code>@container</code> of its own. If a part should go on a phone, the markup gives that part a <a href="gates.html">gate word</a>.</li>
+  <li>Spacing in <code>lh</code>, colour and size from the knobs, and nothing that reaches outside the element.</li>
+  <li>How it looks when pressed, current or invalid comes from the <a href="state.html">state layer</a>. The block only adds state geometry, like an underline that moves.</li>
+</ul>
+
+<h2 id="these-docs">The blocks of these pages</h2>
+<p>These docs are a product too, and <code>docs/docs.css</code> holds their four blocks: <code>.b-brand</code> and <code>.b-links</code> in the header, <code>.b-example</code> for every live example, and <code>.b-pager</code> for the previous and next links at the foot of each page. The pager, live:</p>
+<figure class="b-example">
+  <div>
+    <nav class="b-pager" aria-label="Pages">
+      <a href="components.html"><small>Previous</small>Components</a>
+      <a href="utilities.html"><small>Next</small>Utilities and exceptions</a>
+    </nav>
+  </div>
+  <pre><code>&lt;nav class="b-pager" aria-label="Pages"&gt;
+  &lt;a href="components.html"&gt;&lt;small&gt;Previous&lt;/small&gt;Components&lt;/a&gt;
+  &lt;a href="utilities.html"&gt;&lt;small&gt;Next&lt;/small&gt;Utilities and exceptions&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+</figure>
+<pre><code>:where(.b-pager) {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1em;
+  margin-block-start: 2lh; padding-block-start: 1lh;
+  border-block-start: 0.5px solid var(--border);
+  &amp; &gt; :where(a) {
+    display: flex; flex-direction: column; gap: 0.1lh;
+    padding: 0.5lh 1em; border: 0.5px solid var(--border); border-radius: var(--cfg-radius);
+    text-decoration: none; font-weight: 600; --fg: 0.85;
+    &amp; &gt; :where(small) { --fg: -0.6; font-weight: 400; }
+  }
+  &amp; &gt; :where(a:last-child:not(:first-child)) { text-align: end; }
+}</code></pre>
+
+<h2 id="landing">The landing-page kit</h2>
+<p><code>marketing.css</code> is a kit of blocks for an <a href="shells.html#s-marketing"><code>s-marketing</code></a> page. Load it after the stylesheet. Each block is a band: a full-width <code>section</code> in <code>.s-main</code>. Colour and room are knobs on the band, never variants: <code>style="--bg: 0.9"</code> makes a dark band, <code>style="--marketing-rhythm: 5"</code> a roomier one.</p>
+<pre><code>&lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;link rel="stylesheet" href="marketing.css"&gt;</code></pre>
+<p>Each example below is a small <code>s-marketing</code> page of its own, with the shell's knobs set on it, so the bands lay out as they would on a real page. The <a href="../index.html">home page</a> uses all of them.</p>
+
+<h3 id="b-hero">Hero</h3>
+<p><code>.b-hero</code>: the headline, a line under it and the actions, with a picture below on the wide line. The band is a step up, so its room grows with it.</p>
+<figure class="b-example">
+  <div class="s-marketing" style="--marketing-w: 72rem; --marketing-prose: 38rem; --marketing-rhythm: 3;">
+    <main class="s-main">
+      <section class="b-hero">
+        <header>
+          <small class="c-kicker">Bookkeeping for small teams</small>
+          <h1>Know where every dollar went</h1>
+          <p>Your bank feeds, sorted each morning. You check the numbers.</p>
+          <div class="l-row">
+            <button type="button" class="x-pri">Start free</button>
+            <a class="c-btn" href="#b-hero">See how it works</a>
+          </div>
+        </header>
+      </section>
+    </main>
+  </div>
+  <pre><code>&lt;main class="s-main"&gt;
+  &lt;section class="b-hero"&gt;
+    &lt;header&gt;
+      &lt;small class="c-kicker"&gt;Bookkeeping for small teams&lt;/small&gt;
+      &lt;h1&gt;Know where every dollar went&lt;/h1&gt;
+      &lt;p&gt;Your bank feeds, sorted each morning. You check the numbers.&lt;/p&gt;
+      &lt;div class="l-row"&gt;
+        &lt;button type="button" class="x-pri"&gt;Start free&lt;/button&gt;
+        &lt;a class="c-btn" href="#b-hero"&gt;See how it works&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+</figure>
+
+<h3 id="b-proof">Proof</h3>
+<p><code>.b-proof</code>: a row of names, or one quote as a <code>figure</code> holding a <code>blockquote</code> and a <code>figcaption</code>.</p>
+<figure class="b-example">
+  <div class="s-marketing" style="--marketing-w: 72rem; --marketing-prose: 38rem; --marketing-rhythm: 3;">
+    <main class="s-main">
+      <section class="b-proof" style="--bg: -0.15;" aria-label="Customers">
+        <ul><li>Northfield</li><li>Kestrel &amp; Co</li><li>Bramble</li><li>Oakline</li></ul>
+      </section>
+    </main>
+  </div>
+  <pre><code>&lt;main class="s-main"&gt;
+  &lt;section class="b-proof" style="--bg: -0.15;" aria-label="Customers"&gt;
+    &lt;ul&gt;&lt;li&gt;Northfield&lt;/li&gt;&lt;li&gt;Kestrel &amp;amp; Co&lt;/li&gt;&lt;li&gt;Bramble&lt;/li&gt;&lt;li&gt;Oakline&lt;/li&gt;&lt;/ul&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+</figure>
+
+<h3 id="b-features">Features</h3>
+<p><code>.b-features</code>: a grid of short points, as many columns as fit.</p>
+<figure class="b-example">
+  <div class="s-marketing" style="--marketing-w: 72rem; --marketing-prose: 38rem; --marketing-rhythm: 3;">
+    <main class="s-main">
+      <section class="b-features">
+        <header><h2>Three things it does</h2></header>
+        <ul>
+          <li><svg><use href="#i-sync"/></svg><h3>Bank feeds</h3><p>New transactions arrive each morning.</p></li>
+          <li><svg><use href="#i-layers"/></svg><h3>Sorting</h3><p>Rules learn from your corrections.</p></li>
+          <li><svg><use href="#i-chart"/></svg><h3>Reports</h3><p>Always current.</p></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <pre><code>&lt;main class="s-main"&gt;
+  &lt;section class="b-features"&gt;
+    &lt;header&gt;&lt;h2&gt;Three things it does&lt;/h2&gt;&lt;/header&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;svg&gt;&lt;use href="#i-sync"/&gt;&lt;/svg&gt;&lt;h3&gt;Bank feeds&lt;/h3&gt;&lt;p&gt;New transactions arrive each morning.&lt;/p&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;svg&gt;&lt;use href="#i-layers"/&gt;&lt;/svg&gt;&lt;h3&gt;Sorting&lt;/h3&gt;&lt;p&gt;Rules learn from your corrections.&lt;/p&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;svg&gt;&lt;use href="#i-chart"/&gt;&lt;/svg&gt;&lt;h3&gt;Reports&lt;/h3&gt;&lt;p&gt;Always current.&lt;/p&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+</figure>
+
+<h3 id="b-split">Split</h3>
+<p><code>.b-split</code>: text beside a picture once the page is wide enough, one above the other before that. <code>.x-flip</code> puts the picture first.</p>
+<figure class="b-example">
+  <div class="s-marketing" style="--marketing-w: 72rem; --marketing-prose: 38rem; --marketing-rhythm: 3;">
+    <main class="s-main">
+      <section class="b-split" style="--bg: 0.06;">
+        <div>
+          <h2>Connect, check, close</h2>
+          <p>Link your accounts. Fix the few it isn't sure about. Close the month.</p>
+        </div>
+        <figure>
+          <blockquote>We closed November on December 2nd.</blockquote>
+          <figcaption><div><strong>Rosa Kemp</strong><small>Finance lead</small></div></figcaption>
+        </figure>
+      </section>
+    </main>
+  </div>
+  <pre><code>&lt;main class="s-main"&gt;
+  &lt;section class="b-split" style="--bg: 0.06;"&gt;
+    &lt;div&gt;
+      &lt;h2&gt;Connect, check, close&lt;/h2&gt;
+      &lt;p&gt;Link your accounts. Fix the few it isn't sure about. Close the month.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;figure&gt;
+      &lt;blockquote&gt;We closed November on December 2nd.&lt;/blockquote&gt;
+      &lt;figcaption&gt;&lt;div&gt;&lt;strong&gt;Rosa Kemp&lt;/strong&gt;&lt;small&gt;Finance lead&lt;/small&gt;&lt;/div&gt;&lt;/figcaption&gt;
+    &lt;/figure&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+</figure>
+
+<h3 id="b-pricing">Pricing</h3>
+<p><code>.b-pricing</code>: tiers whose parts line up across the cards, because each card is a subgrid of the row. The featured tier is a knob on its card.</p>
+<figure class="b-example">
+  <div class="s-marketing" style="--marketing-w: 72rem; --marketing-prose: 38rem; --marketing-rhythm: 3;">
+    <main class="s-main">
+      <section class="b-pricing">
+        <ul>
+          <li class="c-card">
+            <h3>Starter</h3>
+            <p class="b-pricing-price">$12 <small>a month</small></p>
+            <ul><li>One account</li><li>Email support</li></ul>
+            <button type="button">Start free</button>
+          </li>
+          <li class="c-card" style="--bg: 0.85;">
+            <h3>Team</h3>
+            <p class="b-pricing-price">$39 <small>a month</small></p>
+            <ul><li>Unlimited accounts</li><li>Live reports</li><li>Chat support</li></ul>
+            <button type="button">Start free</button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <pre><code>&lt;main class="s-main"&gt;
+  &lt;section class="b-pricing"&gt;
+    &lt;ul&gt;
+      &lt;li class="c-card"&gt;
+        &lt;h3&gt;Starter&lt;/h3&gt;
+        &lt;p class="b-pricing-price"&gt;$12 &lt;small&gt;a month&lt;/small&gt;&lt;/p&gt;
+        &lt;ul&gt;&lt;li&gt;One account&lt;/li&gt;&lt;li&gt;Email support&lt;/li&gt;&lt;/ul&gt;
+        &lt;button type="button"&gt;Start free&lt;/button&gt;
+      &lt;/li&gt;
+      &lt;li class="c-card" style="--bg: 0.85;"&gt;
+        &lt;h3&gt;Team&lt;/h3&gt;
+        &lt;p class="b-pricing-price"&gt;$39 &lt;small&gt;a month&lt;/small&gt;&lt;/p&gt;
+        &lt;ul&gt;&lt;li&gt;Unlimited accounts&lt;/li&gt;&lt;li&gt;Live reports&lt;/li&gt;&lt;li&gt;Chat support&lt;/li&gt;&lt;/ul&gt;
+        &lt;button type="button"&gt;Start free&lt;/button&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+</figure>
+
+<h3 id="b-faq">Questions</h3>
+<p><code>.b-faq</code>: questions that open in place, on the prose line, with a line between them.</p>
+<figure class="b-example">
+  <div class="s-marketing" style="--marketing-w: 72rem; --marketing-prose: 38rem; --marketing-rhythm: 3;">
+    <main class="s-main">
+      <section class="b-faq">
+        <div>
+          <details><summary>Can I import my old data?</summary><p>Yes, from a CSV.</p></details>
+          <details><summary>What happens after the trial?</summary><p>Your data stays, read-only.</p></details>
+        </div>
+      </section>
+    </main>
+  </div>
+  <pre><code>&lt;main class="s-main"&gt;
+  &lt;section class="b-faq"&gt;
+    &lt;div&gt;
+      &lt;details&gt;&lt;summary&gt;Can I import my old data?&lt;/summary&gt;&lt;p&gt;Yes, from a CSV.&lt;/p&gt;&lt;/details&gt;
+      &lt;details&gt;&lt;summary&gt;What happens after the trial?&lt;/summary&gt;&lt;p&gt;Your data stays, read-only.&lt;/p&gt;&lt;/details&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+</figure>
+
+<h3 id="b-cta">Call to action</h3>
+<p><code>.b-cta</code>: the closing ask, centred, usually on a band of its own colour.</p>
+<figure class="b-example">
+  <div class="s-marketing" style="--marketing-w: 72rem; --marketing-prose: 38rem; --marketing-rhythm: 3;">
+    <main class="s-main">
+      <section class="b-cta" style="--bg: 0.9;">
+        <header>
+          <h2>Close your next month in a day</h2>
+          <div class="l-row"><button type="button" class="x-pri">Start free</button></div>
+        </header>
+      </section>
+    </main>
+  </div>
+  <pre><code>&lt;main class="s-main"&gt;
+  &lt;section class="b-cta" style="--bg: 0.9;"&gt;
+    &lt;header&gt;
+      &lt;h2&gt;Close your next month in a day&lt;/h2&gt;
+      &lt;div class="l-row"&gt;&lt;button type="button" class="x-pri"&gt;Start free&lt;/button&gt;&lt;/div&gt;
+    &lt;/header&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+</figure>
+  </article>
+  <nav class="b-pager" aria-label="Pages">
+    <a href="components.html"><small>Previous</small>Components</a>
+    <a href="utilities.html"><small>Next</small>Utilities and exceptions</a>
+  </nav>
+</main>
+
+<aside class="s-aside" aria-label="On this page">
+  <small>On this page</small>
+  <ul class="c-tree">
+    <li><a href="#shape">The shape of a block</a></li>
+    <li><a href="#these-docs">The blocks of these pages</a></li>
+    <li><a href="#landing">The landing-page kit</a><ul>
+      <li><a href="#b-hero">Hero</a></li>
+      <li><a href="#b-proof">Proof</a></li>
+      <li><a href="#b-features">Features</a></li>
+      <li><a href="#b-split">Split</a></li>
+      <li><a href="#b-pricing">Pricing</a></li>
+      <li><a href="#b-faq">Questions</a></li>
+      <li><a href="#b-cta">Call to action</a></li>
+    </ul></li>
+  </ul>
+</aside>
+
+<footer class="s-footer">
+  <div class="l-spread">
+    <small>CSS: one stylesheet, a few knobs. These pages are built with it.</small>
+    <div class="c-button-group" role="radiogroup" aria-label="Theme" data-theme-switch>
+      <label class="c-btn"><input type="radio" name="theme" value="" checked> System</label>
+      <label class="c-btn"><input type="radio" name="theme" value="light"> Light</label>
+      <label class="c-btn"><input type="radio" name="theme" value="dark"> Dark</label>
+    </div>
+  </div>
+</footer>
+
+<dialog class="c-drawer c-drawer-left" id="doc-drawer" closedby="any" aria-label="Docs">
+  <nav class="l-column" aria-label="Docs">
+    <header class="l-spread"><strong>CSS docs</strong><button type="button" class="c-icon" aria-label="Close" commandfor="doc-drawer" command="close"><svg><use href="#i-x"/></svg></button></header>
+    <ul class="c-tree">
+      <li><a href="../index.html"><svg><use href="#i-home"/></svg>Home</a></li>
+      <li><small>Start</small>
+        <ul>
+          <li><a href="start.html">Getting started</a></li>
+          <li><a href="laws.html">The laws</a></li>
+        </ul>
+      </li>
+      <li><small>Engines</small>
+        <ul>
+          <li><a href="color.html">Colour</a></li>
+          <li><a href="type.html">Type</a></li>
+          <li><a href="gates.html">Display gates</a></li>
+        </ul>
+      </li>
+      <li><small>Building</small>
+        <ul>
+          <li><a href="shells.html">Shells</a></li>
+          <li><a href="layout.html">Layout</a></li>
+          <li><a href="components.html">Components</a></li>
+          <li><a href="blocks.html" aria-current="page">Blocks</a>
+            <ul>
+              <li><a href="#shape">The shape of a block</a></li>
+              <li><a href="#these-docs">The blocks of these pages</a></li>
+              <li><a href="#landing">The landing-page kit</a></li>
+            </ul>
+          </li>
+          <li><a href="utilities.html">Utilities and exceptions</a></li>
+        </ul>
+      </li>
+      <li><small>Behaviour</small>
+        <ul>
+          <li><a href="state.html">State and motion</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Display gates · CSS</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="docs.css">
+<script src="site.js"></script>
+<!-- Built by tools/docs.mjs from docs/src/gates.html. Edit that file, then run: node tools/docs.mjs -->
+</head>
+<body class="s-document">
+
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 12 20 3 11V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h0"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h0"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+</defs></svg>
+
+<header class="s-header">
+  <button type="button" class="c-icon v-mobile v-tablet" aria-label="Open the docs" commandfor="doc-drawer" command="show-modal"><svg><use href="#i-menu"/></svg></button>
+  <a class="b-brand" href="../index.html">CSS</a>
+  <nav class="b-links" aria-label="Site">
+    <a href="start.html">Docs</a>
+    <a href="components.html">Components</a>
+    <a href="https://github.com/Deufel/css">GitHub</a>
+  </nav>
+</header>
+
+<nav class="s-nav" aria-label="Docs">
+  <ul class="c-tree">
+    <li><a href="../index.html"><svg><use href="#i-home"/></svg>Home</a></li>
+    <li><small>Start</small>
+      <ul>
+        <li><a href="start.html">Getting started</a></li>
+        <li><a href="laws.html">The laws</a></li>
+      </ul>
+    </li>
+    <li><small>Engines</small>
+      <ul>
+        <li><a href="color.html">Colour</a></li>
+        <li><a href="type.html">Type</a></li>
+        <li><a href="gates.html" aria-current="page">Display gates</a></li>
+      </ul>
+    </li>
+    <li><small>Building</small>
+      <ul>
+        <li><a href="shells.html">Shells</a></li>
+        <li><a href="layout.html">Layout</a></li>
+        <li><a href="components.html">Components</a></li>
+        <li><a href="blocks.html">Blocks</a></li>
+        <li><a href="utilities.html">Utilities and exceptions</a></li>
+      </ul>
+    </li>
+    <li><small>Behaviour</small>
+      <ul>
+        <li><a href="state.html">State and motion</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+<main class="s-main">
+  <article>
+<h1>Display gates</h1>
+<p>A gate is a word that shows an element in one context and hides it everywhere else. It works on anything, without knowing what the thing is: a tag, a whole sidebar, a grid.</p>
+
+<h2 id="how">How a gate works</h2>
+<p>A gate word sets <code>display: none</code>. The matching condition sets <code>display: revert-layer</code>, which gives the element back whatever display it had before: flex, grid, inline. So a gate never has to know that a <code>.l-row</code> is a flex box. The gates sit in the last layer, so they beat every display a component sets.</p>
+<p>Resize the window. One of these tags is always showing.</p>
+<figure class="b-example">
+  <div>
+    <div class="l-row u-start">
+      <span class="c-tag u-inf v-mobile">You're on a phone</span>
+      <span class="c-tag u-inf v-tablet">You're on a tablet</span>
+      <span class="c-tag u-inf v-desktop">You're on a desktop</span>
+      <span class="c-tag v-fine">Mouse or trackpad</span>
+      <span class="c-tag v-coarse">Touch</span>
+      <span class="c-tag v-browser">In a browser tab</span>
+      <span class="c-tag v-app">Installed app</span>
+    </div>
+  </div>
+  <pre><code>&lt;div class="l-row u-start"&gt;
+  &lt;span class="c-tag u-inf v-mobile"&gt;You're on a phone&lt;/span&gt;
+  &lt;span class="c-tag u-inf v-tablet"&gt;You're on a tablet&lt;/span&gt;
+  &lt;span class="c-tag u-inf v-desktop"&gt;You're on a desktop&lt;/span&gt;
+  &lt;span class="c-tag v-fine"&gt;Mouse or trackpad&lt;/span&gt;
+  &lt;span class="c-tag v-coarse"&gt;Touch&lt;/span&gt;
+  &lt;span class="c-tag v-browser"&gt;In a browser tab&lt;/span&gt;
+  &lt;span class="c-tag v-app"&gt;Installed app&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+
+<h2 id="families">The families</h2>
+<table>
+  <thead><tr><th>Family</th><th>Words</th><th>Asks</th></tr></thead>
+  <tbody>
+    <tr><td>Viewport</td><td><code>.v-mobile</code> <code>.v-tablet</code> <code>.v-desktop</code> <code>.v-ultrawide</code></td><td>Which device is this? Under 576px wide or tall is a phone, 576 to 768px wide a tablet, 768px and up a desktop. Ultrawide is 1920px and up at 2:1 or wider.</td></tr>
+    <tr><td>Container</td><td><code>.v-c-mobile</code> <code>.v-c-tablet</code> <code>.v-c-desktop</code></td><td>The same widths, measured on the nearest container instead of the screen</td></tr>
+    <tr><td>Tier</td><td><code>.v-small</code> <code>.v-medium</code> <code>.v-large</code></td><td>How much room the container has: under 8rem, 8 to 20rem, 20rem and up</td></tr>
+    <tr><td>Pointer</td><td><code>.v-fine</code> <code>.v-coarse</code></td><td>A mouse or a finger</td></tr>
+    <tr><td>Display mode</td><td><code>.v-app</code> <code>.v-browser</code></td><td>The installed app or a browser tab</td></tr>
+  </tbody>
+</table>
+<p>A phone on its side is still a phone: a screen under 576px tall shows <code>.v-mobile</code> however wide it is.</p>
+
+<h2 id="combining">Combining words</h2>
+<p>Words from the same family mean "or": <code>class="v-tablet v-desktop"</code> shows on a tablet or a desktop. Words from different families mean "and": <code>class="v-mobile v-coarse"</code> shows on a phone-sized screen that's also touch. To say "or" across families, use two elements.</p>
+<figure class="b-example">
+  <div>
+    <div class="l-row u-start">
+      <span class="c-tag v-tablet v-desktop">Tablet or desktop</span>
+      <span class="c-tag v-desktop v-fine">Desktop with a mouse</span>
+    </div>
+  </div>
+  <pre><code>&lt;div class="l-row u-start"&gt;
+  &lt;span class="c-tag v-tablet v-desktop"&gt;Tablet or desktop&lt;/span&gt;
+  &lt;span class="c-tag v-desktop v-fine"&gt;Desktop with a mouse&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+
+<h2 id="containers">Asking the box, not the screen</h2>
+<p>Container gates measure the nearest container. That's what you want inside a sidebar or a card, where the room you have isn't the screen's width. The box below is a container you can resize from its corner.</p>
+<figure class="b-example">
+  <div>
+    <div class="u-container u-stress c-surface">
+      <div class="l-row u-start">
+        <span class="c-tag u-inf v-c-mobile">Narrow box</span>
+        <span class="c-tag u-inf v-c-tablet">Medium box</span>
+        <span class="c-tag u-inf v-c-desktop">Wide box</span>
+      </div>
+    </div>
+  </div>
+  <pre><code>&lt;div class="u-container u-stress c-surface"&gt;
+  &lt;div class="l-row u-start"&gt;
+    &lt;span class="c-tag u-inf v-c-mobile"&gt;Narrow box&lt;/span&gt;
+    &lt;span class="c-tag u-inf v-c-tablet"&gt;Medium box&lt;/span&gt;
+    &lt;span class="c-tag u-inf v-c-desktop"&gt;Wide box&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+<p>The tiers do the same for very small boxes, like a rail that collapses to icons. The idiom is "this size and up": <code>class="v-medium v-large"</code> on a label hides it when the rail shrinks to its glyphs.</p>
+
+<h2 id="rules">Two rules</h2>
+<ul>
+  <li>Put a gate on an element that also has its layout word, like <code>class="l-row v-desktop"</code>. The gate hands back that layout's display.</li>
+  <li>A component never shows or hides its own parts with its own <code>@media</code> or <code>@container</code>. The markup says what shows where, with gate words.</li>
+</ul>
+  </article>
+  <nav class="b-pager" aria-label="Pages">
+    <a href="type.html"><small>Previous</small>Type</a>
+    <a href="shells.html"><small>Next</small>Shells</a>
+  </nav>
+</main>
+
+<aside class="s-aside" aria-label="On this page">
+  <small>On this page</small>
+  <ul class="c-tree">
+    <li><a href="#how">How a gate works</a></li>
+    <li><a href="#families">The families</a></li>
+    <li><a href="#combining">Combining words</a></li>
+    <li><a href="#containers">Asking the box, not the screen</a></li>
+    <li><a href="#rules">Two rules</a></li>
+  </ul>
+</aside>
+
+<footer class="s-footer">
+  <div class="l-spread">
+    <small>CSS: one stylesheet, a few knobs. These pages are built with it.</small>
+    <div class="c-button-group" role="radiogroup" aria-label="Theme" data-theme-switch>
+      <label class="c-btn"><input type="radio" name="theme" value="" checked> System</label>
+      <label class="c-btn"><input type="radio" name="theme" value="light"> Light</label>
+      <label class="c-btn"><input type="radio" name="theme" value="dark"> Dark</label>
+    </div>
+  </div>
+</footer>
+
+<dialog class="c-drawer c-drawer-left" id="doc-drawer" closedby="any" aria-label="Docs">
+  <nav class="l-column" aria-label="Docs">
+    <header class="l-spread"><strong>CSS docs</strong><button type="button" class="c-icon" aria-label="Close" commandfor="doc-drawer" command="close"><svg><use href="#i-x"/></svg></button></header>
+    <ul class="c-tree">
+      <li><a href="../index.html"><svg><use href="#i-home"/></svg>Home</a></li>
+      <li><small>Start</small>
+        <ul>
+          <li><a href="start.html">Getting started</a></li>
+          <li><a href="laws.html">The laws</a></li>
+        </ul>
+      </li>
+      <li><small>Engines</small>
+        <ul>
+          <li><a href="color.html">Colour</a></li>
+          <li><a href="type.html">Type</a></li>
+          <li><a href="gates.html" aria-current="page">Display gates</a>
+            <ul>
+              <li><a href="#how">How a gate works</a></li>
+              <li><a href="#families">The families</a></li>
+              <li><a href="#combining">Combining words</a></li>
+              <li><a href="#containers">Asking the box, not the screen</a></li>
+              <li><a href="#rules">Two rules</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li><small>Building</small>
+        <ul>
+          <li><a href="shells.html">Shells</a></li>
+          <li><a href="layout.html">Layout</a></li>
+          <li><a href="components.html">Components</a></li>
+          <li><a href="blocks.html">Blocks</a></li>
+          <li><a href="utilities.html">Utilities and exceptions</a></li>
+        </ul>
+      </li>
+      <li><small>Behaviour</small>
+        <ul>
+          <li><a href="state.html">State and motion</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</dialog>
+
+</body>
+</html>

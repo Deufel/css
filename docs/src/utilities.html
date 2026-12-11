@@ -1,0 +1,130 @@
+<h1>Utilities and exceptions</h1>
+<p>Utilities (<code>.u-</code>) are a short, closed list of helpers for the place you use something: a number, a meaning, a scroller. They sit in a later layer than components, so a helper always wins over a component's default. Exceptions (<code>.x-</code>) are the voices and variants that change a component from outside.</p>
+<p>The list is closed on purpose. If something can't be said with the layout words, a component and a knob, it needs a block of your own, not a new helper.</p>
+
+<h2 id="meaning">Meaning</h2>
+<p><code>.u-suc</code>, <code>.u-inf</code>, <code>.u-wrn</code> and <code>.u-dgr</code> lock the hue to success, information, warning or danger. They work on any component.</p>
+<example>
+  <div class="l-row u-start">
+    <span class="c-tag u-suc">Paid</span>
+    <button type="button" class="u-wrn">Retry</button>
+    <div class="c-alert u-dgr"><svg><use href="#i-alert"/></svg><div>The upload failed.</div></div>
+  </div>
+</example>
+
+<h2 id="numbers">Numbers</h2>
+<table>
+  <thead><tr><th>Helper</th><th>Does</th></tr></thead>
+  <tbody>
+    <tr><td><code>.u-num</code></td><td>Digits of equal width on one line</td></tr>
+    <tr><td><code>.u-num-good</code>, <code>.u-num-bad</code>, <code>.u-num-flat</code></td><td>Colours a change by whether it's good, not by its sign</td></tr>
+    <tr><td><code>.u-delta</code></td><td>A change shown beside a value</td></tr>
+    <tr><td><code>.u-est</code></td><td>An estimate: italic, with a ~</td></tr>
+    <tr><td><code>.u-past</code></td><td>A previous period: quieter</td></tr>
+    <tr><td><code>.u-number</code></td><td>A live readout <code>--digits</code> wide, so nothing shifts when it changes</td></tr>
+  </tbody>
+</table>
+<p>See them together on the <a href="type.html#numbers">Type</a> page.</p>
+
+<h2 id="paint">Paint</h2>
+<ul>
+  <li><code>.u-bg</code> paints the element's own <code>--bg</code>, for anything that isn't already a surface.</li>
+  <li><code>.u-glass</code> is a frosted, see-through surface, for things that float over the page.</li>
+  <li><code>.u-bw</code> drains all colour from a subtree.</li>
+</ul>
+<example>
+  <div class="l-row u-start">
+    <span class="u-bg" style="--bg: 0.3;">.u-bg at --bg: 0.3</span>
+    <span class="u-bw"><span class="c-tag u-suc">.u-bw</span></span>
+  </div>
+</example>
+
+<h2 id="sizing">Size and place</h2>
+<table>
+  <thead><tr><th>Helper</th><th>Does</th></tr></thead>
+  <tbody>
+    <tr><td><code>.u-content-1</code> … <code>.u-content-4</code></td><td>A centred width: 40, 70, 100 or 150 characters. Also the widths of a modal.</td></tr>
+    <tr><td><code>.u-fill</code></td><td>The full width</td></tr>
+    <tr><td><code>.u-grow</code></td><td>Takes the space left in a column</td></tr>
+    <tr><td><code>.u-far</code></td><td>Pushed to the far end of its row</td></tr>
+    <tr><td><code>.u-start</code></td><td>A row's items aligned to the top</td></tr>
+    <tr><td><code>.u-center</code></td><td>Centred text, and a glyph centred with it</td></tr>
+    <tr><td><code>.u-container</code></td><td>Makes a box that its contents can measure, for <a href="gates.html#containers">container gates</a></td></tr>
+  </tbody>
+</table>
+
+<h2 id="text">Text</h2>
+<table>
+  <thead><tr><th>Helper</th><th>Does</th></tr></thead>
+  <tbody>
+    <tr><td><code>.u-truncate</code></td><td>One line, with an ellipsis where it's cut</td></tr>
+    <tr><td><code>.u-nowrap</code></td><td>One line, never cut</td></tr>
+    <tr><td><code>.u-latex</code></td><td>Justified, hyphenated text in a book serif, the way LaTeX sets it. Needs a <code>lang</code>.</td></tr>
+    <tr><td><code>.u-no-select</code></td><td>Text nobody needs to copy, like a label</td></tr>
+    <tr><td><code>.u-vh</code></td><td>Hidden on screen, still read by screen readers</td></tr>
+    <tr><td><code>.u-vr</code></td><td>A vertical line on the start edge, like an <code>hr</code> stood on end</td></tr>
+  </tbody>
+</table>
+<example>
+  <div class="l-column">
+    <span class="u-truncate">A long sentence that will not fit on one line in a narrow box, so it ends in an ellipsis.</span>
+    <p class="u-latex" lang="en">Justified text with automatic hyphenation, kerning and ligatures. It reads best in a column of about sixty characters, like a book.</p>
+  </div>
+</example>
+
+<h2 id="scroll">Scrolling</h2>
+<p><code>.u-scroll-x</code> and <code>.u-scroll-y</code> make a box scroll on one axis. A scroller stops at its edge instead of handing the scroll on to the page, and it fades an edge that has more beyond it. <code>.u-fade</code> adds that fade to a block's own scroller. <code>.u-owns-scroll</code> on the app shell's section hands scrolling to the blocks inside it.</p>
+<example>
+  <div class="u-scroll-x">
+    <div class="l-row" style="--gap: 0.5em;">
+      <span class="c-tag">January</span><span class="c-tag">February</span><span class="c-tag">March</span><span class="c-tag">April</span><span class="c-tag">May</span><span class="c-tag">June</span><span class="c-tag">July</span><span class="c-tag">August</span><span class="c-tag">September</span><span class="c-tag">October</span><span class="c-tag">November</span><span class="c-tag">December</span>
+    </div>
+  </div>
+</example>
+
+<h2 id="print">Print</h2>
+<p><code>.u-print</code> shows only on paper. When a page prints, every region but the main one goes, surfaces turn white, ink turns black, and no button, tab or menu prints.</p>
+
+<h2 id="exceptions">Exceptions</h2>
+<table>
+  <thead><tr><th>Word</th><th>Does</th></tr></thead>
+  <tbody>
+    <tr><td><code>.x-pri</code></td><td>The main action: a button at full strength</td></tr>
+    <tr><td><code>.x-sec</code></td><td>A quiet action. It's a button's voice: on a wrapper it draws an empty box.</td></tr>
+    <tr><td><code>.x-bare</code></td><td>A button with no edge or fill</td></tr>
+    <tr><td><code>.x-card</code>, <code>.x-surface</code></td><td>A card with an edge in the hue, and a surface two steps up</td></tr>
+    <tr><td><code>.x-canvas</code></td><td>An app shell region drawn as an inset canvas</td></tr>
+    <tr><td><code>.x-flip</code></td><td>In <code>marketing.css</code>: a split band with its picture first</td></tr>
+  </tbody>
+</table>
+<example>
+  <div class="l-row u-start">
+    <button type="button" class="x-pri">Primary</button>
+    <button type="button">Plain</button>
+    <button type="button" class="x-sec">Secondary</button>
+    <button type="button" class="x-bare">Bare</button>
+  </div>
+  <div class="l-grid" style="--grid-min: 12rem;">
+    <div class="x-card">.x-card</div>
+    <div class="c-card"><div class="x-surface">.x-surface</div></div>
+  </div>
+</example>
+
+<h2 id="modes">Modes and settings</h2>
+<p>A few <code>data-ui-*</code> attributes switch the whole page, or any part of it:</p>
+<table>
+  <thead><tr><th>Attribute</th><th>Values</th><th>Does</th></tr></thead>
+  <tbody>
+    <tr><td><code>data-ui-theme</code></td><td><code>light</code>, <code>dark</code></td><td>Forces light or dark. Left off, the page follows the system.</td></tr>
+    <tr><td><code>data-ui-size</code></td><td><code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code></td><td>Scales all the type</td></tr>
+    <tr><td><code>data-ui-radius</code></td><td><code>0</code> to <code>3</code></td><td>Square to very round corners</td></tr>
+    <tr><td><code>data-ui-motion</code></td><td><code>off</code>, <code>on</code>, <code>debug</code></td><td>No motion, normal, or ten times slower</td></tr>
+    <tr><td><code>data-ui-mode</code></td><td><code>focus</code></td><td>On <code>.s-app</code>: folds away everything but the main column</td></tr>
+  </tbody>
+</table>
+<example>
+  <div class="l-grid" style="--grid-min: 10rem;">
+    <div class="l-row" data-ui-radius="0"><button type="button">radius 0</button></div>
+    <div class="l-row" data-ui-radius="3"><button type="button">radius 3</button></div>
+  </div>
+</example>

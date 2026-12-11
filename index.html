@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CSS: one stylesheet, a few knobs</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="marketing.css">
+<script src="docs/site.js"></script>
+<!--
+  The home page. An s-marketing page built from the blocks in
+  marketing.css, with no <style> of its own and no inline style but
+  knobs. The documentation is in docs/ (built by tools/docs.mjs).
+-->
+</head>
+<body class="s-marketing" id="top">
+
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 12 20 3 11V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h0"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h0"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+</defs></svg>
+
+<header class="s-header u-glass">
+  <div class="l-spread">
+    <a href="#top"><strong>CSS</strong></a>
+    <ul class="s-nav v-tablet v-desktop">
+      <li><a href="#engines">How it works</a></li>
+      <li><a href="docs/components.html">Components</a></li>
+      <li><a href="docs/shells.html">Shells</a></li>
+      <li><a href="https://github.com/Deufel/css">GitHub</a></li>
+    </ul>
+    <div class="l-row">
+      <a class="c-btn x-pri" href="docs/start.html">Get started</a>
+      <button type="button" class="c-icon v-mobile" aria-label="Menu" popovertarget="site-menu" style="anchor-name: --site-menu;"><svg width="24" height="24"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="c-menu" id="site-menu" popover style="position-anchor: --site-menu;">
+  <a href="#engines">How it works</a>
+  <a href="docs/components.html">Components</a>
+  <a href="docs/shells.html">Shells</a>
+  <a href="https://github.com/Deufel/css">GitHub</a>
+</div>
+
+<main class="s-main">
+
+  <section class="b-hero">
+    <header>
+      <small class="c-kicker">One stylesheet, no build step</small>
+      <h1>Plain HTML that looks right on any screen</h1>
+      <p>Write semantic HTML, add a few words for layout, and set a hue. The stylesheet works out the colours, the type and the spacing, from a phone to a 4K monitor.</p>
+      <div class="l-row">
+        <a class="c-btn x-pri" href="docs/start.html">Get started</a>
+        <a class="c-btn" href="docs/components.html">See the components</a>
+      </div>
+    </header>
+    <figure>
+      <div class="l-grid" style="--grid-min: 15rem; --gap: 1em;">
+        <article class="c-card l-column">
+          <div class="l-spread"><strong>November</strong><span class="c-tag u-suc">Closed</span></div>
+          <div class="u-num" style="--type: 2;">$48,210</div>
+          <small><span class="u-num u-num-good">+12%</span> on October</small>
+        </article>
+        <article class="c-card l-column" style="--hue: 150;">
+          <div class="l-spread"><strong>--hue: 150</strong><span class="c-tag">Same markup</span></div>
+          <div class="u-num" style="--type: 2;">$48,210</div>
+          <small><span class="u-num u-num-good">+12%</span> on October</small>
+        </article>
+        <article class="c-card l-column" style="--hue: 30; --bg: 0.9;">
+          <div class="l-spread"><strong>--bg: 0.9</strong><span class="c-tag">Ink flips</span></div>
+          <div class="u-num" style="--type: 2;">$48,210</div>
+          <small><span class="u-num">+12%</span> on October</small>
+        </article>
+      </div>
+    </figure>
+  </section>
+
+  <section class="b-proof" style="--bg: -0.15;" aria-label="Built on">
+    <ul>
+      <li>Cascade layers</li>
+      <li>OKLCH</li>
+      <li>Container queries</li>
+      <li>Dialog and popover</li>
+      <li>revert-layer</li>
+    </ul>
+  </section>
+
+  <section class="b-features" id="engines">
+    <header>
+      <small class="c-kicker">How it works</small>
+      <h2>A few knobs instead of a hundred classes</h2>
+      <p>Four engines each turn a knob or a word into the right result, without knowing anything about the page they're on.</p>
+    </header>
+    <ul>
+      <li><svg><use href="#i-sun"/></svg><h3>Colour</h3><p>Set a hue and a position. Surfaces, ink, borders and focus rings come out matched and readable, in light and dark.</p></li>
+      <li><svg><use href="#i-book"/></svg><h3>Type</h3><p>One scale that's right on any screen. Spacing is measured in lines, so it grows with the text.</p></li>
+      <li><svg><use href="#i-layers"/></svg><h3>Display gates</h3><p>One word shows anything on a phone, a tablet, a desktop, under a finger or in the installed app.</p></li>
+      <li><svg><use href="#i-box"/></svg><h3>Shells</h3><p>One class on the body: an app, a docs site, a landing page or sheets of paper.</p></li>
+      <li><svg><use href="#i-check"/></svg><h3>No specificity fights</h3><p>Every selector weighs nothing, and the layer order alone decides what wins.</p></li>
+      <li><svg><use href="#i-code"/></svg><h3>Yours to keep</h3><p>Copy one file into your project. No package, no build, no runtime.</p></li>
+    </ul>
+  </section>
+
+  <section class="b-split" style="--bg: 0.06;">
+    <div>
+      <small class="c-kicker">Colour</small>
+      <h2>Every colour from one number</h2>
+      <p><code>--bg</code> places a surface on one walk, from the neutral floor through paper to the full hue. The ink on top flips by itself when the surface gets dark.</p>
+      <p><a href="docs/color.html">Read about colour</a></p>
+    </div>
+    <figure>
+      <div class="l-grid" style="--grid-min: 5rem; --gap: 0.5em;">
+        <div class="c-surface" style="--lift: initial; --bg: -1;">−1</div>
+        <div class="c-surface" style="--lift: initial; --bg: -0.5;">−0.5</div>
+        <div class="c-surface" style="--lift: initial; --bg: 0;">0</div>
+        <div class="c-surface" style="--lift: initial; --bg: 0.3;">0.3</div>
+        <div class="c-surface" style="--lift: initial; --bg: 0.6;">0.6</div>
+        <div class="c-surface" style="--lift: initial; --bg: 1;">1</div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="b-split x-flip" style="--bg: 0.06;">
+    <div>
+      <small class="c-kicker">Type</small>
+      <h2>Type is the spacing</h2>
+      <p>Set <code>--type</code> on a box and its text, gaps, padding and buttons all move together. There's no separate spacing scale to keep in step.</p>
+      <p><a href="docs/type.html">Read about type</a></p>
+    </div>
+    <figure>
+      <div class="l-column" style="--gap: 0.5lh;">
+        <div class="c-card l-spread" style="--type: -1;"><strong>--type: −1</strong><button type="button" class="x-pri">Save</button></div>
+        <div class="c-card l-spread"><strong>--type: 0</strong><button type="button" class="x-pri">Save</button></div>
+        <div class="c-card l-spread" style="--type: 1;"><strong>--type: 1</strong><button type="button" class="x-pri">Save</button></div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="b-split" style="--bg: 0.06;">
+    <div>
+      <small class="c-kicker">Display gates</small>
+      <h2>Show anything, anywhere, with one word</h2>
+      <p>A gate hides an element everywhere but its context and hands back its own display there. Resize this window and watch the tag change.</p>
+      <p><a href="docs/gates.html">Read about the gates</a></p>
+    </div>
+    <figure>
+      <div class="l-row u-start">
+        <span class="c-tag u-inf v-mobile">You're on a phone</span>
+        <span class="c-tag u-inf v-tablet">You're on a tablet</span>
+        <span class="c-tag u-inf v-desktop">You're on a desktop</span>
+        <span class="c-tag v-fine">Mouse</span>
+        <span class="c-tag v-coarse">Touch</span>
+      </div>
+    </figure>
+  </section>
+
+  <section class="b-faq" id="faq">
+    <header>
+      <h2>Questions</h2>
+    </header>
+    <div>
+      <details><summary>How do I install it?</summary><p>Copy <code>styles.css</code> into your project and link it, or link a tagged version from jsDelivr. It isn't a package and has no dependencies.</p></details>
+      <details><summary>Does it need a build step or JavaScript?</summary><p>No. It's one CSS file. Dialogs, menus and drawers use the browser's own <code>dialog</code> and <code>popover</code>, so they open without script.</p></details>
+      <details><summary>Which browsers does it work in?</summary><p>Current versions of Chrome, Edge, Firefox and Safari. It leans on cascade layers, OKLCH colour, container queries and <code>revert-layer</code>. A few newer features, like lines drawn in gaps, are extras that older browsers simply skip.</p></details>
+      <details><summary>Can I use it with React, Go templates or anything else?</summary><p>Yes. It styles HTML, so it works with anything that writes HTML.</p></details>
+      <details><summary>How do I add my own components?</summary><p>Write a block: a <code>.b-</code> class on a semantic element, with one rule in your own stylesheet. <a href="docs/blocks.html">Blocks</a> shows how.</p></details>
+    </div>
+  </section>
+
+  <section class="b-cta" style="--bg: 0.9;">
+    <header>
+      <h2>Start with one file</h2>
+      <p>Link the stylesheet, write some HTML, set a hue.</p>
+      <div class="l-row">
+        <a class="c-btn x-pri" href="docs/start.html">Get started</a>
+        <a class="c-btn" href="https://github.com/Deufel/css">View on GitHub</a>
+      </div>
+    </header>
+  </section>
+
+</main>
+
+<footer class="s-footer">
+  <div class="l-grid" style="--grid-min: 9rem; --gap: 1lh;">
+    <div class="l-column"><strong>CSS</strong><small>One stylesheet, a few knobs. This page is built with it and <code>marketing.css</code>, nothing else.</small></div>
+    <div class="l-column"><strong>Start</strong><a href="docs/start.html">Getting started</a><a href="docs/laws.html">The laws</a></div>
+    <div class="l-column"><strong>Engines</strong><a href="docs/color.html">Colour</a><a href="docs/type.html">Type</a><a href="docs/gates.html">Display gates</a></div>
+    <div class="l-column"><strong>Building</strong><a href="docs/shells.html">Shells</a><a href="docs/layout.html">Layout</a><a href="docs/components.html">Components</a><a href="docs/blocks.html">Blocks</a></div>
+  </div>
+  <div class="l-spread">
+    <small><a href="https://github.com/Deufel/css">github.com/Deufel/css</a></small>
+    <div class="c-button-group" role="radiogroup" aria-label="Theme" data-theme-switch>
+      <label class="c-btn"><input type="radio" name="theme" value="" checked> System</label>
+      <label class="c-btn"><input type="radio" name="theme" value="light"> Light</label>
+      <label class="c-btn"><input type="radio" name="theme" value="dark"> Dark</label>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

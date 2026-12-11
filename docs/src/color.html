@@ -1,0 +1,97 @@
+<h1>Colour</h1>
+<p>You never pick a colour. You set a hue and a few positions, and the engine works out every surface, every ink, every border and the focus ring so they stay readable and match each other. There are no hex values anywhere in a page.</p>
+
+<h2 id="hue">The hue</h2>
+<p><code>--hue</code> is an angle from 0 to 360. It's inherited, so setting it on one element turns everything inside. Drag the slider to turn this page.</p>
+<example>
+  <label><span>--hue</span><small><output>255</output></small><input type="range" min="0" max="360" value="255" data-knob="--hue"></label>
+  <div class="l-row u-start">
+    <button type="button" class="x-pri">Primary</button>
+    <button type="button">Plain</button>
+    <a href="#hue">A link</a>
+    <span class="c-tag">A tag</span>
+  </div>
+</example>
+<p><code>--hue-shift</code> turns a subtree relative to its parent instead, which is how a chart steps its series round the wheel: <code>style="--hue-shift: 30"</code>, then 60, and so on.</p>
+
+<h2 id="surfaces">Surfaces: --bg and --lift</h2>
+<p><code>--bg</code> places a surface on one walk from −1 to +1. Minus one is the neutral floor, zero is paper, and plus one is the hue at full strength. The ink on top flips by itself when the surface gets dark.</p>
+<example>
+  <div class="l-grid" style="--grid-min: 7rem;">
+    <div class="c-surface" style="--lift: initial; --bg: -1;">−1</div>
+    <div class="c-surface" style="--lift: initial; --bg: -0.5;">−0.5</div>
+    <div class="c-surface" style="--lift: initial; --bg: 0;">0</div>
+    <div class="c-surface" style="--lift: initial; --bg: 0.3;">0.3</div>
+    <div class="c-surface" style="--lift: initial; --bg: 0.6;">0.6</div>
+    <div class="c-surface" style="--lift: initial; --bg: 1;">1</div>
+  </div>
+</example>
+<p><code>--lift</code> is relative: a number of steps above whatever surface holds it. A card is a lift step, so a card inside a tinted band still reads as raised. Use <code>--bg</code> when you mean a place on the walk and <code>--lift</code> when you mean "a bit above my parent".</p>
+<example>
+  <div class="c-card l-column" style="--hue: 200; --bg: 0.15;">
+    <strong>A tinted band, --bg: 0.15</strong>
+    <div class="c-surface">A surface inside it, one lift step up</div>
+  </div>
+</example>
+<p>Only some things paint their background: the shell's regions, <code>.c-card</code>, <code>.c-surface</code>, controls, and anything wearing <code>.u-bg</code>. On anything else, <code>--bg</code> changes nothing until you add <code>.u-bg</code>.</p>
+
+<h2 id="ink">Ink: --fg</h2>
+<p><code>--fg</code> sets the text colour. Its sign picks the kind of ink and its size picks the strength. Negative is neutral grey ink, positive is ink in the hue.</p>
+<example>
+  <div class="l-column">
+    <span style="--fg: -1;">--fg: −1, full neutral ink</span>
+    <span style="--fg: -0.85;">−0.85, the default</span>
+    <span style="--fg: -0.55;">−0.55, quiet</span>
+    <span style="--fg: 0.5;">0.5, a soft colour</span>
+    <span style="--fg: 0.85;">0.85, vivid, how links and coloured numbers look</span>
+  </div>
+</example>
+
+<h2 id="chroma">Saturation: --chroma</h2>
+<p><code>--chroma</code> scales how strong every colour is. <code>.u-bw</code> sets it to zero for a black and white subtree.</p>
+<example>
+  <div class="l-row u-start">
+    <div class="l-row"><button type="button" class="x-pri">Full</button><span class="c-tag u-suc">Paid</span></div>
+    <div class="l-row" style="--chroma: 0.4;"><button type="button" class="x-pri">--chroma: 0.4</button><span class="c-tag u-suc">Paid</span></div>
+    <div class="l-row u-bw"><button type="button" class="x-pri">.u-bw</button><span class="c-tag u-suc">Paid</span></div>
+  </div>
+</example>
+
+<h2 id="meaning">Colours that mean something</h2>
+<p>Four helpers lock the hue to a meaning: <code>.u-suc</code> (success), <code>.u-inf</code> (information), <code>.u-wrn</code> (warning) and <code>.u-dgr</code> (danger). They pin the hue no matter what the page's hue is, so use them only for meaning, never to colour something because it looks nice.</p>
+<example>
+  <div class="l-row u-start">
+    <span class="c-tag u-suc">Paid</span>
+    <span class="c-tag u-inf">Sent</span>
+    <span class="c-tag u-wrn">Due soon</span>
+    <span class="c-tag u-dgr">Overdue</span>
+    <button type="button" class="u-dgr">Delete</button>
+  </div>
+</example>
+<p>The four hues are settings: <code>--cfg-hue-suc</code>, <code>--cfg-hue-inf</code>, <code>--cfg-hue-wrn</code> and <code>--cfg-hue-dgr</code>.</p>
+
+<h2 id="theme">Light and dark</h2>
+<p>The page follows the system's light or dark setting. <code>data-ui-theme="light"</code> or <code>"dark"</code> on the root forces one. The switch in the footer of every page here does exactly that. Nothing else changes: the same knobs give the right colours in both.</p>
+<pre><code>&lt;html data-ui-theme="dark"&gt;</code></pre>
+<p><code>.u-dark</code> and <code>.u-light</code> do the same for one part of a page, like a dark panel on a light page.</p>
+<example>
+  <div class="l-grid" style="--grid-min: 12rem;">
+    <div class="u-light c-card l-column"><strong>.u-light</strong><button type="button" class="x-pri">Save</button></div>
+    <div class="u-dark c-card l-column"><strong>.u-dark</strong><button type="button" class="x-pri">Save</button></div>
+  </div>
+</example>
+
+<h2 id="derived">Borders and focus</h2>
+<p>Every surface also works out <code>--border</code> and <code>--focus</code> from itself. Read them when you draw a line or a ring of your own. Never set them.</p>
+<pre><code>border-block-end: 0.5px solid var(--border);</code></pre>
+
+<h2 id="settings">Settings</h2>
+<p>Engine settings start with <code>--cfg-</code> and each has one home in the theme layer. The ones you're most likely to change:</p>
+<table>
+  <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>--hue</code></td><td>255</td><td>The page's hue, set on the root</td></tr>
+    <tr><td><code>--cfg-hue-suc</code> … <code>-dgr</code></td><td>145, 255, 75, 25</td><td>The four meaning hues</td></tr>
+    <tr><td><code>--cfg-radius</code></td><td>9px</td><td>The corner of every control and card. <code>data-ui-radius="0"</code> to <code>"3"</code> picks one of four.</td></tr>
+  </tbody>
+</table>

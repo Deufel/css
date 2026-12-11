@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shells · CSS</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="docs.css">
+<script src="site.js"></script>
+<!-- Built by tools/docs.mjs from docs/src/shells.html. Edit that file, then run: node tools/docs.mjs -->
+</head>
+<body class="s-document">
+
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 12 20 3 11V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h0"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h0"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+</defs></svg>
+
+<header class="s-header">
+  <button type="button" class="c-icon v-mobile v-tablet" aria-label="Open the docs" commandfor="doc-drawer" command="show-modal"><svg><use href="#i-menu"/></svg></button>
+  <a class="b-brand" href="../index.html">CSS</a>
+  <nav class="b-links" aria-label="Site">
+    <a href="start.html">Docs</a>
+    <a href="components.html">Components</a>
+    <a href="https://github.com/Deufel/css">GitHub</a>
+  </nav>
+</header>
+
+<nav class="s-nav" aria-label="Docs">
+  <ul class="c-tree">
+    <li><a href="../index.html"><svg><use href="#i-home"/></svg>Home</a></li>
+    <li><small>Start</small>
+      <ul>
+        <li><a href="start.html">Getting started</a></li>
+        <li><a href="laws.html">The laws</a></li>
+      </ul>
+    </li>
+    <li><small>Engines</small>
+      <ul>
+        <li><a href="color.html">Colour</a></li>
+        <li><a href="type.html">Type</a></li>
+        <li><a href="gates.html">Display gates</a></li>
+      </ul>
+    </li>
+    <li><small>Building</small>
+      <ul>
+        <li><a href="shells.html" aria-current="page">Shells</a></li>
+        <li><a href="layout.html">Layout</a></li>
+        <li><a href="components.html">Components</a></li>
+        <li><a href="blocks.html">Blocks</a></li>
+        <li><a href="utilities.html">Utilities and exceptions</a></li>
+      </ul>
+    </li>
+    <li><small>Behaviour</small>
+      <ul>
+        <li><a href="state.html">State and motion</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+<main class="s-main">
+  <article>
+<h1>Shells</h1>
+<p>A shell is the page's frame: which regions it has, where they go at each screen size, and what scrolls. You pick one with a class on <code>&lt;body&gt;</code>. Every shell uses the same region names, so the same markup can move between them.</p>
+<table>
+  <thead><tr><th>Shell</th><th>What scrolls</th><th>For</th></tr></thead>
+  <tbody>
+    <tr><td><a href="#s-app"><code>s-app</code></a></td><td>The screen is fixed. Regions scroll themselves.</td><td>Tools and dashboards that fit on one screen</td></tr>
+    <tr><td><a href="#s-document"><code>s-document</code></a></td><td>The page. The doc tree and the contents stay put.</td><td>Documentation, like these pages</td></tr>
+    <tr><td><a href="#s-marketing"><code>s-marketing</code></a></td><td>The page, in full-width bands. The header stays put.</td><td>A landing page</td></tr>
+    <tr><td><a href="#s-paper"><code>s-paper</code></a></td><td>The desk, a sheet at a time. A sheet never scrolls.</td><td>Pages of a fixed shape, like a letter</td></tr>
+  </tbody>
+</table>
+<p>The regions are <code>.s-banner</code>, <code>.s-header</code>, <code>.s-nav</code>, <code>.s-main</code>, <code>.s-aside</code> and <code>.s-footer</code>. <code>s-app</code> has a few more of its own. A region you leave out takes no room.</p>
+
+<h2 id="s-app">s-app</h2>
+<p>An app frame that fills the screen and never scrolls as a whole. The header, the navigation rail and the toolbar stay where they are, and each region scrolls on its own. On a phone the rail goes, and the header's menu button opens the same navigation in a drawer. This is the full demo of every component, running in the app shell:</p>
+<figure class="b-example" style="--example-h: 40lh;">
+  <iframe src="../demo.html" title="The app shell demo" loading="lazy"></iframe>
+  <figcaption><a href="../demo.html">Open demo.html on its own</a> to try it at any width.</figcaption>
+</figure>
+<pre><code>&lt;body&gt;
+  &lt;div class="s-app"&gt;
+    &lt;nav class="s-nav v-tablet v-desktop"&gt;…&lt;/nav&gt;
+    &lt;header class="s-main-header"&gt;…&lt;/header&gt;
+    &lt;main class="s-main"&gt;
+      &lt;section class="l-column u-content-3"&gt;…&lt;/section&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;</code></pre>
+<p>The main region is a fixed frame. Its one section either scrolls as a reading column (<code>section.l-column.u-content-2</code>) or fills the frame and lets its blocks scroll (<code>section.l-cell.u-owns-scroll</code>, usually holding an <a href="layout.html#areas"><code>.l-areas</code></a> map). The full set of regions is <code>.s-banner</code>, <code>.s-header</code>, <code>.s-subheader</code>, <code>.s-nav</code>, <code>.s-toolbar</code>, <code>.s-main-header</code>, <code>.s-main-subheader</code>, <code>.s-main</code>, <code>.s-main-aside</code>, <code>.s-main-footer</code>, <code>.s-aside</code> and <code>.s-footer</code>.</p>
+<p><code>data-ui-mode="focus"</code> on <code>.s-app</code> folds away everything but the main column.</p>
+
+<h2 id="s-document">s-document</h2>
+<p>A documentation site. The page scrolls, the header sticks to the top, and the doc tree and the "on this page" list stick beside the page and scroll themselves when they run long. You're reading one.</p>
+<ul>
+  <li>On a phone or a small tablet the page is one column. The menu button in the header opens the tree in a drawer.</li>
+  <li>From 768px the tree stands beside the page.</li>
+  <li>From 1200px the "on this page" list joins on the other side.</li>
+</ul>
+<pre><code>&lt;body class="s-document"&gt;
+  &lt;header class="s-header"&gt;
+    &lt;button class="c-icon v-mobile v-tablet" commandfor="tree" command="show-modal"&gt;…&lt;/button&gt;
+    …
+  &lt;/header&gt;
+  &lt;nav class="s-nav"&gt;&lt;ul class="c-tree"&gt;…&lt;/ul&gt;&lt;/nav&gt;
+  &lt;main class="s-main"&gt;&lt;article&gt;…&lt;/article&gt;&lt;/main&gt;
+  &lt;aside class="s-aside"&gt;&lt;ul class="c-tree"&gt;…&lt;/ul&gt;&lt;/aside&gt;
+  &lt;footer class="s-footer"&gt;…&lt;/footer&gt;
+  &lt;dialog class="c-drawer c-drawer-left" id="tree"&gt;…&lt;/dialog&gt;
+&lt;/body&gt;</code></pre>
+<p>The article in <code>.s-main</code> reads as prose: a line's room between paragraphs and more before each heading. Where the browser supports it, the "on this page" list marks the section you're reading as you scroll, with no script.</p>
+<table>
+  <thead><tr><th>Knob</th><th>Default</th><th>What it sets</th></tr></thead>
+  <tbody>
+    <tr><td><code>--document-head</code></td><td>3.25rem</td><td>The header's height. The tree and the list stick under it, and a link to a heading lands below it.</td></tr>
+    <tr><td><code>--document-nav</code></td><td>16rem</td><td>The tree's width</td></tr>
+    <tr><td><code>--document-toc</code></td><td>14rem</td><td>The list's width</td></tr>
+    <tr><td><code>--document-w</code></td><td>46rem</td><td>The reading width of the page</td></tr>
+  </tbody>
+</table>
+<p>Set them on the <code>html</code> element, because it uses the header's height for where a link lands.</p>
+
+<h2 id="s-marketing">s-marketing</h2>
+<p>A landing page made of full-width bands. Each region and each child of <code>.s-main</code> is a band: its background runs edge to edge, and its content sits on one of three widths, <code>full</code>, <code>wide</code> (72rem) or <code>prose</code> (38rem). A band's padding is a number of its own lines, so a bigger <code>--type</code> gives it more room. The <a href="../index.html">home page</a> is built with it:</p>
+<figure class="b-example" style="--example-h: 40lh;">
+  <iframe src="../index.html" title="The home page, an s-marketing page" loading="lazy"></iframe>
+  <figcaption>The bands are the <a href="blocks.html">landing-page blocks</a> in <code>marketing.css</code>.</figcaption>
+</figure>
+<pre><code>&lt;body class="s-marketing"&gt;
+  &lt;header class="s-header u-glass"&gt;…&lt;/header&gt;
+  &lt;main class="s-main"&gt;
+    &lt;section class="b-hero"&gt;…&lt;/section&gt;
+    &lt;section class="b-features" style="--bg: 0.06;"&gt;…&lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer class="s-footer"&gt;…&lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+<table>
+  <thead><tr><th>Knob</th><th>Default</th><th>What it sets</th></tr></thead>
+  <tbody>
+    <tr><td><code>--marketing-w</code></td><td>72rem</td><td>The <code>wide</code> line</td></tr>
+    <tr><td><code>--marketing-prose</code></td><td>38rem</td><td>The <code>prose</code> line, about 65 characters of body text</td></tr>
+    <tr><td><code>--marketing-rhythm</code></td><td>3</td><td>A band's padding, in its own lines</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s-paper">s-paper</h2>
+<p>Sheets of a fixed shape. Each <code>.s-sheet</code> is drawn as large as the screen can show it whole, and everything on it grows and shrinks together, like a page in a PDF viewer. A line that ends on a word on a phone ends on the same word on a monitor and on paper. Printed, each sheet is one page.</p>
+<figure class="b-example" style="--example-h: 36lh;">
+  <iframe src="../paper.html" title="The paper shell demo" loading="lazy"></iframe>
+  <figcaption><a href="../paper.html">Open paper.html on its own</a>.</figcaption>
+</figure>
+<pre><code>&lt;body class="s-paper"&gt;
+  &lt;article class="s-sheet u-latex"&gt;…&lt;/article&gt;
+&lt;/body&gt;</code></pre>
+<p>The knobs are <code>--paper-w</code> and <code>--paper-h</code> (8.5in by 11in) and <code>--paper-margin</code> (0.5in), set on a sheet or on the body. <code>.u-latex</code> sets text the way LaTeX does: justified and hyphenated.</p>
+  </article>
+  <nav class="b-pager" aria-label="Pages">
+    <a href="gates.html"><small>Previous</small>Display gates</a>
+    <a href="layout.html"><small>Next</small>Layout</a>
+  </nav>
+</main>
+
+<aside class="s-aside" aria-label="On this page">
+  <small>On this page</small>
+  <ul class="c-tree">
+    <li><a href="#s-app">s-app</a></li>
+    <li><a href="#s-document">s-document</a></li>
+    <li><a href="#s-marketing">s-marketing</a></li>
+    <li><a href="#s-paper">s-paper</a></li>
+  </ul>
+</aside>
+
+<footer class="s-footer">
+  <div class="l-spread">
+    <small>CSS: one stylesheet, a few knobs. These pages are built with it.</small>
+    <div class="c-button-group" role="radiogroup" aria-label="Theme" data-theme-switch>
+      <label class="c-btn"><input type="radio" name="theme" value="" checked> System</label>
+      <label class="c-btn"><input type="radio" name="theme" value="light"> Light</label>
+      <label class="c-btn"><input type="radio" name="theme" value="dark"> Dark</label>
+    </div>
+  </div>
+</footer>
+
+<dialog class="c-drawer c-drawer-left" id="doc-drawer" closedby="any" aria-label="Docs">
+  <nav class="l-column" aria-label="Docs">
+    <header class="l-spread"><strong>CSS docs</strong><button type="button" class="c-icon" aria-label="Close" commandfor="doc-drawer" command="close"><svg><use href="#i-x"/></svg></button></header>
+    <ul class="c-tree">
+      <li><a href="../index.html"><svg><use href="#i-home"/></svg>Home</a></li>
+      <li><small>Start</small>
+        <ul>
+          <li><a href="start.html">Getting started</a></li>
+          <li><a href="laws.html">The laws</a></li>
+        </ul>
+      </li>
+      <li><small>Engines</small>
+        <ul>
+          <li><a href="color.html">Colour</a></li>
+          <li><a href="type.html">Type</a></li>
+          <li><a href="gates.html">Display gates</a></li>
+        </ul>
+      </li>
+      <li><small>Building</small>
+        <ul>
+          <li><a href="shells.html" aria-current="page">Shells</a>
+            <ul>
+              <li><a href="#s-app">s-app</a></li>
+              <li><a href="#s-document">s-document</a></li>
+              <li><a href="#s-marketing">s-marketing</a></li>
+              <li><a href="#s-paper">s-paper</a></li>
+            </ul>
+          </li>
+          <li><a href="layout.html">Layout</a></li>
+          <li><a href="components.html">Components</a></li>
+          <li><a href="blocks.html">Blocks</a></li>
+          <li><a href="utilities.html">Utilities and exceptions</a></li>
+        </ul>
+      </li>
+      <li><small>Behaviour</small>
+        <ul>
+          <li><a href="state.html">State and motion</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<h1>Shells</h1>
+<p>A shell is the page's frame: which regions it has, where they go at each screen size, and what scrolls. You pick one with a class on <code>&lt;body&gt;</code>. Every shell uses the same region names, so the same markup can move between them.</p>
+<table>
+  <thead><tr><th>Shell</th><th>What scrolls</th><th>For</th></tr></thead>
+  <tbody>
+    <tr><td><a href="#s-app"><code>s-app</code></a></td><td>The screen is fixed. Regions scroll themselves.</td><td>Tools and dashboards that fit on one screen</td></tr>
+    <tr><td><a href="#s-document"><code>s-document</code></a></td><td>The page. The doc tree and the contents stay put.</td><td>Documentation, like these pages</td></tr>
+    <tr><td><a href="#s-marketing"><code>s-marketing</code></a></td><td>The page, in full-width bands. The header stays put.</td><td>A landing page</td></tr>
+    <tr><td><a href="#s-paper"><code>s-paper</code></a></td><td>The desk, a sheet at a time. A sheet never scrolls.</td><td>Pages of a fixed shape, like a letter</td></tr>
+  </tbody>
+</table>
+<p>The regions are <code>.s-banner</code>, <code>.s-header</code>, <code>.s-nav</code>, <code>.s-main</code>, <code>.s-aside</code> and <code>.s-footer</code>. <code>s-app</code> has a few more of its own. A region you leave out takes no room.</p>
+
+<h2 id="s-app">s-app</h2>
+<p>An app frame that fills the screen and never scrolls as a whole. The header, the navigation rail and the toolbar stay where they are, and each region scrolls on its own. On a phone the rail goes, and the header's menu button opens the same navigation in a drawer. This is the full demo of every component, running in the app shell:</p>
+<figure class="b-example" style="--example-h: 40lh;">
+  <iframe src="../demo.html" title="The app shell demo" loading="lazy"></iframe>
+  <figcaption><a href="../demo.html">Open demo.html on its own</a> to try it at any width.</figcaption>
+</figure>
+<pre><code>&lt;body&gt;
+  &lt;div class="s-app"&gt;
+    &lt;nav class="s-nav v-tablet v-desktop"&gt;…&lt;/nav&gt;
+    &lt;header class="s-main-header"&gt;…&lt;/header&gt;
+    &lt;main class="s-main"&gt;
+      &lt;section class="l-column u-content-3"&gt;…&lt;/section&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;</code></pre>
+<p>The main region is a fixed frame. Its one section either scrolls as a reading column (<code>section.l-column.u-content-2</code>) or fills the frame and lets its blocks scroll (<code>section.l-cell.u-owns-scroll</code>, usually holding an <a href="layout.html#areas"><code>.l-areas</code></a> map). The full set of regions is <code>.s-banner</code>, <code>.s-header</code>, <code>.s-subheader</code>, <code>.s-nav</code>, <code>.s-toolbar</code>, <code>.s-main-header</code>, <code>.s-main-subheader</code>, <code>.s-main</code>, <code>.s-main-aside</code>, <code>.s-main-footer</code>, <code>.s-aside</code> and <code>.s-footer</code>.</p>
+<p><code>data-ui-mode="focus"</code> on <code>.s-app</code> folds away everything but the main column.</p>
+
+<h2 id="s-document">s-document</h2>
+<p>A documentation site. The page scrolls, the header sticks to the top, and the doc tree and the "on this page" list stick beside the page and scroll themselves when they run long. You're reading one.</p>
+<ul>
+  <li>On a phone or a small tablet the page is one column. The menu button in the header opens the tree in a drawer.</li>
+  <li>From 768px the tree stands beside the page.</li>
+  <li>From 1200px the "on this page" list joins on the other side.</li>
+</ul>
+<pre><code>&lt;body class="s-document"&gt;
+  &lt;header class="s-header"&gt;
+    &lt;button class="c-icon v-mobile v-tablet" commandfor="tree" command="show-modal"&gt;…&lt;/button&gt;
+    …
+  &lt;/header&gt;
+  &lt;nav class="s-nav"&gt;&lt;ul class="c-tree"&gt;…&lt;/ul&gt;&lt;/nav&gt;
+  &lt;main class="s-main"&gt;&lt;article&gt;…&lt;/article&gt;&lt;/main&gt;
+  &lt;aside class="s-aside"&gt;&lt;ul class="c-tree"&gt;…&lt;/ul&gt;&lt;/aside&gt;
+  &lt;footer class="s-footer"&gt;…&lt;/footer&gt;
+  &lt;dialog class="c-drawer c-drawer-left" id="tree"&gt;…&lt;/dialog&gt;
+&lt;/body&gt;</code></pre>
+<p>The article in <code>.s-main</code> reads as prose: a line's room between paragraphs and more before each heading. Where the browser supports it, the "on this page" list marks the section you're reading as you scroll, with no script.</p>
+<table>
+  <thead><tr><th>Knob</th><th>Default</th><th>What it sets</th></tr></thead>
+  <tbody>
+    <tr><td><code>--document-head</code></td><td>3.25rem</td><td>The header's height. The tree and the list stick under it, and a link to a heading lands below it.</td></tr>
+    <tr><td><code>--document-nav</code></td><td>16rem</td><td>The tree's width</td></tr>
+    <tr><td><code>--document-toc</code></td><td>14rem</td><td>The list's width</td></tr>
+    <tr><td><code>--document-w</code></td><td>46rem</td><td>The reading width of the page</td></tr>
+  </tbody>
+</table>
+<p>Set them on the <code>html</code> element, because it uses the header's height for where a link lands.</p>
+
+<h2 id="s-marketing">s-marketing</h2>
+<p>A landing page made of full-width bands. Each region and each child of <code>.s-main</code> is a band: its background runs edge to edge, and its content sits on one of three widths, <code>full</code>, <code>wide</code> (72rem) or <code>prose</code> (38rem). A band's padding is a number of its own lines, so a bigger <code>--type</code> gives it more room. The <a href="../index.html">home page</a> is built with it:</p>
+<figure class="b-example" style="--example-h: 40lh;">
+  <iframe src="../index.html" title="The home page, an s-marketing page" loading="lazy"></iframe>
+  <figcaption>The bands are the <a href="blocks.html">landing-page blocks</a> in <code>marketing.css</code>.</figcaption>
+</figure>
+<pre><code>&lt;body class="s-marketing"&gt;
+  &lt;header class="s-header u-glass"&gt;…&lt;/header&gt;
+  &lt;main class="s-main"&gt;
+    &lt;section class="b-hero"&gt;…&lt;/section&gt;
+    &lt;section class="b-features" style="--bg: 0.06;"&gt;…&lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer class="s-footer"&gt;…&lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+<table>
+  <thead><tr><th>Knob</th><th>Default</th><th>What it sets</th></tr></thead>
+  <tbody>
+    <tr><td><code>--marketing-w</code></td><td>72rem</td><td>The <code>wide</code> line</td></tr>
+    <tr><td><code>--marketing-prose</code></td><td>38rem</td><td>The <code>prose</code> line, about 65 characters of body text</td></tr>
+    <tr><td><code>--marketing-rhythm</code></td><td>3</td><td>A band's padding, in its own lines</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s-paper">s-paper</h2>
+<p>Sheets of a fixed shape. Each <code>.s-sheet</code> is drawn as large as the screen can show it whole, and everything on it grows and shrinks together, like a page in a PDF viewer. A line that ends on a word on a phone ends on the same word on a monitor and on paper. Printed, each sheet is one page.</p>
+<figure class="b-example" style="--example-h: 36lh;">
+  <iframe src="../paper.html" title="The paper shell demo" loading="lazy"></iframe>
+  <figcaption><a href="../paper.html">Open paper.html on its own</a>.</figcaption>
+</figure>
+<pre><code>&lt;body class="s-paper"&gt;
+  &lt;article class="s-sheet u-latex"&gt;…&lt;/article&gt;
+&lt;/body&gt;</code></pre>
+<p>The knobs are <code>--paper-w</code> and <code>--paper-h</code> (8.5in by 11in) and <code>--paper-margin</code> (0.5in), set on a sheet or on the body. <code>.u-latex</code> sets text the way LaTeX does: justified and hyphenated.</p>

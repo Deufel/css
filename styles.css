@@ -6,8 +6,9 @@
      reset          the modern reset — no sizes, no colours
      core.color     surfaces and ink as positions on a three-anchor walk
      core.type      the type scale IS the spacing system (lh / em only)
-     core.shell     the shells: .s-app (.s-* regions), .s-paper (a sheet) and
-                    .s-marketing (a landing page of full-bleed bands)
+     core.shell     the shells: .s-app (.s-* regions), .s-paper (a sheet),
+                    .s-marketing (a landing page of full-bleed bands) and
+                    .s-document (a documentation site)
      theme          ALL config — every knob has its single home here
      base           bare-element defaults (consumes the cores)
      composition    the layout primitives (.l-row .l-column .l-grid .l-bento …)
@@ -817,6 +818,105 @@
     column-rule: 0.5px solid var(--border);
     & :where(a) { text-decoration: none; }
   }
+
+  /* ── s-document — THE DOCUMENTATION SHELL: a page that scrolls, with
+     a doc tree and an "on this page" list that stay put beside it.
+     <body class="s-document"> holds, in any order:
+       .s-header   one row: the site's name, its links, a menu button
+       .s-nav      the doc tree (a .c-tree of the site's pages)
+       .s-main     the page itself, at reading width
+       .s-aside    on this page (a .c-tree of the page's headings)
+       .s-footer   the foot
+     The document scrolls; the header sticks to the top, and the tree
+     and the list stick under it and scroll themselves when they run long.
+
+     THE MAP IS THE SHELL'S. One column on a phone or a small tablet
+     (the tree and the list are not shown: the page's menu button opens
+     the tree in a .c-drawer), the tree beside the page where .v-desktop
+     shows, and the list too from 1200px. The menu button wears
+     .v-mobile .v-tablet, so the two always agree.
+
+     A STICKY HEADER IN A GRID. A sticky item sticks inside its grid
+     area, so a header in row one alone could never stick. Here the
+     header's row is exactly --document-head tall and the header spans
+     every row, top-aligned at that height: it holds its row and sticks
+     the whole way down. Its content must fit that one line.
+
+     THE CURRENT SECTION. The list marks the heading in view with
+     :target-current (scroll-target-group, in the state layer) where the
+     browser has it; elsewhere it is a plain list of links.
+
+     KNOBS (on the html element, which reads the header's height for
+     where an anchor lands):
+       --document-head   the header's height (3.25rem)
+       --document-nav    the tree's width (16rem)
+       --document-toc    the list's width (14rem)
+       --document-w      the reading width of what .s-main holds (46rem) */
+  :where(html:has(> body.s-document)) {
+    --document-head: 3.25rem; --document-nav: 16rem; --document-toc: 14rem; --document-w: 46rem;
+    scroll-padding-block-start: calc(var(--document-head) + 1rem);
+  }
+  :where(body.s-document) {
+    --_gutter: max(1lh, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    display: grid; margin: 0; min-block-size: 100svh;
+    grid-template:
+      "h" var(--document-head)
+      "m" 1fr
+      "f" auto / minmax(0, 1fr);
+    & > :where(*) { min-inline-size: 0; }
+    & > :where(.s-header) {
+      grid-row: 1 / -1; grid-column: 1 / -1; align-self: start;
+      block-size: var(--document-head); box-sizing: border-box;
+      position: sticky; inset-block-start: 0; z-index: 10;
+      display: flex; align-items: center; gap: 0.5lh 1em;
+      padding-inline: var(--_gutter);
+      border-block-end: 0.5px solid var(--border);
+      background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
+    }
+    & > :where(.s-nav, .s-aside) {
+      display: none; align-self: start;
+      position: sticky; inset-block-start: var(--document-head);
+      block-size: calc(100dvh - var(--document-head)); box-sizing: border-box;
+      overflow-y: auto; overscroll-behavior: contain;
+      padding: 1lh 1em;
+    }
+    & > :where(.s-nav) { grid-area: n; border-inline-end: 0.5px solid var(--border); }
+    & > :where(.s-aside) { grid-area: a; --type: -1; }
+    & > :where(.s-main) {
+      grid-area: m; container-type: inline-size;
+      padding: 1.5lh var(--_gutter) 3lh;
+      & > :where(*) { max-inline-size: var(--document-w); margin-inline: auto; }
+      /* a page's article reads as prose: a line's room between its
+         parts, more before a heading, in each part's own lines */
+      & > :where(article) {
+        & > :where(* + *) { margin-block-start: 0.6lh; }
+        & > :where(h2) { margin-block-start: 1.6lh; }
+        & > :where(h3) { margin-block-start: 1.2lh; }
+      }
+    }
+    & > :where(.s-footer) {
+      grid-area: f; padding: 1.5lh var(--_gutter);
+      border-block-start: 0.5px solid var(--border);
+      --bg: -0.3; background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
+    }
+    @media (width >= 768px) and (height >= 576px) {
+      grid-template:
+        "h h" var(--document-head)
+        "n m" 1fr
+        "f f" auto / var(--document-nav) minmax(0, 1fr);
+      & > :where(.s-nav) { display: block; }
+    }
+    @media (width >= 1200px) and (height >= 576px) {
+      grid-template:
+        "h h h" var(--document-head)
+        "n m a" 1fr
+        "f f f" auto / var(--document-nav) minmax(0, 1fr) var(--document-toc);
+      & > :where(.s-aside) { display: block; }
+    }
+  }
+  /* the list of the page's headings is a scroll-marker group: the link
+     to the section in view matches :target-current */
+  :where(.s-document) > :where(.s-aside) :where(.c-tree) { scroll-target-group: auto; }
 }
 
 
@@ -3805,6 +3905,11 @@
 
   /* busy: the wait cursor; the work's own progress speaks */
   :where([aria-busy="true"]) { cursor: progress; }
+
+  /* current, in a tree of links: the page shown (aria-current), or the
+     section in view where the tree is a scroll-marker group
+     (:target-current; a browser without it ignores the word) */
+  :where(.c-tree) :where(a):where([aria-current]:not([aria-current="false"]), :target-current) { --fg: 0.85; font-weight: 600; }
 
 }
 

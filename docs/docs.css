@@ -1,0 +1,64 @@
+/* ════════════════════════════════════════════════════════════════════
+   docs.css — the documentation site's own blocks. The site is a product
+   built on styles.css like any other, so its blocks are .b-* classes on
+   semantic elements, in the stylesheet's block layer, at zero
+   specificity. Load it after styles.css on a <body class="s-document">.
+
+     .b-brand     the site's name in the header
+     .b-links     the header's row of links
+     .b-example   a live example over the listing of its own markup
+                  (tools/docs.mjs writes these from <example> in a page);
+                  --example-h gives the live box or an iframe a height
+     .b-pager     previous and next at the foot of a page
+   ════════════════════════════════════════════════════════════════════ */
+
+@layer block {
+
+  :where(.b-brand) {
+    --type: 1; --fg: -1; font-weight: 700; letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  :where(.b-links) {
+    display: flex; align-items: center; gap: 1em; margin-inline-start: auto;
+    & > :where(a) { --fg: -0.6; text-decoration: none; }
+  }
+
+  /* the live part paints the page's paper, so an example reads as it
+     would on a page; the listing under it is the same markup */
+  :where(.b-example) {
+    margin: 1lh 0; display: flex; flex-direction: column;
+    border: 0.5px solid var(--border); border-radius: var(--cfg-radius);
+    overflow: clip;
+    & > :where(div) {
+      --bg: 0; background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
+      padding: 1lh 1em; container-type: inline-size;
+      block-size: var(--example-h, auto); box-sizing: border-box;
+      display: flex; flex-direction: column; gap: 0.5lh;
+    }
+    & > :where(pre) { margin: 0; border-radius: 0; border-block-start: 0.5px solid var(--border); max-block-size: 24lh; }
+    & > :where(iframe) {
+      display: block; inline-size: 100%; block-size: var(--example-h, 34lh);
+      border: 0; background-color: var(--_bg);
+    }
+    & > :where(figcaption) { --type: -1; --fg: -0.6; padding: 0.4lh 1em; border-block-start: 0.5px solid var(--border); }
+  }
+
+  :where(.b-pager) {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1em;
+    margin-block-start: 2lh; padding-block-start: 1lh;
+    border-block-start: 0.5px solid var(--border);
+    & > :where(a) {
+      display: flex; flex-direction: column; gap: 0.1lh;
+      padding: 0.5lh 1em; border: 0.5px solid var(--border); border-radius: var(--cfg-radius);
+      text-decoration: none; font-weight: 600; --fg: 0.85;
+      & > :where(small) { --fg: -0.6; font-weight: 400; }
+    }
+    & > :where(a:last-child:not(:first-child)) { text-align: end; }
+  }
+}
+
+@layer state {
+  /* the section of the site you are in */
+  :where(.b-links) > :where(a[aria-current]:not([aria-current="false"])) { --fg: -1; }
+}

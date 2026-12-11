@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Colour · CSS</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="docs.css">
+<script src="site.js"></script>
+<!-- Built by tools/docs.mjs from docs/src/color.html. Edit that file, then run: node tools/docs.mjs -->
+</head>
+<body class="s-document">
+
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 12 20 3 11V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h0"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h0"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+</defs></svg>
+
+<header class="s-header">
+  <button type="button" class="c-icon v-mobile v-tablet" aria-label="Open the docs" commandfor="doc-drawer" command="show-modal"><svg><use href="#i-menu"/></svg></button>
+  <a class="b-brand" href="../index.html">CSS</a>
+  <nav class="b-links" aria-label="Site">
+    <a href="start.html">Docs</a>
+    <a href="components.html">Components</a>
+    <a href="https://github.com/Deufel/css">GitHub</a>
+  </nav>
+</header>
+
+<nav class="s-nav" aria-label="Docs">
+  <ul class="c-tree">
+    <li><a href="../index.html"><svg><use href="#i-home"/></svg>Home</a></li>
+    <li><small>Start</small>
+      <ul>
+        <li><a href="start.html">Getting started</a></li>
+        <li><a href="laws.html">The laws</a></li>
+      </ul>
+    </li>
+    <li><small>Engines</small>
+      <ul>
+        <li><a href="color.html" aria-current="page">Colour</a></li>
+        <li><a href="type.html">Type</a></li>
+        <li><a href="gates.html">Display gates</a></li>
+      </ul>
+    </li>
+    <li><small>Building</small>
+      <ul>
+        <li><a href="shells.html">Shells</a></li>
+        <li><a href="layout.html">Layout</a></li>
+        <li><a href="components.html">Components</a></li>
+        <li><a href="blocks.html">Blocks</a></li>
+        <li><a href="utilities.html">Utilities and exceptions</a></li>
+      </ul>
+    </li>
+    <li><small>Behaviour</small>
+      <ul>
+        <li><a href="state.html">State and motion</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+<main class="s-main">
+  <article>
+<h1>Colour</h1>
+<p>You never pick a colour. You set a hue and a few positions, and the engine works out every surface, every ink, every border and the focus ring so they stay readable and match each other. There are no hex values anywhere in a page.</p>
+
+<h2 id="hue">The hue</h2>
+<p><code>--hue</code> is an angle from 0 to 360. It's inherited, so setting it on one element turns everything inside. Drag the slider to turn this page.</p>
+<figure class="b-example">
+  <div>
+    <label><span>--hue</span><small><output>255</output></small><input type="range" min="0" max="360" value="255" data-knob="--hue"></label>
+    <div class="l-row u-start">
+      <button type="button" class="x-pri">Primary</button>
+      <button type="button">Plain</button>
+      <a href="#hue">A link</a>
+      <span class="c-tag">A tag</span>
+    </div>
+  </div>
+  <pre><code>&lt;label&gt;&lt;span&gt;--hue&lt;/span&gt;&lt;small&gt;&lt;output&gt;255&lt;/output&gt;&lt;/small&gt;&lt;input type="range" min="0" max="360" value="255" data-knob="--hue"&gt;&lt;/label&gt;
+&lt;div class="l-row u-start"&gt;
+  &lt;button type="button" class="x-pri"&gt;Primary&lt;/button&gt;
+  &lt;button type="button"&gt;Plain&lt;/button&gt;
+  &lt;a href="#hue"&gt;A link&lt;/a&gt;
+  &lt;span class="c-tag"&gt;A tag&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+<p><code>--hue-shift</code> turns a subtree relative to its parent instead, which is how a chart steps its series round the wheel: <code>style="--hue-shift: 30"</code>, then 60, and so on.</p>
+
+<h2 id="surfaces">Surfaces: --bg and --lift</h2>
+<p><code>--bg</code> places a surface on one walk from −1 to +1. Minus one is the neutral floor, zero is paper, and plus one is the hue at full strength. The ink on top flips by itself when the surface gets dark.</p>
+<figure class="b-example">
+  <div>
+    <div class="l-grid" style="--grid-min: 7rem;">
+      <div class="c-surface" style="--lift: initial; --bg: -1;">−1</div>
+      <div class="c-surface" style="--lift: initial; --bg: -0.5;">−0.5</div>
+      <div class="c-surface" style="--lift: initial; --bg: 0;">0</div>
+      <div class="c-surface" style="--lift: initial; --bg: 0.3;">0.3</div>
+      <div class="c-surface" style="--lift: initial; --bg: 0.6;">0.6</div>
+      <div class="c-surface" style="--lift: initial; --bg: 1;">1</div>
+    </div>
+  </div>
+  <pre><code>&lt;div class="l-grid" style="--grid-min: 7rem;"&gt;
+  &lt;div class="c-surface" style="--lift: initial; --bg: -1;"&gt;−1&lt;/div&gt;
+  &lt;div class="c-surface" style="--lift: initial; --bg: -0.5;"&gt;−0.5&lt;/div&gt;
+  &lt;div class="c-surface" style="--lift: initial; --bg: 0;"&gt;0&lt;/div&gt;
+  &lt;div class="c-surface" style="--lift: initial; --bg: 0.3;"&gt;0.3&lt;/div&gt;
+  &lt;div class="c-surface" style="--lift: initial; --bg: 0.6;"&gt;0.6&lt;/div&gt;
+  &lt;div class="c-surface" style="--lift: initial; --bg: 1;"&gt;1&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+<p><code>--lift</code> is relative: a number of steps above whatever surface holds it. A card is a lift step, so a card inside a tinted band still reads as raised. Use <code>--bg</code> when you mean a place on the walk and <code>--lift</code> when you mean "a bit above my parent".</p>
+<figure class="b-example">
+  <div>
+    <div class="c-card l-column" style="--hue: 200; --bg: 0.15;">
+      <strong>A tinted band, --bg: 0.15</strong>
+      <div class="c-surface">A surface inside it, one lift step up</div>
+    </div>
+  </div>
+  <pre><code>&lt;div class="c-card l-column" style="--hue: 200; --bg: 0.15;"&gt;
+  &lt;strong&gt;A tinted band, --bg: 0.15&lt;/strong&gt;
+  &lt;div class="c-surface"&gt;A surface inside it, one lift step up&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+<p>Only some things paint their background: the shell's regions, <code>.c-card</code>, <code>.c-surface</code>, controls, and anything wearing <code>.u-bg</code>. On anything else, <code>--bg</code> changes nothing until you add <code>.u-bg</code>.</p>
+
+<h2 id="ink">Ink: --fg</h2>
+<p><code>--fg</code> sets the text colour. Its sign picks the kind of ink and its size picks the strength. Negative is neutral grey ink, positive is ink in the hue.</p>
+<figure class="b-example">
+  <div>
+    <div class="l-column">
+      <span style="--fg: -1;">--fg: −1, full neutral ink</span>
+      <span style="--fg: -0.85;">−0.85, the default</span>
+      <span style="--fg: -0.55;">−0.55, quiet</span>
+      <span style="--fg: 0.5;">0.5, a soft colour</span>
+      <span style="--fg: 0.85;">0.85, vivid, how links and coloured numbers look</span>
+    </div>
+  </div>
+  <pre><code>&lt;div class="l-column"&gt;
+  &lt;span style="--fg: -1;"&gt;--fg: −1, full neutral ink&lt;/span&gt;
+  &lt;span style="--fg: -0.85;"&gt;−0.85, the default&lt;/span&gt;
+  &lt;span style="--fg: -0.55;"&gt;−0.55, quiet&lt;/span&gt;
+  &lt;span style="--fg: 0.5;"&gt;0.5, a soft colour&lt;/span&gt;
+  &lt;span style="--fg: 0.85;"&gt;0.85, vivid, how links and coloured numbers look&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+
+<h2 id="chroma">Saturation: --chroma</h2>
+<p><code>--chroma</code> scales how strong every colour is. <code>.u-bw</code> sets it to zero for a black and white subtree.</p>
+<figure class="b-example">
+  <div>
+    <div class="l-row u-start">
+      <div class="l-row"><button type="button" class="x-pri">Full</button><span class="c-tag u-suc">Paid</span></div>
+      <div class="l-row" style="--chroma: 0.4;"><button type="button" class="x-pri">--chroma: 0.4</button><span class="c-tag u-suc">Paid</span></div>
+      <div class="l-row u-bw"><button type="button" class="x-pri">.u-bw</button><span class="c-tag u-suc">Paid</span></div>
+    </div>
+  </div>
+  <pre><code>&lt;div class="l-row u-start"&gt;
+  &lt;div class="l-row"&gt;&lt;button type="button" class="x-pri"&gt;Full&lt;/button&gt;&lt;span class="c-tag u-suc"&gt;Paid&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="l-row" style="--chroma: 0.4;"&gt;&lt;button type="button" class="x-pri"&gt;--chroma: 0.4&lt;/button&gt;&lt;span class="c-tag u-suc"&gt;Paid&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="l-row u-bw"&gt;&lt;button type="button" class="x-pri"&gt;.u-bw&lt;/button&gt;&lt;span class="c-tag u-suc"&gt;Paid&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+
+<h2 id="meaning">Colours that mean something</h2>
+<p>Four helpers lock the hue to a meaning: <code>.u-suc</code> (success), <code>.u-inf</code> (information), <code>.u-wrn</code> (warning) and <code>.u-dgr</code> (danger). They pin the hue no matter what the page's hue is, so use them only for meaning, never to colour something because it looks nice.</p>
+<figure class="b-example">
+  <div>
+    <div class="l-row u-start">
+      <span class="c-tag u-suc">Paid</span>
+      <span class="c-tag u-inf">Sent</span>
+      <span class="c-tag u-wrn">Due soon</span>
+      <span class="c-tag u-dgr">Overdue</span>
+      <button type="button" class="u-dgr">Delete</button>
+    </div>
+  </div>
+  <pre><code>&lt;div class="l-row u-start"&gt;
+  &lt;span class="c-tag u-suc"&gt;Paid&lt;/span&gt;
+  &lt;span class="c-tag u-inf"&gt;Sent&lt;/span&gt;
+  &lt;span class="c-tag u-wrn"&gt;Due soon&lt;/span&gt;
+  &lt;span class="c-tag u-dgr"&gt;Overdue&lt;/span&gt;
+  &lt;button type="button" class="u-dgr"&gt;Delete&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+<p>The four hues are settings: <code>--cfg-hue-suc</code>, <code>--cfg-hue-inf</code>, <code>--cfg-hue-wrn</code> and <code>--cfg-hue-dgr</code>.</p>
+
+<h2 id="theme">Light and dark</h2>
+<p>The page follows the system's light or dark setting. <code>data-ui-theme="light"</code> or <code>"dark"</code> on the root forces one. The switch in the footer of every page here does exactly that. Nothing else changes: the same knobs give the right colours in both.</p>
+<pre><code>&lt;html data-ui-theme="dark"&gt;</code></pre>
+<p><code>.u-dark</code> and <code>.u-light</code> do the same for one part of a page, like a dark panel on a light page.</p>
+<figure class="b-example">
+  <div>
+    <div class="l-grid" style="--grid-min: 12rem;">
+      <div class="u-light c-card l-column"><strong>.u-light</strong><button type="button" class="x-pri">Save</button></div>
+      <div class="u-dark c-card l-column"><strong>.u-dark</strong><button type="button" class="x-pri">Save</button></div>
+    </div>
+  </div>
+  <pre><code>&lt;div class="l-grid" style="--grid-min: 12rem;"&gt;
+  &lt;div class="u-light c-card l-column"&gt;&lt;strong&gt;.u-light&lt;/strong&gt;&lt;button type="button" class="x-pri"&gt;Save&lt;/button&gt;&lt;/div&gt;
+  &lt;div class="u-dark c-card l-column"&gt;&lt;strong&gt;.u-dark&lt;/strong&gt;&lt;button type="button" class="x-pri"&gt;Save&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+
+<h2 id="derived">Borders and focus</h2>
+<p>Every surface also works out <code>--border</code> and <code>--focus</code> from itself. Read them when you draw a line or a ring of your own. Never set them.</p>
+<pre><code>border-block-end: 0.5px solid var(--border);</code></pre>
+
+<h2 id="settings">Settings</h2>
+<p>Engine settings start with <code>--cfg-</code> and each has one home in the theme layer. The ones you're most likely to change:</p>
+<table>
+  <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>--hue</code></td><td>255</td><td>The page's hue, set on the root</td></tr>
+    <tr><td><code>--cfg-hue-suc</code> … <code>-dgr</code></td><td>145, 255, 75, 25</td><td>The four meaning hues</td></tr>
+    <tr><td><code>--cfg-radius</code></td><td>9px</td><td>The corner of every control and card. <code>data-ui-radius="0"</code> to <code>"3"</code> picks one of four.</td></tr>
+  </tbody>
+</table>
+  </article>
+  <nav class="b-pager" aria-label="Pages">
+    <a href="laws.html"><small>Previous</small>The laws</a>
+    <a href="type.html"><small>Next</small>Type</a>
+  </nav>
+</main>
+
+<aside class="s-aside" aria-label="On this page">
+  <small>On this page</small>
+  <ul class="c-tree">
+    <li><a href="#hue">The hue</a></li>
+    <li><a href="#surfaces">Surfaces: --bg and --lift</a></li>
+    <li><a href="#ink">Ink: --fg</a></li>
+    <li><a href="#chroma">Saturation: --chroma</a></li>
+    <li><a href="#meaning">Colours that mean something</a></li>
+    <li><a href="#theme">Light and dark</a></li>
+    <li><a href="#derived">Borders and focus</a></li>
+    <li><a href="#settings">Settings</a></li>
+  </ul>
+</aside>
+
+<footer class="s-footer">
+  <div class="l-spread">
+    <small>CSS: one stylesheet, a few knobs. These pages are built with it.</small>
+    <div class="c-button-group" role="radiogroup" aria-label="Theme" data-theme-switch>
+      <label class="c-btn"><input type="radio" name="theme" value="" checked> System</label>
+      <label class="c-btn"><input type="radio" name="theme" value="light"> Light</label>
+      <label class="c-btn"><input type="radio" name="theme" value="dark"> Dark</label>
+    </div>
+  </div>
+</footer>
+
+<dialog class="c-drawer c-drawer-left" id="doc-drawer" closedby="any" aria-label="Docs">
+  <nav class="l-column" aria-label="Docs">
+    <header class="l-spread"><strong>CSS docs</strong><button type="button" class="c-icon" aria-label="Close" commandfor="doc-drawer" command="close"><svg><use href="#i-x"/></svg></button></header>
+    <ul class="c-tree">
+      <li><a href="../index.html"><svg><use href="#i-home"/></svg>Home</a></li>
+      <li><small>Start</small>
+        <ul>
+          <li><a href="start.html">Getting started</a></li>
+          <li><a href="laws.html">The laws</a></li>
+        </ul>
+      </li>
+      <li><small>Engines</small>
+        <ul>
+          <li><a href="color.html" aria-current="page">Colour</a>
+            <ul>
+              <li><a href="#hue">The hue</a></li>
+              <li><a href="#surfaces">Surfaces: --bg and --lift</a></li>
+              <li><a href="#ink">Ink: --fg</a></li>
+              <li><a href="#chroma">Saturation: --chroma</a></li>
+              <li><a href="#meaning">Colours that mean something</a></li>
+              <li><a href="#theme">Light and dark</a></li>
+              <li><a href="#derived">Borders and focus</a></li>
+              <li><a href="#settings">Settings</a></li>
+            </ul>
+          </li>
+          <li><a href="type.html">Type</a></li>
+          <li><a href="gates.html">Display gates</a></li>
+        </ul>
+      </li>
+      <li><small>Building</small>
+        <ul>
+          <li><a href="shells.html">Shells</a></li>
+          <li><a href="layout.html">Layout</a></li>
+          <li><a href="components.html">Components</a></li>
+          <li><a href="blocks.html">Blocks</a></li>
+          <li><a href="utilities.html">Utilities and exceptions</a></li>
+        </ul>
+      </li>
+      <li><small>Behaviour</small>
+        <ul>
+          <li><a href="state.html">State and motion</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Type · CSS</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="docs.css">
+<script src="site.js"></script>
+<!-- Built by tools/docs.mjs from docs/src/type.html. Edit that file, then run: node tools/docs.mjs -->
+</head>
+<body class="s-document">
+
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 12 20 3 11V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h0"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h0"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+</defs></svg>
+
+<header class="s-header">
+  <button type="button" class="c-icon v-mobile v-tablet" aria-label="Open the docs" commandfor="doc-drawer" command="show-modal"><svg><use href="#i-menu"/></svg></button>
+  <a class="b-brand" href="../index.html">CSS</a>
+  <nav class="b-links" aria-label="Site">
+    <a href="start.html">Docs</a>
+    <a href="components.html">Components</a>
+    <a href="https://github.com/Deufel/css">GitHub</a>
+  </nav>
+</header>
+
+<nav class="s-nav" aria-label="Docs">
+  <ul class="c-tree">
+    <li><a href="../index.html"><svg><use href="#i-home"/></svg>Home</a></li>
+    <li><small>Start</small>
+      <ul>
+        <li><a href="start.html">Getting started</a></li>
+        <li><a href="laws.html">The laws</a></li>
+      </ul>
+    </li>
+    <li><small>Engines</small>
+      <ul>
+        <li><a href="color.html">Colour</a></li>
+        <li><a href="type.html" aria-current="page">Type</a></li>
+        <li><a href="gates.html">Display gates</a></li>
+      </ul>
+    </li>
+    <li><small>Building</small>
+      <ul>
+        <li><a href="shells.html">Shells</a></li>
+        <li><a href="layout.html">Layout</a></li>
+        <li><a href="components.html">Components</a></li>
+        <li><a href="blocks.html">Blocks</a></li>
+        <li><a href="utilities.html">Utilities and exceptions</a></li>
+      </ul>
+    </li>
+    <li><small>Behaviour</small>
+      <ul>
+        <li><a href="state.html">State and motion</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+<main class="s-main">
+  <article>
+<h1>Type</h1>
+<p>Type is also the spacing system. Every gap, padding and control height is written in <code>lh</code> (a line) or <code>em</code>, so when the text gets bigger the room around it grows with it. There's no separate spacing scale to keep in step.</p>
+
+<h2 id="steps">Steps</h2>
+<p><code>--type</code> is a step on one scale. Each step up is about 18% larger. Elements already have a step: <code>h1</code> is 3, <code>h2</code> 2, <code>h3</code> 1, <code>h4</code> to <code>h6</code> 0, <code>p</code> −1, <code>small</code> −2, and <code>sub</code> and <code>sup</code> −3. Bare text and controls are at 0.</p>
+<figure class="b-example">
+  <div>
+    <div class="l-column" style="--gap: 0;">
+      <span style="--type: 3;">Step 3</span>
+      <span style="--type: 2;">Step 2</span>
+      <span style="--type: 1;">Step 1</span>
+      <span style="--type: 0;">Step 0, the body</span>
+      <span style="--type: -1;">Step −1, a paragraph</span>
+      <span style="--type: -2;">Step −2, small print</span>
+    </div>
+  </div>
+  <pre><code>&lt;div class="l-column" style="--gap: 0;"&gt;
+  &lt;span style="--type: 3;"&gt;Step 3&lt;/span&gt;
+  &lt;span style="--type: 2;"&gt;Step 2&lt;/span&gt;
+  &lt;span style="--type: 1;"&gt;Step 1&lt;/span&gt;
+  &lt;span style="--type: 0;"&gt;Step 0, the body&lt;/span&gt;
+  &lt;span style="--type: -1;"&gt;Step −1, a paragraph&lt;/span&gt;
+  &lt;span style="--type: -2;"&gt;Step −2, small print&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+<p>The scale is absolute, so steps never add up. A step −1 inside a step −1 is still −1, and you can use fractions like −0.5.</p>
+
+<h2 id="type-is-spacing">One knob moves the spacing too</h2>
+<p><code>--type</code> is inherited. Set it on a container and the text, the gaps, the padding and the button heights inside all move together.</p>
+<figure class="b-example">
+  <div>
+    <div class="l-grid" style="--grid-min: 14rem;">
+      <div class="c-card l-column" style="--type: -1;">
+        <strong>--type: −1</strong>
+        <div class="l-row"><button type="button">Cancel</button><button type="button" class="x-pri">Save</button></div>
+      </div>
+      <div class="c-card l-column">
+        <strong>--type: 0</strong>
+        <div class="l-row"><button type="button">Cancel</button><button type="button" class="x-pri">Save</button></div>
+      </div>
+      <div class="c-card l-column" style="--type: 1;">
+        <strong>--type: 1</strong>
+        <div class="l-row"><button type="button">Cancel</button><button type="button" class="x-pri">Save</button></div>
+      </div>
+    </div>
+  </div>
+  <pre><code>&lt;div class="l-grid" style="--grid-min: 14rem;"&gt;
+  &lt;div class="c-card l-column" style="--type: -1;"&gt;
+    &lt;strong&gt;--type: −1&lt;/strong&gt;
+    &lt;div class="l-row"&gt;&lt;button type="button"&gt;Cancel&lt;/button&gt;&lt;button type="button" class="x-pri"&gt;Save&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="c-card l-column"&gt;
+    &lt;strong&gt;--type: 0&lt;/strong&gt;
+    &lt;div class="l-row"&gt;&lt;button type="button"&gt;Cancel&lt;/button&gt;&lt;button type="button" class="x-pri"&gt;Save&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="c-card l-column" style="--type: 1;"&gt;
+    &lt;strong&gt;--type: 1&lt;/strong&gt;
+    &lt;div class="l-row"&gt;&lt;button type="button"&gt;Cancel&lt;/button&gt;&lt;button type="button" class="x-pri"&gt;Save&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+<p>That's why components never set their own size. Where something should be smaller or bigger, the page sets <code>--type</code> on it.</p>
+
+<h2 id="screens">Right on any screen</h2>
+<p>The scale is stated at three screens: a phone (360px wide), the design screen (1280px) and a large one (3840px). Between them each step grows in a straight line with the screen's width, so text is comfortable on a phone and on a 4K monitor without breakpoints. A wide but short screen is measured by its height instead, so it doesn't get more text than its lines can hold.</p>
+<table>
+  <thead><tr><th>Screen</th><th>Width</th><th>Step 0</th></tr></thead>
+  <tbody>
+    <tr><td>Small</td><td>360px</td><td>13.4px</td></tr>
+    <tr><td>Design</td><td>1280px</td><td>14.7px</td></tr>
+    <tr><td>Large</td><td>3840px</td><td>34px</td></tr>
+  </tbody>
+</table>
+<p>The settings are <code>--cfg-type-min-*</code>, <code>--cfg-type-mid-*</code> and <code>--cfg-type-max-*</code>, each with a width (<code>-vw</code>), a base size (<code>-base</code>) and a ratio (<code>-ratio</code>).</p>
+
+<h2 id="size">The reader's size</h2>
+<p><code>data-ui-size</code> multiplies the whole scale, for a person who wants everything a bit larger or smaller: <code>sm</code> is 0.9, <code>md</code> 1, <code>lg</code> 1.1 and <code>xl</code> 1.35. Everything measured in lines and characters follows.</p>
+<figure class="b-example">
+  <div>
+    <div class="l-grid" style="--grid-min: 12rem;">
+      <div class="c-card l-column" data-ui-size="sm"><strong>sm</strong><p>The same card.</p></div>
+      <div class="c-card l-column" data-ui-size="lg"><strong>lg</strong><p>The same card.</p></div>
+      <div class="c-card l-column" data-ui-size="xl"><strong>xl</strong><p>The same card.</p></div>
+    </div>
+  </div>
+  <pre><code>&lt;div class="l-grid" style="--grid-min: 12rem;"&gt;
+  &lt;div class="c-card l-column" data-ui-size="sm"&gt;&lt;strong&gt;sm&lt;/strong&gt;&lt;p&gt;The same card.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="c-card l-column" data-ui-size="lg"&gt;&lt;strong&gt;lg&lt;/strong&gt;&lt;p&gt;The same card.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="c-card l-column" data-ui-size="xl"&gt;&lt;strong&gt;xl&lt;/strong&gt;&lt;p&gt;The same card.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+
+<h2 id="units">Which unit when</h2>
+<ul>
+  <li>Space between and inside things: <code>lh</code>. It follows the text's own size.</li>
+  <li>Widths: <code>ch</code> or <code>rem</code>. A reading column is about 70<code>ch</code>.</li>
+  <li>Never <code>px</code> for spacing. A hairline (<code>0.5px</code>) is the one exception.</li>
+  <li>A layout that changes with width asks its container, in <code>ch</code>: "how many characters fit here at the size this person reads?" A media query can't answer that, because <code>ch</code> in <code>@media</code> ignores the page's font.</li>
+</ul>
+
+<h2 id="numbers">Numbers</h2>
+<p>The number helpers set figures so they line up and say what they mean. Colour shows whether a change is good or bad. Style shows how certain or how old a number is.</p>
+<figure class="b-example">
+  <div>
+    <p>
+      <span class="u-num">$48,210</span> ·
+      <span class="u-num u-num-good">+12%</span> ·
+      <span class="u-num u-num-bad">−3%</span> ·
+      <span class="u-num u-num-flat">0%</span> ·
+      <span class="u-num u-est">~140</span> ·
+      <span class="u-num u-past">118 last year</span>
+    </p>
+  </div>
+  <pre><code>&lt;p&gt;
+  &lt;span class="u-num"&gt;$48,210&lt;/span&gt; ·
+  &lt;span class="u-num u-num-good"&gt;+12%&lt;/span&gt; ·
+  &lt;span class="u-num u-num-bad"&gt;−3%&lt;/span&gt; ·
+  &lt;span class="u-num u-num-flat"&gt;0%&lt;/span&gt; ·
+  &lt;span class="u-num u-est"&gt;~140&lt;/span&gt; ·
+  &lt;span class="u-num u-past"&gt;118 last year&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+</figure>
+<p><code>.u-num</code> keeps the digits on one line at equal widths. <code>.u-num-good</code> and <code>.u-num-bad</code> colour by whether the change is good, not by its sign. <code>.u-est</code> marks an estimate and <code>.u-past</code> a previous period.</p>
+  </article>
+  <nav class="b-pager" aria-label="Pages">
+    <a href="color.html"><small>Previous</small>Colour</a>
+    <a href="gates.html"><small>Next</small>Display gates</a>
+  </nav>
+</main>
+
+<aside class="s-aside" aria-label="On this page">
+  <small>On this page</small>
+  <ul class="c-tree">
+    <li><a href="#steps">Steps</a></li>
+    <li><a href="#type-is-spacing">One knob moves the spacing too</a></li>
+    <li><a href="#screens">Right on any screen</a></li>
+    <li><a href="#size">The reader's size</a></li>
+    <li><a href="#units">Which unit when</a></li>
+    <li><a href="#numbers">Numbers</a></li>
+  </ul>
+</aside>
+
+<footer class="s-footer">
+  <div class="l-spread">
+    <small>CSS: one stylesheet, a few knobs. These pages are built with it.</small>
+    <div class="c-button-group" role="radiogroup" aria-label="Theme" data-theme-switch>
+      <label class="c-btn"><input type="radio" name="theme" value="" checked> System</label>
+      <label class="c-btn"><input type="radio" name="theme" value="light"> Light</label>
+      <label class="c-btn"><input type="radio" name="theme" value="dark"> Dark</label>
+    </div>
+  </div>
+</footer>
+
+<dialog class="c-drawer c-drawer-left" id="doc-drawer" closedby="any" aria-label="Docs">
+  <nav class="l-column" aria-label="Docs">
+    <header class="l-spread"><strong>CSS docs</strong><button type="button" class="c-icon" aria-label="Close" commandfor="doc-drawer" command="close"><svg><use href="#i-x"/></svg></button></header>
+    <ul class="c-tree">
+      <li><a href="../index.html"><svg><use href="#i-home"/></svg>Home</a></li>
+      <li><small>Start</small>
+        <ul>
+          <li><a href="start.html">Getting started</a></li>
+          <li><a href="laws.html">The laws</a></li>
+        </ul>
+      </li>
+      <li><small>Engines</small>
+        <ul>
+          <li><a href="color.html">Colour</a></li>
+          <li><a href="type.html" aria-current="page">Type</a>
+            <ul>
+              <li><a href="#steps">Steps</a></li>
+              <li><a href="#type-is-spacing">One knob moves the spacing too</a></li>
+              <li><a href="#screens">Right on any screen</a></li>
+              <li><a href="#size">The reader's size</a></li>
+              <li><a href="#units">Which unit when</a></li>
+              <li><a href="#numbers">Numbers</a></li>
+            </ul>
+          </li>
+          <li><a href="gates.html">Display gates</a></li>
+        </ul>
+      </li>
+      <li><small>Building</small>
+        <ul>
+          <li><a href="shells.html">Shells</a></li>
+          <li><a href="layout.html">Layout</a></li>
+          <li><a href="components.html">Components</a></li>
+          <li><a href="blocks.html">Blocks</a></li>
+          <li><a href="utilities.html">Utilities and exceptions</a></li>
+        </ul>
+      </li>
+      <li><small>Behaviour</small>
+        <ul>
+          <li><a href="state.html">State and motion</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</dialog>
+
+</body>
+</html>

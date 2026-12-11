@@ -14,7 +14,15 @@ A product commits a copy and owns it from then on. The laws: zero
 specificity, no `!important`, locality — a block's rule holds everything
 about the block. `node tools/check.mjs styles.css` checks them, and CI runs it.
 
-## The demo
+## The docs
 
-`demo.html` — the app shell with every component on one page. `paper.html` — the
-s-paper shell. Open them from a clone (they link `styles.css` relatively).
+`index.html` is the home page (an s-marketing page) and `docs/*.html` the
+documentation (an s-document site), every example in it live. Open them
+from a clone; they link `styles.css` relatively. The pages are built from
+`docs/src/` by `node tools/docs.mjs` (no dependencies), which writes each
+example's markup once and shows it both live and as a listing. Edit the
+source, then rebuild; CI fails if a built page is out of date.
+
+The full-page examples: `demo.html` (the app shell with every component),
+`paper.html` (s-paper) and `marketing.html` (s-marketing for a made-up
+product).
