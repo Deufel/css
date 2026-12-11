@@ -2,6 +2,8 @@
 
 `styles.css` — one file, twelve cascade positions, four engines: a general
 design engine. `email.css` — the micro edition a mail inlines.
+`highlight.js` — syntax highlighting coloured by the engine's knobs (see
+[Colour](docs/color.html#code)).
 `AGENTS.md` — how to author on it. `docs/` holds the rest, starting with
 [the ethos](docs/ethos.md).
 

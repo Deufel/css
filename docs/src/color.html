@@ -105,7 +105,7 @@
 
 <h2 id="theme">Light and dark</h2>
 <p>The page follows the system's light or dark setting. <code>data-ui-theme="light"</code> or <code>"dark"</code> on the root forces one. The switch in the footer of every page here does exactly that. Nothing else changes: the same knobs give the right colours in both.</p>
-<pre><code>&lt;html data-ui-theme="dark"&gt;</code></pre>
+<pre><code class="html">&lt;html data-ui-theme="dark"&gt;</code></pre>
 <p><code>.u-dark</code> and <code>.u-light</code> do the same for one part of a page, like a dark panel on a light page.</p>
 <example>
   <div class="l-grid" style="--grid-min: 12rem;">
@@ -116,7 +116,25 @@
 
 <h2 id="derived">Borders and focus</h2>
 <p>Every surface also works out <code>--border</code> and <code>--focus</code> from itself. Read them when you draw a line or a ring of your own. Never set them.</p>
-<pre><code>border-block-end: 0.5px solid var(--border);</code></pre>
+<pre><code class="css">border-block-end: 0.5px solid var(--border);</code></pre>
+
+<h2 id="code">Code: highlight.js</h2>
+<p><code>highlight.js</code>, beside <code>styles.css</code>, colours code in a <code>&lt;pre&gt;&lt;code class="css"&gt;</code> (also <code>html</code>, <code>javascript</code>, <code>python</code>, <code>go</code>, <code>sqlite</code>, or <code>language-*</code>). It adds no spans and no classes: it marks the tokens with the browser's Custom Highlight API, and each kind of token is a pair of knobs, an <code>--fg</code> and a <code>--hue-shift</code>. Strings are <code>--fg: 0.85</code> turned −110°, comments <code>--fg: -0.5</code>, punctuation <code>--fg: -0.55</code>.</p>
+<p>So the colours are the engine's. They follow <code>--hue</code>, the theme, a <code>.u-dark</code> pocket and the surface they sit on, live. Every code block on these pages is coloured this way.</p>
+<pre><code class="html">&lt;script src="highlight.js" defer&gt;&lt;/script&gt;</code></pre>
+<figure class="b-example">
+  <div>
+    <div class="l-grid" style="--grid-min: 16rem;">
+<pre style="--hue: 150"><code class="javascript">// --hue: 150 on the pre
+const tag = (word) =&gt; `#${word}`;
+export default tag("css");</code></pre>
+<pre class="u-dark"><code class="python">@cache  # a .u-dark pocket
+def area(r: float) -&gt; float:
+    return 3.14159 * r ** 2</code></pre>
+    </div>
+  </div>
+</figure>
+<p>Call <code>highlightAll()</code> again after you add code to the page. To re-tune a kind of token, set <code>highlightAll.roles.string = { fg: 0.9, shift: -100 }</code> and call it. A plain <code>::highlight(hl-string)</code> rule of your own also wins, since the script's rules sit in <code>@layer highlight</code>.</p>
 
 <h2 id="settings">Settings</h2>
 <p>Engine settings start with <code>--cfg-</code> and each has one home in the theme layer. The ones you're most likely to change:</p>
