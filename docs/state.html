@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="docs.css">
 <script src="site.js"></script>
+<script src="../highlight.js" defer></script>
 <!-- Built by tools/docs.mjs from docs/src/state.html. Edit that file, then run: node tools/docs.mjs -->
 </head>
 <body class="s-document">
@@ -103,7 +104,7 @@
     </div>
     <label><span>Email</span><small>needs an @</small><input type="email" value="nobody.example" aria-invalid="true"></label>
   </div>
-  <pre><code>&lt;div class="l-row u-start"&gt;
+  <pre><code class="html">&lt;div class="l-row u-start"&gt;
   &lt;button type="button" aria-pressed="true"&gt;Pressed&lt;/button&gt;
   &lt;button type="button" aria-pressed="false"&gt;Not pressed&lt;/button&gt;
   &lt;button type="button" disabled&gt;Disabled&lt;/button&gt;
@@ -131,7 +132,7 @@
 
 <h2 id="hover">Hover</h2>
 <p>Every hover rule sits inside <code>@media (hover: hover)</code>, so a touch screen never keeps a stuck hover after a tap. And nothing moves on hover: no shift, no growth, no layout change. A hover only changes colour.</p>
-<pre><code>@media (hover: hover) {
+<pre><code class="css">@media (hover: hover) {
   :where(.b-orders li):where(:hover) { --lift: 0.1; }
 }</code></pre>
 
@@ -158,7 +159,7 @@
       <div class="l-spread"><h3>Ten times slower</h3><button type="button" class="c-icon" aria-label="Close" commandfor="slow-drawer" command="close"><svg><use href="#i-x"/></svg></button></div>
     </dialog>
   </div>
-  <pre><code>&lt;div class="l-row u-start"&gt;
+  <pre><code class="html">&lt;div class="l-row u-start"&gt;
   &lt;div class="l-row" data-ui-motion="debug"&gt;&lt;button type="button" commandfor="slow-drawer" command="show-modal"&gt;Open a drawer at debug speed&lt;/button&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;dialog class="c-drawer c-drawer-right" id="slow-drawer" closedby="any" data-ui-motion="debug"&gt;

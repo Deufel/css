@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="docs.css">
 <script src="site.js"></script>
+<script src="../highlight.js" defer></script>
 <!-- Built by tools/docs.mjs from docs/src/shells.html. Edit that file, then run: node tools/docs.mjs -->
 </head>
 <body class="s-document">
@@ -106,7 +107,7 @@
   <iframe src="../demo.html" title="The app shell demo" loading="lazy"></iframe>
   <figcaption><a href="../demo.html">Open demo.html on its own</a> to try it at any width.</figcaption>
 </figure>
-<pre><code>&lt;body&gt;
+<pre><code class="html">&lt;body&gt;
   &lt;div class="s-app"&gt;
     &lt;nav class="s-nav v-tablet v-desktop"&gt;…&lt;/nav&gt;
     &lt;header class="s-main-header"&gt;…&lt;/header&gt;
@@ -125,7 +126,7 @@
   <li>From 768px the tree stands beside the page.</li>
   <li>From 1200px the "on this page" list joins on the other side.</li>
 </ul>
-<pre><code>&lt;body class="s-document"&gt;
+<pre><code class="html">&lt;body class="s-document"&gt;
   &lt;header class="s-header"&gt;
     &lt;button class="c-icon v-mobile v-tablet" commandfor="tree" command="show-modal"&gt;…&lt;/button&gt;
     …
@@ -154,7 +155,7 @@
   <iframe src="../index.html" title="The home page, an s-marketing page" loading="lazy"></iframe>
   <figcaption>The bands are the <a href="blocks.html">landing-page blocks</a> in <code>marketing.css</code>.</figcaption>
 </figure>
-<pre><code>&lt;body class="s-marketing"&gt;
+<pre><code class="html">&lt;body class="s-marketing"&gt;
   &lt;header class="s-header u-glass"&gt;…&lt;/header&gt;
   &lt;main class="s-main"&gt;
     &lt;section class="b-hero"&gt;…&lt;/section&gt;
@@ -177,7 +178,7 @@
   <iframe src="../paper.html" title="The paper shell demo" loading="lazy"></iframe>
   <figcaption><a href="../paper.html">Open paper.html on its own</a>.</figcaption>
 </figure>
-<pre><code>&lt;body class="s-paper"&gt;
+<pre><code class="html">&lt;body class="s-paper"&gt;
   &lt;article class="s-sheet u-latex"&gt;…&lt;/article&gt;
 &lt;/body&gt;</code></pre>
 <p>The knobs are <code>--paper-w</code> and <code>--paper-h</code> (8.5in by 11in) and <code>--paper-margin</code> (0.5in), set on a sheet or on the body. <code>.u-latex</code> sets text the way LaTeX does: justified and hyphenated. Wrap it in <code>.l-columns</code> for a two-column page, and use a <code>table.c-table-tufte</code> for a table that reads well on paper. The <a href="../paper.html">paper demo</a> shows all three.</p>

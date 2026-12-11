@@ -6,7 +6,7 @@ css: ../marketing.css
 
 <h2 id="shape">The shape of a block</h2>
 <p>A block is a class on a semantic element, never a custom tag, so the element keeps its meaning: <code>&lt;section class="b-orders"&gt;</code>, <code>&lt;article class="b-event"&gt;</code>, <code>&lt;nav class="b-pager"&gt;</code>. Everything about it is in one rule:</p>
-<pre><code>@layer block {
+<pre><code class="css">@layer block {
   :where(.b-orders) {
     display: flex; flex-direction: column; gap: 0.25lh;
     &amp; &gt; :where(header) { … }                     /* its parts, by element */
@@ -28,7 +28,7 @@ css: ../marketing.css
     <a href="utilities.html"><small>Next</small>Utilities and exceptions</a>
   </nav>
 </example>
-<pre><code>:where(.b-pager) {
+<pre><code class="css">:where(.b-pager) {
   display: grid; grid-template-columns: 1fr 1fr; gap: 1em;
   margin-block-start: 2lh; padding-block-start: 1lh;
   border-block-start: 0.5px solid var(--border);
@@ -43,7 +43,7 @@ css: ../marketing.css
 
 <h2 id="landing">The landing-page kit</h2>
 <p><code>marketing.css</code> is a kit of blocks for an <a href="shells.html#s-marketing"><code>s-marketing</code></a> page. Load it after the stylesheet. Each block is a band: a full-width <code>section</code> in <code>.s-main</code>. Colour and room are knobs on the band, never variants: <code>style="--bg: 0.9"</code> makes a strong band, <code>style="--marketing-rhythm: 5"</code> a roomier one.</p>
-<pre><code>&lt;link rel="stylesheet" href="styles.css"&gt;
+<pre><code class="html">&lt;link rel="stylesheet" href="styles.css"&gt;
 &lt;link rel="stylesheet" href="marketing.css"&gt;</code></pre>
 <p>Each example below is a small <code>s-marketing</code> page of its own, with the shell's knobs set on it, so the bands lay out as they would on a real page. The <a href="../index.html">home page</a> uses all of them.</p>
 

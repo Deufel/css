@@ -62,7 +62,7 @@ function examples(html) {
     const code = dedent(body);
     return `${indent}<figure class="b-example">\n` +
       `${indent}  <div${attrs}>\n${code.split("\n").map((l) => (l ? indent + "    " + l : l)).join("\n")}\n${indent}  </div>\n` +
-      `${indent}  <pre><code>${esc(code)}</code></pre>\n` +
+      `${indent}  <pre><code class="html">${esc(code)}</code></pre>\n` +
       `${indent}</figure>`;
   });
 }
@@ -131,6 +131,7 @@ function page({ slug, title }, i) {
 <title>${esc(title)} · CSS</title>
 ${sheets.map((h) => `<link rel="stylesheet" href="${h}">`).join("\n")}
 <script src="site.js"></script>
+<script src="../highlight.js" defer></script>
 <!-- Built by tools/docs.mjs from docs/src/${slug}.html. Edit that file, then run: node tools/docs.mjs -->
 </head>
 <body class="s-document">

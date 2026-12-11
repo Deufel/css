@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="docs.css">
 <script src="site.js"></script>
+<script src="../highlight.js" defer></script>
 <!-- Built by tools/docs.mjs from docs/src/laws.html. Edit that file, then run: node tools/docs.mjs -->
 </head>
 <body class="s-document">
@@ -92,7 +93,7 @@
 
 <h2 id="specificity">1. Zero specificity</h2>
 <p>Every selector is wrapped in <code>:where()</code>, so every rule weighs the same. Inside a layer, the later rule wins, and that's the only tie-breaker. If two rules fight, that's a bug to fix at its root, never something to win with a heavier selector.</p>
-<pre><code>/* yes */
+<pre><code class="css">/* yes */
 :where(.b-orders) &gt; :where(header) { … }
 
 /* no: this weighs (0,1,1) and beats things it shouldn't */
@@ -103,7 +104,7 @@
 
 <h2 id="layers">3. The layer order is the cascade</h2>
 <p>The order is declared once at the top of the file, and it decides what beats what:</p>
-<pre><code>@layer reset,
+<pre><code class="css">@layer reset,
        core.color, core.type, core.shell,
        theme, base,
        composition, block, utility,

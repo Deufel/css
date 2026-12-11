@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="docs.css">
 <script src="site.js"></script>
+<script src="../highlight.js" defer></script>
 <!-- Built by tools/docs.mjs from docs/src/layout.html. Edit that file, then run: node tools/docs.mjs -->
 </head>
 <body class="s-document">
@@ -99,7 +100,7 @@
       <span>Overview</span><span>Orders</span><span>Customers</span><span>Reports</span>
     </div>
   </div>
-  <pre><code>&lt;div class="l-row" style="--gap: 1em; --rule: 1px solid var(--border);"&gt;
+  <pre><code class="html">&lt;div class="l-row" style="--gap: 1em; --rule: 1px solid var(--border);"&gt;
   &lt;span&gt;Overview&lt;/span&gt;&lt;span&gt;Orders&lt;/span&gt;&lt;span&gt;Customers&lt;/span&gt;&lt;span&gt;Reports&lt;/span&gt;
 &lt;/div&gt;</code></pre>
 </figure>
@@ -111,7 +112,7 @@
     <div class="l-row"><span class="c-avatar">MD</span><strong>Mike</strong><span class="c-tag u-suc">Online</span></div>
     <div class="l-column"><strong>Column</strong><span>One</span><span>Two</span></div>
   </div>
-  <pre><code>&lt;div class="l-row"&gt;&lt;span class="c-avatar"&gt;MD&lt;/span&gt;&lt;strong&gt;Mike&lt;/strong&gt;&lt;span class="c-tag u-suc"&gt;Online&lt;/span&gt;&lt;/div&gt;
+  <pre><code class="html">&lt;div class="l-row"&gt;&lt;span class="c-avatar"&gt;MD&lt;/span&gt;&lt;strong&gt;Mike&lt;/strong&gt;&lt;span class="c-tag u-suc"&gt;Online&lt;/span&gt;&lt;/div&gt;
 &lt;div class="l-column"&gt;&lt;strong&gt;Column&lt;/strong&gt;&lt;span&gt;One&lt;/span&gt;&lt;span&gt;Two&lt;/span&gt;&lt;/div&gt;</code></pre>
 </figure>
 
@@ -121,7 +122,7 @@
   <div>
     <div class="l-spread"><strong>Invoices</strong><button type="button" class="x-pri">New invoice</button></div>
   </div>
-  <pre><code>&lt;div class="l-spread"&gt;&lt;strong&gt;Invoices&lt;/strong&gt;&lt;button type="button" class="x-pri"&gt;New invoice&lt;/button&gt;&lt;/div&gt;</code></pre>
+  <pre><code class="html">&lt;div class="l-spread"&gt;&lt;strong&gt;Invoices&lt;/strong&gt;&lt;button type="button" class="x-pri"&gt;New invoice&lt;/button&gt;&lt;/div&gt;</code></pre>
 </figure>
 <p><code>.l-spread-column</code> does the same top to bottom. <code>.l-lcr</code> is three slots: start, centre and end.</p>
 
@@ -132,7 +133,7 @@
     <div class="l-flank"><span class="c-avatar">AK</span><span class="u-truncate">Anna Kowalski, a long name that gets cut off before it pushes anything</span></div>
     <div class="l-flank-end"><span class="u-truncate">A long line of text that takes what's left</span><button type="button">Edit</button></div>
   </div>
-  <pre><code>&lt;div class="l-flank"&gt;&lt;span class="c-avatar"&gt;AK&lt;/span&gt;&lt;span class="u-truncate"&gt;Anna Kowalski, a long name that gets cut off before it pushes anything&lt;/span&gt;&lt;/div&gt;
+  <pre><code class="html">&lt;div class="l-flank"&gt;&lt;span class="c-avatar"&gt;AK&lt;/span&gt;&lt;span class="u-truncate"&gt;Anna Kowalski, a long name that gets cut off before it pushes anything&lt;/span&gt;&lt;/div&gt;
 &lt;div class="l-flank-end"&gt;&lt;span class="u-truncate"&gt;A long line of text that takes what's left&lt;/span&gt;&lt;button type="button"&gt;Edit&lt;/button&gt;&lt;/div&gt;</code></pre>
 </figure>
 
@@ -144,7 +145,7 @@
       <div class="c-surface">One</div><div class="c-surface">Two</div><div class="c-surface">Three</div><div class="c-surface">Four</div>
     </div>
   </div>
-  <pre><code>&lt;div class="l-grid" style="--grid-min: 10rem;"&gt;
+  <pre><code class="html">&lt;div class="l-grid" style="--grid-min: 10rem;"&gt;
   &lt;div class="c-surface"&gt;One&lt;/div&gt;&lt;div class="c-surface"&gt;Two&lt;/div&gt;&lt;div class="c-surface"&gt;Three&lt;/div&gt;&lt;div class="c-surface"&gt;Four&lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </figure>
@@ -161,7 +162,7 @@
       <p>The children flow down the first column and on into the second, and the browser balances the two so that they end level. A header crosses both, the way a paper's title block does.</p>
     </div>
   </div>
-  <pre><code>&lt;div class="l-columns u-latex" lang="en" style="--rule: 1px solid var(--border);"&gt;
+  <pre><code class="html">&lt;div class="l-columns u-latex" lang="en" style="--rule: 1px solid var(--border);"&gt;
   &lt;header&gt;&lt;strong&gt;Two columns&lt;/strong&gt;&lt;/header&gt;
   &lt;p&gt;Text in a column wider than about seventy characters is hard to follow from the end of one line to the start of the next. A journal halves the measure instead, and the eye has a short way to travel back.&lt;/p&gt;
   &lt;p&gt;The children flow down the first column and on into the second, and the browser balances the two so that they end level. A header crosses both, the way a paper's title block does.&lt;/p&gt;
@@ -178,7 +179,7 @@
       </div>
     </div>
   </div>
-  <pre><code>&lt;div class="l-frame" style="--ratio: 21 / 9;"&gt;
+  <pre><code class="html">&lt;div class="l-frame" style="--ratio: 21 / 9;"&gt;
   &lt;div class="l-stack u-bg" style="--bg: 0.5;"&gt;
     &lt;div class="c-veil"&gt;&lt;strong&gt;Laid over&lt;/strong&gt;&lt;small&gt;A veil on top of its stack sibling&lt;/small&gt;&lt;/div&gt;
   &lt;/div&gt;
@@ -195,7 +196,7 @@
       <section class="c-card" style="--area: list;" aria-labelledby="list-t"><header><hgroup><h3 id="list-t">Latest</h3></hgroup></header><ul><li>Northwind</li><li>Contoso</li><li>Fabrikam</li><li>Tailspin</li><li>Wingtip</li><li>Adatum</li></ul></section>
     </div>
   </div>
-  <pre><code>&lt;div class="l-areas" style='--areas-desktop: "stats chart" minmax(0, 5lh) "list chart" minmax(0, 1fr) / 1fr 2fr; --areas-mobile: "stats" minmax(0, 5lh) "chart" minmax(0, 1fr) "list" minmax(0, 1fr) / 1fr;'&gt;
+  <pre><code class="html">&lt;div class="l-areas" style='--areas-desktop: "stats chart" minmax(0, 5lh) "list chart" minmax(0, 1fr) / 1fr 2fr; --areas-mobile: "stats" minmax(0, 5lh) "chart" minmax(0, 1fr) "list" minmax(0, 1fr) / 1fr;'&gt;
   &lt;section class="c-card" style="--area: stats;" aria-label="Stats"&gt;&lt;dl&gt;&lt;dt&gt;Orders&lt;/dt&gt;&lt;dd class="u-num"&gt;1,204&lt;/dd&gt;&lt;/dl&gt;&lt;/section&gt;
   &lt;section class="c-card" style="--area: chart;" aria-labelledby="chart-t"&gt;&lt;header&gt;&lt;hgroup&gt;&lt;h3 id="chart-t"&gt;Sales&lt;/h3&gt;&lt;/hgroup&gt;&lt;/header&gt;&lt;p&gt;A chart fills this card.&lt;/p&gt;&lt;/section&gt;
   &lt;section class="c-card" style="--area: list;" aria-labelledby="list-t"&gt;&lt;header&gt;&lt;hgroup&gt;&lt;h3 id="list-t"&gt;Latest&lt;/h3&gt;&lt;/hgroup&gt;&lt;/header&gt;&lt;ul&gt;&lt;li&gt;Northwind&lt;/li&gt;&lt;li&gt;Contoso&lt;/li&gt;&lt;li&gt;Fabrikam&lt;/li&gt;&lt;li&gt;Tailspin&lt;/li&gt;&lt;li&gt;Wingtip&lt;/li&gt;&lt;li&gt;Adatum&lt;/li&gt;&lt;/ul&gt;&lt;/section&gt;
