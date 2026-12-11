@@ -45,6 +45,15 @@ unlayered position makes the file's twelfth):
 - `visibility` the gates — `display: revert-layer` — last, so a gate
   outranks every display a block sets.
 
+ONE PREFIX, ONE LAYER. Every class names its layer in a one-letter
+prefix: `.s-` the shell and its regions, `.l-` layout (composition),
+`.c-` the framework's components, `.b-` a product's own blocks, `.u-`
+utilities, `.x-` exceptions (voices and variants), `.v-` the gates and
+modes (container gates `.v-c-*`). A part or modifier that only means
+something inside one component takes its name (`.c-drawer-left`,
+`.c-hud-tl`). Elements, attributes and custom properties take no
+prefix. `docs/names.md` maps the old names.
+
 THE THREE LAWS. (1) Zero specificity: every selector is `:where()`-
 wrapped; within a layer only source order breaks a tie; a specificity
 fight is a bug to root-cause, never to out-specify. (2) No `!important`,
