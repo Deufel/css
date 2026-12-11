@@ -272,7 +272,7 @@
   :where(.u-bg) { background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg); }
 
   /* a themed element establishes its own surface, so its subtree re-themes */
-  :where([data-ui-theme], .light, .dark) { background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg); }
+  :where([data-ui-theme], .u-light, .u-dark) { background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg); }
 
   /* (interactive elements' pointer state lives in @layer state) */
 
@@ -878,7 +878,7 @@
      light choice wins over prefers-color-scheme: dark. The dark remap is
      stated twice (a media query can't join a selector list) — change both. */
   @media (prefers-color-scheme: dark) {
-    :where(:root:not([data-ui-theme]):not(.light):not(.dark)) {
+    :where(:root:not([data-ui-theme]):not(.u-light):not(.u-dark)) {
       color-scheme: dark; --cfg-dark: 1;
       --_flip: var(--cfg-dk-flip); --_st-neut: var(--cfg-dk-st-neut);
       --_anchor-neg: var(--cfg-dk-neg); --_anchor-zero: var(--cfg-dk-zero); --_anchor-pos: var(--cfg-dk-pos);
@@ -888,12 +888,12 @@
      OS media rule; the old :where() wrapper had specificity ZERO, so an
      explicit dark could never beat the base light anchors (dark rendered
      light; only System worked). Manual choice > OS > base, by specificity. */
-  :where(:root[data-ui-theme="dark"]), :where(.dark) {
+  :where(:root[data-ui-theme="dark"]), :where(.u-dark) {
     color-scheme: dark; --cfg-dark: 1;
     --_flip: var(--cfg-dk-flip); --_st-neut: var(--cfg-dk-st-neut);
     --_anchor-neg: var(--cfg-dk-neg); --_anchor-zero: var(--cfg-dk-zero); --_anchor-pos: var(--cfg-dk-pos);
   }
-  :where(:root[data-ui-theme="light"]), :where(.light) {
+  :where(:root[data-ui-theme="light"]), :where(.u-light) {
     color-scheme: light; --cfg-dark: 0;
     --_flip: var(--cfg-lt-flip); --_st-neut: var(--cfg-lt-st-neut);
     --_anchor-neg: var(--cfg-lt-neg); --_anchor-zero: var(--cfg-lt-zero); --_anchor-pos: var(--cfg-lt-pos);

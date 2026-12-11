@@ -121,7 +121,7 @@ Dark mode: `data-ui-theme="dark"` on `:root`, *or* `.dark` / `.light` on any
 element. Motion: `data-ui-motion` on any element, *and* `:root:has([data-ui-motion])`
 to lift it to the root. **Recommend:** one spelling each, the data attribute
 on `:root`; `.dark`/`.light` on a subtree only if a product needs a dark panel
-inside a light page (keep it then, but say so). **Now:** untouched.
+inside a light page (keep it then, but say so). **Now:** decided 2026-12-11 for dark mode: the page's theme is `data-ui-theme` on `:root`, and `.u-dark` / `.u-light` are local pockets (renamed from `.dark` / `.light`). Both already set `color-scheme`, so native controls and scrollbars follow. Test page: https://claude.ai/artifact/VPovyipBMmq6uFqBNLTbN6. Caveat: in headless Chrome the date and time icons stay dark on a dark surface. Motion is untouched.
 
 ## C8. `email.css` cannot follow the laws
 
