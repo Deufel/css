@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // tools/check.mjs: checks a stylesheet against the three laws.
 //
-//   node tools/check.mjs mike.css eventos.css
-//   node tools/check.mjs --report mike.css   (also print the audit notes)
+//   node tools/check.mjs styles.css
+//   node tools/check.mjs --report styles.css   (also print the audit notes)
 //
 // No dependencies. Exits 1 when a law is broken.
 //

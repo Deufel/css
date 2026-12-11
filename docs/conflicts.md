@@ -8,6 +8,8 @@ behaviour, the entry says so.
 Mike rules on each one. Mark it **agreed**, **rejected** or **changed** and
 the next sweep acts on it.
 
+Entries use the class names of their day. [names.md](names.md) maps the old names to the prefixed ones (2026-12-11).
+
 A rule that knowingly breaks a law carries `/* law-exception: Cn */` on its
 first line, so `tools/check.mjs` lists it under `--report` instead of failing.
 
@@ -72,7 +74,7 @@ branch was not run.
 (`.v-c-mobile`, or `.v-cq-mobile`), and the map knobs after their block
 (`--areas-desktop` …, which is also what the property-naming rule asks).
 
-**Now.** Untouched. The class rename pass is not started.
+**Resolved 2026-12-11.** The container gates are `.v-c-mobile` `.v-c-tablet` `.v-c-desktop`, and the map knobs are `--areas-wide` `--areas-desktop` `--areas-tablet` `--areas-mobile` `--areas-short`.
 
 ## C5. One namespace, one layer: where that doesn't hold today
 
@@ -105,14 +107,13 @@ like `.page` in a descendant selector, are left out):
    hud, `.tag` in utility): move into the owning component's rule, as a nested
    `&:where(…)` context. That is a straight locality fix.
 
-**Now.** Untouched; listed for the rename pass.
+**Now.** The names are applied (2026-12-11), but these rules still sit outside their prefix's layer: `.c-btn`, `.c-card`, `.c-tag`, `.l-spread`, `.l-row`/`.l-column`, `.c-field`, `.c-hud` and its slots, `.u-grow`/`.u-scroll-y`, the `.s-*` regions, `.c-menu`, `.c-tabs-underline`, the hue locks, plus the number family (`.u-num` … in base) and the modes (`.v-app` … in their own `mode` layer). Moving them changes the cascade, so each needs its own computed-style check.
 
 ## C6. Button voices are in the exception layer
 
 `.pri` and `.sec` are how a button looks, not an override from outside. Under
 "one namespace, one layer" they belong with the button (`.c-button` variants,
-or `--voice` knob). **Recommend:** move them into the button rule during the
-rename. **Now:** untouched.
+or `--voice` knob). **Recommend:** move them into the button rule. **Now:** renamed `.x-pri` and `.x-sec` (Mike chose `.x-` for the exception layer, 2026-12-11); still in exception.
 
 ## C7. Two spellings for dark mode and for motion
 
@@ -122,11 +123,11 @@ to lift it to the root. **Recommend:** one spelling each, the data attribute
 on `:root`; `.dark`/`.light` on a subtree only if a product needs a dark panel
 inside a light page (keep it then, but say so). **Now:** untouched.
 
-## C8. `mike-email.css` cannot follow the laws
+## C8. `email.css` cannot follow the laws
 
 It is meant to be inlined into mail, where `:where()` and `@layer` are not
-supported. **Recommend:** keep it outside the checker (CI checks mike.css and
-eventos.css only). **Now:** excluded.
+supported. **Recommend:** keep it outside the checker (CI checks styles.css
+only). **Now:** excluded.
 
 ## C9. The fieldset legend's `flex`
 
@@ -142,6 +143,8 @@ changed (`.otable` on a `<select>`, `.nav-item` on a `<fieldset>`, `.cal-dow`
 on a `<select>`). No template does this. **Recommend:** ignore.
 
 ## C11. EventOS tests don't see nested selectors
+
+**Closed 2026-12-11.** EventOS keeps its own copy now, and `tools/check.mjs` in CI is the only check here.
 
 AGENTS.md says EventOS's `engine_test.go` enforces the laws on its copy, but
 the copy had 290 selectors with specificity, nearly all nested (`&:hover`,
@@ -163,6 +166,8 @@ from them per element (`--_flip`, `--_st-neut`, `--_anchor-*`) is `--_`.
 Resolved 2026-12-10: the ethos doc's example now matches this split.
 
 ## C13. The state layer changes some markup a product already wears
+
+**Closed 2026-12-11.** EventOS no longer loads this stylesheet, so no product has markup to migrate. The new spellings below stand.
 
 The state PR moves the state paint into `@layer state` (after `exception`).
 Four spellings change, and EventOS templates that use them need the new one:
