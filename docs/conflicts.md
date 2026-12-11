@@ -159,3 +159,28 @@ theme layer and read by the resolver, so this PR made them `--cfg-lt-*`,
 `--cfg-dk-*`, `--cfg-st-hover`, `--cfg-st-fg-gain`. What the resolver derives
 from them per element (`--_flip`, `--_st-neut`, `--_anchor-*`) is `--_`.
 **Recommend:** keep that split, and update the ethos doc's example.
+
+Resolved 2026-12-10: the ethos doc's example now matches this split.
+
+## C13. The state layer changes some markup a product already wears
+
+The state PR moves the state paint into `@layer state` (after `exception`).
+Four spellings change, and EventOS templates that use them need the new one:
+
+| Was | Now | Look |
+| --- | --- | --- |
+| `data-ui-state="active"` | `aria-pressed="true"` | Same full-blast position |
+| `button[aria-pressed="true"]` (a 0.55 lift, chromatic ink) | the same attribute | Now full-blast, like the old "active" |
+| `.active` | `[role="option"][aria-selected="true"]` | Same paint |
+| `.page[data-ui-state="focus"]` | `.page[data-ui-mode="focus"]` | Same |
+| `form[data-ui-state="locked"]` | removed (it was deprecated) | The form reads as a normal form |
+
+Also: hover only applies where the device hovers, and the nav tile's and
+the fab's 2px hover lift are gone (nothing moves on hover). The roster's
+sort buttons in eventos.css (`aria-pressed`) now take the full-blast paint
+from the state layer. **Recommend:** keep the single pressed look; if the
+roster wants its quieter look, give it `--bg`/`--fg` in its own block rule
+with a logged exception.
+
+`data-ui-state="on"` and `"off"` stay for now: tags and the roster's filter
+icons use them, and ARIA has no exact word for a filter that is set.
