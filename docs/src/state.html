@@ -1,0 +1,62 @@
+<h1>State and motion</h1>
+<p>Things on a page change: hovered, pressed, current, invalid, open. The stylesheet listens for those changes in only two ways, the browser's own pseudo-classes and ARIA attributes, and paints them all in one place, the <code>state</code> layer. Every animation reads one speed setting.</p>
+
+<h2 id="hooks">Two kinds of state</h2>
+<p><strong>What the browser knows</strong> is a pseudo-class: <code>:hover</code>, <code>:focus-visible</code>, <code>:open</code>, <code>:checked</code>, <code>:disabled</code>. <strong>What your app knows</strong> is an ARIA attribute: <code>aria-current</code>, <code>aria-selected</code>, <code>aria-pressed</code>, <code>aria-expanded</code>, <code>aria-invalid</code>, <code>aria-disabled</code>, <code>aria-busy</code>.</p>
+<p>That means the markup that looks right is also the markup that reads right to screen readers and to agents. There are no state classes like <code>.active</code>.</p>
+<example>
+  <div class="l-row u-start">
+    <button type="button" aria-pressed="true">Pressed</button>
+    <button type="button" aria-pressed="false">Not pressed</button>
+    <button type="button" disabled>Disabled</button>
+    <button type="button" aria-busy="true">Busy</button>
+  </div>
+  <label><span>Email</span><small>needs an @</small><input type="email" value="nobody.example" aria-invalid="true"></label>
+</example>
+<p><code>data-ui-state</code> is kept only for the few states ARIA has no word for: <code>away</code>, <code>unread</code>, <code>read</code>, <code>leaving</code> and <code>editing</code>. A block matches its tokens with <code>~=</code>, so one element can carry several.</p>
+
+<h2 id="knobs">A state moves the knobs</h2>
+<p>The state layer never paints colours directly. It moves the knobs the <a href="color.html">colour engine</a> already reads, so every component gets every state for free and they all look alike:</p>
+<table>
+  <thead><tr><th>State</th><th>Moves</th></tr></thead>
+  <tbody>
+    <tr><td>Hover, where the device can hover</td><td>A small lift and stronger ink</td></tr>
+    <tr><td>Pressed (<code>aria-pressed="true"</code>)</td><td><code>--bg: 1; --fg: -1</code>, the full-strength position</td></tr>
+    <tr><td>A selected option</td><td><code>--bg: 0.3</code> and bold</td></tr>
+    <tr><td>Invalid (<code>aria-invalid="true"</code>)</td><td>Locks the hue to danger</td></tr>
+    <tr><td>Disabled</td><td>Quiet ink</td></tr>
+    <tr><td>Busy</td><td>The wait cursor</td></tr>
+    <tr><td>Current, in a <code>.c-tree</code></td><td>Ink in the hue, bold</td></tr>
+  </tbody>
+</table>
+<p>A component keeps only its state geometry in its own rule: a tab's underline, a chevron that turns when a <code>details</code> opens.</p>
+
+<h2 id="hover">Hover</h2>
+<p>Every hover rule sits inside <code>@media (hover: hover)</code>, so a touch screen never keeps a stuck hover after a tap. And nothing moves on hover: no shift, no growth, no layout change. A hover only changes colour.</p>
+<pre><code>@media (hover: hover) {
+  :where(.b-orders li):where(:hover) { --lift: 0.1; }
+}</code></pre>
+
+<h2 id="current-section">The section you're reading</h2>
+<p>The "on this page" list on the right of this page marks the section in view as you scroll, with no script. It's a scroll-marker group (<code>scroll-target-group: auto</code>), and the link to the section in view matches <code>:target-current</code>. A browser that doesn't support it yet just shows a plain list.</p>
+
+<h2 id="motion">Motion</h2>
+<p>Every transition and animation takes its time from one of three durations:</p>
+<table>
+  <thead><tr><th>Duration</th><th>Value</th><th>For</th></tr></thead>
+  <tbody>
+    <tr><td><code>var(--_dur-fast)</code></td><td><code>--cfg-motion</code> × 0.12s</td><td>Small changes: a tab, a colour</td></tr>
+    <tr><td><code>var(--_dur)</code></td><td><code>--cfg-motion</code> × 0.2s</td><td>Most things</td></tr>
+    <tr><td><code>var(--_dur-slow)</code></td><td><code>--cfg-motion</code> × 0.3s</td><td>Something entering: a drawer, a dialog</td></tr>
+  </tbody>
+</table>
+<p>So one setting controls all motion. <code>--cfg-motion</code> is 1 by default, 0 when the person asks for reduced motion, and you can set it with <code>data-ui-motion="off"</code>, or <code>"debug"</code> to slow everything ten times while you work. A loop lasts a whole multiple of the slow duration.</p>
+<example>
+  <div class="l-row u-start">
+    <div class="l-row" data-ui-motion="debug"><button type="button" commandfor="slow-drawer" command="show-modal">Open a drawer at debug speed</button></div>
+  </div>
+  <dialog class="c-drawer c-drawer-right" id="slow-drawer" closedby="any" data-ui-motion="debug">
+    <div class="l-spread"><h3>Ten times slower</h3><button type="button" class="c-icon" aria-label="Close" commandfor="slow-drawer" command="close"><svg><use href="#i-x"/></svg></button></div>
+  </dialog>
+</example>
+<p><code>tools/check.mjs</code> fails any transition with a time written out, and any hover outside the hover query.</p>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The laws · CSS</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="docs.css">
+<script src="site.js"></script>
+<!-- Built by tools/docs.mjs from docs/src/laws.html. Edit that file, then run: node tools/docs.mjs -->
+</head>
+<body class="s-document">
+
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 12 20 3 11V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h0"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h0"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+</defs></svg>
+
+<header class="s-header">
+  <button type="button" class="c-icon v-mobile v-tablet" aria-label="Open the docs" commandfor="doc-drawer" command="show-modal"><svg><use href="#i-menu"/></svg></button>
+  <a class="b-brand" href="../index.html">CSS</a>
+  <nav class="b-links" aria-label="Site">
+    <a href="start.html" aria-current="true">Docs</a>
+    <a href="components.html">Components</a>
+    <a href="https://github.com/Deufel/css">GitHub</a>
+  </nav>
+</header>
+
+<nav class="s-nav" aria-label="Docs">
+  <ul class="c-tree">
+    <li><a href="../index.html"><svg><use href="#i-home"/></svg>Home</a></li>
+    <li><small>Start</small>
+      <ul>
+        <li><a href="start.html">Getting started</a></li>
+        <li><a href="laws.html" aria-current="page">The laws</a></li>
+      </ul>
+    </li>
+    <li><small>Engines</small>
+      <ul>
+        <li><a href="color.html">Colour</a></li>
+        <li><a href="type.html">Type</a></li>
+        <li><a href="gates.html">Display gates</a></li>
+      </ul>
+    </li>
+    <li><small>Building</small>
+      <ul>
+        <li><a href="shells.html">Shells</a></li>
+        <li><a href="layout.html">Layout</a></li>
+        <li><a href="components.html">Components</a></li>
+        <li><a href="blocks.html">Blocks</a></li>
+        <li><a href="utilities.html">Utilities and exceptions</a></li>
+      </ul>
+    </li>
+    <li><small>Behaviour</small>
+      <ul>
+        <li><a href="state.html">State and motion</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+<main class="s-main">
+  <article>
+<h1>The laws</h1>
+<p>A few rules hold everywhere in the stylesheet. The cascade only stays predictable if they hold, so they aren't optional, and your own blocks should keep them too. A script checks them on every push.</p>
+
+<h2 id="specificity">1. Zero specificity</h2>
+<p>Every selector is wrapped in <code>:where()</code>, so every rule weighs the same. Inside a layer, the later rule wins, and that's the only tie-breaker. If two rules fight, that's a bug to fix at its root, never something to win with a heavier selector.</p>
+<pre><code>/* yes */
+:where(.b-orders) &gt; :where(header) { … }
+
+/* no: this weighs (0,1,1) and beats things it shouldn't */
+.b-orders header { … }</code></pre>
+
+<h2 id="important">2. No !important</h2>
+<p>Not anywhere. An important declaration turns the layer order upside down and would beat the display gates, which have to come last.</p>
+
+<h2 id="layers">3. The layer order is the cascade</h2>
+<p>The order is declared once at the top of the file, and it decides what beats what:</p>
+<pre><code>@layer reset,
+       core.color, core.type, core.shell,
+       theme, base,
+       composition, block, utility,
+       exception, state, visibility, mode;</code></pre>
+<p>A helper beats a component because <code>utility</code> comes after <code>block</code>. A state beats a variant because <code>state</code> comes after <code>exception</code>. A gate beats everything because <code>visibility</code> is near the end. Every rule sits in a declared layer.</p>
+
+<h2 id="prefix">4. One prefix, one layer</h2>
+<p>A class's first letter names its layer: <code>.s-</code> shell, <code>.l-</code> composition, <code>.c-</code> and <code>.b-</code> block, <code>.u-</code> utility, <code>.x-</code> exception, <code>.v-</code> visibility. Reading the class tells you where its rules are and what it can override. A part that only means something inside one component takes its name: <code>.c-drawer-left</code>, <code>.c-hud-tl</code>.</p>
+
+<h2 id="locality">5. Locality</h2>
+<p>Everything about a component or block lives in its one rule: its parts, its scroller, its state geometry. There are two exceptions, both by design. Showing and hiding belongs to the gates, so a part wears a gate word in the markup. State paint belongs to the state layer, so every component looks the same when it's pressed or invalid.</p>
+
+<h2 id="state">6. State through pseudo-classes and ARIA</h2>
+<p>State comes only from the browser's pseudo-classes and ARIA attributes, painted once in the <code>state</code> layer. No state classes. <a href="state.html">State and motion</a> has the details.</p>
+
+<h2 id="motion">7. Motion reads one setting</h2>
+<p>Every duration is <code>var(--_dur-fast)</code>, <code>var(--_dur)</code> or <code>var(--_dur-slow)</code>, all multiples of <code>--cfg-motion</code>. Set it to 0 and everything stops.</p>
+
+<h2 id="hover">8. No hover shifts</h2>
+<p>Hover lives inside <code>@media (hover: hover)</code>, and it only changes colour. Nothing moves, grows or reflows under the pointer.</p>
+
+<h2 id="check">The check</h2>
+<p><code>tools/check.mjs</code> reads a stylesheet and fails on any broken law: a selector with weight, an <code>!important</code>, a rule outside a layer, a layer name the spine doesn't declare, a written-out duration, or a bare <code>:hover</code>. It has no dependencies.</p>
+<pre><code>node tools/check.mjs styles.css marketing.css docs/docs.css</code></pre>
+<p>A rule that has to break a law for a reason carries a <code>/* law-exception: C1 */</code> comment. It's listed, not failed, and the reason is written up in <code>docs/conflicts.md</code>.</p>
+
+<h2 id="habits">Habits that follow</h2>
+<ul>
+  <li>Theme with knobs, never a class, and never a hex value.</li>
+  <li>An inline <code>style</code> holds only knobs: <code>--hue</code>, <code>--bg</code>, <code>--type</code>, <code>--gap</code>, <code>--area</code>, never a margin or a width.</li>
+  <li>Space in <code>lh</code>, widths in <code>ch</code> or <code>rem</code>, never <code>px</code>.</li>
+  <li>Native <code>dialog</code> and <code>popover</code> for anything that opens.</li>
+  <li>A rule that only exists to cancel another rule is a bug. Delete one of them.</li>
+</ul>
+  </article>
+  <nav class="b-pager" aria-label="Pages">
+    <a href="start.html"><small>Previous</small>Getting started</a>
+    <a href="color.html"><small>Next</small>Colour</a>
+  </nav>
+</main>
+
+<aside class="s-aside" aria-label="On this page">
+  <small>On this page</small>
+  <ul class="c-tree">
+    <li><a href="#specificity">1. Zero specificity</a></li>
+    <li><a href="#important">2. No !important</a></li>
+    <li><a href="#layers">3. The layer order is the cascade</a></li>
+    <li><a href="#prefix">4. One prefix, one layer</a></li>
+    <li><a href="#locality">5. Locality</a></li>
+    <li><a href="#state">6. State through pseudo-classes and ARIA</a></li>
+    <li><a href="#motion">7. Motion reads one setting</a></li>
+    <li><a href="#hover">8. No hover shifts</a></li>
+    <li><a href="#check">The check</a></li>
+    <li><a href="#habits">Habits that follow</a></li>
+  </ul>
+</aside>
+
+<footer class="s-footer">
+  <div class="l-spread">
+    <small>CSS: one stylesheet, a few knobs. These pages are built with it.</small>
+    <div class="c-button-group" role="radiogroup" aria-label="Theme" data-theme-switch>
+      <label class="c-btn"><input type="radio" name="theme" value="" checked> System</label>
+      <label class="c-btn"><input type="radio" name="theme" value="light"> Light</label>
+      <label class="c-btn"><input type="radio" name="theme" value="dark"> Dark</label>
+    </div>
+  </div>
+</footer>
+
+<dialog class="c-drawer c-drawer-left" id="doc-drawer" closedby="any" aria-label="Docs">
+  <nav class="l-column" aria-label="Docs">
+    <header class="l-spread"><strong>CSS docs</strong><button type="button" class="c-icon" aria-label="Close" commandfor="doc-drawer" command="close"><svg><use href="#i-x"/></svg></button></header>
+    <ul class="c-tree">
+      <li><a href="../index.html"><svg><use href="#i-home"/></svg>Home</a></li>
+      <li><small>Start</small>
+        <ul>
+          <li><a href="start.html">Getting started</a></li>
+          <li><a href="laws.html" aria-current="page">The laws</a>
+            <ul>
+              <li><a href="#specificity">1. Zero specificity</a></li>
+              <li><a href="#important">2. No !important</a></li>
+              <li><a href="#layers">3. The layer order is the cascade</a></li>
+              <li><a href="#prefix">4. One prefix, one layer</a></li>
+              <li><a href="#locality">5. Locality</a></li>
+              <li><a href="#state">6. State through pseudo-classes and ARIA</a></li>
+              <li><a href="#motion">7. Motion reads one setting</a></li>
+              <li><a href="#hover">8. No hover shifts</a></li>
+              <li><a href="#check">The check</a></li>
+              <li><a href="#habits">Habits that follow</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li><small>Engines</small>
+        <ul>
+          <li><a href="color.html">Colour</a></li>
+          <li><a href="type.html">Type</a></li>
+          <li><a href="gates.html">Display gates</a></li>
+        </ul>
+      </li>
+      <li><small>Building</small>
+        <ul>
+          <li><a href="shells.html">Shells</a></li>
+          <li><a href="layout.html">Layout</a></li>
+          <li><a href="components.html">Components</a></li>
+          <li><a href="blocks.html">Blocks</a></li>
+          <li><a href="utilities.html">Utilities and exceptions</a></li>
+        </ul>
+      </li>
+      <li><small>Behaviour</small>
+        <ul>
+          <li><a href="state.html">State and motion</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</dialog>
+
+</body>
+</html>

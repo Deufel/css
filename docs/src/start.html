@@ -1,0 +1,80 @@
+<h1>Getting started</h1>
+<p>CSS is one stylesheet. You write plain, semantic HTML, add a few class words for layout, and set a handful of custom properties to theme it. There's no build step and nothing to install.</p>
+
+<h2 id="install">Add the stylesheet</h2>
+<p>Copy <code>styles.css</code> into your project and link it. Your product owns its copy from then on. Or link a tagged version from the CDN:</p>
+<pre><code>&lt;link rel="stylesheet" href="styles.css"&gt;
+
+&lt;!-- or, pinned to a tag --&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Deufel/css@&lt;tag&gt;/styles.css"&gt;</code></pre>
+<p>Versions up to v4.0.0 ship the file as <code>mike.css</code>, with the old class names. <a href="https://github.com/Deufel/css/blob/master/docs/names.md">names.md</a> maps every old name to its new one.</p>
+
+<h2 id="first-page">A first page</h2>
+<p>Bare elements are already styled. A heading, a paragraph, a form and a button look right with no classes at all.</p>
+<example>
+  <h3>Invite a teammate</h3>
+  <p>They'll get an email with a link to join.</p>
+  <form class="l-column">
+    <fieldset>
+      <label><span>Email</span><small></small><input type="email" required></label>
+    </fieldset>
+    <div class="l-spread"><button type="reset">Cancel</button><button type="button" class="x-pri">Send invite</button></div>
+  </form>
+</example>
+<p>Three words did the layout and the voice: <code>.l-column</code> and <code>.l-spread</code> arrange things, and <code>.x-pri</code> makes the main action stand out.</p>
+
+<h2 id="knobs">Theme with knobs</h2>
+<p>Colour and size come from inherited custom properties, not from variant classes. Set one on any element and everything inside follows.</p>
+<example>
+  <div class="l-grid" style="--grid-min: 14rem;">
+    <article class="c-card l-column">
+      <strong>Default</strong>
+      <p>The page's own hue.</p>
+      <button type="button" class="x-pri">Continue</button>
+    </article>
+    <article class="c-card l-column" style="--hue: 150;">
+      <strong>--hue: 150</strong>
+      <p>Every colour inside turns green.</p>
+      <button type="button" class="x-pri">Continue</button>
+    </article>
+    <article class="c-card l-column" style="--hue: 30; --bg: 0.9;">
+      <strong>--bg: 0.9</strong>
+      <p>A strong surface. The ink flips to stay readable.</p>
+      <button type="button">Continue</button>
+    </article>
+  </div>
+</example>
+<p>The knobs are <code>--hue</code>, <code>--bg</code>, <code>--lift</code>, <code>--fg</code> and <code>--type</code>. The <a href="color.html">Colour</a> and <a href="type.html">Type</a> pages explain each one.</p>
+
+<h2 id="names">Class names</h2>
+<p>Every class starts with one letter that says which layer it lives in. The name tells you where its rules are and what beats what.</p>
+<table>
+  <thead><tr><th>Prefix</th><th>Layer</th><th>For</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td><code>.s-</code></td><td>core.shell</td><td>The page shell and its regions</td><td><code>.s-app</code>, <code>.s-main</code></td></tr>
+    <tr><td><code>.l-</code></td><td>composition</td><td>Layout: rows, columns, grids</td><td><code>.l-row</code>, <code>.l-grid</code></td></tr>
+    <tr><td><code>.c-</code></td><td>block</td><td>The framework's components</td><td><code>.c-card</code>, <code>.c-tag</code></td></tr>
+    <tr><td><code>.b-</code></td><td>block</td><td>Your product's own blocks</td><td><code>.b-orders</code></td></tr>
+    <tr><td><code>.u-</code></td><td>utility</td><td>A short, closed list of helpers</td><td><code>.u-num</code>, <code>.u-suc</code></td></tr>
+    <tr><td><code>.x-</code></td><td>exception</td><td>Voices and variants</td><td><code>.x-pri</code>, <code>.x-sec</code></td></tr>
+    <tr><td><code>.v-</code></td><td>visibility</td><td>Show or hide by context</td><td><code>.v-mobile</code>, <code>.v-coarse</code></td></tr>
+  </tbody>
+</table>
+<p>Elements, attributes and custom properties take no prefix.</p>
+
+<h2 id="shell">Pick a shell</h2>
+<p>One class on <code>&lt;body&gt;</code> decides how the page is laid out and how it scrolls.</p>
+<ul>
+  <li><code>s-app</code> for a tool or dashboard that fits on one screen.</li>
+  <li><code>s-document</code> for a documentation site, like this one.</li>
+  <li><code>s-marketing</code> for a landing page, like <a href="../index.html">the home page</a>.</li>
+  <li><code>s-paper</code> for pages of a fixed shape, like a printed letter.</li>
+</ul>
+<p><a href="shells.html">Shells</a> shows each one working.</p>
+
+<h2 id="next">Where to go next</h2>
+<ul>
+  <li><a href="laws.html">The laws</a>: the few rules the whole stylesheet keeps, and that your own CSS should keep too.</li>
+  <li><a href="components.html">Components</a>: every <code>.c-</code> component, live.</li>
+  <li><code>AGENTS.md</code> in the repo is the full authoring guide, written for people and coding agents alike.</li>
+</ul>

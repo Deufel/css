@@ -1,0 +1,51 @@
+<h1>The laws</h1>
+<p>A few rules hold everywhere in the stylesheet. The cascade only stays predictable if they hold, so they aren't optional, and your own blocks should keep them too. A script checks them on every push.</p>
+
+<h2 id="specificity">1. Zero specificity</h2>
+<p>Every selector is wrapped in <code>:where()</code>, so every rule weighs the same. Inside a layer, the later rule wins, and that's the only tie-breaker. If two rules fight, that's a bug to fix at its root, never something to win with a heavier selector.</p>
+<pre><code>/* yes */
+:where(.b-orders) &gt; :where(header) { … }
+
+/* no: this weighs (0,1,1) and beats things it shouldn't */
+.b-orders header { … }</code></pre>
+
+<h2 id="important">2. No !important</h2>
+<p>Not anywhere. An important declaration turns the layer order upside down and would beat the display gates, which have to come last.</p>
+
+<h2 id="layers">3. The layer order is the cascade</h2>
+<p>The order is declared once at the top of the file, and it decides what beats what:</p>
+<pre><code>@layer reset,
+       core.color, core.type, core.shell,
+       theme, base,
+       composition, block, utility,
+       exception, state, visibility, mode;</code></pre>
+<p>A helper beats a component because <code>utility</code> comes after <code>block</code>. A state beats a variant because <code>state</code> comes after <code>exception</code>. A gate beats everything because <code>visibility</code> is near the end. Every rule sits in a declared layer.</p>
+
+<h2 id="prefix">4. One prefix, one layer</h2>
+<p>A class's first letter names its layer: <code>.s-</code> shell, <code>.l-</code> composition, <code>.c-</code> and <code>.b-</code> block, <code>.u-</code> utility, <code>.x-</code> exception, <code>.v-</code> visibility. Reading the class tells you where its rules are and what it can override. A part that only means something inside one component takes its name: <code>.c-drawer-left</code>, <code>.c-hud-tl</code>.</p>
+
+<h2 id="locality">5. Locality</h2>
+<p>Everything about a component or block lives in its one rule: its parts, its scroller, its state geometry. There are two exceptions, both by design. Showing and hiding belongs to the gates, so a part wears a gate word in the markup. State paint belongs to the state layer, so every component looks the same when it's pressed or invalid.</p>
+
+<h2 id="state">6. State through pseudo-classes and ARIA</h2>
+<p>State comes only from the browser's pseudo-classes and ARIA attributes, painted once in the <code>state</code> layer. No state classes. <a href="state.html">State and motion</a> has the details.</p>
+
+<h2 id="motion">7. Motion reads one setting</h2>
+<p>Every duration is <code>var(--_dur-fast)</code>, <code>var(--_dur)</code> or <code>var(--_dur-slow)</code>, all multiples of <code>--cfg-motion</code>. Set it to 0 and everything stops.</p>
+
+<h2 id="hover">8. No hover shifts</h2>
+<p>Hover lives inside <code>@media (hover: hover)</code>, and it only changes colour. Nothing moves, grows or reflows under the pointer.</p>
+
+<h2 id="check">The check</h2>
+<p><code>tools/check.mjs</code> reads a stylesheet and fails on any broken law: a selector with weight, an <code>!important</code>, a rule outside a layer, a layer name the spine doesn't declare, a written-out duration, or a bare <code>:hover</code>. It has no dependencies.</p>
+<pre><code>node tools/check.mjs styles.css marketing.css docs/docs.css</code></pre>
+<p>A rule that has to break a law for a reason carries a <code>/* law-exception: C1 */</code> comment. It's listed, not failed, and the reason is written up in <code>docs/conflicts.md</code>.</p>
+
+<h2 id="habits">Habits that follow</h2>
+<ul>
+  <li>Theme with knobs, never a class, and never a hex value.</li>
+  <li>An inline <code>style</code> holds only knobs: <code>--hue</code>, <code>--bg</code>, <code>--type</code>, <code>--gap</code>, <code>--area</code>, never a margin or a width.</li>
+  <li>Space in <code>lh</code>, widths in <code>ch</code> or <code>rem</code>, never <code>px</code>.</li>
+  <li>Native <code>dialog</code> and <code>popover</code> for anything that opens.</li>
+  <li>A rule that only exists to cancel another rule is a bug. Delete one of them.</li>
+</ul>

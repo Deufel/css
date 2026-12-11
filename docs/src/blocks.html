@@ -1,0 +1,157 @@
+<!--
+css: ../marketing.css
+-->
+<h1>Blocks</h1>
+<p>A block is your product's own component: the orders list, the event summary, the pricing table. The framework ships the <a href="components.html">components</a>; a block is what you build from them for one product. Blocks start with <code>.b-</code> and live in your own stylesheet, in the same <code>block</code> layer as the components.</p>
+
+<h2 id="shape">The shape of a block</h2>
+<p>A block is a class on a semantic element, never a custom tag, so the element keeps its meaning: <code>&lt;section class="b-orders"&gt;</code>, <code>&lt;article class="b-event"&gt;</code>, <code>&lt;nav class="b-pager"&gt;</code>. Everything about it is in one rule:</p>
+<pre><code>@layer block {
+  :where(.b-orders) {
+    display: flex; flex-direction: column; gap: 0.25lh;
+    &amp; &gt; :where(header) { … }                     /* its parts, by element */
+    &amp; &gt; :where(ul) { flex: 1 1 auto; min-block-size: 0; overflow: auto; }   /* the part that may run long */
+  }
+}</code></pre>
+<ul>
+  <li>Its parts are elements (<code>header</code>, <code>ul</code>, <code>time</code>, <code>small</code>), nested inside the one rule. A part class like <code>.b-pricing-price</code> only when no element fits.</li>
+  <li>It fills the box it's given and never rearranges itself: no <code>@media</code> or <code>@container</code> of its own. If a part should go on a phone, the markup gives that part a <a href="gates.html">gate word</a>.</li>
+  <li>Spacing in <code>lh</code>, colour and size from the knobs, and nothing that reaches outside the element.</li>
+  <li>How it looks when pressed, current or invalid comes from the <a href="state.html">state layer</a>. The block only adds state geometry, like an underline that moves.</li>
+</ul>
+
+<h2 id="these-docs">The blocks of these pages</h2>
+<p>These docs are a product too, and <code>docs/docs.css</code> holds their four blocks: <code>.b-brand</code> and <code>.b-links</code> in the header, <code>.b-example</code> for every live example, and <code>.b-pager</code> for the previous and next links at the foot of each page. The pager, live:</p>
+<example>
+  <nav class="b-pager" aria-label="Pages">
+    <a href="components.html"><small>Previous</small>Components</a>
+    <a href="utilities.html"><small>Next</small>Utilities and exceptions</a>
+  </nav>
+</example>
+<pre><code>:where(.b-pager) {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1em;
+  margin-block-start: 2lh; padding-block-start: 1lh;
+  border-block-start: 0.5px solid var(--border);
+  &amp; &gt; :where(a) {
+    display: flex; flex-direction: column; gap: 0.1lh;
+    padding: 0.5lh 1em; border: 0.5px solid var(--border); border-radius: var(--cfg-radius);
+    text-decoration: none; font-weight: 600; --fg: 0.85;
+    &amp; &gt; :where(small) { --fg: -0.6; font-weight: 400; }
+  }
+  &amp; &gt; :where(a:last-child:not(:first-child)) { text-align: end; }
+}</code></pre>
+
+<h2 id="landing">The landing-page kit</h2>
+<p><code>marketing.css</code> is a kit of blocks for an <a href="shells.html#s-marketing"><code>s-marketing</code></a> page. Load it after the stylesheet. Each block is a band: a full-width <code>section</code> in <code>.s-main</code>. Colour and room are knobs on the band, never variants: <code>style="--bg: 0.9"</code> makes a dark band, <code>style="--marketing-rhythm: 5"</code> a roomier one.</p>
+<pre><code>&lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;link rel="stylesheet" href="marketing.css"&gt;</code></pre>
+<p>Each example below is a small <code>s-marketing</code> page of its own, with the shell's knobs set on it, so the bands lay out as they would on a real page. The <a href="../index.html">home page</a> uses all of them.</p>
+
+<h3 id="b-hero">Hero</h3>
+<p><code>.b-hero</code>: the headline, a line under it and the actions, with a picture below on the wide line. The band is a step up, so its room grows with it.</p>
+<example class="s-marketing" style="--marketing-w: 72rem; --marketing-prose: 38rem; --marketing-rhythm: 3;">
+  <main class="s-main">
+    <section class="b-hero">
+      <header>
+        <small class="c-kicker">Bookkeeping for small teams</small>
+        <h1>Know where every dollar went</h1>
+        <p>Your bank feeds, sorted each morning. You check the numbers.</p>
+        <div class="l-row">
+          <button type="button" class="x-pri">Start free</button>
+          <a class="c-btn" href="#b-hero">See how it works</a>
+        </div>
+      </header>
+    </section>
+  </main>
+</example>
+
+<h3 id="b-proof">Proof</h3>
+<p><code>.b-proof</code>: a row of names, or one quote as a <code>figure</code> holding a <code>blockquote</code> and a <code>figcaption</code>.</p>
+<example class="s-marketing" style="--marketing-w: 72rem; --marketing-prose: 38rem; --marketing-rhythm: 3;">
+  <main class="s-main">
+    <section class="b-proof" style="--bg: -0.15;" aria-label="Customers">
+      <ul><li>Northfield</li><li>Kestrel &amp; Co</li><li>Bramble</li><li>Oakline</li></ul>
+    </section>
+  </main>
+</example>
+
+<h3 id="b-features">Features</h3>
+<p><code>.b-features</code>: a grid of short points, as many columns as fit.</p>
+<example class="s-marketing" style="--marketing-w: 72rem; --marketing-prose: 38rem; --marketing-rhythm: 3;">
+  <main class="s-main">
+    <section class="b-features">
+      <header><h2>Three things it does</h2></header>
+      <ul>
+        <li><svg><use href="#i-sync"/></svg><h3>Bank feeds</h3><p>New transactions arrive each morning.</p></li>
+        <li><svg><use href="#i-layers"/></svg><h3>Sorting</h3><p>Rules learn from your corrections.</p></li>
+        <li><svg><use href="#i-chart"/></svg><h3>Reports</h3><p>Always current.</p></li>
+      </ul>
+    </section>
+  </main>
+</example>
+
+<h3 id="b-split">Split</h3>
+<p><code>.b-split</code>: text beside a picture once the page is wide enough, one above the other before that. <code>.x-flip</code> puts the picture first.</p>
+<example class="s-marketing" style="--marketing-w: 72rem; --marketing-prose: 38rem; --marketing-rhythm: 3;">
+  <main class="s-main">
+    <section class="b-split" style="--bg: 0.06;">
+      <div>
+        <h2>Connect, check, close</h2>
+        <p>Link your accounts. Fix the few it isn't sure about. Close the month.</p>
+      </div>
+      <figure>
+        <blockquote>We closed November on December 2nd.</blockquote>
+        <figcaption><div><strong>Rosa Kemp</strong><small>Finance lead</small></div></figcaption>
+      </figure>
+    </section>
+  </main>
+</example>
+
+<h3 id="b-pricing">Pricing</h3>
+<p><code>.b-pricing</code>: tiers whose parts line up across the cards, because each card is a subgrid of the row. The featured tier is a knob on its card.</p>
+<example class="s-marketing" style="--marketing-w: 72rem; --marketing-prose: 38rem; --marketing-rhythm: 3;">
+  <main class="s-main">
+    <section class="b-pricing">
+      <ul>
+        <li class="c-card">
+          <h3>Starter</h3>
+          <p class="b-pricing-price">$12 <small>a month</small></p>
+          <ul><li>One account</li><li>Email support</li></ul>
+          <button type="button">Start free</button>
+        </li>
+        <li class="c-card" style="--bg: 0.85;">
+          <h3>Team</h3>
+          <p class="b-pricing-price">$39 <small>a month</small></p>
+          <ul><li>Unlimited accounts</li><li>Live reports</li><li>Chat support</li></ul>
+          <button type="button">Start free</button>
+        </li>
+      </ul>
+    </section>
+  </main>
+</example>
+
+<h3 id="b-faq">Questions</h3>
+<p><code>.b-faq</code>: questions that open in place, on the prose line, with a line between them.</p>
+<example class="s-marketing" style="--marketing-w: 72rem; --marketing-prose: 38rem; --marketing-rhythm: 3;">
+  <main class="s-main">
+    <section class="b-faq">
+      <div>
+        <details><summary>Can I import my old data?</summary><p>Yes, from a CSV.</p></details>
+        <details><summary>What happens after the trial?</summary><p>Your data stays, read-only.</p></details>
+      </div>
+    </section>
+  </main>
+</example>
+
+<h3 id="b-cta">Call to action</h3>
+<p><code>.b-cta</code>: the closing ask, centred, usually on a band of its own colour.</p>
+<example class="s-marketing" style="--marketing-w: 72rem; --marketing-prose: 38rem; --marketing-rhythm: 3;">
+  <main class="s-main">
+    <section class="b-cta" style="--bg: 0.9;">
+      <header>
+        <h2>Close your next month in a day</h2>
+        <div class="l-row"><button type="button" class="x-pri">Start free</button></div>
+      </header>
+    </section>
+  </main>
+</example>

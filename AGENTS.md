@@ -366,6 +366,16 @@ version.)
 
 ## LAYOUT — the shell and the primitives
 
+FOUR SHELLS, one class on `<body>` each: `.s-app` (below), `.s-paper`
+(sheets of a fixed shape, `.s-sheet`), `.s-marketing` (a landing page of
+full-bleed bands; its blocks are `marketing.css`) and `.s-document` (a
+docs site: `.s-header` sticks, `.s-nav` holds the doc tree and stands
+beside the page from 768px, `.s-aside` holds "on this page" from 1200px,
+both sticky under the header; the page scrolls; knobs `--document-head`
+`--document-nav` `--document-toc` `--document-w` on `html`). The docs in
+`docs/` are an `.s-document` site built from `docs/src` by `tools/docs.mjs`;
+`docs/shells.html` shows each shell working.
+
 Regions are grid areas on `.s-app`: s-banner, s-header, s-subheader,
 s-nav (n1), s-toolbar (the n3 rail), s-main-header, s-main-
 subheader (tabs, crumbs, strips that must not scroll), s-main, s-main-

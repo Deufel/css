@@ -38,7 +38,7 @@ What makes these three work: the product states *what it wants*, as a hue, a ste
 
 The shell is where EventOS's choices are still baked in. `core.shell` hard-codes one topology: a 9-row, 5-column grid (banner, nav, header, subheader, main and its head and foot, aside, toolbar, footer, dock), a full-height nav, a viewport that never scrolls, and a dock row. Another product with a different shell has to fight that grid or ignore it.
 
-**Decided: the shell is swappable with one class on `<body>`.** A product picks `s-app`, `s-paper`, `s-document`, `s-marketing` or `s-scroller`. Only `s-app` exists today. It's the current EventOS-shaped grid.
+**Decided: the shell is swappable with one class on `<body>`.** A product picks `s-app`, `s-paper`, `s-document`, `s-marketing` or `s-scroller`. `s-app`, `s-paper`, `s-marketing` and `s-document` exist; `s-scroller` doesn't yet. The [docs site](shells.html) shows each one.
 
 Every shell uses the same region classes, so the same markup can move between shells:
 
@@ -49,9 +49,9 @@ A shell decides three things: how it scrolls, which regions it shows, and its ma
 | Shell | Scrolls | Typical regions | For | Status |
 | --- | --- | --- | --- | --- |
 | `s-app` | The viewport is fixed and regions scroll themselves | banner, nav rail, header, main, aside, dock | Dashboards and tools where everything fits on one screen | Exists (today's shell) |
-| `s-paper` | Not its concern | None of its own. It's only the minimal settings that keep the type scale correct inside a box with a forced aspect ratio, such as a sheet. | Paper-shaped pages, like mike.deufel.dev | Being built |
-| `s-document` | The page scrolls, and the nav and table of contents stick | header, nav (the doc tree), main at reading width, aside (on this page), footer | A documentation site | To build |
-| `s-marketing` | The page scrolls, in full-bleed sections | header, main of stacked sections (hero, features, pricing, call to action), footer | A landing page | To build |
+| `s-paper` | Not its concern | None of its own. It's only the minimal settings that keep the type scale correct inside a box with a forced aspect ratio, such as a sheet. | Paper-shaped pages, like mike.deufel.dev | Exists |
+| `s-document` | The page scrolls, and the nav and table of contents stick | header, nav (the doc tree), main at reading width, aside (on this page), footer | A documentation site | Exists (the docs pages use it) |
+| `s-marketing` | The page scrolls, in full-bleed sections | header, main of stacked sections (hero, features, pricing, call to action), footer | A landing page | Exists (index.html uses it) |
 | `s-scroller` | One scroll-snap axis, a screen at a time | main and an optional dock | Onboarding, slides, a kiosk feed | To build |
 
 The `s-scroller` row is my reading of the name. With this model, EventOS's dock, pocket and rail are `s-app`'s chrome blocks, and the other shells don't carry them.

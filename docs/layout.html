@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Layout · CSS</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="docs.css">
+<script src="site.js"></script>
+<!-- Built by tools/docs.mjs from docs/src/layout.html. Edit that file, then run: node tools/docs.mjs -->
+</head>
+<body class="s-document">
+
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 12 20 3 11V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h0"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h0"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+</defs></svg>
+
+<header class="s-header">
+  <button type="button" class="c-icon v-mobile v-tablet" aria-label="Open the docs" commandfor="doc-drawer" command="show-modal"><svg><use href="#i-menu"/></svg></button>
+  <a class="b-brand" href="../index.html">CSS</a>
+  <nav class="b-links" aria-label="Site">
+    <a href="start.html">Docs</a>
+    <a href="components.html">Components</a>
+    <a href="https://github.com/Deufel/css">GitHub</a>
+  </nav>
+</header>
+
+<nav class="s-nav" aria-label="Docs">
+  <ul class="c-tree">
+    <li><a href="../index.html"><svg><use href="#i-home"/></svg>Home</a></li>
+    <li><small>Start</small>
+      <ul>
+        <li><a href="start.html">Getting started</a></li>
+        <li><a href="laws.html">The laws</a></li>
+      </ul>
+    </li>
+    <li><small>Engines</small>
+      <ul>
+        <li><a href="color.html">Colour</a></li>
+        <li><a href="type.html">Type</a></li>
+        <li><a href="gates.html">Display gates</a></li>
+      </ul>
+    </li>
+    <li><small>Building</small>
+      <ul>
+        <li><a href="shells.html">Shells</a></li>
+        <li><a href="layout.html" aria-current="page">Layout</a></li>
+        <li><a href="components.html">Components</a></li>
+        <li><a href="blocks.html">Blocks</a></li>
+        <li><a href="utilities.html">Utilities and exceptions</a></li>
+      </ul>
+    </li>
+    <li><small>Behaviour</small>
+      <ul>
+        <li><a href="state.html">State and motion</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+<main class="s-main">
+  <article>
+<h1>Layout</h1>
+<p>Layout words arrange their children and do nothing else: no colour, no padding of their own. They all start with <code>.l-</code>. Combine them with components freely: <code>class="c-card l-column"</code> is a card whose children stack.</p>
+
+<h2 id="gap">Gaps and separators</h2>
+<p>Every layout word reads <code>--gap</code>, which defaults to a quarter line. Use only these steps, so spacing stays consistent across a product: <code>0</code>, <code>0.25lh</code>, <code>0.5lh</code> or <code>1lh</code> between rows, and <code>0.25em</code>, <code>0.5em</code> or <code>1em</code> between things in a row.</p>
+<p><code>--rule</code> draws a line in the gaps, like <code>--rule: 1px solid var(--border)</code>. No border goes on the items, and nothing dangles when they wrap. Browsers that can't draw lines in gaps yet just show the gap.</p>
+<figure class="b-example">
+  <div>
+    <div class="l-row" style="--gap: 1em; --rule: 1px solid var(--border);">
+      <span>Overview</span><span>Orders</span><span>Customers</span><span>Reports</span>
+    </div>
+  </div>
+  <pre><code>&lt;div class="l-row" style="--gap: 1em; --rule: 1px solid var(--border);"&gt;
+  &lt;span&gt;Overview&lt;/span&gt;&lt;span&gt;Orders&lt;/span&gt;&lt;span&gt;Customers&lt;/span&gt;&lt;span&gt;Reports&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+
+<h2 id="row-column">Row and column</h2>
+<p><code>.l-row</code> lays its children in a line, centred, and wraps. Add <code>.u-start</code> to align them to the top. <code>.l-column</code> stacks them.</p>
+<figure class="b-example">
+  <div>
+    <div class="l-row"><span class="c-avatar">MD</span><strong>Mike</strong><span class="c-tag u-suc">Online</span></div>
+    <div class="l-column"><strong>Column</strong><span>One</span><span>Two</span></div>
+  </div>
+  <pre><code>&lt;div class="l-row"&gt;&lt;span class="c-avatar"&gt;MD&lt;/span&gt;&lt;strong&gt;Mike&lt;/strong&gt;&lt;span class="c-tag u-suc"&gt;Online&lt;/span&gt;&lt;/div&gt;
+&lt;div class="l-column"&gt;&lt;strong&gt;Column&lt;/strong&gt;&lt;span&gt;One&lt;/span&gt;&lt;span&gt;Two&lt;/span&gt;&lt;/div&gt;</code></pre>
+</figure>
+
+<h2 id="spread">Spread</h2>
+<p><code>.l-spread</code> pushes its children to the two ends. It's the usual shape for a title with its actions, or a form's Cancel and Save.</p>
+<figure class="b-example">
+  <div>
+    <div class="l-spread"><strong>Invoices</strong><button type="button" class="x-pri">New invoice</button></div>
+  </div>
+  <pre><code>&lt;div class="l-spread"&gt;&lt;strong&gt;Invoices&lt;/strong&gt;&lt;button type="button" class="x-pri"&gt;New invoice&lt;/button&gt;&lt;/div&gt;</code></pre>
+</figure>
+<p><code>.l-spread-column</code> does the same top to bottom. <code>.l-lcr</code> is three slots: start, centre and end.</p>
+
+<h2 id="flank">Flank</h2>
+<p><code>.l-flank</code> keeps its first child at its own size and gives the rest of the row to the last. <code>.l-flank-end</code> is the other way round.</p>
+<figure class="b-example">
+  <div>
+    <div class="l-flank"><span class="c-avatar">AK</span><span class="u-truncate">Anna Kowalski, a long name that gets cut off before it pushes anything</span></div>
+    <div class="l-flank-end"><span class="u-truncate">A long line of text that takes what's left</span><button type="button">Edit</button></div>
+  </div>
+  <pre><code>&lt;div class="l-flank"&gt;&lt;span class="c-avatar"&gt;AK&lt;/span&gt;&lt;span class="u-truncate"&gt;Anna Kowalski, a long name that gets cut off before it pushes anything&lt;/span&gt;&lt;/div&gt;
+&lt;div class="l-flank-end"&gt;&lt;span class="u-truncate"&gt;A long line of text that takes what's left&lt;/span&gt;&lt;button type="button"&gt;Edit&lt;/button&gt;&lt;/div&gt;</code></pre>
+</figure>
+
+<h2 id="grid">Grid</h2>
+<p><code>.l-grid</code> fits as many columns as it can, each at least <code>--grid-min</code> wide (16rem by default). No breakpoints.</p>
+<figure class="b-example">
+  <div>
+    <div class="l-grid" style="--grid-min: 10rem;">
+      <div class="c-surface">One</div><div class="c-surface">Two</div><div class="c-surface">Three</div><div class="c-surface">Four</div>
+    </div>
+  </div>
+  <pre><code>&lt;div class="l-grid" style="--grid-min: 10rem;"&gt;
+  &lt;div class="c-surface"&gt;One&lt;/div&gt;&lt;div class="c-surface"&gt;Two&lt;/div&gt;&lt;div class="c-surface"&gt;Three&lt;/div&gt;&lt;div class="c-surface"&gt;Four&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+<p><code>.l-split</code> is two equal columns. <code>.l-ngrid</code> is a fixed <code>--cols</code> by <code>--rows</code> grid. <code>.l-bento</code> is a dense grid of cells where <code>.l-span-2</code> takes two columns and <code>.l-row-wide</code> a whole row.</p>
+
+<h2 id="stack">Stack and frame</h2>
+<p><code>.l-stack</code> lays its children on top of each other, in one grid cell. <code>.l-frame</code> is a box at a ratio (<code>--ratio</code>, 16 / 9 by default) that its one child fills.</p>
+<figure class="b-example">
+  <div>
+    <div class="l-frame" style="--ratio: 21 / 9;">
+      <div class="l-stack u-bg" style="--bg: 0.5;">
+        <div class="c-veil"><strong>Laid over</strong><small>A veil on top of its stack sibling</small></div>
+      </div>
+    </div>
+  </div>
+  <pre><code>&lt;div class="l-frame" style="--ratio: 21 / 9;"&gt;
+  &lt;div class="l-stack u-bg" style="--bg: 0.5;"&gt;
+    &lt;div class="c-veil"&gt;&lt;strong&gt;Laid over&lt;/strong&gt;&lt;small&gt;A veil on top of its stack sibling&lt;/small&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+
+<h2 id="areas">Areas: the page map</h2>
+<p><code>.l-areas</code> is a whole page's arrangement: a grid of named areas that fills its box and never scrolls. You write one map per width as a knob, and each child names its area. Here the example's box has a set height (<code>--example-h</code>, a knob of these docs) and the map fills it. Long content scrolls inside its own area, so the page fits on one screen.</p>
+<figure class="b-example">
+  <div style="--example-h: 24lh;">
+    <div class="l-areas" style='--areas-desktop: "stats chart" minmax(0, 5lh) "list chart" minmax(0, 1fr) / 1fr 2fr; --areas-mobile: "stats" minmax(0, 5lh) "chart" minmax(0, 1fr) "list" minmax(0, 1fr) / 1fr;'>
+      <section class="c-card" style="--area: stats;" aria-label="Stats"><dl><dt>Orders</dt><dd class="u-num">1,204</dd></dl></section>
+      <section class="c-card" style="--area: chart;" aria-labelledby="chart-t"><header><hgroup><h3 id="chart-t">Sales</h3></hgroup></header><p>A chart fills this card.</p></section>
+      <section class="c-card" style="--area: list;" aria-labelledby="list-t"><header><hgroup><h3 id="list-t">Latest</h3></hgroup></header><ul><li>Northwind</li><li>Contoso</li><li>Fabrikam</li><li>Tailspin</li><li>Wingtip</li><li>Adatum</li></ul></section>
+    </div>
+  </div>
+  <pre><code>&lt;div class="l-areas" style='--areas-desktop: "stats chart" minmax(0, 5lh) "list chart" minmax(0, 1fr) / 1fr 2fr; --areas-mobile: "stats" minmax(0, 5lh) "chart" minmax(0, 1fr) "list" minmax(0, 1fr) / 1fr;'&gt;
+  &lt;section class="c-card" style="--area: stats;" aria-label="Stats"&gt;&lt;dl&gt;&lt;dt&gt;Orders&lt;/dt&gt;&lt;dd class="u-num"&gt;1,204&lt;/dd&gt;&lt;/dl&gt;&lt;/section&gt;
+  &lt;section class="c-card" style="--area: chart;" aria-labelledby="chart-t"&gt;&lt;header&gt;&lt;hgroup&gt;&lt;h3 id="chart-t"&gt;Sales&lt;/h3&gt;&lt;/hgroup&gt;&lt;/header&gt;&lt;p&gt;A chart fills this card.&lt;/p&gt;&lt;/section&gt;
+  &lt;section class="c-card" style="--area: list;" aria-labelledby="list-t"&gt;&lt;header&gt;&lt;hgroup&gt;&lt;h3 id="list-t"&gt;Latest&lt;/h3&gt;&lt;/hgroup&gt;&lt;/header&gt;&lt;ul&gt;&lt;li&gt;Northwind&lt;/li&gt;&lt;li&gt;Contoso&lt;/li&gt;&lt;li&gt;Fabrikam&lt;/li&gt;&lt;li&gt;Tailspin&lt;/li&gt;&lt;li&gt;Wingtip&lt;/li&gt;&lt;li&gt;Adatum&lt;/li&gt;&lt;/ul&gt;&lt;/section&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+<p>The maps are <code>--areas-wide</code> (a box 1280px and up), <code>--areas-desktop</code>, <code>--areas-tablet</code> (under 768px), <code>--areas-mobile</code> (under 576px) and <code>--areas-short</code> (wide but under 576px tall). A narrower map falls back to the next wider one. The widths are the box's, not the screen's, so a sidebar narrows the map.</p>
+<p>A <code>.c-card</code> that's a child of <code>.l-areas</code> becomes the card for its area: a header, one body that scrolls, and an optional footer. The block inside sizes itself to the card, not the screen.</p>
+
+<h2 id="cell">Cell and rise</h2>
+<p><code>.l-cell</code> is a box whose size comes from outside, like a grid track or a region. Things inside it can ask its width and height. Give it a definite size: inside a box whose height comes from its content, it collapses to nothing.</p>
+<p><code>.l-rise</code> takes at least <code>--rise</code> hundredths of the screen's height (50 by default) and grows past that if its content needs it.</p>
+  </article>
+  <nav class="b-pager" aria-label="Pages">
+    <a href="shells.html"><small>Previous</small>Shells</a>
+    <a href="components.html"><small>Next</small>Components</a>
+  </nav>
+</main>
+
+<aside class="s-aside" aria-label="On this page">
+  <small>On this page</small>
+  <ul class="c-tree">
+    <li><a href="#gap">Gaps and separators</a></li>
+    <li><a href="#row-column">Row and column</a></li>
+    <li><a href="#spread">Spread</a></li>
+    <li><a href="#flank">Flank</a></li>
+    <li><a href="#grid">Grid</a></li>
+    <li><a href="#stack">Stack and frame</a></li>
+    <li><a href="#areas">Areas: the page map</a><ul>
+      <li><a href="#chart-t">Sales</a></li>
+      <li><a href="#list-t">Latest</a></li>
+</ul></li>
+    <li><a href="#cell">Cell and rise</a></li>
+  </ul>
+</aside>
+
+<footer class="s-footer">
+  <div class="l-spread">
+    <small>CSS: one stylesheet, a few knobs. These pages are built with it.</small>
+    <div class="c-button-group" role="radiogroup" aria-label="Theme" data-theme-switch>
+      <label class="c-btn"><input type="radio" name="theme" value="" checked> System</label>
+      <label class="c-btn"><input type="radio" name="theme" value="light"> Light</label>
+      <label class="c-btn"><input type="radio" name="theme" value="dark"> Dark</label>
+    </div>
+  </div>
+</footer>
+
+<dialog class="c-drawer c-drawer-left" id="doc-drawer" closedby="any" aria-label="Docs">
+  <nav class="l-column" aria-label="Docs">
+    <header class="l-spread"><strong>CSS docs</strong><button type="button" class="c-icon" aria-label="Close" commandfor="doc-drawer" command="close"><svg><use href="#i-x"/></svg></button></header>
+    <ul class="c-tree">
+      <li><a href="../index.html"><svg><use href="#i-home"/></svg>Home</a></li>
+      <li><small>Start</small>
+        <ul>
+          <li><a href="start.html">Getting started</a></li>
+          <li><a href="laws.html">The laws</a></li>
+        </ul>
+      </li>
+      <li><small>Engines</small>
+        <ul>
+          <li><a href="color.html">Colour</a></li>
+          <li><a href="type.html">Type</a></li>
+          <li><a href="gates.html">Display gates</a></li>
+        </ul>
+      </li>
+      <li><small>Building</small>
+        <ul>
+          <li><a href="shells.html">Shells</a></li>
+          <li><a href="layout.html" aria-current="page">Layout</a>
+            <ul>
+              <li><a href="#gap">Gaps and separators</a></li>
+              <li><a href="#row-column">Row and column</a></li>
+              <li><a href="#spread">Spread</a></li>
+              <li><a href="#flank">Flank</a></li>
+              <li><a href="#grid">Grid</a></li>
+              <li><a href="#stack">Stack and frame</a></li>
+              <li><a href="#areas">Areas: the page map</a></li>
+              <li><a href="#cell">Cell and rise</a></li>
+            </ul>
+          </li>
+          <li><a href="components.html">Components</a></li>
+          <li><a href="blocks.html">Blocks</a></li>
+          <li><a href="utilities.html">Utilities and exceptions</a></li>
+        </ul>
+      </li>
+      <li><small>Behaviour</small>
+        <ul>
+          <li><a href="state.html">State and motion</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</dialog>
+
+</body>
+</html>
