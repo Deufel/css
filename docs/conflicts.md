@@ -8,6 +8,8 @@ behaviour, the entry says so.
 Mike rules on each one. Mark it **agreed**, **rejected** or **changed** and
 the next sweep acts on it.
 
+Entries use the class names of their day. [names.md](names.md) maps the old names to the prefixed ones (2026-12-11).
+
 A rule that knowingly breaks a law carries `/* law-exception: Cn */` on its
 first line, so `tools/check.mjs` lists it under `--report` instead of failing.
 
@@ -72,7 +74,7 @@ branch was not run.
 (`.v-c-mobile`, or `.v-cq-mobile`), and the map knobs after their block
 (`--areas-desktop` …, which is also what the property-naming rule asks).
 
-**Now.** Untouched. The class rename pass is not started.
+**Resolved 2026-12-11.** The container gates are `.v-c-mobile` `.v-c-tablet` `.v-c-desktop`, and the map knobs are `--areas-wide` `--areas-desktop` `--areas-tablet` `--areas-mobile` `--areas-short`.
 
 ## C5. One namespace, one layer: where that doesn't hold today
 
@@ -105,14 +107,13 @@ like `.page` in a descendant selector, are left out):
    hud, `.tag` in utility): move into the owning component's rule, as a nested
    `&:where(…)` context. That is a straight locality fix.
 
-**Now.** Untouched; listed for the rename pass.
+**Now.** The names are applied (2026-12-11), but these rules still sit outside their prefix's layer: `.c-btn`, `.c-card`, `.c-tag`, `.l-spread`, `.l-row`/`.l-column`, `.c-field`, `.c-hud` and its slots, `.u-grow`/`.u-scroll-y`, the `.s-*` regions, `.c-menu`, `.c-tabs-underline`, the hue locks, plus the number family (`.u-num` … in base) and the modes (`.v-app` … in their own `mode` layer). Moving them changes the cascade, so each needs its own computed-style check.
 
 ## C6. Button voices are in the exception layer
 
 `.pri` and `.sec` are how a button looks, not an override from outside. Under
 "one namespace, one layer" they belong with the button (`.c-button` variants,
-or `--voice` knob). **Recommend:** move them into the button rule during the
-rename. **Now:** untouched.
+or `--voice` knob). **Recommend:** move them into the button rule. **Now:** renamed `.x-pri` and `.x-sec` (Mike chose `.x-` for the exception layer, 2026-12-11); still in exception.
 
 ## C7. Two spellings for dark mode and for motion
 

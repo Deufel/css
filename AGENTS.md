@@ -22,10 +22,10 @@ unlayered position makes the file's twelfth):
 
 - `core.color` surfaces and ink as positions on a three-anchor walk;
   `core.type` the type scale IS the spacing system (lh/em only);
-  `core.shell` the `.page` shell and its pg-* regions. The cores read
+  `core.shell` the `.s-app` shell and its `.s-*` regions. The cores read
   nothing from each other (the shell reads type's lh only).
 - `theme` holds every knob's single home; `base` the bare defaults.
-- `composition` the primitives (.row .column .grid .spread .stack .frame …).
+- `composition` the primitives (.l-row .l-column .l-grid .l-spread .l-stack .l-frame …).
 - `block` the components — a product's block is a `.b-*` class on a
   semantic element (`section`, `article`, `nav`) and owns one rule; a product's
   blocks live in the product's own sheets (a file per block, served as one `blocks.css`) in this
@@ -44,6 +44,15 @@ unlayered position makes the file's twelfth):
   fails a literal duration or a bare `:hover`.
 - `visibility` the gates — `display: revert-layer` — last, so a gate
   outranks every display a block sets.
+
+ONE PREFIX, ONE LAYER. Every class names its layer in a one-letter
+prefix: `.s-` the shell and its regions, `.l-` layout (composition),
+`.c-` the framework's components, `.b-` a product's own blocks, `.u-`
+utilities, `.x-` exceptions (voices and variants), `.v-` the gates and
+modes (container gates `.v-c-*`). A part or modifier that only means
+something inside one component takes its name (`.c-drawer-left`,
+`.c-hud-tl`). Elements, attributes and custom properties take no
+prefix. `docs/names.md` maps the old names.
 
 THE THREE LAWS. (1) Zero specificity: every selector is `:where()`-
 wrapped; within a layer only source order breaks a tie; a specificity
@@ -64,7 +73,7 @@ Colour is computed, never picked. You never write a hex.
 
 - `--hue` (0–360) sets a subtree's hue; `--hue-shift` nudges it
   relative to context; `--hue-lock` pins it absolutely — ONLY for
-  semantics (`.suc .inf .wrn .dgr`), never as a colouring tool.
+  semantics (`.u-suc .u-inf .u-wrn .u-dgr`), never as a colouring tool.
 - `--bg` is an ABSOLUTE surface position on a −1…+1 walk through three
   anchors (−1 neutral floor, 0 paper, +1 full chroma). `--lift` is a
   RELATIVE surface, N above the host. `--chroma` scales saturation.
@@ -107,7 +116,7 @@ Colour is computed, never picked. You never write a hex.
   type — `--cfg-radius × --_step / --cfg-control-lead`,
   offset a tenth of its line; radius 0 stays square (v3.2.17).
 
-Publisher contract: a region, `.bg`, `.card` or `.surface` paints via
+Publisher contract: a region, `.u-bg`, `.c-card` or `.c-surface` paints via
 `background-color: var(--_bg)`. Internal `--_` variables are not the
 API; if you reach for `--_sem-ink` you want `--hue-lock` + `--fg`.
 
@@ -119,11 +128,11 @@ that strays from any of them is the bug.
 
 THE SHELL IS ONE FUNCTION. The product has one shell function that emits the chrome — the
 stacked header (crumbs · title + verbs · filters | actions), the tab
-band, the n3 rail — and then `<main class="pg-main column">` with the
+band, the n3 rail — and then `<main class="s-main l-column">` with the
 page's body as its child. Every region it writes is one grid area of
-`.page` (`core.shell`): the two are designed for each other and nothing
+`.s-app` (`core.shell`): the two are designed for each other and nothing
 else writes a region. CHROME IS EVERYTHING AROUND THE THING YOU WORK IN;
-pg-main is the thing, the area that expands. A dynamic layout hides
+s-main is the thing, the area that expands. A dynamic layout hides
 chrome explicitly — focus mode collapses the grid; a phone's nav is, in
 a browser tab, the header's menu button and the navigation in a drawer, and in the installed app the hub and the dock — never
 by a page's own rule. THE PAGE'S TITLE (v3.5.1) is one line and at most half its row (50cqi of the
@@ -137,36 +146,36 @@ class sets `display: none`, and the matching query sets `display:
 revert-layer`, which hands the element back whatever display a lower
 layer gave it — flex, grid, a block's one-off — so any component is
 turned on and off declaratively, as a union of readable class names:
-`.mobile .tablet .desktop .ultrawide` (viewport), `.c-mobile .c-tablet
-.c-desktop` (the nearest container), `.small .medium .large` (density
-tiers), `.fine .coarse` (pointer — the iOS layouts, the dock),
-`.show-app .show-browser` (the display mode — the installed app, or a
+`.v-mobile .v-tablet .v-desktop .v-ultrawide` (viewport), `.v-c-mobile .v-c-tablet
+.v-c-desktop` (the nearest container), `.v-small .v-medium .v-large` (density
+tiers), `.v-fine .v-coarse` (pointer — the iOS layouts, the dock),
+`.v-app .v-browser` (the display mode — the installed app, or a
 browser tab; v3.4.6). THE VIEWPORT FAMILY ASKS WHICH DEVICE, BY EITHER
 SIDE (v3.5.10): a screen under 576px wide OR tall is a phone's —
-`.mobile` shows there, `.tablet` and `.desktop` only from 576px of
+`.v-mobile` shows there, `.v-tablet` and `.v-desktop` only from 576px of
 height — so a phone on its side takes every phone variant a template
 states. Each family is its own layer (v3.5.13): words of different families on one element AND, words of one family union; an OR across families is two elements. (Before v3.5.13:
 the display mode excepted (v3.5.9): its two words have no rest state,
-they only TAKE OUT (`.show-app` everywhere but the app, `.show-browser` in
+they only TAKE OUT (`.v-app` everywhere but the app, `.v-browser` in
 the app) and stand last, so one of them beside one other family ANDs on
-the same element: `class="mobile show-browser"` is a phone's width in a tab,
-`class="coarse show-app"` a touch device in the app. A part of a block is
+the same element: `class="v-mobile v-browser"` is a phone's width in a tab,
+`class="v-coarse v-app"` a touch device in the app. A part of a block is
 shown or hidden ONLY this way, in the templ — never by the block's own
 `@container` or `@media`.
-WHERE THE DOCK STANDS (v3.5.35): `.docked` and
-`.undocked`, in the mode's layer — a touch pointer, in the installed app
+WHERE THE DOCK STANDS (v3.5.35): `.v-docked` and
+`.v-undocked`, in the mode's layer — a touch pointer, in the installed app
 or on a phone's screen (under 576px on either side) in a browser tab.
-The dock wears `.docked`; a control that moved into it and stays in the
-title row elsewhere wears `.undocked`. The same condition sets
+The dock wears `.v-docked`; a control that moved into it and stays in the
+title row elsewhere wears `.v-undocked`. The same condition sets
 `--cfg-dock-inset`, so the two can never disagree.
 
-THE FRAME. `pg-main` never scrolls (`overflow: hidden`, an inline-size
+THE FRAME. `s-main` never scrolls (`overflow: hidden`, an inline-size
 container). A page's body is ONE `<section>`, in one of two shapes:
-- a FILLING page — `section.cell.owns-scroll`: a size container at 100%
+- a FILLING page — `section.l-cell.u-owns-scroll`: a size container at 100%
   height, clipped; the page fits, its blocks own any scrolling;
-- a READING column — `section.column.content-2|3`: natural height, the
+- a READING column — `section.l-column.u-content-2|3`: natural height, the
   section scrolls itself (the frame's rule for a lone section).
-Nothing else. A wrapper div, a bare `.column`, a `.grow` on the body are
+Nothing else. A wrapper div, a bare `.l-column`, a `.u-grow` on the body are
 the three ways a page has drifted.
 
 THE PAGE ARRANGES. On a filling page the body's one child is the
@@ -178,7 +187,7 @@ no scrolling; where a thing may run long, its BLOCK scrolls it locally.
 ONE switch, a container query in `ch` on the arranger's parent (the
 cell), stacks the areas when fewer characters fit than the columns need;
 stacked, the rows are `max-content` and the arranger scrolls — the
-honest degradation the engine states for `.rise`. (The Summary is the
+honest degradation the engine states for `.l-rise`. (The Summary is the
 one page allowed to run long; it still has this shape.)
 
     @layer block {
@@ -199,19 +208,19 @@ THE ARRANGER IS A WORD NOW, AND ITS CHILD IS THE CARD (v3.4.0; Mike,
 single page and areas will scroll themselves" — on every device, the
 phone "is NOT EXEMPT"; "the card provides the block chrome and the
 container sizing"). The grid a page wrote as a .b-* block of its own is
-`.areas`: it fills the cell and never scrolls, and states one MAP — a
+`.l-areas`: it fills the cell and never scrolls, and states one MAP — a
 grid-template: the areas, each row's lines, the columns — for each
-container gate, inline where the page is written: `--c-desktop`,
-`--c-tablet`, `--c-mobile` (768 and 576 px of the frame's CELL, so a
-rail narrows the map and the viewport does not), and `--c-wide` for a
+container gate, inline where the page is written: `--areas-desktop`,
+`--areas-tablet`, `--areas-mobile` (768 and 576 px of the frame's CELL, so a
+rail narrows the map and the viewport does not), and `--areas-wide` for a
 cell from 1280px, the design screen's width (v3.5.5:
 two thirds of it split three ways is a drawing near its drawn size). A
 narrower map falls back to the wider one and the wide map to the desk's,
 so a page that states no wide map is as it was; the wide map has no gate
-word — `.c-desktop` holds from 768px up, and a part that changes on the
+word — `.v-c-desktop` holds from 768px up, and a part that changes on the
 wide map asks its card, which the map makes wide. Most rows are a budget
 (`minmax(0, 6lh)`); ONE row fills (`minmax(0, 1fr)`). A child names its
-area (`--area`). A `.card` that is an `.areas` child is THE CARD: the
+area (`--area`). A `.c-card` that is an `.l-areas` child is THE CARD: the
 block's chrome and a SIZE CONTAINER, nothing more — `header` (an hgroup:
 the title on one line, step 0 at a heading's weight since v3.4.5, a
 small beside it; then at most two actions, plain buttons; a card named
@@ -240,13 +249,13 @@ keeps the card's inset. A LONE TABLE BLEEDS (v3.5.33): a card whose body is one 
 its header or alone, drops its padding at the sides and under it — the
 card the table's only frame; a shown title keeps the inset for itself. A
 bordered thing never directly holds a bordered thing; several things in
-a card are borderless tonal surfaces. THE FRAME above is still pg-main and its one section;
-`.areas` is what fills that section. A page written before v3.4.0 keeps its .b-* arranger
+a card are borderless tonal surfaces. THE FRAME above is still s-main and its one section;
+`.l-areas` is what fills that section. A page written before v3.4.0 keeps its .b-* arranger
 until it is moved.
 
-    <section class="cell owns-scroll">
-      <div class="areas" style='--c-desktop: "metrics info map" minmax(0, 6lh) "sales sales prefs" minmax(0, 1fr) / 3fr 4fr 3fr; --c-mobile: …;'>
-        <section class="card" style="--area: metrics;" aria-label="Metrics">
+    <section class="l-cell u-owns-scroll">
+      <div class="l-areas" style='--areas-desktop: "metrics info map" minmax(0, 6lh) "sales sales prefs" minmax(0, 1fr) / 3fr 4fr 3fr; --areas-mobile: …;'>
+        <section class="c-card" style="--area: metrics;" aria-label="Metrics">
           <header><hgroup><h3>Metrics</h3></hgroup><button type="button">…</button></header>
           <dl>…</dl>
         </section>
@@ -273,16 +282,16 @@ turned. No region names the column. The page stands inside the leading
 and bottom insets, on the main's surface; a second rail is its icon
 width. THE FRAME: a cell that is wide and short (the same condition,
 asked of the cell — a small tablet or a short window too) takes
-`--c-short` where a page states one and the width's own map where it
+`--areas-short` where a page states one and the width's own map where it
 does not: more columns than rows, the rows sharing the height (fr),
 every card still on it. A roster needs none: the shell's rows are its
-gain. THE OVERLAYS: a `.modal` and the hud end on the dock's column and
+gain. THE OVERLAYS: a `.c-modal` and the hud end on the dock's column and
 stand inside the leading inset; a drawer's padding on the edge it hangs
 from is the device's inset where that is more. UNCHANGED: a phone
 upright is under 576px wide; a tablet and a desk — an iPad on its side
 is 768px tall — keep the rail, the header's rows and the dock's row.
 
-THE CELL under it: `.cell` is a size container — a grid track, a region.
+THE CELL under it: `.l-cell` is a size container — a grid track, a region.
 The layout hands a cell its size; size containment collapses it under an
 auto-height parent, and a flex-grown cell answers its queries with
 nothing (Chrome evaluates them at the flex base size) — a cell is a
@@ -303,7 +312,7 @@ it is handed, NEVER REARRANGES ITSELF (no `@container`, no `@media` of
 its own — the gates in the templ decide what shows), and gives its
 overflowing part (a list, a table, a chart) `overflow: auto` with
 `min-block-size: 0`: the title on a hairline with its verbs at the right,
-the content under it, no card (a .b-* block an `.areas` card holds leaves
+the content under it, no card (a .b-* block an `.l-areas` card holds leaves
 even the title and the verbs to the card, v3.4.0); spaced in lh (the unit that moves with
 `--type`), never em. It is iterated as it is built — the block and its
 file together, on the bench — rather than designed from a principles
@@ -321,8 +330,8 @@ page (Mike, 2026-10-10):
 - Parts are semantic elements (header h3 small strong figure ul li time
   mark progress footer …); a part class (.ring .dot .av) means something
   only inside its block.
-- A part that must go on a phone wears a VIEWPORT gate (`.tablet
-  .desktop`) or a container gate (`.c-tablet .c-desktop`) in the templ;
+- A part that must go on a phone wears a VIEWPORT gate (`.v-tablet
+  .v-desktop`) or a container gate (`.v-c-tablet .v-c-desktop`) in the templ;
   a block asks its own width in ch only when the person says a part
   must go — never lh, px or an aspect.
 - Knobs for colour and type, inline only where a value is DATA (an
@@ -330,7 +339,7 @@ page (Mike, 2026-10-10):
   native and ARIA first (disabled, aria-pressed, :open), painted in
   `@layer state`; a block's own `data-ui-state="a b"` tokens (matched
   `~=`) only where ARIA has no word; nothing reaches outside the tag.
-- A block COMPOSES other blocks by giving each a `.cell` of its own in a
+- A block COMPOSES other blocks by giving each a `.l-cell` of its own in a
   definite track (never an auto one — containment collapses it).
 - FEWEST LINES: the engine's defaults first; a block rule restates
   nothing the family (`_lined.css`) or the base already says; a repeated
@@ -351,24 +360,24 @@ version.)
 
 ## LAYOUT — the shell and the primitives
 
-Regions are grid areas on `.page`: pg-banner, pg-header, pg-subheader,
-pg-navigation (n1), pg-toolbar (the n3 rail), pg-main-header, pg-main-
-subheader (tabs, crumbs, strips that must not scroll), pg-main, pg-main-
-aside, pg-main-footer, pg-aside, pg-footer. Set `--bg` on any to repaint.
+Regions are grid areas on `.s-app`: s-banner, s-header, s-subheader,
+s-nav (n1), s-toolbar (the n3 rail), s-main-header, s-main-
+subheader (tabs, crumbs, strips that must not scroll), s-main, s-main-
+aside, s-main-footer, s-aside, s-footer. Set `--bg` on any to repaint.
 THE DOCK'S TILES ARE GLYPHS SINCE v3.5.44: what follows
-describes the row and the column, which stand; a tile is a `.nav-icon`,
+describes the row and the column, which stand; a tile is a `.c-nav-icon`,
 its glyph in the touch square on the main's own surface, named by its
 `aria-label`, the one shown (`aria-current`) filled; a `<nav>` of them is
 the product's places, spread across the row. The band, its paper tiles
 and their words (v3.5.35–v3.5.40) are retired. IT STANDS IN THE INSTALLED
-APP ALONE, on touch: `.docked` asks `(pointer: coarse) and (display-mode:
-standalone)`, `.undocked` its complement; a browser tab has none at any
+APP ALONE, on touch: `.v-docked` asks `(pointer: coarse) and (display-mode:
+standalone)`, `.v-undocked` its complement; a browser tab has none at any
 size. A main header there may draw its one line inside itself (an `hr`,
 or the underline of tabs it holds) and then draws none at its foot.
 THE PERMANENT DOCK (v3.4.2; every touch device, v3.4.6:
 "we want the persistent dock on tablet as well … gated on app vs
-browser"): the dock — `.page > .hud.dock`, shown by its own gates
-(for example `.coarse.show-app`, a touch device — a phone or a tablet at
+browser"): the dock — `.s-app > .c-hud.c-hud-dock`, shown by its own gates
+(for example `.v-coarse.v-app`, a touch device — a phone or a tablet at
 any width — in the installed app alone; a dock that shows in a
 browser tab is two floating glass pills and a handle) — is, in the
 installed app (`@media (display-mode: standalone)`, no width), the
@@ -392,7 +401,7 @@ the main column's regions share) and is `--cfg-dock-inset` tall =
 line at least (v3.5.6: the pills just clear of the home
 indicator; an iPhone upright about 73px). A pill stands in from the side
 by the side inset and its own inline gutter, and on the foot. An
-`.avatar` in a pill is the account button, a step up, a fab's place in
+`.c-avatar` in a pill is the account button, a step up, a fab's place in
 the row; a fab that is the page shown is filled whole at the pole, its
 glyph in the pole's ink (`--bg: 1; --fg: -1`, v3.5.8).
 v3.4.7's evenly spaced bar (its pills dissolved) and the
@@ -401,15 +410,15 @@ gates do; what answers the bar from elsewhere (the knob, a frame's
 clearance, the toasts' foot, a main footer's inset) asks
 the app on a touch pointer, `(display-mode: standalone) and (pointer:
 coarse)`, since it cannot read the dock's gate. The page ends above it;
-the hud and a `.modal` take `--cfg-dock-inset` as their foot (0 where no
+the hud and a `.c-modal` take `--cfg-dock-inset` as their foot (0 where no
 permanent dock stands) and `--cfg-dock-side` as their trailing edge (0
 but on a short-wide screen); a drawer, modal over the whole screen,
 covers it. (v3.4.1's status band under
 the device's clock is retired: the system paints that bar.)
-THE INSTALLED APP (v3.4.6): `.show-app` shows in the installed app
-alone (`display-mode: standalone`, the manifest's display), `.show-browser`
+THE INSTALLED APP (v3.4.6): `.v-app` shows in the installed app
+alone (`display-mode: standalone`, the manifest's display), `.v-browser`
 everywhere else — a tab, a tab gone full screen; the mode's values, as
-`.fine .coarse` are the pointer's. CSS sees the display mode alone (iOS's
+`.v-fine .v-coarse` are the pointer's. CSS sees the display mode alone (iOS's
 `navigator.standalone` is a script's); the engine asks "installed" one
 way, `(display-mode: standalone)`, everywhere. The mode's words only
 take out (v3.5.9, THE GATES above): the one family that ANDs with
@@ -418,20 +427,20 @@ THE TOUCH TARGET (v3.4.3): `--cfg-touch` (2.75rem, 44 CSS px — Apple's
 HIG figure and WCAG 2.5.5's) is the least recommended target; a hud fab
 and a dock control are exactly that square, one number, in a tab and in
 the installed app alike (v3.5.4).
-THE FRAME'S GAP (v3.4.4): an `.areas` frame's gap is the engine's normal
-`--gap`, 0.25lh, as `.row` `.column` `.grid` and `.pg-main` have it (it
+THE FRAME'S GAP (v3.4.4): an `.l-areas` frame's gap is the engine's normal
+`--gap`, 0.25lh, as `.l-row` `.l-column` `.l-grid` and `.s-main` have it (it
 was 0.5lh 1.5ch); a page never writes one on a frame.
 THE CARD'S TITLE (v3.4.5: "every card that keeps a title
 should be a smaller title"): step 0 at 600, h4's step and weight — a
 step over the body, under a page's h3 (it was step 1); the small map's
 label keeps its own weight.
-Rails are min-width, type-derived and SERVER-DRIVEN (`--pg-navigation-w`
-/ `--pg-toolbar-w` stamped once on `.page`; collapse is a stored pref,
-labels drop through the tiers). THE NAVIGATION RAIL IS THREE PARTS (v3.5.3): `nav.pg-navigation` written `<header>` · a div ·
+Rails are min-width, type-derived and SERVER-DRIVEN (`--s-nav-w`
+/ `--s-toolbar-w` stamped once on `.s-app`; collapse is a stored pref,
+labels drop through the tiers). THE NAVIGATION RAIL IS THREE PARTS (v3.5.3): `nav.s-nav` written `<header>` · a div ·
 `<footer>` — the head and the foot never scroll, the one child between
 them takes what is left and scrolls (a reserved thin gutter, contained);
 the rail itself does not scroll. THE NAVIGATION IN A DRAWER (v3.5.9): a `<nav>` that is a side drawer's child
-(`dialog.drawer.left > nav`) is the same three parts in the drawer's box
+(`dialog.c-drawer.c-drawer-left > nav`) is the same three parts in the drawer's box
 — it fills the drawer, the head and the foot stay, the middle scrolls —
 and a query container (a side drawer's width is declared, as a rail's
 is), so the rail's own markup, tier gates and all, stands in it
@@ -439,55 +448,55 @@ unchanged; a fab in it has no free-floating margin. The toolbar rail scrolls who
 no alternate grids at narrow widths — a region that cannot fit gates
 itself and its track collapses.
 
-Flow primitives: `.row` / `.column` (flex; `.row` centres its items —
-`.start` to top-align), `.grid` (auto-fit, `--grid-min`), `.split`,
-`.spread` (space-between), `.spread-column`, `.lcr`, `.flank`/`.flank-
-start`/`.flank-end`, `.stack` (overlap — one grid area), `.frame` (a box
-at `--ratio`, 16/9 by default, its child filling it), `.areas` (the
+Flow primitives: `.l-row` / `.l-column` (flex; `.l-row` centres its items —
+`.u-start` to top-align), `.l-grid` (auto-fit, `--grid-min`), `.l-split`,
+`.l-spread` (space-between), `.l-spread-column`, `.l-lcr`, `.l-flank`/`.l-flank-
+start`/`.l-flank-end`, `.l-stack` (overlap — one grid area), `.l-frame` (a box
+at `--ratio`, 16/9 by default, its child filling it), `.l-areas` (the
 page's arranger, v3.4.0: a grid of named areas that fills its cell and
-never scrolls, a map a container gate — `--c-desktop` `--c-tablet`
-`--c-mobile`, `--c-wide` from 1280px (v3.5.5) and `--c-short` for a cell
+never scrolls, a map a container gate — `--areas-desktop` `--areas-tablet`
+`--areas-mobile`, `--areas-wide` from 1280px (v3.5.5) and `--areas-short` for a cell
 576px wide and more and under 576px tall (v3.5.10) — its children naming
-their `--area`), `.oneline`,
-`.nowrap`, `.truncate`, `.grow`, `.fill`, `.far` (pushed to the far end of its row), `.center`, `.vr` (an hr stood
-on end), `section.owns-scroll` (the component-scrolled section every
-full-height roster is built on). `.scroll-x` / `.scroll-y` (and
-`.table-scroll`) STOP AT THEIR EDGE on the axis they scroll —
+their `--area`), `.c-oneline`,
+`.u-nowrap`, `.u-truncate`, `.u-grow`, `.u-fill`, `.u-far` (pushed to the far end of its row), `.u-center`, `.u-vr` (an hr stood
+on end), `section.u-owns-scroll` (the component-scrolled section every
+full-height roster is built on). `.u-scroll-x` / `.u-scroll-y` (and
+`.c-table-scroll`) STOP AT THEIR EDGE on the axis they scroll —
 `overscroll-behavior: none` on that axis only: no bounce, no hand-off to
 the page, the other axis free (v3.2.17; `contain` on both
-axes had held a page's vertical scroll over every `.scroll-x` table).
+axes had held a page's vertical scroll over every `.u-scroll-x` table).
 EVERY SCROLLER FADES (v3.5.54): an edge with more beyond
-it fades, on each axis the box scrolls and at no other edge — `.scroll-x`
-`.scroll-y` `.track` `.table-scroll` `pre`, a card's body, the reading
-section, a rail's middle — with no word; `.fade` puts it on a block's own
+it fades, on each axis the box scrolls and at no other edge — `.u-scroll-x`
+`.u-scroll-y` `.l-track` `.c-table-scroll` `pre`, a card's body, the reading
+section, a rail's middle — with no word; `.u-fade` puts it on a block's own
 scroller. It is a mask on the scroller lit by its own scroll timelines, so
 nothing joins the layout and a border stays whole; no fade
 lies under a pinned table head. A region never wears it: a region
 paints, its scrolling child fades (a tab strip in the subheader is
-`.pg-main-subheader > .scroll-x > .tabs-underline`). SEPARATORS (2026-12-10): `--rule` on a `.row` `.column` `.grid` `.spread`
-`.spread-column` draws a line in its gaps (`--rule: 1px solid var(--border)`),
+`.s-main-subheader > .u-scroll-x > .c-tabs-underline`). SEPARATORS (2026-12-10): `--rule` on a `.l-row` `.l-column` `.l-grid` `.l-spread`
+`.l-spread-column` draws a line in its gaps (`--rule: 1px solid var(--border)`),
 the CSS gap decorations: a toolbar, a stat row or a nav list never puts a
 border or a `::before` on its items; without browser support there is no
 line. `--gap` takes ONLY the ladder's rungs:
 block `0 · 0.25lh · 0.5lh · 1lh`, inline `0.25em · 0.5em · 1em`. THE
-CONTENT LADDER: `.content-1` (a column, 40ch) · `.content-2` (reading,
-70ch) · `.content-3` (working, 100ch), in the wearer's own ch; rosters
+CONTENT LADDER: `.u-content-1` (a column, 40ch) · `.u-content-2` (reading,
+70ch) · `.u-content-3` (working, 100ch), in the wearer's own ch; rosters
 take no rung. A width written as a length is a regression.
 
 THE GATES' LINES (the families are the contract's, above): viewport
 576px / 768px of width, each from 576px of height (under it a screen is
-`.mobile`, v3.5.10), `.ultrawide` 1920px and up at an aspect of 2:1 or
+`.v-mobile`, v3.5.10), `.v-ultrawide` 1920px and up at an aspect of 2:1 or
 wider; the short-wide screen `(width >= 576px) and (height < 576px)`;
 the display mode `(display-mode: standalone)` and its complement;
 the tiers `< 8rem` · `8–20rem` · `≥ 20rem` on the nearest container
-("and-up" is the multi-class idiom `class="medium large"`). A gate goes
+("and-up" is the multi-class idiom `class="v-medium v-large"`). A gate goes
 on a wrapper that also carries a layout primitive — revert-layer
 restores the primitive's display, not a default.
 
-Focus mode is a stored pref (`data-ui-mode="focus"` on `.page`). Print
-strips every region but pg-main*, surfaces to white, ink to black, and
-no control prints (a `.button-group` with the buttons, v3.4.5). A FRAME
-ON PAPER (v3.4.5): an `.areas` keeps its map's areas and
+Focus mode is a stored pref (`data-ui-mode="focus"` on `.s-app`). Print
+strips every region but s-main*, surfaces to white, ink to black, and
+no control prints (a `.c-button-group` with the buttons, v3.4.5). A FRAME
+ON PAPER (v3.4.5): an `.l-areas` keeps its map's areas and
 columns, but it and its cell grow with what they hold, a row as tall as
 its tallest card; a card prints its whole body — never the window it
 scrolled — a fitted figure at its drawing's aspect, and never splits at
@@ -496,43 +505,43 @@ cell keeps the one sheet.
 
 ## COMPONENTS (styled semantics + a few words)
 
-`.card` (lifted panel; `.Card` the voiced edge; as an `.areas` frame's
+`.c-card` (lifted panel; `.x-card` the voiced edge; as an `.l-areas` frame's
 child it is THE CARD — the block's chrome and a size container, v3.4.0,
-see THE PAGE ARRANGES), `.surface` (a lift step
-with no line), `.tag` (a label; pair a hue helper), `.pill` (a held
+see THE PAGE ARRANGES), `.c-surface` (a lift step
+with no line), `.c-tag` (a label; pair a hue helper), `.c-pill` (a held
 value — its word, the value strong, a trailing glyph, on one line, the
 ends fully round; a link or a button where it removes what it holds; the
-tag's ink and size, v3.5.55), `.avatar`, `.crumbs`
-(a crumb `<a>` is a bare link), `.tree`, `.tabs` / `.tabs-underline`,
-`.button-group` (a member is a button with aria-pressed OR `<label
-class="btn"><input type="radio"> word</label>` — the dot hidden, the
-checked member pressed, v3.1.17; `.tabs` hides its radios the same way,
-no `.vh`), `.range-pair` (two ranges on ONE track — a low and a high
-thumb, the band between them painted from `--lo`/`--hi` percents the page
-stamps; the page keeps the low below the high, v3.2.6; v3.2.7 the legend at zero specificity; v3.2.17 the pair parts at either end — past the middle the low thumb lies over the high — and a disabled member drains the band), `.nav-item`/`.nav-icon`, `.drawer` (+ .left/.right/
-.top/.bottom, `.glass`; its padding on the edge it hangs from is the
+tag's ink and size, v3.5.55), `.c-avatar`, `.c-crumbs`
+(a crumb `<a>` is a bare link), `.c-tree`, `.c-tabs` / `.c-tabs-underline`,
+`.c-button-group` (a member is a button with aria-pressed OR `<label
+class="c-btn"><input type="radio"> word</label>` — the dot hidden, the
+checked member pressed, v3.1.17; `.c-tabs` hides its radios the same way,
+no `.u-vh`), `.c-range` (two ranges on ONE track — a low and a high
+thumb, the band between them painted from `--range-lo`/`--range-hi` percents the page
+stamps; the page keeps the low below the high, v3.2.6; v3.2.7 the legend at zero specificity; v3.2.17 the pair parts at either end — past the middle the low thumb lies over the high — and a disabled member drains the band), `.c-nav-item`/`.c-nav-icon`, `.c-drawer` (+ .left/.right/
+.c-drawer-top/.c-drawer-bottom, `.u-glass`; its padding on the edge it hangs from is the
 device's inset where that is more, v3.5.10; a side drawer's `<nav>` is
-the navigation rail's three parts, v3.5.9), `.modal` (a `.content-*` rung; `.content-1` the confirm,
-`.content-3` the workbench), `.menu` (popover; it opens below its opener
+the navigation rail's three parts, v3.5.9), `.c-modal` (a `.u-content-*` rung; `.u-content-1` the confirm,
+`.u-content-3` the workbench), `.c-menu` (popover; it opens below its opener
 and toward the middle of the page, up only where no room is below, and
 holds its width — `--menu-min`, 22ch, 36ch for a menu of selects, v3.5.54),
-`.search-box`, `.icon`
-(THE icon-only square — explicit, aria-label required), `.glass` (the surface at `--glass-alpha` over a
+`.c-search`, `.c-icon`
+(THE icon-only square — explicit, aria-label required), `.u-glass` (the surface at `--glass-alpha` over a
 `--glass-blur`; 0.65 a dialog, 0.88 an overlay that must read over
-anything), `.veil` (a glass card over its `.stack` sibling), `.hud`
+anything), `.c-veil` (a glass card over its `.l-stack` sibling), `.c-hud`
 (viewport overlay slots t/c/b × l/c/r; a slot word only places — a
-corner slot that is a `.row` or a `.column` is a stack and takes the
+corner slot that is a `.l-row` or a `.l-column` is a stack and takes the
 gutter and the rhythm, a lone member wearing the word keeps its own
-padding, v3.2.14), `.wash`, `.stress` (the lab's
+padding, v3.2.14), `.s-wash`, `.u-stress` (the lab's
 resize handle, both axes).
 
-THE DOCK (v3.1.8, after iOS Calendar's bar): a hud whose `.bl` and
-`.br` slots are `.glass` — a glass corner slot is a PILL (margin,
+THE DOCK (v3.1.8, after iOS Calendar's bar): a hud whose `.c-hud-bl` and
+`.c-hud-br` slots are `.u-glass` — a glass corner slot is a PILL (margin,
 padding, full radius, the quiet edge) holding hud fabs, bare glyphs at
 rest — the pill is their glass, a member takes no backdrop of its own
 (v3.5.4: a fab's blur inside the pill's drew a disc of the pill alone round
 each glyph); the hud wearing `data-ui-state="away"` slides its bottom slots
-down past the edge (a translate), and a `.cr` fab is the handle that
+down past the edge (a translate), and a `.c-hud-cr` fab is the handle that
 stays. In a browser tab the dock takes no clearance: the canvas runs
 under the pills, the handle is the relief; only the toast pile clears it
 while it is on screen (v3.1.9). In the installed app the same pills stand
@@ -544,7 +553,7 @@ the glyph's own box (a round fill and a spread shadow), the ink at the pole
 as a current nav item's — so nothing moves and the fab keeps its size, in a
 pill in a tab and in the app alike.
 
-Dialogs are native `<dialog class="modal">` at a rung of the content
+Dialogs are native `<dialog class="c-modal">` at a rung of the content
 ladder, opened in HTML — `commandfor="<id>" command="show-modal"` — and
 closed by their head's × (one head helper closes a modal or a
 popover alike) or a bare `command="close"`; `closedby="any"` and
@@ -554,33 +563,33 @@ close it; a product's tests should refuse a dialog without them, a
 closes has ONE spelling, `dialogPost(url, form, then…)` — the post, then
 on success the dialog closes; a refusal that answers an error keeps it
 open with what was typed. The foot is `dialogFoot`: Cancel left (a native
-reset), the verb right. A long body scrolls in a `.grow.scroll-y` child of
+reset), the verb right. A long body scrolls in a `.u-grow.u-scroll-y` child of
 the modal's column — THE SCROLLING MODAL (v3.2.9): the head and the foot
 stay, the scroller scrolls; never a sticky foot of the page's own. The
 rungs are content-1 (a confirm) · content-2 (reading, the default) ·
 content-3 (the workbench) · content-4 (THE WIDE BENCH, v3.2.10: a table of
-many columns, min(150ch, 96vw)). A roster of long cells is `table.reveal`
+many columns, min(150ch, 96vw)). A roster of long cells is `table.c-table-reveal`
 (v3.2.10): every cell one line, the font's ellipsis at the clip, the whole
 cell in place on hover or focus-within; widths on a `colgroup` from the
-page's own sheet; `.truncate-reveal` is the same on one box (`--clip-at`
-where its one line ends, v3.2.12). A `table.reveal` cell whose text is ONE
-`.truncate-reveal` box shows it whole OVER the rows after it — the cell
+page's own sheet; `.c-truncate-reveal` is the same on one box (`--clip-at`
+where its one line ends, v3.2.12). A `table.c-table-reveal` cell whose text is ONE
+`.c-truncate-reveal` box shows it whole OVER the rows after it — the cell
 keeps its line, nothing moves (v3.2.15); bare text in a
-cell can only grow its row. A `.tabs-underline.scroll-x` strip
+cell can only grow its row. A `.c-tabs-underline.u-scroll-x` strip
 scrolls sideways only and never shrinks (v3.2.13); a stepper is a
-`.field.button-group`, its buttons flush on the field's edge (v3.2.13).
-`.modal.anchored` sits by `position-area` off its
-opener. Menus are `popover` + `popovertarget`; a closed `.menu` must be
+`.c-field.c-button-group`, its buttons flush on the field's edge (v3.2.13).
+`.c-modal.c-modal-anchored` sits by `position-area` off its
+opener. Menus are `popover` + `popovertarget`; a closed `.c-menu` must be
 `display:none`. A POCKET (v3.5.41; a word since v3.5.43) is
-`<menu class="pocket" popover>`, anchored as a menu is: it slides whole
+`<menu class="c-pocket" popover>`, anchored as a menu is: it slides whole
 out of its opener's edge — `translate` and `clip-path` together, no
 opacity, nothing inside resizing — a step off the opener, at least the
-opener's width. Its side is declared, the foot or `.top` `.left`
-`.right`, and never flips. A `.nav-icon` in it is the dock's tile, so a
+opener's width. Its side is declared, the foot or `.c-pocket-top` `.c-pocket-left`
+`.c-pocket-right`, and never flips. A `.c-nav-icon` in it is the dock's tile, so a
 pocket out of a dock tile is a column of the same tiles. An opener in a
 pocket opens the next while the first stays; the pockets are siblings.
-Anatomy glyphs are DECLARED boxes (`width="24" height="24"`); `.icon`
-self-centres. Know what a word IS before composing it: `.sec` is a
+Anatomy glyphs are DECLARED boxes (`width="24" height="24"`); `.c-icon`
+self-centres. Know what a word IS before composing it: `.x-sec` is a
 BUTTON voice — on a wrapper it paints a ghost box.
 
 THE FORM CANON (restored 2026-10-20):
@@ -599,7 +608,7 @@ THE FORM CANON (restored 2026-10-20):
   split); it does nothing outside a fieldset. A row with one child is a
   column. `<legend>` names the group; its `small` is the GROUP's state.
 - THE ROWS BREATHE: a form's rows — its fieldsets, the head and the action
-  row (`.spread`), a `.tabs` groove, a `details` tail — each breathe 0.35lh
+  row (`.l-spread`), a `.c-tabs` groove, a `details` tail — each breathe 0.35lh
   after themselves, the last one excepted (v3.2.15;
   the seam was the fieldset's alone).
 - EVERYTHING FILLS THE WIDTH; a button in a fieldset hugs its word.
@@ -610,14 +619,14 @@ THE FORM CANON (restored 2026-10-20):
   problem judged at render, the message in the small) or a signal
   patches it as the person types (`data-attr:aria-invalid` +
   `data-text` on the small, the profile form's loop). A tone on the
-  LABEL (`label.wrn`, `.suc`, `.inf`, `.dgr`) lights its small and rims
+  LABEL (`label.u-wrn`, `.u-suc`, `.u-inf`, `.u-dgr`) lights its small and rims
   its control in that tone; a tone on the FIELDSET lights the legend's
   small. A class on the small itself does nothing — the slot's ink is
   neutral by design. There is no native-validity hook (`:user-invalid`
   styles nothing): the browser's bubble is never the message.
 - A REFUSAL ABOUT A FIELD goes to that field's small, not a toast; a
   refusal about nothing in particular is the toast.
-- THE ACTION ROW is `.spread`, Cancel left (a native reset —
+- THE ACTION ROW is `.l-spread`, Cancel left (a native reset —
   the fields fall back to their stored values, no seed strings), the
   verb right. Datastar submits (`data-on:submit__prevent="@post(…,
   {contentType: 'form'})"`), handlers answer 204 and the morph re-lands.
@@ -627,11 +636,11 @@ THE FORM CANON (restored 2026-10-20):
 
 ## THE NUMBER FAMILY (utility — keep apart from the hue locks)
 
-`.num` (nowrap, tabular, auto-spaces a `.delta`), `.delta`, `.num-good`
-/ `.num-bad` (chromatic green/red INK — colour the VALENCE, not the
-sign), `.num-flat`, `.number` (a live readout `--digits` wide; nothing
-shifts), `.est` (italic, ~: an estimate), `.past` (quiet: a prior
-period), `.num-table`. Colour encodes valence, typography encodes
+`.u-num` (nowrap, tabular, auto-spaces a `.u-delta`), `.u-delta`, `.u-num-good`
+/ `.u-num-bad` (chromatic green/red INK — colour the VALENCE, not the
+sign), `.u-num-flat`, `.u-number` (a live readout `--digits` wide; nothing
+shifts), `.u-est` (italic, ~: an estimate), `.u-past` (quiet: a prior
+period), `.c-num-table`. Colour encodes valence, typography encodes
 certainty and time; the axes never collide. Which digits appear is Go
 (rounding, currency, k/M); how they look is CSS.
 
@@ -684,7 +693,7 @@ inside a 16-unit foreignObject and printed over the next row). A label's
 box is the space it OWNS, never a guess: a row label owns its row's
 height, a column label its column's width (`step`, not a constant), a
 value label the gap to the next mark. A label that must stay on one line
-goes through `foLine` (one line, `.truncate`, the whole text in its
+goes through `foLine` (one line, `.u-truncate`, the whole text in its
 title); `foLabel` is for short words a builder controls (ticks, figures);
 `foWrapLabel` only where its box has the height for two lines. Size the
 label margin from the data (the longest label, capped — `dotPlotSVG`
@@ -741,9 +750,9 @@ dark-to-dark. Restart the app before judging a CSS change: staticfs
 caches assets at boot.
 
 PRINT (the media layer, v3.1.2): the sheet is letter with half-inch
-margins; `.page` prints as a block, the main runs auto-high, and a main's
-`section.cell` gets the sheet's height less the head — a size container
+margins; `.s-app` prints as a block, the main runs auto-high, and a main's
+`section.l-cell` gets the sheet's height less the head — a size container
 under a block page has no height and printed nothing ().
-Every region but pg-main* is stripped — the subheader (the tabs) with
+Every region but s-main* is stripped — the subheader (the tabs) with
 them — and PAPER TAKES NO ACTION (v3.1.3): no button, popover, crumb
 trail, tab or fab prints; surfaces go white, ink black.
