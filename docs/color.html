@@ -180,6 +180,7 @@
 <h2 id="surfaces">Surfaces: --bg and --lift</h2>
 <p>The surface is the background the ink is measured from. <code>--bg</code> places it on the same kind of walk, from −1 (the neutral floor) through 0 (paper) to +1 (the hue at full strength). <code>--lift</code> places it relative to its parent: a number of steps above whatever holds it. A card, a button and a field are each a lift above where they sit.</p>
 <p>Setting <code>--bg</code> moves the surface; the ink is still whatever <code>--fg</code> says. So when you place a strong surface, also say what ink it carries. A primary button is exactly that pair: <code>.x-pri</code> sets <code>--bg: 1; --fg: -1</code>.</p>
+<p>The convention for strong surfaces: on a strongly positive <code>--bg</code> (the hue at full strength or near it), give the ink a negative <code>--fg</code>, the neutral ink, as <code>.x-pri</code> does. Positive ink on a positive surface is hue on hue and reads weakly. Nothing enforces this. Even where a measured contrast ratio comes out low, neutral ink on the full hue stays readable in practice.</p>
 <figure class="b-example">
   <div>
     <div class="l-grid" style="--grid-min: 7rem;">

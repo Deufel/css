@@ -347,6 +347,55 @@
 &lt;/div&gt;</code></pre>
 </figure>
 
+<h3 id="toolbar">Toolbar</h3>
+<p><code>.c-toolbar</code>, with <code>role="toolbar"</code>. Groups of controls (<code>role="group"</code>) with a line between them. The lines are drawn in the gaps, so there's no border on any item: a line separates groups on one line, a dashed line separates wrapped lines, and no line is left hanging at the end of a line when the bar wraps. The lines balance out when it wraps. <code>--rule</code> sets the line between groups and <code>--toolbar-row-rule</code> the line between lines. Browsers without gap decorations show only the gaps. Narrow the window to see it wrap.</p>
+<figure class="b-example">
+  <div>
+    <div class="c-toolbar" role="toolbar" aria-label="Formatting">
+      <div role="group" aria-label="Style">
+        <button type="button" class="x-bare" aria-pressed="true"><b>B</b></button>
+        <button type="button" class="x-bare"><i>I</i></button>
+        <button type="button" class="x-bare"><u>U</u></button>
+        <button type="button" class="x-bare"><s>S</s></button>
+      </div>
+      <div role="group" aria-label="Align">
+        <button type="button" class="x-bare">Left</button>
+        <button type="button" class="x-bare">Centre</button>
+        <button type="button" class="x-bare">Right</button>
+      </div>
+      <div role="group" aria-label="Insert">
+        <button type="button" class="x-bare">Link</button>
+        <button type="button" class="x-bare">Image</button>
+      </div>
+      <div role="group" aria-label="History">
+        <button type="button" class="x-bare">Undo</button>
+        <button type="button" class="x-bare">Redo</button>
+      </div>
+    </div>
+  </div>
+  <pre><code>&lt;div class="c-toolbar" role="toolbar" aria-label="Formatting"&gt;
+  &lt;div role="group" aria-label="Style"&gt;
+    &lt;button type="button" class="x-bare" aria-pressed="true"&gt;&lt;b&gt;B&lt;/b&gt;&lt;/button&gt;
+    &lt;button type="button" class="x-bare"&gt;&lt;i&gt;I&lt;/i&gt;&lt;/button&gt;
+    &lt;button type="button" class="x-bare"&gt;&lt;u&gt;U&lt;/u&gt;&lt;/button&gt;
+    &lt;button type="button" class="x-bare"&gt;&lt;s&gt;S&lt;/s&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div role="group" aria-label="Align"&gt;
+    &lt;button type="button" class="x-bare"&gt;Left&lt;/button&gt;
+    &lt;button type="button" class="x-bare"&gt;Centre&lt;/button&gt;
+    &lt;button type="button" class="x-bare"&gt;Right&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div role="group" aria-label="Insert"&gt;
+    &lt;button type="button" class="x-bare"&gt;Link&lt;/button&gt;
+    &lt;button type="button" class="x-bare"&gt;Image&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div role="group" aria-label="History"&gt;
+    &lt;button type="button" class="x-bare"&gt;Undo&lt;/button&gt;
+    &lt;button type="button" class="x-bare"&gt;Redo&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+
 <h3 id="icon-button-and-link">Icon button and link</h3>
 <p><code>.c-icon</code>, <code>.c-link</code>. <code>.c-icon</code> is a square button holding only a glyph, so it always needs an <code>aria-label</code>. <code>.c-link</code> makes a button look like a link.</p>
 <figure class="b-example">
@@ -912,6 +961,7 @@
       <li><a href="#button">Button</a></li>
       <li><a href="#touch-button">Touch button</a></li>
       <li><a href="#button-group">Button group</a></li>
+      <li><a href="#toolbar">Toolbar</a></li>
       <li><a href="#icon-button-and-link">Icon button and link</a></li>
       <li><a href="#field">Field</a></li>
       <li><a href="#range">Range pair</a></li>

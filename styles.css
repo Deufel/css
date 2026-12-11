@@ -187,7 +187,7 @@
   :where(textarea) { resize: vertical; }
   :where(fieldset) { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
   :where(legend) { padding: 0; }
-  :where(button, [role="button"], label, summary, input[type="file"]::file-selector-button, .c-btn) { cursor: pointer; }
+  :where(button, [role="button"], label, summary, input[type="file"]::file-selector-button) { cursor: pointer; }
   :where(:disabled, [aria-disabled="true"]) { cursor: not-allowed; }
   :where(a) { color: inherit; text-decoration: none; }
   :where(ul, ol):where([role="list"]) { list-style: none; padding: 0; }
@@ -272,10 +272,10 @@
   }
 
   /* the painter contract as a class — publish a surface on ad-hoc markup */
-  :where(.u-bg) { background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg); }
+  :where(.u-bg) { background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg); }   /* law-exception: C5 */
 
   /* a themed element establishes its own surface, so its subtree re-themes */
-  :where([data-ui-theme], .u-light, .u-dark) { background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg); }
+  :where([data-ui-theme], .u-light, .u-dark) { background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg); }   /* law-exception: C5 */
 
   /* (interactive elements' pointer state lives in @layer state) */
 
@@ -613,24 +613,6 @@
       background: radial-gradient(55% 55% at 86% 92%, var(--_bg), transparent 74%);
     }
   }
-  /* .c-hud — full-viewport overlay; click-through container, interactive
-     children. Slot classes: t/c/b row × l/c/r column. Pure positioning —
-     no paint — which is why it lives in layout, unlike drawer/modal/menu. */
-  :where(.c-hud) {
-    /* (v3.5.10) it ends on the dock's column too, and inside the device's
-       leading inset: both nothing but on a short-wide screen */
-    position: fixed; inset: 0 var(--cfg-dock-side) var(--cfg-dock-inset) env(safe-area-inset-left, 0px); display: grid; grid-template-areas: "hud";
-    pointer-events: none; z-index: 1;
-    /* a hud CLEARS THE BANNER (2026-10-05): the s-banner
-       is the page's top track — one line and its padding — and a fixed
-       hud over a page that shows one starts beneath it, or the mark and
-       the doors would paint over the words */
-    :where(.s-app:has(> .s-banner)) ~ & { inset-block-start: 1.5lh; }
-    & > :where(*) { grid-area: hud; justify-self: center; align-self: center; pointer-events: auto; }
-    /* slot ALIGNMENT lives in @layer utility below: slot classes must beat
-       component defaults (e.g. the fab recipe's place-self) — a slot is a
-       geometry utility, and utilities cascade after components. */
-  }
 
   /* ── shell anatomy — the standard geometry INSIDE the .s-* regions,
      owned here so every screen composes it instead of redeclaring it. ── */
@@ -921,6 +903,135 @@
   :where(.s-document) > :where(.s-aside) :where(.c-tree) { scroll-target-group: auto; }
 }
 
+@layer core.shell {  /* moved here from block and exception: the s-app regions' paint and the title reveal (C5: one prefix, one layer) */
+  /* scrollbars and smooth scrolling on the regions that scroll (html's own are in base) */
+  :where(.s-main, .s-nav, .s-nav > header + :not(footer), .s-aside, .s-toolbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+    scroll-behavior: smooth;
+    @media (prefers-reduced-motion: reduce) { scroll-behavior: auto; }
+  }
+
+  /* THE PAGE'S TITLE (v3.5.1, Mike: "show on a hover
+     reveal that does not cause layout shift"). The title row's heading is
+     one line at most half the row (core.shell) and carries its whole text
+     in its title attribute. Where the device hovers, the heading hovered
+     lays that text over the row from where the title starts — one line,
+     as wide as the row at most, on the header's own surface, half an em
+     of it past the last word so what it covers starts clear — and nothing
+     moves: the row keeps its height, the verbs their place, and the
+     pointer passes through to them. A touch device has no hover: the line
+     and its ellipsis stay.
+     WHERE THE TITLE STARTS IS THE HEADING'S OWN START (v3.5.11): the line is the heading's ::before with no inline inset, so
+     it stands at its static position — the start of the heading's text —
+     while the cell stays its containing block (the heading clips, the
+     cell does not). v3.5.1 pinned it to the cell's start; once a menu
+     button stood before the heading (v3.5.9) the line lay over the button
+     and the heading's own tail showed past it ("Metrics cs"). */
+  @media (hover: hover) {
+    :where(.s-main-header) > :where(.l-spread) > :where(:first-child) > :where(h1, h2, h3):where([title]:hover)::before {
+      content: attr(title); position: absolute; inset-inline-start: auto; inset-block-start: 50%; translate: 0 -50%; z-index: 4;
+      max-inline-size: 100cqi; padding-inline-end: 0.5em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      background-color: var(--_surf); pointer-events: none;
+    }
+  }
+
+  /* the shipped region paint — ALL .s-* defaults in ONE home now
+     (s-main-header's stray padding moved here from the grid) */
+  :where(.s-app) > :where(.s-banner)      { --bg:  0.4; padding: 0.25lh; }
+  /* on a short-wide screen the banner's surface runs to both edges, its words keeping clear of the insets (v3.5.24) */
+  @media (width >= 576px) and (height < 576px) {
+    :where(.s-app) > :where(.s-banner) { padding-inline: calc(0.25lh + env(safe-area-inset-left, 0px)) calc(0.25lh + env(safe-area-inset-right, 0px)); }   /* the page stands at the edge itself since v3.5.38: no margin to take back */
+  }
+  :where(.s-app) > :where(.s-header)      { --bg: -0.8; padding: 0.25lh; }
+  :where(.s-app) > :where(.s-subheader)   { --bg: -0.8; padding: 0.15lh 1em; }
+  :where(.s-app) > :where(.s-nav)  { --bg: -0.8; padding: 0.25lh; border-inline-end: 1px solid var(--border); }
+  /* The toolbar is TERTIARY NAVIGATION FOR THE CONTENT BESIDE IT, so it shares
+     that content's surface rather than sitting on its own panel. Given its own
+     background it reads as a third region competing with the nav drawer, and the
+     relationship to the tabs above becomes guesswork. Same --bg as s-main, one
+     hairline to separate them, and the two read as one card. */
+  :where(.s-app) > :where(.s-toolbar)     { --bg: var(--cfg-main-bg); padding: 0.25lh; border-inline-end: 1px solid var(--border); }
+  /* the header's divider is a HAIRLINE (2026-09-24: back
+     at half a pixel once the home lost its search bar; rev 10 had dropped
+     the 1px line). Drawn ONCE: when the header carries the tabs-underline,
+     that underline IS the divider. */
+  :where(.s-app) > :where(.s-main-header) { --bg: var(--cfg-main-bg); padding: 0.25lh; border-block-end: 0.5px solid var(--border); }
+  :where(.s-app) > :where(.s-main-header:has(> .c-tabs-underline)) { border-block-end: 0; }
+  /* the bottom padding stands down ONLY when the tabs are the header's last
+     element: the underline needs to sit on the divider
+     line; any other header keeps its default margin below. */
+  :where(.s-app) > :where(.s-main-header:has(> .c-tabs-underline:last-child)) { padding-block-end: 0; }
+  /* the subheader takes over the divider when present; when IT carries
+     the tabs, the underline is the divider */
+  :where(.s-app) > :where(.s-main-header:has(+ .s-main-subheader)) { border-block-end: 0; }
+  /* …except where the two share a row — the short-wide screen (v3.5.10,
+     core.shell): there each draws its own part of the one line, the
+     header under the title, the tabs' underline under the tabs */
+  @media (width >= 576px) and (height < 576px) {
+    :where(.s-app) > :where(.s-main-header:has(+ .s-main-subheader)) { border-block-end: 1px solid var(--border); }
+  }
+  :where(.s-app) > :where(.s-main-subheader) { --bg: var(--cfg-main-bg); padding: 0 0.25lh; border-block-end: 1px solid var(--border); }
+  /* its tabs, or its tabs in the scroller that fades them (v3.5.54): a region paints, its child scrolls */
+  :where(.s-app) > :where(.s-main-subheader:has(> .c-tabs-underline, > .u-scroll-x > .c-tabs-underline)) { border-block-end: 0; }
+  :where(.s-app) > :where(.s-main-aside)     { --bg: -0.6; padding: 0.25lh; border-inline-start: 1px solid var(--border); }
+  /* TITLE ROW HEIGHT IS CONSTANT. Without this the row collapses to the title's
+     line box when a screen carries no verbs and no filters, and grows to a
+     control's height when it does — so moving between two tabs of the SAME
+     section shifted the title and the tabs by ~2px. The row now always reserves
+     one control height (the rack convention is --type: -1, which is what
+     --_control-h resolves to here), whether or not anything is in it. */
+  :where(.s-app) > :where(.s-main-header) > :where(.l-spread) {
+    /* the verb rack's scale (the convention is --type: -1 on header
+       controls). The step INHERITS, so the rack's buttons
+       pick it up for free; the title is untouched because headings set
+       their own step. Reserve the height and the row stops moving. */
+    --type: -1;
+    min-block-size: var(--_control-h);
+  }
+  :where(.s-app) > :where(.s-main)        { --bg: var(--cfg-main-bg); padding-inline: 0.25lh; }
+  /* the dock: a lh of side room, and the safe-area insets
+     where the page runs to the phone's rounded corners in app mode
+     (viewport-fit=cover) — the home's account and bell must not sit in
+     the corner radius */
+  :where(.s-app) > :where(.s-main-footer) { --bg: var(--cfg-main-bg); padding: 0.25lh max(1lh, env(safe-area-inset-right)) max(0.25lh, env(safe-area-inset-bottom)) max(1lh, env(safe-area-inset-left)); }
+  /* the version tag LIVES IN THE UNSAFE AREA (Mike: "the
+     perfect thing to go in the unsafe area"): a footer that ends in the
+     tag drops the inset padding and the tag's box is the inset itself */
+  :where(.s-app) > :where(.s-main-footer:has(> .s-nav-version:last-child)) { padding-block-end: 0.25lh; display: flex; flex-direction: column; gap: 0.25lh; }
+  :where(.s-app) > :where(.s-main-footer) > :where(.s-nav-version) {
+    display: flex; align-items: center; justify-content: center;
+    min-block-size: env(safe-area-inset-bottom, 0px); --type: -3; --fg: -0.55;
+  }
+  :where(.s-app) > :where(.s-aside)       { --bg: -0.6; padding: 0.25lh; }  /* recessed: quieter than s-main (-0.3) */
+  :where(.s-app) > :where(.s-footer)      { --bg:  0.03; padding: 0.25lh; }
+
+  :where(.s-app:has(> .x-canvas)) {
+    /* THE TONE STACK, and why this value. Three tiers have to stay legible:
+       chrome (nav -0.8, page/header -0.5) < canvas < a .c-card ON the canvas
+       (--bg: 0). Push the canvas to -0.06 and it collides with the cards
+       sitting on it; leave it at s-main's old -0.3 and it barely separates
+       from the page. -0.2 keeps roughly even air on both sides. */
+    --canvas: -0.2;      /* the pair's shared tone — set once, read everywhere */
+    /* 0.25lh is THE spacing unit in this system: the gap of .l-column/.l-row/
+       .l-spread and the padding of every .s-* region. The canvas gets the same
+       one. A bespoke value here is how a composed surface drifts out of step
+       with the compositions sitting inside it. */
+    --canvas-gap: 0.25lh;
+
+    /* chrome recedes to the page's own tone so the canvas is the only lit
+       surface: the content is a thing ON the page, not another region OF it.
+       The crumb bar is NOT in this list — it belongs to the app chrome above
+       it and keeps s-header's and s-nav's own -0.8, so the top strip
+       reads as one band rather than three tones stacked. */
+    & > :where(.s-main-header) { --bg: -0.5; }
+  }
+
+  :where(.s-nav.v-mobile) { view-transition-name: vt-nav-m; }
+  :where(.s-nav:not(.v-mobile)) { view-transition-name: vt-nav; }
+}
+
+
 
 /* ════════════════════════════════════════════════════════════════════
    theme — ALL colour config. A theme = --hue + two banks of
@@ -990,12 +1101,12 @@
      OS media rule; the old :where() wrapper had specificity ZERO, so an
      explicit dark could never beat the base light anchors (dark rendered
      light; only System worked). Manual choice > OS > base, by specificity. */
-  :where(:root[data-ui-theme="dark"]), :where(.u-dark) {
+  :where(:root[data-ui-theme="dark"]), :where(.u-dark) {   /* law-exception: C5 */
     color-scheme: dark; --cfg-dark: 1;
     --_flip: var(--cfg-dk-flip); --_st-neut: var(--cfg-dk-st-neut);
     --_anchor-neg: var(--cfg-dk-neg); --_anchor-zero: var(--cfg-dk-zero); --_anchor-pos: var(--cfg-dk-pos);
   }
-  :where(:root[data-ui-theme="light"]), :where(.u-light) {
+  :where(:root[data-ui-theme="light"]), :where(.u-light) {   /* law-exception: C5 */
     color-scheme: light; --cfg-dark: 0;
     --_flip: var(--cfg-lt-flip); --_st-neut: var(--cfg-lt-st-neut);
     --_anchor-neg: var(--cfg-lt-neg); --_anchor-zero: var(--cfg-lt-zero); --_anchor-pos: var(--cfg-lt-pos);
@@ -1186,11 +1297,6 @@
      pixel on a dense screen, and never the full-then-faint flicker a
      1px rule shows across DPRs */
   :where(hr)  { border: 0; block-size: 0.5px; background: var(--border); margin-block: 0.5lh; }   /* a line, not a spacer (v3.5.34): half a line, none inside a composition */
-  /* .u-vr — THE VERTICAL RULE (Mike 2026-10-07): hr's line
-     stood on end, on the inline-start edge of the element that begins a
-     new column — a grid area, a flex item — so the seam rides the
-     content and needs no track of its own. hr's ink, hr's weight. */
-  :where(.u-vr) { border-inline-start: 0.5px solid var(--border); padding-inline-start: 0.5em; }
 
   /* links — engine-native: chromatic ink, hover = full chroma + hue turn.
      The transition is why --fg / --hue-shift stay registered. */
@@ -1279,82 +1385,8 @@
     }
   }
 
-  /* ── semantic encoding (see semantic-encoding.md) ──
-     Two independent axes: color = valence, typography = certainty/time. */
 
-  /* certainty: an estimate/projection reads as "not yet real". */
-  :where(.u-est) { font-style: italic; }
-  :where(.u-est)::before { content: "~"; opacity: 0.7; }
 
-  /* time: a past period is quieted ink — legible, clearly behind. Hue is
-     untouched, so a past delta keeps its valence colour. */
-  :where(.u-past) { --fg: -0.55; }
-
-  /* valence for NUMBERS — a self-contained formatting family, separate from
-     the .u-suc/.u-dgr hue-LOCK helpers (those pin hue for buttons/graphs and are
-     a different concern). These set a high-chroma --fg toward a stated hue,
-     so the ink itself reads green/red. The author picks the class from
-     trend × polarity (a falling cost is favorable → .u-num-good). The number
-     the delta annotates stays plain ink; only the delta gets a class. */
-
-  /* .u-num — a numeric cluster (value + unit + delta) that reads as one unit:
-     never wraps, digits align in columns (tabular), delta rides the baseline. */
-  :where(.u-num) {
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-    & > :where(.u-delta) { margin-inline-start: 0.4em; }
-  }
-  :where(.u-delta) { --type: -1; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  :where(.u-num-good) { --hue-lock: var(--cfg-hue-suc); --fg: 0.85; }
-  :where(.u-num-bad)  { --hue-lock: var(--cfg-hue-dgr); --fg: 0.85; }
-  :where(.u-num-flat) { --fg: -0.6; }
-  /* .u-number — a live numeric readout: mono, tabular, right-aligned, a fixed
-     width of --digits characters (default 3). A value that changes never
-     moves its neighbours. NOTHING SHIFTS is a law of the engine: a count,
-     a clock, a slider's value wears .u-number. (2026-09-29) */
-  :where(.u-number) { display: inline-block; font-family: var(--cfg-font-mono); font-variant-numeric: tabular-nums; min-inline-size: calc(var(--digits, 3) * 1ch); text-align: end; white-space: nowrap; }
-
-  /* .c-focus-fab — the expand/collapse control docked bottom-right of s-main.
-     Shows the expand icon normally; when focus mode is active (page has the
-     checked toggle) it swaps to the collapse icon. Quiet until hover. */
-  :where(.c-focus-fab) {
-    position: absolute; inset-block-end: 0.6lh; inset-inline-end: 0.6lh;
-    z-index: 2; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center;
-    inline-size: var(--_control-h); block-size: var(--_control-h);
-    border: 1px solid var(--border); border-radius: var(--cfg-radius);
-    --bg: -0.7; background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
-    --fg: -0.6;
-    & > :where(svg) { inline-size: 1.1em; block-size: 1.1em; }
-    @media (hover: hover) { &:where(:hover) { --fg: -1; --lift: 0.1; } }
-    & > :where(.c-focus-fab-collapse) { display: none; }
-  }
-  :where(.s-app[data-ui-mode="focus"]) :where(.c-focus-fab) {
-    & > :where(.c-focus-fab-expand) { display: none; }
-    & > :where(.c-focus-fab-collapse) { display: inline; }
-  }
-
-  /* .c-search — icon + input + optional kbd as ONE bordered control at
-     control height. The label is the control; the input inside is stripped
-     (borderless, transparent) so the box's own surface and border show. */
-  :where(.c-search) {
-    display: inline-flex; align-items: center; gap: 0.4em;
-    box-sizing: border-box;
-    block-size: var(--_control-h);
-    padding-inline: 0.7em;
-    border: 1px solid var(--border);
-    border-radius: var(--cfg-radius);
-    & > :where(svg) { inline-size: 1.05em; block-size: 1.05em; flex: 0 0 auto; opacity: 0.6; }
-    & > :where(input) {
-      flex: 1 1 auto; min-inline-size: 0; inline-size: 100%;
-      block-size: 100%; margin: 0; padding: 0;
-      border: 0; background: none; box-shadow: none;
-      font: inherit; color: inherit;
-    }
-    & > :where(input:focus) { outline: 0; }
-    & > :where(kbd) { flex: 0 0 auto; opacity: 0.55; }
-    &:where(:focus-within) { border-color: var(--focus); }
-  }
 
   :where(input[type="checkbox"], input[type="radio"]) {
     --fg: 0.8; accent-color: currentColor;
@@ -1393,20 +1425,17 @@
 
 
   /* scrollbars — SCOPED to the things that scroll (moved off `*`) */
-  :where(html, .s-main, .s-nav, .s-nav > header + :not(footer), .s-aside, .s-toolbar, .u-scroll-x, .u-scroll-y, pre, textarea) {
+  :where(html, pre, textarea) {
     scrollbar-width: thin;
     scrollbar-color: var(--border) transparent;
   }
 
   /* smooth scrolling — the scroll containers, not just html: anchor jumps
-     (the n3 landmark rail) scroll s-main. Reduced-motion gets instant. */
-  :where(html, .s-main, .s-nav, .s-nav > header + :not(footer), .s-aside, .s-toolbar) {
+     scroll the page. Reduced-motion gets instant. (The regions' own are in
+     core.shell.) */
+  :where(html) {
     scroll-behavior: smooth;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    :where(html, .s-main, .s-nav, .s-nav > header + :not(footer), .s-aside, .s-toolbar) {
-      scroll-behavior: auto;
-    }
+    @media (prefers-reduced-motion: reduce) { scroll-behavior: auto; }
   }
 }
 
@@ -1590,10 +1619,92 @@
 
 }
 
+@layer composition {  /* moved here from block and utility (C5: one prefix, one layer) */
+  /* A form composed INTO a flow row is inline machinery — a verb
+     carrier, not a panel; the row's host owns the frame (a button's
+     native form sat in a .l-row grew a padded box when it missed the
+     child-only stand-down above). */
+  :where(.l-row, .l-spread) > :where(form, [role="form"]) {
+    --bg: 0; background: none;
+    padding: 0; border: 0; border-radius: 0;
+  }
+
+  /* an hr inside a composition is a LINE, not a spacer — the gap owns
+     the rhythm. Kills the app-wide `style="margin: 0"` hr pattern. */
+  :where(.l-row, .l-column, .l-spread, .l-spread-column, .l-lcr) > :where(hr) { margin-block: 0; }
+}
+
+
 
 /* ════════════════════════════════════════════════════════════════════
    components — the representative set, on the new painter.
    ════════════════════════════════════════════════════════════════════ */
+@layer block {  /* moved here from reset, core.shell and base (C5: one prefix, one layer) */
+  /* a .c-btn is clickable whatever element wears it (the elements' own pointer is in reset) */
+  :where(.c-btn) { cursor: pointer; &:where(:disabled, [aria-disabled="true"]) { cursor: not-allowed; } }
+
+  /* .c-hud — full-viewport overlay; click-through container, interactive
+     children. Slot classes: t/c/b row × l/c/r column. Pure positioning —
+     no paint — which is why it lives in layout, unlike drawer/modal/menu. */
+  :where(.c-hud) {
+    /* (v3.5.10) it ends on the dock's column too, and inside the device's
+       leading inset: both nothing but on a short-wide screen */
+    position: fixed; inset: 0 var(--cfg-dock-side) var(--cfg-dock-inset) env(safe-area-inset-left, 0px); display: grid; grid-template-areas: "hud";
+    pointer-events: none; z-index: 1;
+    /* a hud CLEARS THE BANNER (2026-10-05): the s-banner
+       is the page's top track — one line and its padding — and a fixed
+       hud over a page that shows one starts beneath it, or the mark and
+       the doors would paint over the words */
+    :where(.s-app:has(> .s-banner)) ~ & { inset-block-start: 1.5lh; }
+    & > :where(*) { grid-area: hud; justify-self: center; align-self: center; pointer-events: auto; }
+    /* slot ALIGNMENT lives in @layer utility below: slot classes must beat
+       component defaults (e.g. the fab recipe's place-self) — a slot is a
+       geometry utility, and utilities cascade after components. */
+  }
+
+  /* .c-focus-fab — the expand/collapse control docked bottom-right of s-main.
+     Shows the expand icon normally; when focus mode is active (page has the
+     checked toggle) it swaps to the collapse icon. Quiet until hover. */
+  :where(.c-focus-fab) {
+    position: absolute; inset-block-end: 0.6lh; inset-inline-end: 0.6lh;
+    z-index: 2; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    inline-size: var(--_control-h); block-size: var(--_control-h);
+    border: 1px solid var(--border); border-radius: var(--cfg-radius);
+    --bg: -0.7; background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
+    --fg: -0.6;
+    & > :where(svg) { inline-size: 1.1em; block-size: 1.1em; }
+    @media (hover: hover) { &:where(:hover) { --fg: -1; --lift: 0.1; } }
+    & > :where(.c-focus-fab-collapse) { display: none; }
+  }
+  :where(.s-app[data-ui-mode="focus"]) :where(.c-focus-fab) {
+    & > :where(.c-focus-fab-expand) { display: none; }
+    & > :where(.c-focus-fab-collapse) { display: inline; }
+  }
+
+  /* .c-search — icon + input + optional kbd as ONE bordered control at
+     control height. The label is the control; the input inside is stripped
+     (borderless, transparent) so the box's own surface and border show. */
+  :where(.c-search) {
+    display: inline-flex; align-items: center; gap: 0.4em;
+    box-sizing: border-box;
+    block-size: var(--_control-h);
+    padding-inline: 0.7em;
+    border: 1px solid var(--border);
+    border-radius: var(--cfg-radius);
+    & > :where(svg) { inline-size: 1.05em; block-size: 1.05em; flex: 0 0 auto; opacity: 0.6; }
+    & > :where(input) {
+      flex: 1 1 auto; min-inline-size: 0; inline-size: 100%;
+      block-size: 100%; margin: 0; padding: 0;
+      border: 0; background: none; box-shadow: none;
+      font: inherit; color: inherit;
+    }
+    & > :where(input:focus) { outline: 0; }
+    & > :where(kbd) { flex: 0 0 auto; opacity: 0.55; }
+    &:where(:focus-within) { border-color: var(--focus); }
+  }
+}
+
 @layer block {
 
   /* ── button — bare <button> is the component; .c-btn = same recipe on
@@ -1703,14 +1814,13 @@
   }
 
   /* ── card / surface — publishers ── */
-  :where(.c-card, .x-card) {
+  :where(.c-card) {
     --bg: 0;
     padding: 0.4lh 0.5em;
     border-radius: var(--cfg-radius);
     border: 1px solid var(--border);
     background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
   }
-  :where(.x-card) { border-color: var(--focus); }
   /* .c-veil — a glass card laid over its .l-stack sibling (Mike, 2026-10-02:
      the lab's "column glass card" veil as one word): the card's edge, the
      frosted surface, its content centred both ways. What it covers stays
@@ -1728,12 +1838,11 @@
   /* .c-surface — a lift step with no drawn line; consumer-painter (does NOT
      republish --_surf-bg — the cycle rule), so nested surfaces step off
      the nearest absolute surface, not off each other. */
-  :where(.c-surface, .x-surface) {
+  :where(.c-surface) {
     --lift: 0.08;
     padding: 0.4lh 0.5em; border-radius: var(--cfg-radius);
     background-color: var(--_bg); --_surf: var(--_bg);
   }
-  :where(.x-surface) { --lift: 0.16; }
 
   /* ── tag · pill ── */
   /* a TAG or a PILL that is a BUTTON (the lens pills) keeps its geometry —
@@ -1869,14 +1978,6 @@
        the form's own 0.1 vanished on a 0.1 modal and a 0.12 menu) */
     --_surf: inherit; --_surf-bg: inherit; --_form-host: var(--_surf-bg);
     & :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select, .c-field) { --bg: calc(var(--_form-host) + 0.1); }
-  }
-  /* A form composed INTO a flow row is inline machinery — a verb
-     carrier, not a panel; the row's host owns the frame (a button's
-     native form sat in a .l-row grew a padded box when it missed the
-     child-only stand-down above). */
-  :where(.l-row, .l-spread, .c-oneline) > :where(form, [role="form"]) {
-    --bg: 0; background: none;
-    padding: 0; border: 0; border-radius: 0;
   }
   /* THE FORM'S ROWS BREATHE (per Mike): a row breathes a little
      after itself — the row's internal 0.25lh gap stays tight, the seam
@@ -2138,24 +2239,6 @@
     }
   }
 
-  /* ── the table FRAME (per Mike): border + radius live on
-     the SCROLL CONTAINER — the table's own frame scrolled away with its
-     content. Generic: any table directly inside a scroll box is framed
-     by it; tables outside scrollers keep their own border. The
-     "this extends" signal is the scrollbar itself, brightened, and THE
-     SCROLL FADE (utility), which cuts the edges from the padding box and
-     leaves this frame whole. ── */
-  :where(.u-scroll-x, .u-scroll-y):where(:has(> table)) {
-    border: 1px solid var(--border); border-radius: var(--cfg-radius);
-    scrollbar-width: thin;
-    scrollbar-color: color-mix(in oklch, var(--border), var(--_ink-n) 40%) transparent;
-    /* THE SCROLLER PAINTS THE SURFACE (v3.2.1): a table's own
-       --_bg is opaque and sat over the roster's scroll fade (below) — the
-       root cause of a fade that never showed; inside a scroller the table
-       is transparent and the frame's surface shows through its rows */
-    /* the table inside drops its own frame: that rule lives in the table's
-       own rule below (&:where(:is(.u-scroll-x, .u-scroll-y) > *)) */
-  }
 
   /* ── table — booktabs: quiet frame, two vibrant rules, rhythm not lines ── */
   :where(table) {
@@ -2360,29 +2443,6 @@
       padding: inherit; max-inline-size: none;
       white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere;
       --lift: 0.06; background-color: var(--_bg); outline: 1px solid var(--border); border-radius: var(--cfg-radius);
-    }
-  }
-  /* THE PAGE'S TITLE (v3.5.1, Mike: "show on a hover
-     reveal that does not cause layout shift"). The title row's heading is
-     one line at most half the row (core.shell) and carries its whole text
-     in its title attribute. Where the device hovers, the heading hovered
-     lays that text over the row from where the title starts — one line,
-     as wide as the row at most, on the header's own surface, half an em
-     of it past the last word so what it covers starts clear — and nothing
-     moves: the row keeps its height, the verbs their place, and the
-     pointer passes through to them. A touch device has no hover: the line
-     and its ellipsis stay.
-     WHERE THE TITLE STARTS IS THE HEADING'S OWN START (v3.5.11): the line is the heading's ::before with no inline inset, so
-     it stands at its static position — the start of the heading's text —
-     while the cell stays its containing block (the heading clips, the
-     cell does not). v3.5.1 pinned it to the cell's start; once a menu
-     button stood before the heading (v3.5.9) the line lay over the button
-     and the heading's own tail showed past it ("Metrics cs"). */
-  @media (hover: hover) {
-    :where(.s-main-header) > :where(.l-spread) > :where(:first-child) > :where(h1, h2, h3):where([title]:hover)::before {
-      content: attr(title); position: absolute; inset-inline-start: auto; inset-block-start: 50%; translate: 0 -50%; z-index: 4;
-      max-inline-size: 100cqi; padding-inline-end: 0.5em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      background-color: var(--_surf); pointer-events: none;
     }
   }
 
@@ -2767,6 +2827,23 @@
     border-block-end: 0;
     justify-content: space-around;
     & > :where(a, button) { flex: 1 1 0; justify-content: center; padding-block: 0.5lh; }
+  }
+
+  /* ── toolbar — groups of controls whose separators are the GAP'S (gap
+     decorations, 2026-12-11): a line between groups on one line, a dashed
+     line between wrapped lines, never one dangling at a line's end when it
+     wraps. flex-wrap: balance evens the lines out. role="toolbar" on the
+     bar, role="group" on each group. --rule is the line between groups,
+     --toolbar-row-rule the line between lines. Where a browser has no gap
+     decorations there is just the gap; where it can't balance, it wraps. ── */
+  :where(.c-toolbar) {
+    display: flex; flex-wrap: wrap; flex-wrap: balance; align-items: center;
+    gap: var(--gap, 0.25lh 1em);
+    column-rule: var(--rule, 1px solid var(--border)); column-rule-inset: 0.25lh;
+    row-rule: var(--toolbar-row-rule, 1px dashed var(--border));
+    padding: 0.25lh 0.5em;
+    border: 1px solid var(--border); border-radius: var(--cfg-radius);
+    & > :where([role="group"]) { display: flex; align-items: center; gap: 0.25em; }
   }
 
   /* ── button group — connected toggles; pressed = full-blast + committed ink ── */
@@ -3597,62 +3674,15 @@
   }
 }
 
-
-/* ════════════════════════════════════════════════════════════════════
-   utility — the colour-owned utilities (late so a call-site helper
-   beats a component's own hue/ink).
-   ════════════════════════════════════════════════════════════════════ */
-@layer utility {
-  /* (.active is retired: a highlighted option is [role="option"][aria-selected="true"], in @layer state) */
-
-  /* semantic hue helpers — lock hue + flag components to commit ink */
-  :where(.u-suc) { --hue-lock: var(--cfg-hue-suc); --_sem-ink: 1 }
-  :where(.u-inf) { --hue-lock: var(--cfg-hue-inf); --_sem-ink: 1 }
-  :where(.u-wrn) { --hue-lock: var(--cfg-hue-wrn); --_sem-ink: 1 }
-  :where(.u-dgr) { --hue-lock: var(--cfg-hue-dgr); --_sem-ink: 1 }
-
-
-  /* black & white — the one mono mechanism */
-  :where(.u-bw) { --chroma: 0; }
-
-  /* frosted surface — the engine's own resolved surface, translucent,
-     over a backdrop blur. Publishes like .u-bg. Knobs: --glass-alpha
-     (0.65 — a dialog over its dimmed backdrop) · --glass-blur (0.5lh).
-     Needs content BEHIND it to read as glass. TWO RULES (2026-10-05,
-     toasts over a map unreadable): an overlay that must read
-     over ANYTHING — a hud card — raises --glass-alpha (0.88; a toast wears
-     0.75 and shows a little of what is behind it); and quiet is INK (--fg), never opacity on the card —
-     opacity multiplies into the glass and the words go with it. */
-  :where(.u-glass) {
-    /* alpha via color-mix-with-transparent: PLAIN substitution of --_bg,
-       the one consumption pattern the engine promises (RCS re-parsing of
-       the unregistered intermediate is not promised and was the failure). */
-    background-color: color-mix(in oklch,
-      var(--_bg) calc(var(--glass-alpha, 0.65) * 100%), transparent);
-    -webkit-backdrop-filter: blur(var(--glass-blur, 0.5lh));
-    backdrop-filter: blur(var(--glass-blur, 0.5lh));
-    --_surf: var(--_bg); --_surf-bg: var(--bg);
-  }
-}
-
-
-/* ════════════════════════════════════════════════════════════════════
-   utility (geometry slice) — pure-geometry utilities owned by layout.
-   [cleanup: the duplicate .u-scroll-x rule in the old file is deduped]
-   ════════════════════════════════════════════════════════════════════ */
-@layer utility {
+@layer block {  /* moved here from utility and exception, last in block so it still beats the component recipes (C5: one prefix, one layer) */
   /* .c-oneline — a row that must not wrap (header clusters, icon pairs).
      Composition class: replaces inline flex-wrap styles. */
   :where(.c-oneline) { flex-wrap: nowrap; }
-
-  /* .u-no-select — text nobody copies (v3.5.16): a label
-     under an icon, a caption on a control. A long press or a drag on a
-     touch device does not start a selection in it. */
-  :where(.u-no-select) { user-select: none; -webkit-user-select: none; }
-
-  /* .u-start — a composition whose items align to the block start (an icon
-     beside multi-line text). Replaces inline align-items. */
-  :where(.u-start) { align-items: start; }
+  /* a form composed into a one-line row is inline machinery too (with .l-row's, in composition) */
+  :where(.c-oneline) > :where(form, [role="form"]) {
+    --bg: 0; background: none;
+    padding: 0; border: 0; border-radius: 0;
+  }
 
   /* hud slots — promoted past components so .c-hud-cr etc. override a
      component's own place-self (the fab default is end/end). */
@@ -3711,143 +3741,6 @@
   :where(.c-hud) > :where(.c-hud-tr, .c-hud-br):where(.l-column) { align-items: flex-end; }
   :where(.c-hud) > :where(.c-hud-tl, .c-hud-bl):where(.l-column) { align-items: flex-start; }
 
-  :where(.u-fill) { inline-size: 100%; }
-  /* .u-grow — the block-axis complement to .u-fill: take the leftover space
-     in a flex chain AND stay shrinkable (min-block-size: 0 defeats the
-     auto-min). Chain it from a region's child down to a .u-scroll-y and
-     the INNER surface becomes the scroller instead of the region. */
-  :where(.u-grow) { flex: 1 1 auto; min-block-size: 0; }
-  /* .u-far — the member pushed to the far end of its row (v3.1.11): the trash tab at the end of a tab row, a verb at the right of
-     a head. One declaration, where the toast's menu, the combo-box's
-     clear and the list's tag each spelled it on their own. */
-  :where(.u-far) { margin-inline-start: auto; }
-  /* .u-container — the generic self-measuring wrapper: content inside it
-     gates on ITS width (cards in a grid, widgets in a flank). */
-  :where(.u-container) { container-type: inline-size; }
-  /* scroll viewports — the axis scrolls; pair with a constrained size (a
-     flex/grid track, a max-block-size, etc.) since something must bound the
-     box for it to scroll. min-*-size:0 defeats the flex/grid auto-min so it
-     can shrink-and-scroll inside a parent.
-     THE BOX STOPS AT ITS EDGE (v3.2.17, the owner on an
-     iPhone, a table's box rubber-banding): overscroll-behavior none on the
-     axis the box scrolls, and on that axis only — at the end of its travel
-     it neither bounces nor hands the scroll on to the page. `contain` kept
-     iOS's local bounce, and as a shorthand it claimed both axes: a scroll
-     container ends the chain on every axis it claims, scrollable or not
-     (measured in Chromium), so a page's vertical scroll stopped dead over
-     every .u-scroll-x table. Claiming the one axis frees the other. A
-     .u-scroll-y that fits still ends the chain, as contain did — it lives
-     where nothing round it scrolls (a filling page's block, a dialog's
-     body). */
-  :where(.u-scroll-x) { overflow-x: auto; overscroll-behavior-inline: none; min-inline-size: 0; }
-  :where(.u-scroll-y) { overflow-y: auto; overscroll-behavior-block: none; min-block-size: 0; scrollbar-gutter: stable; }
-
-  /* ── THE SCROLL FADE (v3.5.19; every scroller's since
-     v3.5.54) — "more this way": a scroller's content fades
-     out at an edge exactly while something hides beyond it, on each axis
-     it scrolls and at no other edge. No word: every scroller of the engine
-     wears it — .u-scroll-x .u-scroll-y .l-track .c-table-scroll pre, a card's body,
-     the reading section, a rail's middle — and
-     .u-fade puts it on a block's own scroller. ONE MECHANISM, a mask on the
-     scroller itself: an edge's number runs 0 → 1 over the first (or back
-     over the last) --fade of the scroller's own travel on that axis, and a
-     scroller that does not overflow on an axis has no active timeline
-     there, so no fade. The mask is the box less those edges, cut from the
-     padding box alone: nothing joins the layout (any display, any number
-     of children) and a border stays whole. Under a pinned table head the
-     start edge does not fade. The content fades into whatever lies under
-     the scroller; a scroller that paints a surface of its own fades that
-     too, so a REGION never wears it — a
-     region paints the shell's surface, and its scrolling child fades (the
-     navigation rail's middle; a tab strip in the subheader). Where scroll
-     timelines are missing nothing fades.
-     --fade is the reach. (v3.5.19's two veils painted --_surf over a
-     one-child grid.) ── */
-  @supports (animation-timeline: scroll()) {
-    :where(.u-scroll-x, .u-scroll-y, .l-track, .c-table-scroll, pre, .u-fade,
-           .s-app > .s-main:not(.u-scroll-y) > section:not(.u-owns-scroll),
-           .l-areas > .c-card > :not(header, nav, footer, dialog, figure, :has(> figure:only-child)),
-           .s-nav > header + :not(footer), .c-drawer > nav > header + :not(footer),
-           .l-hero > :is(.l-hero-left, .l-hero-main, .l-hero-right)):where(:not(.s-app > *)) {
-      --fade: 1.5lh;
-      animation: fade-inline-start linear both, fade-inline-end linear both, fade-block-start linear both, fade-block-end linear both;
-      animation-timeline: scroll(self inline), scroll(self inline), scroll(self block), scroll(self block);
-      animation-range: 0 var(--fade), calc(100% - var(--fade)) 100%, 0 var(--fade), calc(100% - var(--fade)) 100%;
-      mask-image:
-        linear-gradient(oklch(0 0 0) 0 0),
-        linear-gradient(to right, oklch(0 0 0 / var(--_fade-inline-start)), transparent var(--fade) calc(100% - var(--fade)), oklch(0 0 0 / var(--_fade-inline-end))),
-        linear-gradient(to bottom, oklch(0 0 0 / var(--_fade-block-start)), transparent var(--fade) calc(100% - var(--fade)), oklch(0 0 0 / var(--_fade-block-end)));
-      mask-clip: border-box, padding-box, padding-box;
-      mask-origin: border-box, padding-box, padding-box;
-      mask-repeat: no-repeat;
-      mask-composite: exclude, add;   /* the two edge bands, joined, cut out of the whole box */
-      /* a pinned table head is its start edge's own sign — the rows go under
-         it — and no blur lies under it */
-      &:where(:has(> table > thead)) { animation-name: fade-inline-start, fade-inline-end, none, fade-block-end; }
-    }
-  }
-}
-
-
-/* ════════════════════════════════════════════════════════════════════
-   utility — the non-core slice.
-   ════════════════════════════════════════════════════════════════════ */
-@layer utility {
-  /* an hr inside a composition is a LINE, not a spacer — the gap owns
-     the rhythm. Kills the app-wide `style="margin: 0"` hr pattern. */
-  :where(.l-row, .l-column, .l-spread, .l-spread-column, .l-lcr) > :where(hr) { margin-block: 0; }
-  :where(.u-nowrap)   { white-space: nowrap; }
-  /* .u-latex — text set the way LaTeX sets it: justified, hyphenated
-     (it needs a lang="" on the page or an ancestor to know the words),
-     with the hyphen held off short words and short fragments, in a
-     book serif. Meant for prose on an .s-sheet, fine anywhere. */
-  :where(.u-latex) {
-    font-family: var(--cfg-font-latex, "Latin Modern Roman", "CMU Serif", "Computer Modern", "Times New Roman", Times, serif);
-    text-align: justify; hyphens: auto; hyphenate-limit-chars: 6 3 3;
-    font-kerning: normal; font-variant-ligatures: common-ligatures;
-  }
-  /* .u-stress — the lab's resize handle (per Mike: "give each
-     form a resize so we can stress test"). Drag the corner; the
-     specimen reflows at any width — and any height since the blocks
-     (a block answers its height too). A LAB utility — product
-     surfaces size by composition, not by handles. */
-  :where(.u-stress)   { resize: both; overflow: auto; min-inline-size: 14rem; }
-  :where(.u-truncate) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-inline-size: 0; }
-
-  /* .u-content-1 · .u-content-2 · .u-content-3 — a surface centred at a rung of
-     THE CONTENT LADDER (the tokens in theme; 2026-10-01, replacing
-     .measure + --measure, which said the word twice): the class names the
-     rung, the rule is one for all three. It fills anything narrower. The
-     dialog wears the same words — .c-modal reads --_content with rung 2 as
-     its default, so a confirm is a .c-modal.u-content-1 and a workbench a
-     .c-modal.u-content-3; one ladder, two kinds of surface. Rosters take no
-     rung: they fill the canvas. */
-  :where(.u-content-1) { --_content: var(--cfg-content-1); }
-  :where(.u-content-2) { --_content: var(--cfg-content-2); }
-  :where(.u-content-3) { --_content: var(--cfg-content-3); }
-  :where(.u-content-4) { --_content: var(--cfg-content-4); }
-  :where(.u-content-1, .u-content-2, .u-content-3) { inline-size: 100%; max-inline-size: var(--_content); margin-inline: auto; }
-
-  /* (.type-flow is RETIRED, --type inherits natively now; the
-     class was the opt-in workaround and its utility-layer rule squashed
-     component-set steps, which the native cascade respects.) */
-  :where(.u-center)   { text-align: center; }
-  :where(.u-center) > :where(svg) { margin-inline: auto; } /* a declared-box glyph centres like the text beside it */
-  :where(.u-vh)       { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  @media print { :where(.u-np) { display: none; } }
-  /* .u-print — the sheet's own line (v3.5.17): what a screen
-     says in its chrome — a date's days, its place — said once on paper. */
-  :where(.u-print) { display: none; }
-  @media print { :where(.u-print) { display: revert-layer; } }
-  :where([data-ui-state="on"])  { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }
-  :where([data-ui-state="off"]:not(.c-tag)) { filter: grayscale(1) opacity(0.5); }
-  /* ("active" lives in the skin layer — a standing STATE must outrank the
-     shipped variants, and utility sits below skin in the layer order, so
-     .x-bare's --bg: 0 was eating the state's --bg: 1.) */
-}
-
-
-@layer utility {
   /* FRAME-IN-FRAME, table edition (moved from components, it
      lived there as a DEAD rule: the table recipe sits later in that
      layer and out-ordered it at zero specificity, which is exactly the
@@ -3855,15 +3748,6 @@
      frame; a table inside one keeps only its two vibrant rules. */
   :where(.c-card) :where(table) {
     border: 0; border-radius: 0; background: none;
-  }
-
-  /* ── data-ui-state, generalized past tags (per Mike) ──────────
-     The on-ring recipe (border + inset focus ring) needs a BOX; a bare
-     icon holder — a span whose whole content is one svg — can't wear it.
-     "on" commits full-chroma ink instead (the engine's own emphasis
-     grammar); "off" keeps the standard grayscale quiet from above. */
-  :where(span[data-ui-state="on"]:has(> svg:only-child)) {
-    border: 0; box-shadow: none; --fg: 1;
   }
 
   /* .c-menu plumbing — must out-rank the button paint in components.
@@ -3924,6 +3808,288 @@
   }
   :where(.c-menu, .c-menu > li) > :where([data-gp-empty]) { display: block; padding: 0.3lh 0.8em; }
   :where(.c-menu, .c-menu > li) > :where([data-gp-empty]):where([hidden]) { display: none; }
+
+  :where(.c-hud.v-mobile)           { view-transition-name: vt-hud-m; }
+  :where(.c-hud:not(.v-mobile))     { view-transition-name: vt-hud; }
+  /* the TOASTS hud is a second not-.mobile .c-hud on desktop — two rendered
+     boxes on one name = Chrome skips EVERY transition (a law
+     nearly re-tripped once: the collision arms whenever a toast is
+     unseen). Toast content differs per page anyway — it rides the root
+     cross-blur, never a lifted group. */
+  :where(.c-hud:has(> .c-toasts))   { view-transition-name: none; }
+}
+
+@layer utility {  /* moved here from base and block (C5: one prefix, one layer) */
+  /* scrollbars on the scrolling utilities (the elements' own are in base, the regions' in core.shell) */
+  :where(.u-scroll-x, .u-scroll-y) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  /* .u-vr — THE VERTICAL RULE (Mike 2026-10-07): hr's line
+     stood on end, on the inline-start edge of the element that begins a
+     new column — a grid area, a flex item — so the seam rides the
+     content and needs no track of its own. hr's ink, hr's weight. */
+  :where(.u-vr) { border-inline-start: 0.5px solid var(--border); padding-inline-start: 0.5em; }
+
+  /* ── semantic encoding (see semantic-encoding.md) ──
+     Two independent axes: color = valence, typography = certainty/time. */
+
+  /* certainty: an estimate/projection reads as "not yet real". */
+  :where(.u-est) { font-style: italic; }
+  :where(.u-est)::before { content: "~"; opacity: 0.7; }
+
+  /* time: a past period is quieted ink — legible, clearly behind. Hue is
+     untouched, so a past delta keeps its valence colour. */
+  :where(.u-past) { --fg: -0.55; }
+
+  /* valence for NUMBERS — a self-contained formatting family, separate from
+     the .u-suc/.u-dgr hue-LOCK helpers (those pin hue for buttons/graphs and are
+     a different concern). These set a high-chroma --fg toward a stated hue,
+     so the ink itself reads green/red. The author picks the class from
+     trend × polarity (a falling cost is favorable → .u-num-good). The number
+     the delta annotates stays plain ink; only the delta gets a class. */
+
+  /* .u-num — a numeric cluster (value + unit + delta) that reads as one unit:
+     never wraps, digits align in columns (tabular) and stand on the line
+     (lining: old-style figures never line up in a column), delta rides the
+     baseline. Lining is stated since v5, when .u-num moved from base to
+     utility and so began to beat the Tufte table's own lining figures. */
+  :where(.u-num) {
+    white-space: nowrap;
+    font-variant-numeric: lining-nums tabular-nums;
+    & > :where(.u-delta) { margin-inline-start: 0.4em; }
+  }
+  :where(.u-delta) { --type: -1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  :where(.u-num-good) { --hue-lock: var(--cfg-hue-suc); --fg: 0.85; }
+  :where(.u-num-bad)  { --hue-lock: var(--cfg-hue-dgr); --fg: 0.85; }
+  :where(.u-num-flat) { --fg: -0.6; }
+  /* .u-number — a live numeric readout: mono, tabular, right-aligned, a fixed
+     width of --digits characters (default 3). A value that changes never
+     moves its neighbours. NOTHING SHIFTS is a law of the engine: a count,
+     a clock, a slider's value wears .u-number. (2026-09-29) */
+  :where(.u-number) { display: inline-block; font-family: var(--cfg-font-mono); font-variant-numeric: tabular-nums; min-inline-size: calc(var(--digits, 3) * 1ch); text-align: end; white-space: nowrap; }
+
+  /* ── the table FRAME (per Mike): border + radius live on
+     the SCROLL CONTAINER — the table's own frame scrolled away with its
+     content. Generic: any table directly inside a scroll box is framed
+     by it; tables outside scrollers keep their own border. The
+     "this extends" signal is the scrollbar itself, brightened, and THE
+     SCROLL FADE (utility), which cuts the edges from the padding box and
+     leaves this frame whole. ── */
+  :where(.u-scroll-x, .u-scroll-y):where(:has(> table)) {
+    border: 1px solid var(--border); border-radius: var(--cfg-radius);
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--border), var(--_ink-n) 40%) transparent;
+    /* THE SCROLLER PAINTS THE SURFACE (v3.2.1): a table's own
+       --_bg is opaque and sat over the roster's scroll fade (below) — the
+       root cause of a fade that never showed; inside a scroller the table
+       is transparent and the frame's surface shows through its rows */
+    /* the table inside drops its own frame: that rule lives in the table's
+       own rule below (&:where(:is(.u-scroll-x, .u-scroll-y) > *)) */
+  }
+}
+
+
+
+/* ════════════════════════════════════════════════════════════════════
+   utility — the colour-owned utilities (late so a call-site helper
+   beats a component's own hue/ink).
+   ════════════════════════════════════════════════════════════════════ */
+@layer utility {
+  /* (.active is retired: a highlighted option is [role="option"][aria-selected="true"], in @layer state) */
+
+  /* semantic hue helpers — lock hue + flag components to commit ink */
+  :where(.u-suc) { --hue-lock: var(--cfg-hue-suc); --_sem-ink: 1 }
+  :where(.u-inf) { --hue-lock: var(--cfg-hue-inf); --_sem-ink: 1 }
+  :where(.u-wrn) { --hue-lock: var(--cfg-hue-wrn); --_sem-ink: 1 }
+  :where(.u-dgr) { --hue-lock: var(--cfg-hue-dgr); --_sem-ink: 1 }
+
+
+  /* black & white — the one mono mechanism */
+  :where(.u-bw) { --chroma: 0; }
+
+  /* frosted surface — the engine's own resolved surface, translucent,
+     over a backdrop blur. Publishes like .u-bg. Knobs: --glass-alpha
+     (0.65 — a dialog over its dimmed backdrop) · --glass-blur (0.5lh).
+     Needs content BEHIND it to read as glass. TWO RULES (2026-10-05,
+     toasts over a map unreadable): an overlay that must read
+     over ANYTHING — a hud card — raises --glass-alpha (0.88; a toast wears
+     0.75 and shows a little of what is behind it); and quiet is INK (--fg), never opacity on the card —
+     opacity multiplies into the glass and the words go with it. */
+  :where(.u-glass) {
+    /* alpha via color-mix-with-transparent: PLAIN substitution of --_bg,
+       the one consumption pattern the engine promises (RCS re-parsing of
+       the unregistered intermediate is not promised and was the failure). */
+    background-color: color-mix(in oklch,
+      var(--_bg) calc(var(--glass-alpha, 0.65) * 100%), transparent);
+    -webkit-backdrop-filter: blur(var(--glass-blur, 0.5lh));
+    backdrop-filter: blur(var(--glass-blur, 0.5lh));
+    --_surf: var(--_bg); --_surf-bg: var(--bg);
+  }
+}
+
+
+/* ════════════════════════════════════════════════════════════════════
+   utility (geometry slice) — pure-geometry utilities owned by layout.
+   [cleanup: the duplicate .u-scroll-x rule in the old file is deduped]
+   ════════════════════════════════════════════════════════════════════ */
+@layer utility {
+
+  /* .u-no-select — text nobody copies (v3.5.16): a label
+     under an icon, a caption on a control. A long press or a drag on a
+     touch device does not start a selection in it. */
+  :where(.u-no-select) { user-select: none; -webkit-user-select: none; }
+
+  /* .u-start — a composition whose items align to the block start (an icon
+     beside multi-line text). Replaces inline align-items. */
+  :where(.u-start) { align-items: start; }
+
+
+  :where(.u-fill) { inline-size: 100%; }
+  /* .u-grow — the block-axis complement to .u-fill: take the leftover space
+     in a flex chain AND stay shrinkable (min-block-size: 0 defeats the
+     auto-min). Chain it from a region's child down to a .u-scroll-y and
+     the INNER surface becomes the scroller instead of the region. */
+  :where(.u-grow) { flex: 1 1 auto; min-block-size: 0; }
+  /* .u-far — the member pushed to the far end of its row (v3.1.11): the trash tab at the end of a tab row, a verb at the right of
+     a head. One declaration, where the toast's menu, the combo-box's
+     clear and the list's tag each spelled it on their own. */
+  :where(.u-far) { margin-inline-start: auto; }
+  /* .u-container — the generic self-measuring wrapper: content inside it
+     gates on ITS width (cards in a grid, widgets in a flank). */
+  :where(.u-container) { container-type: inline-size; }
+  /* scroll viewports — the axis scrolls; pair with a constrained size (a
+     flex/grid track, a max-block-size, etc.) since something must bound the
+     box for it to scroll. min-*-size:0 defeats the flex/grid auto-min so it
+     can shrink-and-scroll inside a parent.
+     THE BOX STOPS AT ITS EDGE (v3.2.17, the owner on an
+     iPhone, a table's box rubber-banding): overscroll-behavior none on the
+     axis the box scrolls, and on that axis only — at the end of its travel
+     it neither bounces nor hands the scroll on to the page. `contain` kept
+     iOS's local bounce, and as a shorthand it claimed both axes: a scroll
+     container ends the chain on every axis it claims, scrollable or not
+     (measured in Chromium), so a page's vertical scroll stopped dead over
+     every .u-scroll-x table. Claiming the one axis frees the other. A
+     .u-scroll-y that fits still ends the chain, as contain did — it lives
+     where nothing round it scrolls (a filling page's block, a dialog's
+     body). */
+  :where(.u-scroll-x) { overflow-x: auto; overscroll-behavior-inline: none; min-inline-size: 0; }
+  :where(.u-scroll-y) { overflow-y: auto; overscroll-behavior-block: none; min-block-size: 0; scrollbar-gutter: stable; }
+
+  /* ── THE SCROLL FADE (v3.5.19; every scroller's since
+     v3.5.54) — "more this way": a scroller's content fades
+     out at an edge exactly while something hides beyond it, on each axis
+     it scrolls and at no other edge. No word: every scroller of the engine
+     wears it — .u-scroll-x .u-scroll-y .l-track .c-table-scroll pre, a card's body,
+     the reading section, a rail's middle — and
+     .u-fade puts it on a block's own scroller. ONE MECHANISM, a mask on the
+     scroller itself: an edge's number runs 0 → 1 over the first (or back
+     over the last) --fade of the scroller's own travel on that axis, and a
+     scroller that does not overflow on an axis has no active timeline
+     there, so no fade. The mask is the box less those edges, cut from the
+     padding box alone: nothing joins the layout (any display, any number
+     of children) and a border stays whole. Under a pinned table head the
+     start edge does not fade. The content fades into whatever lies under
+     the scroller; a scroller that paints a surface of its own fades that
+     too, so a REGION never wears it — a
+     region paints the shell's surface, and its scrolling child fades (the
+     navigation rail's middle; a tab strip in the subheader). Where scroll
+     timelines are missing nothing fades.
+     --fade is the reach. (v3.5.19's two veils painted --_surf over a
+     one-child grid.) ── */
+  @supports (animation-timeline: scroll()) {
+    :where(.u-scroll-x, .u-scroll-y, .l-track, .c-table-scroll, pre, .u-fade,   /* law-exception: C5 */
+           .s-app > .s-main:not(.u-scroll-y) > section:not(.u-owns-scroll),
+           .l-areas > .c-card > :not(header, nav, footer, dialog, figure, :has(> figure:only-child)),
+           .s-nav > header + :not(footer), .c-drawer > nav > header + :not(footer),
+           .l-hero > :is(.l-hero-left, .l-hero-main, .l-hero-right)):where(:not(.s-app > *)) {
+      --fade: 1.5lh;
+      animation: fade-inline-start linear both, fade-inline-end linear both, fade-block-start linear both, fade-block-end linear both;
+      animation-timeline: scroll(self inline), scroll(self inline), scroll(self block), scroll(self block);
+      animation-range: 0 var(--fade), calc(100% - var(--fade)) 100%, 0 var(--fade), calc(100% - var(--fade)) 100%;
+      mask-image:
+        linear-gradient(oklch(0 0 0) 0 0),
+        linear-gradient(to right, oklch(0 0 0 / var(--_fade-inline-start)), transparent var(--fade) calc(100% - var(--fade)), oklch(0 0 0 / var(--_fade-inline-end))),
+        linear-gradient(to bottom, oklch(0 0 0 / var(--_fade-block-start)), transparent var(--fade) calc(100% - var(--fade)), oklch(0 0 0 / var(--_fade-block-end)));
+      mask-clip: border-box, padding-box, padding-box;
+      mask-origin: border-box, padding-box, padding-box;
+      mask-repeat: no-repeat;
+      mask-composite: exclude, add;   /* the two edge bands, joined, cut out of the whole box */
+      /* a pinned table head is its start edge's own sign — the rows go under
+         it — and no blur lies under it */
+      &:where(:has(> table > thead)) { animation-name: fade-inline-start, fade-inline-end, none, fade-block-end; }
+    }
+  }
+}
+
+
+/* ════════════════════════════════════════════════════════════════════
+   utility — the non-core slice.
+   ════════════════════════════════════════════════════════════════════ */
+@layer utility {
+  :where(.u-nowrap)   { white-space: nowrap; }
+  /* .u-latex — text set the way LaTeX sets it: justified, hyphenated
+     (it needs a lang="" on the page or an ancestor to know the words),
+     with the hyphen held off short words and short fragments, in a
+     book serif. Meant for prose on an .s-sheet, fine anywhere. */
+  :where(.u-latex) {
+    font-family: var(--cfg-font-latex, "Latin Modern Roman", "CMU Serif", "Computer Modern", "Times New Roman", Times, serif);
+    text-align: justify; hyphens: auto; hyphenate-limit-chars: 6 3 3;
+    font-kerning: normal; font-variant-ligatures: common-ligatures;
+  }
+  /* .u-stress — the lab's resize handle (per Mike: "give each
+     form a resize so we can stress test"). Drag the corner; the
+     specimen reflows at any width — and any height since the blocks
+     (a block answers its height too). A LAB utility — product
+     surfaces size by composition, not by handles. */
+  :where(.u-stress)   { resize: both; overflow: auto; min-inline-size: 14rem; }
+  :where(.u-truncate) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-inline-size: 0; }
+
+  /* .u-content-1 · .u-content-2 · .u-content-3 — a surface centred at a rung of
+     THE CONTENT LADDER (the tokens in theme; 2026-10-01, replacing
+     .measure + --measure, which said the word twice): the class names the
+     rung, the rule is one for all three. It fills anything narrower. The
+     dialog wears the same words — .c-modal reads --_content with rung 2 as
+     its default, so a confirm is a .c-modal.u-content-1 and a workbench a
+     .c-modal.u-content-3; one ladder, two kinds of surface. Rosters take no
+     rung: they fill the canvas. */
+  :where(.u-content-1) { --_content: var(--cfg-content-1); }
+  :where(.u-content-2) { --_content: var(--cfg-content-2); }
+  :where(.u-content-3) { --_content: var(--cfg-content-3); }
+  :where(.u-content-4) { --_content: var(--cfg-content-4); }
+  :where(.u-content-1, .u-content-2, .u-content-3) { inline-size: 100%; max-inline-size: var(--_content); margin-inline: auto; }
+
+  /* (.type-flow is RETIRED, --type inherits natively now; the
+     class was the opt-in workaround and its utility-layer rule squashed
+     component-set steps, which the native cascade respects.) */
+  :where(.u-center)   { text-align: center; }
+  :where(.u-center) > :where(svg) { margin-inline: auto; } /* a declared-box glyph centres like the text beside it */
+  :where(.u-vh)       { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media print { :where(.u-np) { display: none; } }
+  /* .u-print — the sheet's own line (v3.5.17): what a screen
+     says in its chrome — a date's days, its place — said once on paper. */
+  :where(.u-print) { display: none; }
+  @media print { :where(.u-print) { display: revert-layer; } }
+  :where([data-ui-state="on"])  { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }
+  :where([data-ui-state="off"]:not(.c-tag)) { filter: grayscale(1) opacity(0.5); }
+  /* ("active" lives in the skin layer — a standing STATE must outrank the
+     shipped variants, and utility sits below skin in the layer order, so
+     .x-bare's --bg: 0 was eating the state's --bg: 1.) */
+}
+
+
+@layer utility {
+
+  /* ── data-ui-state, generalized past tags (per Mike) ──────────
+     The on-ring recipe (border + inset focus ring) needs a BOX; a bare
+     icon holder — a span whose whole content is one svg — can't wear it.
+     "on" commits full-chroma ink instead (the engine's own emphasis
+     grammar); "off" keeps the standard grayscale quiet from above. */
+  :where(span[data-ui-state="on"]:has(> svg:only-child)) {
+    border: 0; box-shadow: none; --fg: 1;
+  }
+
 }
 
 
@@ -3982,6 +4148,24 @@
    skin — the shipped variants. NOT the project layer: project is the
    author's, reserved and empty.
    ════════════════════════════════════════════════════════════════════ */
+@layer exception {  /* the .x- voices of card and surface, split from block (C5: one prefix, one layer) */
+  /* .x-card — a card voiced with the focus hue on its edge; .x-surface — a surface a step further lifted.
+     The plain .c-card and .c-surface they start from are in block. */
+  :where(.x-card) {
+    --bg: 0;
+    padding: 0.4lh 0.5em;
+    border-radius: var(--cfg-radius);
+    border: 1px solid var(--border);
+    background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
+    border-color: var(--focus);
+  }
+  :where(.x-surface) {
+    --lift: 0.16;
+    padding: 0.4lh 0.5em; border-radius: var(--cfg-radius);
+    background-color: var(--_bg); --_surf: var(--_bg);
+  }
+}
+
 @layer exception {
   /* .x-pri — the full-blast POSITION on the scale; label is max-contrast
      neutral. Opts out of the semantic ink commit by setting --fg literally. */
@@ -4021,75 +4205,6 @@
   /* (the standing "active" state is aria-pressed="true" now, and disabled
      ink lives in @layer state, which comes after this one) */
 
-  /* the shipped region paint — ALL .s-* defaults in ONE home now
-     (s-main-header's stray padding moved here from the grid) */
-  :where(.s-app) > :where(.s-banner)      { --bg:  0.4; padding: 0.25lh; }
-  /* on a short-wide screen the banner's surface runs to both edges, its words keeping clear of the insets (v3.5.24) */
-  @media (width >= 576px) and (height < 576px) {
-    :where(.s-app) > :where(.s-banner) { padding-inline: calc(0.25lh + env(safe-area-inset-left, 0px)) calc(0.25lh + env(safe-area-inset-right, 0px)); }   /* the page stands at the edge itself since v3.5.38: no margin to take back */
-  }
-  :where(.s-app) > :where(.s-header)      { --bg: -0.8; padding: 0.25lh; }
-  :where(.s-app) > :where(.s-subheader)   { --bg: -0.8; padding: 0.15lh 1em; }
-  :where(.s-app) > :where(.s-nav)  { --bg: -0.8; padding: 0.25lh; border-inline-end: 1px solid var(--border); }
-  /* The toolbar is TERTIARY NAVIGATION FOR THE CONTENT BESIDE IT, so it shares
-     that content's surface rather than sitting on its own panel. Given its own
-     background it reads as a third region competing with the nav drawer, and the
-     relationship to the tabs above becomes guesswork. Same --bg as s-main, one
-     hairline to separate them, and the two read as one card. */
-  :where(.s-app) > :where(.s-toolbar)     { --bg: var(--cfg-main-bg); padding: 0.25lh; border-inline-end: 1px solid var(--border); }
-  /* the header's divider is a HAIRLINE (2026-09-24: back
-     at half a pixel once the home lost its search bar; rev 10 had dropped
-     the 1px line). Drawn ONCE: when the header carries the tabs-underline,
-     that underline IS the divider. */
-  :where(.s-app) > :where(.s-main-header) { --bg: var(--cfg-main-bg); padding: 0.25lh; border-block-end: 0.5px solid var(--border); }
-  :where(.s-app) > :where(.s-main-header:has(> .c-tabs-underline)) { border-block-end: 0; }
-  /* the bottom padding stands down ONLY when the tabs are the header's last
-     element: the underline needs to sit on the divider
-     line; any other header keeps its default margin below. */
-  :where(.s-app) > :where(.s-main-header:has(> .c-tabs-underline:last-child)) { padding-block-end: 0; }
-  /* the subheader takes over the divider when present; when IT carries
-     the tabs, the underline is the divider */
-  :where(.s-app) > :where(.s-main-header:has(+ .s-main-subheader)) { border-block-end: 0; }
-  /* …except where the two share a row — the short-wide screen (v3.5.10,
-     core.shell): there each draws its own part of the one line, the
-     header under the title, the tabs' underline under the tabs */
-  @media (width >= 576px) and (height < 576px) {
-    :where(.s-app) > :where(.s-main-header:has(+ .s-main-subheader)) { border-block-end: 1px solid var(--border); }
-  }
-  :where(.s-app) > :where(.s-main-subheader) { --bg: var(--cfg-main-bg); padding: 0 0.25lh; border-block-end: 1px solid var(--border); }
-  /* its tabs, or its tabs in the scroller that fades them (v3.5.54): a region paints, its child scrolls */
-  :where(.s-app) > :where(.s-main-subheader:has(> .c-tabs-underline, > .u-scroll-x > .c-tabs-underline)) { border-block-end: 0; }
-  :where(.s-app) > :where(.s-main-aside)     { --bg: -0.6; padding: 0.25lh; border-inline-start: 1px solid var(--border); }
-  /* TITLE ROW HEIGHT IS CONSTANT. Without this the row collapses to the title's
-     line box when a screen carries no verbs and no filters, and grows to a
-     control's height when it does — so moving between two tabs of the SAME
-     section shifted the title and the tabs by ~2px. The row now always reserves
-     one control height (the rack convention is --type: -1, which is what
-     --_control-h resolves to here), whether or not anything is in it. */
-  :where(.s-app) > :where(.s-main-header) > :where(.l-spread) {
-    /* the verb rack's scale (the convention is --type: -1 on header
-       controls). The step INHERITS, so the rack's buttons
-       pick it up for free; the title is untouched because headings set
-       their own step. Reserve the height and the row stops moving. */
-    --type: -1;
-    min-block-size: var(--_control-h);
-  }
-  :where(.s-app) > :where(.s-main)        { --bg: var(--cfg-main-bg); padding-inline: 0.25lh; }
-  /* the dock: a lh of side room, and the safe-area insets
-     where the page runs to the phone's rounded corners in app mode
-     (viewport-fit=cover) — the home's account and bell must not sit in
-     the corner radius */
-  :where(.s-app) > :where(.s-main-footer) { --bg: var(--cfg-main-bg); padding: 0.25lh max(1lh, env(safe-area-inset-right)) max(0.25lh, env(safe-area-inset-bottom)) max(1lh, env(safe-area-inset-left)); }
-  /* the version tag LIVES IN THE UNSAFE AREA (Mike: "the
-     perfect thing to go in the unsafe area"): a footer that ends in the
-     tag drops the inset padding and the tag's box is the inset itself */
-  :where(.s-app) > :where(.s-main-footer:has(> .s-nav-version:last-child)) { padding-block-end: 0.25lh; display: flex; flex-direction: column; gap: 0.25lh; }
-  :where(.s-app) > :where(.s-main-footer) > :where(.s-nav-version) {
-    display: flex; align-items: center; justify-content: center;
-    min-block-size: env(safe-area-inset-bottom, 0px); --type: -3; --fg: -0.55;
-  }
-  :where(.s-app) > :where(.s-aside)       { --bg: -0.6; padding: 0.25lh; }  /* recessed: quieter than s-main (-0.3) */
-  :where(.s-app) > :where(.s-footer)      { --bg:  0.03; padding: 0.25lh; }
 
   /* ── the canvas, as PAINT — no spanning element ──────────────────────────
      The toolbar is tertiary navigation FOR the content beside it, so the two
@@ -4108,26 +4223,6 @@
      A screen opts in by putting .x-canvas on the regions themselves (each
      region builds its own part of the page): s-toolbar, s-main, and —
      should a screen ever use it — s-main-footer. */
-  :where(.s-app:has(> .x-canvas)) {
-    /* THE TONE STACK, and why this value. Three tiers have to stay legible:
-       chrome (nav -0.8, page/header -0.5) < canvas < a .c-card ON the canvas
-       (--bg: 0). Push the canvas to -0.06 and it collides with the cards
-       sitting on it; leave it at s-main's old -0.3 and it barely separates
-       from the page. -0.2 keeps roughly even air on both sides. */
-    --canvas: -0.2;      /* the pair's shared tone — set once, read everywhere */
-    /* 0.25lh is THE spacing unit in this system: the gap of .l-column/.l-row/
-       .l-spread and the padding of every .s-* region. The canvas gets the same
-       one. A bespoke value here is how a composed surface drifts out of step
-       with the compositions sitting inside it. */
-    --canvas-gap: 0.25lh;
-
-    /* chrome recedes to the page's own tone so the canvas is the only lit
-       surface: the content is a thing ON the page, not another region OF it.
-       The crumb bar is NOT in this list — it belongs to the app chrome above
-       it and keeps s-header's and s-nav's own -0.8, so the top strip
-       reads as one band rather than three tones stacked. */
-    & > :where(.s-main-header) { --bg: -0.5; }
-  }
 
   /* every canvas region paints the shared tone itself (the normal painter
      contract) and defaults to the FULL rounded inset — a lone s-main.x-canvas
@@ -4291,16 +4386,6 @@
      (.c-hud.v-mobile beside .c-hud.v-tablet.v-desktop), saved today only by the
      hidden tier's display:none; name each tier DISTINCTLY so a gate
      tweak can never collide them. */
-  :where(.s-nav.v-mobile) { view-transition-name: vt-nav-m; }
-  :where(.s-nav:not(.v-mobile)) { view-transition-name: vt-nav; }
-  :where(.c-hud.v-mobile)           { view-transition-name: vt-hud-m; }
-  :where(.c-hud:not(.v-mobile))     { view-transition-name: vt-hud; }
-  /* the TOASTS hud is a second not-.mobile .c-hud on desktop — two rendered
-     boxes on one name = Chrome skips EVERY transition (a law
-     nearly re-tripped once: the collision arms whenever a toast is
-     unseen). Toast content differs per page anyway — it rides the root
-     cross-blur, never a lifted group. */
-  :where(.c-hud:has(> .c-toasts))   { view-transition-name: none; }
 }
 
 

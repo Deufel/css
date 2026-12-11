@@ -65,7 +65,10 @@ a part wears a device or pointer gate and the gate layer owns the only
 two states. A block is ONE layout (v3.2.0): it never rearranges by its
 cell's size. Enforcement is `node tools/check.mjs styles.css`, run in CI:
 zero specificity, no `!important`, every rule in a declared layer, motion
-from the motion scale, hover only where the device hovers.
+from the motion scale, hover only where the device hovers, every class in
+its prefix's layer (a rule may restyle another prefix's class inside its
+own, an element's recipe may read any class, and state, visibility and
+mode cross every prefix by design).
 
 ## THE PAINTER MODEL (colour)
 
@@ -75,8 +78,9 @@ Colour is computed, never picked. You never write a hex.
   `<html>` (unset follows the OS). `.u-dark` / `.u-light` make a local
   pocket in the other theme (a dark band on a light page). Both set
   `color-scheme`, so scrollbars, inputs, the select and the file button
-  follow. Seen in headless Chrome: the date and time inputs' calendar
-  and clock icons stay dark on a dark surface; check them in a real browser.
+  follow, the date and time inputs' calendar and clock icons too
+  (re-checked 2026-12-11 in Chromium 158 at 3×: light on a dark pocket,
+  dark on a light one, under either page theme).
 - `--hue` (0–360) sets a subtree's hue; `--hue-shift` nudges it
   relative to context; `--hue-lock` pins it absolutely — ONLY for
   semantics (`.u-suc .u-inf .u-wrn .u-dgr`), never as a colouring tool.
@@ -541,6 +545,9 @@ value — its word, the value strong, a trailing glyph, on one line, the
 ends fully round; a link or a button where it removes what it holds; the
 tag's ink and size, v3.5.55), `.c-avatar`, `.c-crumbs`
 (a crumb `<a>` is a bare link), `.c-tree`, `.c-tabs` / `.c-tabs-underline`,
+`.c-toolbar` (`role="toolbar"`: groups, `role="group"`, separated by the
+gap's own lines — solid between groups, dashed between wrapped lines,
+none dangling, the lines balanced; `--rule`, `--toolbar-row-rule`),
 `.c-button-group` (a member is a button with aria-pressed OR `<label
 class="c-btn"><input type="radio"> word</label>` — the dot hidden, the
 checked member pressed, v3.1.17; `.c-tabs` hides its radios the same way,

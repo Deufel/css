@@ -29,13 +29,31 @@
 <h2 id="paint">Paint</h2>
 <ul>
   <li><code>.u-bg</code> paints the element's own <code>--bg</code>, for anything that isn't already a surface.</li>
-  <li><code>.u-glass</code> is a frosted, see-through surface, for things that float over the page.</li>
+  <li><code>.u-glass</code> is a frosted, see-through surface, for things that float over the page (<a href="#glass">below</a>).</li>
   <li><code>.u-bw</code> drains all colour from a subtree.</li>
 </ul>
 <example>
   <div class="l-row u-start">
     <span class="u-bg" style="--bg: 0.3;">.u-bg at --bg: 0.3</span>
     <span class="u-bw"><span class="c-tag u-suc">.u-bw</span></span>
+  </div>
+</example>
+
+<h3 id="glass">Glass</h3>
+<p><code>.u-glass</code> paints the element's surface see-through over a blur of whatever is behind it, for things that float: a toast, a modal, the hud's pills, a header over a scrolling page. It needs something behind it to look like glass. <code>--glass-alpha</code> is how solid the surface is (0.65 by default); raise it, say to 0.88, for something that must read over anything. <code>--glass-blur</code> is the blur (half a line). To quiet the words on glass, lower their <code>--fg</code>, never the opacity: opacity fades the glass along with the words.</p>
+<example>
+  <div class="l-stack u-bg" style="--bg: 0.6; --fg: -1;">
+    <div class="l-column" style="padding: 0.5lh 1em;">
+      <strong>Behind the glass</strong>
+      <span>Northwind · Contoso · Fabrikam · Tailspin · Litware · Adventure Works</span>
+      <span style="--fg: 1; --hue-shift: 120;">A coloured line that shows through the blur</span>
+      <span>Northwind · Contoso · Fabrikam · Tailspin · Litware · Adventure Works</span>
+      <span style="--fg: 1; --hue-shift: 120;">A coloured line that shows through the blur</span>
+    </div>
+    <div class="l-row" style="place-self: center; --gap: 1em;">
+      <div class="c-card u-glass l-column"><strong>Glass at 0.65</strong><span>The default</span></div>
+      <div class="c-card u-glass l-column" style="--glass-alpha: 0.88;"><strong>Glass at 0.88</strong><span>Reads over anything</span></div>
+    </div>
   </div>
 </example>
 
