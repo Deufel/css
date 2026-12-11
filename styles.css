@@ -11,7 +11,7 @@
                     .s-document (a documentation site)
      theme          ALL config — every knob has its single home here
      base           bare-element defaults (consumes the cores)
-     composition    the layout primitives (.l-row .l-column .l-grid .l-bento …)
+     composition    the layout primitives (.l-row .l-column .l-grid .l-columns …)
      block          the components — styled HTML, one callout each; a
                     product's own blocks are .b-* classes (2026-12-10)
      utility        call-site helpers — late, so a helper beats a block
@@ -91,6 +91,8 @@
 /* per-composition rhythm knob (style API); must not leak into nested compositions — unset → guaranteed-invalid → the primitive's own default */
 @property --rule { syntax: "*";        inherits: false }
 /* a composition's separators (style API): a line drawn in its gaps — the gap decorations, column-rule/row-rule; must not leak into nested compositions — unset → no line */
+@property --columns { syntax: "*";     inherits: false }
+/* .l-columns' column count or width (style API); must not leak into a nested .l-columns */
 @property --rise { syntax: "*";        inherits: false }
 /* .l-rise's cqb share (style API); must not leak into nested sized canvases */
 @property --area { syntax: "*";        inherits: false }
@@ -1537,6 +1539,22 @@
      whole row at every column count (1 / -1, never a span, so a
      one-column phone grid never grows an implicit column). */
   :where(.l-grid > .l-row-wide) { grid-column: 1 / -1; }
+  /* .l-columns — TEXT IN COLUMNS (2026-12-11): the children flow down one
+     column and into the next, the way a journal sets a page. --columns is
+     a count (2) or a width (18em: as many as fit); the gap is --gap (1lh)
+     and --rule draws the column rule, the same two knobs every composition
+     reads. Columns are balanced. A header, an h1 or h2, and an .l-row-wide
+     child cross every column (the title block, a section, a figure*); an
+     h3 stays in its column and keeps to the paragraph after it, and a
+     figure, table or list item is never split between columns. */
+  :where(.l-columns) {
+    columns: var(--columns, 2); column-gap: var(--gap, 1lh); column-rule: var(--rule);
+    column-fill: balance;
+    & > :where(header, h1, h2, .l-row-wide) { column-span: all; }
+    & > :where(h3, h4) { break-after: avoid; }
+    & :where(figure, table, li, blockquote) { break-inside: avoid; }
+    & :where(p) { orphans: 2; widows: 2; }
+  }
   :where(.l-ngrid) { display: grid; gap: var(--gap, 0.25lh); grid-template-columns: repeat(var(--cols, 2), 1fr); grid-template-rows: repeat(var(--rows, 2), 1fr); grid-auto-rows: auto; }
   /* ── bento — THE BIG-PAGE GRID (Mike 2026-10-07): cells
      of --cell fill the width and flow dense; a child spans two with
@@ -2248,6 +2266,52 @@
     border: 1px solid var(--border); border-radius: var(--cfg-radius);
     background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     & > :where(table) { border: 0; border-radius: 0; }
+  }
+
+  /* ── .c-table-tufte — A TABLE AS TUFTE AND BOOKTABS SET IT (2026-12-11):
+     no frame, no surface, no vertical lines, no zebra. Three rules in the
+     ink: a heavier one over the head and under the body, a hairline under
+     the head. A head cell that spans columns (colspan) is underlined across
+     them, trimmed at both ends, as \cmidrule(lr) does. Figures line up:
+     every cell is tabular, and .u-num right-aligns a column, head too.
+     Rules are in em, so a table on an .s-sheet scales with the sheet. ── */
+  :where(table.c-table-tufte) {
+    border: 0; border-radius: 0; background-color: transparent;
+    border-block: 0.08em solid currentColor;
+    & :where(th, td) { padding: 0.12lh 0.6em; font-variant-numeric: tabular-nums lining-nums; }
+    & :where(th:first-child, td:first-child) { padding-inline-start: 0; }
+    & :where(th:last-child, td:last-child) { padding-inline-end: 0; }
+    & :where(thead th) {
+      --fg: -0.85; font-weight: inherit; font-style: italic;
+      position: static; background-color: transparent;
+      vertical-align: bottom;
+      border-block-end: 0;
+    }
+    & :where(thead tr:last-child th, thead th[rowspan]) { border-block-end: 0.05em solid currentColor; }
+    & :where(thead th[colspan]) {
+      font-style: normal; text-align: center;
+      background: linear-gradient(currentColor, currentColor) 50% 100% / calc(100% - 1.2em) 0.05em no-repeat;
+    }
+    & :where(tbody th) { font-weight: inherit; }
+    & :where(tbody tr:first-child) > :where(th, td) { padding-block-start: 0.3lh; }
+    & :where(tbody tr:last-child) > :where(th, td) { padding-block-end: 0.3lh; }
+    & :where(caption) { --fg: -0.85; padding-inline: 0; padding-block-end: 0.4lh; }
+  }
+  /* ── .c-spark — A SPARKLINE: a word-sized line drawn in the ink, Tufte's
+     "data-intense, design-simple, word-sized graphic". An svg with a
+     viewBox, as tall as a line of text (--spark-h, 1em) and as wide as its
+     viewBox's shape. Its parts are plain svg: a polyline is the data, a
+     line is a reference (drawn faint), a circle marks a point (in the
+     accent ink), a rect is a normal range (a pale band). Colour is the
+     engine's: currentColor and --fg, nothing else. ── */
+  :where(svg.c-spark) {
+    display: inline-block; vertical-align: -0.2em;
+    block-size: var(--spark-h, 1em); inline-size: auto;
+    overflow: visible;
+    & :where(polyline) { --fg: -0.85; fill: none; stroke: currentColor; stroke-width: 0.8; stroke-linejoin: round; stroke-linecap: round; }
+    & :where(line) { --fg: -0.25; stroke: currentColor; stroke-width: 0.4; }
+    & :where(rect) { --fg: -0.12; fill: currentColor; }
+    & :where(circle) { --fg: 0.9; fill: currentColor; }
   }
 
   /* ── .c-truncate-reveal — ONE LINE, THE WHOLE ON HOVER (v3.2.10, Mike: "everything is forced to one line but on hover that cell

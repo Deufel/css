@@ -150,6 +150,24 @@
 </figure>
 <p><code>.l-split</code> is two equal columns. <code>.l-ngrid</code> is a fixed <code>--cols</code> by <code>--rows</code> grid. <code>.l-bento</code> is a dense grid of cells where <code>.l-span-2</code> takes two columns and <code>.l-row-wide</code> a whole row.</p>
 
+<h2 id="columns">Columns</h2>
+<p><code>.l-columns</code> flows its children down one column and on into the next, like a page of a journal, and balances the columns so they end level. <code>--columns</code> is a count (2 by default) or a width such as <code>18em</code>, which fits as many as it can. <code>--gap</code> is the space between them (one line by default) and <code>--rule</code> draws a line down the middle of it.</p>
+<p>A <code>header</code>, an <code>h1</code> or <code>h2</code>, and any child marked <code>.l-row-wide</code> cross every column. An <code>h3</code> stays with the paragraph after it, and a figure, table or list item is never split between columns. With <code>.u-latex</code> and a <code>lang</code> it sets text the way LaTeX's two-column option does.</p>
+<figure class="b-example">
+  <div>
+    <div class="l-columns u-latex" lang="en" style="--rule: 1px solid var(--border);">
+      <header><strong>Two columns</strong></header>
+      <p>Text in a column wider than about seventy characters is hard to follow from the end of one line to the start of the next. A journal halves the measure instead, and the eye has a short way to travel back.</p>
+      <p>The children flow down the first column and on into the second, and the browser balances the two so that they end level. A header crosses both, the way a paper's title block does.</p>
+    </div>
+  </div>
+  <pre><code>&lt;div class="l-columns u-latex" lang="en" style="--rule: 1px solid var(--border);"&gt;
+  &lt;header&gt;&lt;strong&gt;Two columns&lt;/strong&gt;&lt;/header&gt;
+  &lt;p&gt;Text in a column wider than about seventy characters is hard to follow from the end of one line to the start of the next. A journal halves the measure instead, and the eye has a short way to travel back.&lt;/p&gt;
+  &lt;p&gt;The children flow down the first column and on into the second, and the browser balances the two so that they end level. A header crosses both, the way a paper's title block does.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</figure>
+
 <h2 id="stack">Stack and frame</h2>
 <p><code>.l-stack</code> lays its children on top of each other, in one grid cell. <code>.l-frame</code> is a box at a ratio (<code>--ratio</code>, 16 / 9 by default) that its one child fills.</p>
 <figure class="b-example">
@@ -204,6 +222,7 @@
     <li><a href="#spread">Spread</a></li>
     <li><a href="#flank">Flank</a></li>
     <li><a href="#grid">Grid</a></li>
+    <li><a href="#columns">Columns</a></li>
     <li><a href="#stack">Stack and frame</a></li>
     <li><a href="#areas">Areas: the page map</a><ul>
       <li><a href="#chart-t">Sales</a></li>
@@ -252,6 +271,7 @@
               <li><a href="#spread">Spread</a></li>
               <li><a href="#flank">Flank</a></li>
               <li><a href="#grid">Grid</a></li>
+              <li><a href="#columns">Columns</a></li>
               <li><a href="#stack">Stack and frame</a></li>
               <li><a href="#areas">Areas: the page map</a></li>
               <li><a href="#cell">Cell and rise</a></li>

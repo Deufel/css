@@ -25,7 +25,7 @@ unlayered position makes the file's twelfth):
   `core.shell` the `.s-app` shell and its `.s-*` regions. The cores read
   nothing from each other (the shell reads type's lh only).
 - `theme` holds every knob's single home; `base` the bare defaults.
-- `composition` the primitives (.l-row .l-column .l-grid .l-spread .l-stack .l-frame …).
+- `composition` the primitives (.l-row .l-column .l-grid .l-spread .l-stack .l-frame .l-columns …).
 - `block` the components — a product's block is a `.b-*` class on a
   semantic element (`section`, `article`, `nav`) and owns one rule; a product's
   blocks live in the product's own sheets (a file per block, served as one `blocks.css`) in this
