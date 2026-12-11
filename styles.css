@@ -6,7 +6,8 @@
      reset          the modern reset — no sizes, no colours
      core.color     surfaces and ink as positions on a three-anchor walk
      core.type      the type scale IS the spacing system (lh / em only)
-     core.shell     the shells: .s-app (.s-* regions) and .s-paper (a sheet)
+     core.shell     the shells: .s-app (.s-* regions), .s-paper (a sheet) and
+                    .s-marketing (a landing page of full-bleed bands)
      theme          ALL config — every knob has its single home here
      base           bare-element defaults (consumes the cores)
      composition    the layout primitives (.l-row .l-column .l-grid .l-bento …)
@@ -635,7 +636,7 @@
      now because s-main no longer scrolls (core.layout) — the old
      no-block-padding doctrine existed only to protect a sticky head in a
      region-level scroller, and that scroller is gone. --gap overrides. */
-  :where(.s-main) { gap: var(--gap, 0.25lh); padding: 0.25lh; }
+  :where(.s-app) > :where(.s-main) { gap: var(--gap, 0.25lh); padding: 0.25lh; }
   /* THE ONE-ROW GUARANTEE. The title row (a .l-spread child of the header —
      the class stays for the height rule) is a NOWRAP two-cell grid:
      title+views left, filters+verbs right, sized by need (minmax(0,1fr) /
@@ -744,6 +745,77 @@
     background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     box-shadow: 0 0 calc(0.06in * var(--_scale)) oklch(0 0 0 / calc(0.15 * (1 - var(--cfg-dark))));
     print-color-adjust: exact;
+  }
+
+  /* ── s-marketing — THE LANDING-PAGE SHELL: a page that scrolls, made of
+     full-bleed BANDS. <body class="s-marketing"> holds .s-banner,
+     .s-header (the brand, an .s-nav, a call to action), .s-main and
+     .s-footer, in that order. The document scrolls; the header sticks.
+
+     A BAND is every region and every child of .s-main. It always runs
+     edge to edge, so its background is full-bleed for free, and it is a
+     surface (the painter contract, publisher form): --bg / --hue on a band
+     paints it and its ink follows. Inside, a band is a grid of three named
+     widths, and its children sit on `wide` unless they ask for another:
+       full    edge to edge
+       wide    --marketing-w      (72rem)
+       prose   --marketing-prose  (38rem, about 65ch of body text)
+     rem is the root's step 0, which the type engine sizes, so the widths
+     grow with the type and every band's lines fall in the same place.
+
+     RHYTHM IS TYPE: a band's padding is --marketing-rhythm of its OWN
+     lines, so --type on a band moves its spacing with its text. No
+     margins between bands: colour separates them, not space.
+     The flex column (not a grid) is load-bearing: a sticky item sticks
+     inside its containing block, and a grid item's is its one row. */
+  :where(body.s-marketing) {
+    --marketing-w: 72rem; --marketing-prose: 38rem; --marketing-rhythm: 3;
+    display: flex; flex-direction: column;
+    min-block-size: 100svh; margin: 0;
+  }
+  /* an anchor lands below the sticky header (its row is about 3 lines) */
+  :where(html:has(> body.s-marketing)) { scroll-padding-block-start: 4lh; }
+  :where(.s-marketing) > :where(*) { min-inline-size: 0; }
+  :where(.s-marketing) > :where(.s-main) {
+    flex: 1 0 auto; display: flex; flex-direction: column;
+    /* the bands' container: a block asks how wide the page is with
+       @container (a band cannot ask itself). Its width is the viewport's,
+       never its content's, so inline-size containment is safe. */
+    container-type: inline-size; container-name: marketing;
+  }
+
+  :where(.s-marketing) :where(.s-banner, .s-header, .s-footer, .s-main > *) {
+    --_gutter: max(1lh, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    --_side: max(0px, (var(--marketing-w) - var(--marketing-prose)) / 2);
+    display: grid;
+    grid-template-columns:
+      [full-start] minmax(var(--_gutter), 1fr)
+      [wide-start] minmax(0, var(--_side))
+      [prose-start] min(var(--marketing-prose), 100% - 2 * var(--_gutter)) [prose-end]
+      minmax(0, var(--_side)) [wide-end]
+      minmax(var(--_gutter), 1fr) [full-end];
+    align-content: start; row-gap: 1lh;
+    padding-block: calc(var(--marketing-rhythm) * 1lh);
+    background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
+    & > :where(*) { grid-column: wide; min-inline-size: 0; }
+  }
+
+  /* the thin bands: a banner and a header are a line, a footer two */
+  :where(.s-marketing) > :where(.s-banner) { --marketing-rhythm: 0.3; --bg: 0.9; text-align: center; }
+  :where(.s-marketing) > :where(.s-header) {
+    --marketing-rhythm: 0.4;
+    position: sticky; inset-block-start: 0; z-index: 10;
+    border-block-end: 0.5px solid var(--border);
+  }
+  :where(.s-marketing) > :where(.s-footer) { --marketing-rhythm: 2; --bg: -0.3; }
+
+  /* the header's nav: a row of links; a ruled gap between them where the
+     browser draws gap decorations, just the gap where it does not */
+  :where(.s-marketing) :where(.s-nav) {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0.25lh 1.25em; margin: 0; padding: 0; list-style: none;
+    column-rule: 0.5px solid var(--border);
+    & :where(a) { text-decoration: none; }
   }
 }
 
@@ -3529,7 +3601,7 @@
      one-child grid.) ── */
   @supports (animation-timeline: scroll()) {
     :where(.u-scroll-x, .u-scroll-y, .l-track, .c-table-scroll, pre, .u-fade,
-           .s-main:not(.u-scroll-y) > section:not(.u-owns-scroll),
+           .s-app > .s-main:not(.u-scroll-y) > section:not(.u-owns-scroll),
            .l-areas > .c-card > :not(header, nav, footer, dialog, figure, :has(> figure:only-child)),
            .s-nav > header + :not(footer), .c-drawer > nav > header + :not(footer),
            .l-hero > :is(.l-hero-left, .l-hero-main, .l-hero-right)):where(:not(.s-app > *)) {
@@ -3782,50 +3854,50 @@
 
   /* the shipped region paint — ALL .s-* defaults in ONE home now
      (s-main-header's stray padding moved here from the grid) */
-  :where(.s-banner)      { --bg:  0.4; padding: 0.25lh; }
+  :where(.s-app) > :where(.s-banner)      { --bg:  0.4; padding: 0.25lh; }
   /* on a short-wide screen the banner's surface runs to both edges, its words keeping clear of the insets (v3.5.24) */
   @media (width >= 576px) and (height < 576px) {
-    :where(.s-banner) { padding-inline: calc(0.25lh + env(safe-area-inset-left, 0px)) calc(0.25lh + env(safe-area-inset-right, 0px)); }   /* the page stands at the edge itself since v3.5.38: no margin to take back */
+    :where(.s-app) > :where(.s-banner) { padding-inline: calc(0.25lh + env(safe-area-inset-left, 0px)) calc(0.25lh + env(safe-area-inset-right, 0px)); }   /* the page stands at the edge itself since v3.5.38: no margin to take back */
   }
-  :where(.s-header)      { --bg: -0.8; padding: 0.25lh; }
-  :where(.s-subheader)   { --bg: -0.8; padding: 0.15lh 1em; }
-  :where(.s-nav)  { --bg: -0.8; padding: 0.25lh; border-inline-end: 1px solid var(--border); }
+  :where(.s-app) > :where(.s-header)      { --bg: -0.8; padding: 0.25lh; }
+  :where(.s-app) > :where(.s-subheader)   { --bg: -0.8; padding: 0.15lh 1em; }
+  :where(.s-app) > :where(.s-nav)  { --bg: -0.8; padding: 0.25lh; border-inline-end: 1px solid var(--border); }
   /* The toolbar is TERTIARY NAVIGATION FOR THE CONTENT BESIDE IT, so it shares
      that content's surface rather than sitting on its own panel. Given its own
      background it reads as a third region competing with the nav drawer, and the
      relationship to the tabs above becomes guesswork. Same --bg as s-main, one
      hairline to separate them, and the two read as one card. */
-  :where(.s-toolbar)     { --bg: var(--cfg-main-bg); padding: 0.25lh; border-inline-end: 1px solid var(--border); }
+  :where(.s-app) > :where(.s-toolbar)     { --bg: var(--cfg-main-bg); padding: 0.25lh; border-inline-end: 1px solid var(--border); }
   /* the header's divider is a HAIRLINE (2026-09-24: back
      at half a pixel once the home lost its search bar; rev 10 had dropped
      the 1px line). Drawn ONCE: when the header carries the tabs-underline,
      that underline IS the divider. */
-  :where(.s-main-header) { --bg: var(--cfg-main-bg); padding: 0.25lh; border-block-end: 0.5px solid var(--border); }
-  :where(.s-main-header:has(> .c-tabs-underline)) { border-block-end: 0; }
+  :where(.s-app) > :where(.s-main-header) { --bg: var(--cfg-main-bg); padding: 0.25lh; border-block-end: 0.5px solid var(--border); }
+  :where(.s-app) > :where(.s-main-header:has(> .c-tabs-underline)) { border-block-end: 0; }
   /* the bottom padding stands down ONLY when the tabs are the header's last
      element: the underline needs to sit on the divider
      line; any other header keeps its default margin below. */
-  :where(.s-main-header:has(> .c-tabs-underline:last-child)) { padding-block-end: 0; }
+  :where(.s-app) > :where(.s-main-header:has(> .c-tabs-underline:last-child)) { padding-block-end: 0; }
   /* the subheader takes over the divider when present; when IT carries
      the tabs, the underline is the divider */
-  :where(.s-main-header:has(+ .s-main-subheader)) { border-block-end: 0; }
+  :where(.s-app) > :where(.s-main-header:has(+ .s-main-subheader)) { border-block-end: 0; }
   /* …except where the two share a row — the short-wide screen (v3.5.10,
      core.shell): there each draws its own part of the one line, the
      header under the title, the tabs' underline under the tabs */
   @media (width >= 576px) and (height < 576px) {
-    :where(.s-main-header:has(+ .s-main-subheader)) { border-block-end: 1px solid var(--border); }
+    :where(.s-app) > :where(.s-main-header:has(+ .s-main-subheader)) { border-block-end: 1px solid var(--border); }
   }
-  :where(.s-main-subheader) { --bg: var(--cfg-main-bg); padding: 0 0.25lh; border-block-end: 1px solid var(--border); }
+  :where(.s-app) > :where(.s-main-subheader) { --bg: var(--cfg-main-bg); padding: 0 0.25lh; border-block-end: 1px solid var(--border); }
   /* its tabs, or its tabs in the scroller that fades them (v3.5.54): a region paints, its child scrolls */
-  :where(.s-main-subheader:has(> .c-tabs-underline, > .u-scroll-x > .c-tabs-underline)) { border-block-end: 0; }
-  :where(.s-main-aside)     { --bg: -0.6; padding: 0.25lh; border-inline-start: 1px solid var(--border); }
+  :where(.s-app) > :where(.s-main-subheader:has(> .c-tabs-underline, > .u-scroll-x > .c-tabs-underline)) { border-block-end: 0; }
+  :where(.s-app) > :where(.s-main-aside)     { --bg: -0.6; padding: 0.25lh; border-inline-start: 1px solid var(--border); }
   /* TITLE ROW HEIGHT IS CONSTANT. Without this the row collapses to the title's
      line box when a screen carries no verbs and no filters, and grows to a
      control's height when it does — so moving between two tabs of the SAME
      section shifted the title and the tabs by ~2px. The row now always reserves
      one control height (the rack convention is --type: -1, which is what
      --_control-h resolves to here), whether or not anything is in it. */
-  :where(.s-main-header) > :where(.l-spread) {
+  :where(.s-app) > :where(.s-main-header) > :where(.l-spread) {
     /* the verb rack's scale (the convention is --type: -1 on header
        controls). The step INHERITS, so the rack's buttons
        pick it up for free; the title is untouched because headings set
@@ -3833,22 +3905,22 @@
     --type: -1;
     min-block-size: var(--_control-h);
   }
-  :where(.s-main)        { --bg: var(--cfg-main-bg); padding-inline: 0.25lh; }
+  :where(.s-app) > :where(.s-main)        { --bg: var(--cfg-main-bg); padding-inline: 0.25lh; }
   /* the dock: a lh of side room, and the safe-area insets
      where the page runs to the phone's rounded corners in app mode
      (viewport-fit=cover) — the home's account and bell must not sit in
      the corner radius */
-  :where(.s-main-footer) { --bg: var(--cfg-main-bg); padding: 0.25lh max(1lh, env(safe-area-inset-right)) max(0.25lh, env(safe-area-inset-bottom)) max(1lh, env(safe-area-inset-left)); }
+  :where(.s-app) > :where(.s-main-footer) { --bg: var(--cfg-main-bg); padding: 0.25lh max(1lh, env(safe-area-inset-right)) max(0.25lh, env(safe-area-inset-bottom)) max(1lh, env(safe-area-inset-left)); }
   /* the version tag LIVES IN THE UNSAFE AREA (Mike: "the
      perfect thing to go in the unsafe area"): a footer that ends in the
      tag drops the inset padding and the tag's box is the inset itself */
-  :where(.s-main-footer:has(> .s-nav-version:last-child)) { padding-block-end: 0.25lh; display: flex; flex-direction: column; gap: 0.25lh; }
-  :where(.s-main-footer) > :where(.s-nav-version) {
+  :where(.s-app) > :where(.s-main-footer:has(> .s-nav-version:last-child)) { padding-block-end: 0.25lh; display: flex; flex-direction: column; gap: 0.25lh; }
+  :where(.s-app) > :where(.s-main-footer) > :where(.s-nav-version) {
     display: flex; align-items: center; justify-content: center;
     min-block-size: env(safe-area-inset-bottom, 0px); --type: -3; --fg: -0.55;
   }
-  :where(.s-aside)       { --bg: -0.6; padding: 0.25lh; }  /* recessed: quieter than s-main (-0.3) */
-  :where(.s-footer)      { --bg:  0.03; padding: 0.25lh; }
+  :where(.s-app) > :where(.s-aside)       { --bg: -0.6; padding: 0.25lh; }  /* recessed: quieter than s-main (-0.3) */
+  :where(.s-app) > :where(.s-footer)      { --bg:  0.03; padding: 0.25lh; }
 
   /* ── the canvas, as PAINT — no spanning element ──────────────────────────
      The toolbar is tertiary navigation FOR the content beside it, so the two
