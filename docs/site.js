@@ -1,7 +1,9 @@
 // The docs' one script: the theme switch in the footer, kept across
 // pages. data-ui-theme on the root, or none to follow the system.
 const root = document.documentElement;
-const saved = localStorage.getItem("theme");
+let saved = null;
+try { saved = localStorage.getItem("theme"); } catch {}
+const store = (v) => { try { v ? localStorage.setItem("theme", v) : localStorage.removeItem("theme"); } catch {} };
 if (saved) root.dataset.uiTheme = saved;
 addEventListener("DOMContentLoaded", () => {
   for (const group of document.querySelectorAll("[data-theme-switch]")) {
@@ -9,8 +11,8 @@ addEventListener("DOMContentLoaded", () => {
     if (on) on.checked = true;
     group.addEventListener("change", (e) => {
       const v = e.target.value;
-      if (v) { root.dataset.uiTheme = v; localStorage.setItem("theme", v); }
-      else { delete root.dataset.uiTheme; localStorage.removeItem("theme"); }
+      if (v) root.dataset.uiTheme = v; else delete root.dataset.uiTheme;
+      store(v);
     });
   }
   // a range with data-knob="--name" sets that knob on its data-target (or the root)
