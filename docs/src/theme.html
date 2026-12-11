@@ -1,0 +1,64 @@
+<h1>Themes</h1>
+<p>A theme is just a handful of <code>--cfg-</code> settings, and the engine works everything else out from them. Move the sliders: each one sets one setting on this page's root, live, and the whole page follows, the nav and the footer too. Nothing is saved, so a reload or another page puts the defaults back.</p>
+
+<h2 id="playground">Try it</h2>
+<div class="l-grid" style="--grid-min: 16rem;">
+  <div class="c-card l-column">
+    <strong>Colour</strong>
+    <label><span>--hue</span><small><output>255</output></small><input type="range" min="0" max="360" value="255" data-knob="--hue"></label>
+    <label><span>--chroma</span><small><output>1</output></small><input type="range" min="0" max="2" step="0.05" value="1" data-knob="--chroma"></label>
+    <label><span>--cfg-dark</span><small><output>0</output></small><input type="range" min="0" max="1" step="0.05" value="0" data-knob="--cfg-dark"></label>
+    <strong>Shape, size and motion</strong>
+    <label><span>--cfg-radius</span><small><output>9</output>px</small><input type="range" min="0" max="24" value="9" data-knob="--cfg-radius" data-format="{}px"></label>
+    <label><span>--cfg-type-size</span><small><output>1</output></small><input type="range" min="0.8" max="1.5" step="0.05" value="1" data-knob="--cfg-type-size"></label>
+    <label><span>--cfg-motion</span><small><output>1</output></small><input type="range" min="0" max="10" step="0.1" value="1" data-knob="--cfg-motion"></label>
+  </div>
+  <div class="c-card l-column">
+    <strong>Light poles (lightness)</strong>
+    <label><span>--cfg-lt-neg</span><small><output>84</output>%</small><input type="range" min="60" max="98" value="84" data-knob="--cfg-lt-neg" data-format="oklch({}% 0.006 0)"></label>
+    <label><span>--cfg-lt-zero</span><small><output>99</output>%</small><input type="range" min="80" max="100" step="0.5" value="99" data-knob="--cfg-lt-zero" data-format="oklch({}% 0.004 0)"></label>
+    <label><span>--cfg-lt-pos</span><small><output>52</output>%</small><input type="range" min="25" max="75" value="52" data-knob="--cfg-lt-pos" data-format="oklch({}% 0.16 0)"></label>
+    <strong>Dark poles (lightness)</strong>
+    <label><span>--cfg-dk-neg</span><small><output>6</output>%</small><input type="range" min="0" max="20" value="6" data-knob="--cfg-dk-neg" data-format="oklch({}% 0.012 0)"></label>
+    <label><span>--cfg-dk-zero</span><small><output>22</output>%</small><input type="range" min="8" max="40" value="22" data-knob="--cfg-dk-zero" data-format="oklch({}% 0.01 0)"></label>
+    <label><span>--cfg-dk-pos</span><small><output>68</output>%</small><input type="range" min="45" max="90" value="68" data-knob="--cfg-dk-pos" data-format="oklch({}% 0.17 0)"></label>
+  </div>
+</div>
+<div class="l-row u-start">
+  <button type="button" data-knob-reset>Reset</button>
+</div>
+
+<h2 id="preview">What it moves</h2>
+<p>Ordinary components, with nothing of their own to say about colour, corners or speed. Open the drawer, or hover the buttons, to see <code>--cfg-motion</code>.</p>
+<div class="l-grid" style="--grid-min: 16rem;">
+  <div class="c-card l-column">
+    <strong>Invoice 1042</strong>
+    <p>Due in 5 days. Sent to the client on Monday.</p>
+    <div class="l-row u-start">
+      <span class="c-tag u-inf">Sent</span>
+      <span class="c-tag u-wrn">Due soon</span>
+    </div>
+    <div class="l-row u-start">
+      <button type="button" class="x-pri">Mark paid</button>
+      <button type="button" commandfor="theme-drawer" command="show-modal">Open a drawer</button>
+    </div>
+  </div>
+  <div class="c-card l-column">
+    <label><span>Email</span><input type="email" placeholder="you@example.com"></label>
+    <label><span>Plan</span><select><option>Free</option><option>Team</option></select></label>
+    <div class="l-row u-start">
+      <button type="button" aria-pressed="true">Weekly</button>
+      <button type="button" aria-pressed="false">Monthly</button>
+      <button type="button" class="u-dgr">Delete</button>
+    </div>
+  </div>
+</div>
+<dialog class="c-drawer c-drawer-right" id="theme-drawer" closedby="any" aria-label="A drawer">
+  <div class="l-spread"><h3>A drawer</h3><button type="button" class="c-icon" aria-label="Close" commandfor="theme-drawer" command="close"><svg><use href="#i-x"/></svg></button></div>
+  <p>It took <code>--cfg-motion</code> × 0.3s to arrive.</p>
+</dialog>
+
+<h2 id="css">Your theme</h2>
+<p>The settings you've moved, as a theme you can paste into your own stylesheet:</p>
+<pre><code class="css" data-knob-css>/* move a slider */</code></pre>
+<p>That block is the whole theme. The <code>data-ui-*</code> attributes are shorthands for the same thing: <code>data-ui-motion="off"</code> is <code>--cfg-motion: 0</code>, <code>data-ui-radius="3"</code> is <code>--cfg-radius: 22px</code>, and <code>data-ui-theme="dark"</code> is <code>--cfg-dark: 1</code>. A theme can sit on any element instead of the root, and only the part inside it changes. All the settings are listed under <a href="color.html#settings">Settings and themes</a>.</p>

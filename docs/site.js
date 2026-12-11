@@ -15,11 +15,34 @@ addEventListener("DOMContentLoaded", () => {
       store(v);
     });
   }
-  // a range with data-knob="--name" sets that knob on its data-target (or the root)
-  for (const input of document.querySelectorAll("input[data-knob]")) {
+  // an input with data-knob="--name" sets that knob on its data-target (or
+  // the root). data-format wraps the value ("{}px", "oklch({}% 0.01 0)").
+  // Nothing is saved: a reload or another page starts from the defaults.
+  const knobs = [...document.querySelectorAll("input[data-knob]")];
+  const css = document.querySelector("[data-knob-css]");
+  const show = () => {
+    if (!css) return;
+    const set = knobs.filter((i) => i.value !== i.defaultValue && !i.dataset.target);
+    css.textContent = set.length
+      ? `:root {\n${set.map((i) => `  ${i.dataset.knob}: ${i.dataset.format ? i.dataset.format.replace("{}", i.value) : i.value};`).join("\n")}\n}`
+      : "/* move a slider */";
+    window.highlightAll?.();
+  };
+  for (const input of knobs) {
     const target = input.dataset.target ? document.querySelector(input.dataset.target) : root;
     const out = input.closest("label")?.querySelector("output");
-    const set = () => { target.style.setProperty(input.dataset.knob, input.value); if (out) out.value = input.value; };
+    const value = () => (input.dataset.format ? input.dataset.format.replace("{}", input.value) : input.value);
+    const set = () => {
+      if (input.value === input.defaultValue) target.style.removeProperty(input.dataset.knob);
+      else target.style.setProperty(input.dataset.knob, value());
+      if (out) out.value = input.value;
+      show();
+    };
     input.addEventListener("input", set);
+    input._set = set;
   }
+  for (const btn of document.querySelectorAll("[data-knob-reset]")) {
+    btn.addEventListener("click", () => { for (const i of knobs) { i.value = i.defaultValue; i._set(); } });
+  }
+  show();
 });

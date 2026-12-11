@@ -20,6 +20,7 @@ Load it with <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Deufel/css
 - [Colour](https://deufel.github.io/css/color.html): You never pick a colour. You say how strong the ink is and what kind it is, and the engine works it out from the surface underneath. Every colour on a page comes from three knobs: --fg for the ink, --hue for the hue, and --bg or --lift for the surface the ink sits on. There are no hex values anywhere in a page.
 - [Type](https://deufel.github.io/css/type.html): Type is also the spacing system. Every gap, padding and control height is written in lh (a line) or em, so when the text gets bigger the room around it grows with it. There's no separate spacing scale to keep in step.
 - [Display gates](https://deufel.github.io/css/gates.html): A gate is a word that shows an element in one context and hides it everywhere else. It works on anything, without knowing what the thing is: a tag, a whole sidebar, a grid.
+- [Themes](https://deufel.github.io/css/theme.html): A theme is just a handful of --cfg- settings, and the engine works everything else out from them. Move the sliders: each one sets one setting on this page's root, live, and the whole page follows, the nav and the footer too. Nothing is saved, so a reload or another page puts the defaults back.
 
 ## Building
 
