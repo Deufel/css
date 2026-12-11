@@ -153,6 +153,11 @@
     <figure>
       <div class="c-card l-column" style="--gap: 0.5lh;">
         <strong>Try it</strong>
+        <div class="c-button-group" role="radiogroup" aria-label="Theme of this demo" data-pocket-switch data-target="#ink-lab">
+          <label class="c-btn"><input type="radio" name="lab-theme" value="" checked> System</label>
+          <label class="c-btn"><input type="radio" name="lab-theme" value="u-light"> Light</label>
+          <label class="c-btn"><input type="radio" name="lab-theme" value="u-dark"> Dark</label>
+        </div>
         <label><span>--bg, the surface: <output>0.15</output></span><small></small><input type="range" min="-1" max="1" step="0.05" value="0.15" data-knob="--bg" data-target="#ink-lab"></label>
         <label><span>--fg, the ink: <output>-0.85</output></span><small></small><input type="range" min="-1" max="1" step="0.05" value="-0.85" data-knob="--fg" data-target="#ink-lab"></label>
         <label><span>--hue-shift: <output>0</output></span><small></small><input type="range" min="-180" max="180" step="10" value="0" data-knob="--hue-shift" data-target="#ink-lab"></label>

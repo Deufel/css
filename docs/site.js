@@ -15,6 +15,14 @@ addEventListener("DOMContentLoaded", () => {
       store(v);
     });
   }
+  // a radio group with data-pocket-switch makes its data-target a .u-light or .u-dark pocket, or neither to follow the page
+  for (const group of document.querySelectorAll("[data-pocket-switch]")) {
+    const target = document.querySelector(group.dataset.target);
+    group.addEventListener("change", (e) => {
+      target.classList.remove("u-light", "u-dark");
+      if (e.target.value) target.classList.add(e.target.value);
+    });
+  }
   // a range with data-knob="--name" sets that knob on its data-target (or the root)
   for (const input of document.querySelectorAll("input[data-knob]")) {
     const target = input.dataset.target ? document.querySelector(input.dataset.target) : root;
