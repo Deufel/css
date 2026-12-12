@@ -127,31 +127,58 @@
     </ul>
   </section>
 
-  <section class="b-split" style="--bg: 0.06;">
+  <section class="b-split" id="colour" style="--bg: 0.06;">
     <div>
       <small class="c-kicker">Colour</small>
-      <h2>Ink from one number</h2>
-      <p><code>--fg</code> runs from −1 through 0 to +1. The sign picks neutral ink or ink in the hue, and the size picks how far it stands from the surface underneath: 0 is the surface itself. Text, borders and every mark in an SVG take their colour from it.</p>
+      <h2>You state the intent. The engine does the sums.</h2>
+      <p><code>--fg</code> is the ink, on a walk with a pole at each end: toward −1 it gets more neutral, toward +1 more colourful in the hue, and at 0 it is the surface itself. <code>--bg</code> is the surface the ink is measured from. Set the two, and every colour is worked out from them.</p>
+      <p>Below, each row is a different surface and each column the same <code>--fg</code>. Nothing else is set: the engine finds the ink for each surface.</p>
+      <div class="l-column" style="--gap: 0.25lh;">
+        <div class="c-surface l-spread" style="--lift: initial; --bg: -0.5;"><small>--bg: −0.5</small><strong style="--fg: -1;">−1</strong><strong style="--fg: -0.5;">−0.5</strong><strong style="--fg: 0.5;">0.5</strong><strong style="--fg: 1;">1</strong></div>
+        <div class="c-surface l-spread" style="--lift: initial; --bg: 0;"><small>--bg: 0</small><strong style="--fg: -1;">−1</strong><strong style="--fg: -0.5;">−0.5</strong><strong style="--fg: 0.5;">0.5</strong><strong style="--fg: 1;">1</strong></div>
+        <div class="c-surface l-spread" style="--lift: initial; --bg: 0.5;"><small>--bg: 0.5</small><strong style="--fg: -1;">−1</strong><strong style="--fg: -0.5;">−0.5</strong><strong style="--fg: 0.5;">0.5</strong><strong style="--fg: 1;">1</strong></div>
+        <div class="c-surface l-spread" style="--lift: initial; --bg: 1;"><small>--bg: 1</small><strong style="--fg: -1;">−1</strong><strong style="--fg: -0.5;">−0.5</strong><strong style="--fg: 0.5;">0.5</strong><strong style="--fg: 1;">1</strong></div>
+      </div>
+      <p><code>--hue-shift</code> turns a whole subtree round the wheel from the hue it inherits, which is how a chart's series get their colours:</p>
+      <svg viewBox="0 0 300 40" width="100%" role="img" aria-label="Six circles at --fg 1, each 60 degrees further round the wheel">
+        <circle cx="25" cy="20" r="16" fill="currentColor" style="--fg: 1; --hue-shift: 0;"/>
+        <circle cx="75" cy="20" r="16" fill="currentColor" style="--fg: 1; --hue-shift: 60;"/>
+        <circle cx="125" cy="20" r="16" fill="currentColor" style="--fg: 1; --hue-shift: 120;"/>
+        <circle cx="175" cy="20" r="16" fill="currentColor" style="--fg: 1; --hue-shift: 180;"/>
+        <circle cx="225" cy="20" r="16" fill="currentColor" style="--fg: 1; --hue-shift: 240;"/>
+        <circle cx="275" cy="20" r="16" fill="currentColor" style="--fg: 1; --hue-shift: 300;"/>
+      </svg>
       <p><a href="color.html">Read about colour</a></p>
     </div>
     <figure>
-      <div class="l-column" style="--gap: 0.5lh;">
-        <div class="l-spread" style="--type: 1;">
-          <strong style="--fg: -1;">−1</strong>
-          <strong style="--fg: -0.5;">−0.5</strong>
-          <strong style="--fg: -0.2;">−0.2</strong>
-          <strong style="--fg: 0.2;">0.2</strong>
-          <strong style="--fg: 0.5;">0.5</strong>
-          <strong style="--fg: 1;">1</strong>
+      <div class="c-card l-column" style="--gap: 0.5lh;">
+        <strong>Try it</strong>
+        <div class="c-button-group" role="radiogroup" aria-label="Theme of this demo" data-pocket-switch data-target="#ink-lab">
+          <label class="c-btn"><input type="radio" name="lab-theme" value="" checked> System</label>
+          <label class="c-btn"><input type="radio" name="lab-theme" value="u-light"> Light</label>
+          <label class="c-btn"><input type="radio" name="lab-theme" value="u-dark"> Dark</label>
         </div>
-        <svg viewBox="0 0 300 50" width="100%" role="img" aria-label="Six circles from neutral ink to full hue">
-          <circle cx="25" cy="25" r="20" fill="currentColor" style="--fg: -1;"/>
-          <circle cx="75" cy="25" r="20" fill="currentColor" style="--fg: -0.5;"/>
-          <circle cx="125" cy="25" r="20" fill="currentColor" style="--fg: -0.2;"/>
-          <circle cx="175" cy="25" r="20" fill="currentColor" style="--fg: 0.2;"/>
-          <circle cx="225" cy="25" r="20" fill="currentColor" style="--fg: 0.5;"/>
-          <circle cx="275" cy="25" r="20" fill="currentColor" style="--fg: 1;"/>
-        </svg>
+        <label><span>--bg, the surface: <output>0.15</output></span><small></small><input type="range" min="-1" max="1" step="0.05" value="0.15" data-knob="--bg" data-target="#ink-lab"></label>
+        <label><span>--fg, the ink: <output>-0.85</output></span><small></small><input type="range" min="-1" max="1" step="0.05" value="-0.85" data-knob="--fg" data-target="#ink-lab"></label>
+        <label><span>--hue-shift: <output>0</output></span><small></small><input type="range" min="-180" max="180" step="10" value="0" data-knob="--hue-shift" data-target="#ink-lab"></label>
+        <div class="c-surface l-column" id="ink-lab" style="--lift: initial; --bg: 0.15; --fg: -0.85; --gap: 0.5lh;">
+          <strong>This text is the ink you set, measured from this surface.</strong>
+          <div class="l-spread">
+            <span style="--fg: -1;">−1</span><span style="--fg: -0.5;">−0.5</span><span style="--fg: 0;">0</span><span style="--fg: 0.5;">0.5</span><span style="--fg: 1;">1</span>
+          </div>
+          <svg viewBox="0 0 250 40" width="100%" role="img" aria-label="Circles at --fg −1, −0.4, 0.4 and 1 on this surface, and a dashed ring where --fg: 0 would vanish into it">
+            <circle cx="25" cy="20" r="16" fill="currentColor" style="--fg: -1;"/>
+            <circle cx="75" cy="20" r="16" fill="currentColor" style="--fg: -0.4;"/>
+            <circle cx="125" cy="20" r="16" fill="none" stroke="currentColor" stroke-dasharray="3 3" style="--fg: -0.4;"/>
+            <circle cx="175" cy="20" r="16" fill="currentColor" style="--fg: 0.4;"/>
+            <circle cx="225" cy="20" r="16" fill="currentColor" style="--fg: 1;"/>
+          </svg>
+          <div class="c-surface l-spread">
+            <span>A raised surface inside, one lift above</span>
+            <span class="l-row"><span class="c-tag u-suc">Paid</span><button type="button" class="x-pri">Save</button></span>
+          </div>
+        </div>
+        <small>Move a slider. The text, the walk, the drawing, the raised surface, the tag and the button all work their colours out again from what is under them. Only the knobs change.</small>
       </div>
     </figure>
   </section>
