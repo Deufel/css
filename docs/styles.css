@@ -353,6 +353,7 @@
     }
     & > :where(.s-footer) {
       grid-area: f; padding: 1.5lh var(--_gutter);
+      position: relative; z-index: 1;
       border-block-start: 0.5px solid var(--border);
       --bg: -0.3; background-color: var(--_bg); --_surf: var(--_bg); --_surf-bg: var(--bg);
     }

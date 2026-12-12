@@ -205,6 +205,11 @@ ${icons}
     <a href="components.html"${slug === "components" ? ' aria-current="true"' : ""}>Components</a>
     <a href="https://github.com/Deufel/css">GitHub</a>
   </nav>
+  <div class="c-button-group v-tablet v-desktop" role="radiogroup" aria-label="Theme" data-theme-switch style="--type: -1;">
+    <label class="c-btn"><input type="radio" name="theme" value="" checked> System</label>
+    <label class="c-btn"><input type="radio" name="theme" value="light"> Light</label>
+    <label class="c-btn"><input type="radio" name="theme" value="dark"> Dark</label>
+  </div>
 </header>
 
 <nav class="s-nav" aria-label="Docs">
@@ -228,20 +233,20 @@ ${toc(hs, "    ")}  </ul>
 </aside>
 
 <footer class="s-footer">
-  <div class="l-spread">
-    <small>CSS: one stylesheet, a few knobs. These pages are built with it.</small>
-    <div class="c-button-group" role="radiogroup" aria-label="Theme" data-theme-switch>
-      <label class="c-btn"><input type="radio" name="theme" value="" checked> System</label>
-      <label class="c-btn"><input type="radio" name="theme" value="light"> Light</label>
-      <label class="c-btn"><input type="radio" name="theme" value="dark"> Dark</label>
-    </div>
-  </div>
+  <small>CSS: one stylesheet, a few knobs. These pages are built with it.</small>
 </footer>
 
 <dialog class="c-drawer c-drawer-left" id="doc-drawer" closedby="any" aria-label="Docs">
   <nav class="l-column" aria-label="Docs">
     <header class="l-spread"><strong>CSS docs</strong><button type="button" class="c-icon" aria-label="Close" commandfor="doc-drawer" command="close"><svg><use href="#i-x"/></svg></button></header>
 ${indentBy(tree(slug, hs, true), 4)}
+    <footer>
+      <div class="c-button-group" role="radiogroup" aria-label="Theme" data-theme-switch>
+        <label class="c-btn"><input type="radio" name="theme-drawer" value="" checked> System</label>
+        <label class="c-btn"><input type="radio" name="theme-drawer" value="light"> Light</label>
+        <label class="c-btn"><input type="radio" name="theme-drawer" value="dark"> Dark</label>
+      </div>
+    </footer>
   </nav>
 </dialog>
 
