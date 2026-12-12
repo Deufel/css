@@ -51,6 +51,11 @@
     <a href="components.html">Components</a>
     <a href="https://github.com/Deufel/css">GitHub</a>
   </nav>
+  <div class="c-button-group v-tablet v-desktop" role="radiogroup" aria-label="Theme" data-theme-switch style="--type: -1;">
+    <label class="c-btn"><input type="radio" name="theme" value="" checked> System</label>
+    <label class="c-btn"><input type="radio" name="theme" value="light"> Light</label>
+    <label class="c-btn"><input type="radio" name="theme" value="dark"> Dark</label>
+  </div>
 </header>
 
 <nav class="s-nav" aria-label="Docs">
@@ -95,7 +100,7 @@
 <main class="s-main">
   <article>
 <h1>Themes</h1>
-<p>A theme is just a handful of <code>--cfg-</code> settings, and the engine works everything else out from them. Move the sliders: each one sets one setting on this page's root, live, and the whole page follows, the nav and the footer too. Nothing is saved, so a reload or another page puts the defaults back.</p>
+<p>A theme is just a handful of <code>--cfg-</code> settings, and the engine works everything else out from them. Move the sliders: each one sets one setting on this page's root, live, and the whole page follows, the header, the nav and the footer too. Nothing is saved, so a reload or another page puts the defaults back.</p>
 
 <h2 id="presets">Presets</h2>
 <p>Each preset is a theme made from the same settings, and picking one fills in the block under <a href="#css">Your theme</a>. The first row changes the hue. The second row keeps one hue (255) and changes the poles, chroma, corners and type instead. The third row is look-alikes of well-known design systems, each with a free font that suits it; picking one loads that font from Google Fonts.</p>
@@ -238,14 +243,7 @@
 </aside>
 
 <footer class="s-footer">
-  <div class="l-spread">
-    <small>CSS: one stylesheet, a few knobs. These pages are built with it.</small>
-    <div class="c-button-group" role="radiogroup" aria-label="Theme" data-theme-switch>
-      <label class="c-btn"><input type="radio" name="theme" value="" checked> System</label>
-      <label class="c-btn"><input type="radio" name="theme" value="light"> Light</label>
-      <label class="c-btn"><input type="radio" name="theme" value="dark"> Dark</label>
-    </div>
-  </div>
+  <small>CSS: one stylesheet, a few knobs. These pages are built with it.</small>
 </footer>
 
 <dialog class="c-drawer c-drawer-left" id="doc-drawer" closedby="any" aria-label="Docs">
@@ -294,6 +292,13 @@
         </ul>
       </li>
     </ul>
+    <footer>
+      <div class="c-button-group" role="radiogroup" aria-label="Theme" data-theme-switch>
+        <label class="c-btn"><input type="radio" name="theme-drawer" value="" checked> System</label>
+        <label class="c-btn"><input type="radio" name="theme-drawer" value="light"> Light</label>
+        <label class="c-btn"><input type="radio" name="theme-drawer" value="dark"> Dark</label>
+      </div>
+    </footer>
   </nav>
 </dialog>
 

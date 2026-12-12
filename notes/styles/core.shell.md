@@ -470,6 +470,14 @@ header's row is exactly --document-head tall and the header spans
 every row, top-aligned at that height: it holds its row and sticks
 the whole way down. Its content must fit that one line.
 
+THE FOOTER COVERS THE OVERHANG. The tree and the list are a
+viewport tall, and at the bottom of the page they stick on past
+their own row into the footer's (measured in Chromium: their
+bottom edge sits at the viewport's, a footer's height below the
+row). So the footer is raised (position: relative; z-index: 1,
+under the header's 10) and its own background paints over them;
+without it the tree's border ran down through the footer text.
+
 THE CURRENT SECTION. The list marks the heading in view with
 :target-current (scroll-target-group, in the state layer) where the
 browser has it; elsewhere it is a plain list of links.

@@ -1,18 +1,25 @@
-// The docs' one script: the theme switch in the footer, kept across
-// pages. data-ui-theme on the root, or none to follow the system.
+// The docs' one script: the theme switch in the header (and the phone
+// drawer), kept across pages and in step with each other. data-ui-theme on the root, or none to follow the system.
 const root = document.documentElement;
 let saved = null;
 try { saved = localStorage.getItem("theme"); } catch {}
 const store = (v) => { try { v ? localStorage.setItem("theme", v) : localStorage.removeItem("theme"); } catch {} };
 if (saved) root.dataset.uiTheme = saved;
 addEventListener("DOMContentLoaded", () => {
-  for (const group of document.querySelectorAll("[data-theme-switch]")) {
-    const on = group.querySelector(`input[value="${saved || ""}"]`);
-    if (on) on.checked = true;
+  const switches = [...document.querySelectorAll("[data-theme-switch]")];
+  const mark = (v) => {
+    for (const g of switches) {
+      const on = g.querySelector(`input[value="${v}"]`);
+      if (on) on.checked = true;
+    }
+  };
+  mark(saved || "");
+  for (const group of switches) {
     group.addEventListener("change", (e) => {
       const v = e.target.value;
       if (v) root.dataset.uiTheme = v; else delete root.dataset.uiTheme;
       store(v);
+      mark(v);
     });
   }
   // a radio group with data-pocket-switch makes its data-target a .u-light or .u-dark pocket, or neither to follow the page
