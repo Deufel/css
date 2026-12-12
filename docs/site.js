@@ -28,29 +28,63 @@ addEventListener("DOMContentLoaded", () => {
   // Nothing is saved: a reload or another page starts from the defaults.
   const knobs = [...document.querySelectorAll("input[data-knob]")];
   const css = document.querySelector("[data-knob-css]");
+  // a button with data-preset="--a: 1; --b: 2" sets those knobs on the root
+  // (data-fonts names a stylesheet to load first); sliders move to match
+  let preset = {}, fonts = "";
+  const fmt = (i) => (i.dataset.format ? i.dataset.format.replace("{}", i.value) : i.value);
   const show = () => {
     if (!css) return;
-    const set = knobs.filter((i) => i.value !== i.defaultValue && !i.dataset.target);
-    css.textContent = set.length
-      ? `:root {\n${set.map((i) => `  ${i.dataset.knob}: ${i.dataset.format ? i.dataset.format.replace("{}", i.value) : i.value};`).join("\n")}\n}`
-      : "/* move a slider */";
+    const all = { ...preset };
+    for (const i of knobs) if (i._moved && !i.dataset.target) all[i.dataset.knob] = fmt(i);
+    const lines = Object.entries(all).map(([k, v]) => `  ${k}: ${v};`);
+    css.textContent = lines.length ? `${fonts && `@import url("${fonts}");\n\n`}:root {\n${lines.join("\n")}\n}` : "/* pick a preset or move a slider */";
     window.highlightAll?.();
   };
   for (const input of knobs) {
     const target = input.dataset.target ? document.querySelector(input.dataset.target) : root;
     const out = input.closest("label")?.querySelector("output");
-    const value = () => (input.dataset.format ? input.dataset.format.replace("{}", input.value) : input.value);
-    const set = () => {
-      if (input.value === input.defaultValue) target.style.removeProperty(input.dataset.knob);
-      else target.style.setProperty(input.dataset.knob, value());
+    input._out = out;
+    input.addEventListener("input", () => {
+      input._moved = true;
+      delete preset[input.dataset.knob];
+      target.style.setProperty(input.dataset.knob, fmt(input));
       if (out) out.value = input.value;
       show();
-    };
-    input.addEventListener("input", set);
-    input._set = set;
+    });
   }
-  for (const btn of document.querySelectorAll("[data-knob-reset]")) {
-    btn.addEventListener("click", () => { for (const i of knobs) { i.value = i.defaultValue; i._set(); } });
+  const clear = () => {
+    for (const k of Object.keys(preset)) root.style.removeProperty(k);
+    preset = {}; fonts = "";
+    for (const i of knobs) {
+      const target = i.dataset.target ? document.querySelector(i.dataset.target) : root;
+      target.style.removeProperty(i.dataset.knob);
+      i.value = i.defaultValue; i._moved = false;
+      if (i._out) i._out.value = i.value;
+    }
+    for (const b of document.querySelectorAll("[data-preset]")) b.setAttribute("aria-pressed", "false");
+  };
+  for (const btn of document.querySelectorAll("[data-preset]")) {
+    btn.addEventListener("click", () => {
+      clear();
+      fonts = btn.dataset.fonts || "";
+      if (btn.dataset.fonts && !document.querySelector(`link[href="${btn.dataset.fonts}"]`)) {
+        document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: btn.dataset.fonts }));
+      }
+      for (const decl of btn.dataset.preset.split(";")) {
+        const at = decl.indexOf(":");
+        if (at < 0) continue;
+        const k = decl.slice(0, at).trim(), v = decl.slice(at + 1).trim();
+        preset[k] = v;
+        root.style.setProperty(k, v);
+      }
+      for (const i of knobs) {
+        const n = parseFloat(preset[i.dataset.knob]?.replace(/^oklch\(/, ""));
+        if (!i.dataset.target && !Number.isNaN(n)) { i.value = n; if (i._out) i._out.value = i.value; }
+      }
+      btn.setAttribute("aria-pressed", "true");
+      show();
+    });
   }
+  for (const btn of document.querySelectorAll("[data-knob-reset]")) btn.addEventListener("click", () => { clear(); show(); });
   show();
 });

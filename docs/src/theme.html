@@ -1,6 +1,34 @@
 <h1>Themes</h1>
 <p>A theme is just a handful of <code>--cfg-</code> settings, and the engine works everything else out from them. Move the sliders: each one sets one setting on this page's root, live, and the whole page follows, the nav and the footer too. Nothing is saved, so a reload or another page puts the defaults back.</p>
 
+<h2 id="presets">Presets</h2>
+<p>Each preset is a theme made from the same settings, and picking one fills in the block under <a href="#css">Your theme</a>. The first row changes the hue. The second row keeps one hue (255) and changes the poles, chroma, corners and type instead. The third row is look-alikes of well-known design systems, each with a free font that suits it; picking one loads that font from Google Fonts.</p>
+<div class="l-column" data-presets>
+<div class="l-row u-start">
+  <button type="button" aria-pressed="false" data-preset="--hue: 260; --chroma: 0.5; --cfg-radius: 6px; --cfg-lt-neg: oklch(88% 0.006 0); --cfg-lt-zero: oklch(99.5% 0.004 0); --cfg-lt-pos: oklch(27% 0.16 0); --cfg-dk-neg: oklch(3% 0.012 0); --cfg-dk-zero: oklch(16% 0.01 0); --cfg-dk-pos: oklch(50% 0.17 0);">Graphite</button>
+  <button type="button" aria-pressed="false" data-preset="--hue: 285; --chroma: 1.1; --cfg-radius: 10px; --cfg-lt-neg: oklch(86% 0.006 0); --cfg-lt-zero: oklch(99.5% 0.004 0); --cfg-lt-pos: oklch(50% 0.16 0); --cfg-dk-neg: oklch(5% 0.012 0); --cfg-dk-zero: oklch(19% 0.01 0); --cfg-dk-pos: oklch(54% 0.17 0);">Iris</button>
+  <button type="button" aria-pressed="false" data-preset="--hue: 200; --chroma: 0.9; --cfg-radius: 8px; --cfg-lt-neg: oklch(85% 0.006 0); --cfg-lt-zero: oklch(99% 0.004 0); --cfg-lt-pos: oklch(46% 0.16 0); --cfg-dk-neg: oklch(6% 0.012 0); --cfg-dk-zero: oklch(20% 0.01 0); --cfg-dk-pos: oklch(48% 0.17 0);">Lagoon</button>
+  <button type="button" aria-pressed="false" data-preset="--hue: 158; --chroma: 0.75; --cfg-radius: 4px; --cfg-lt-neg: oklch(86% 0.006 0); --cfg-lt-zero: oklch(99% 0.004 0); --cfg-lt-pos: oklch(44% 0.16 0); --cfg-dk-neg: oklch(6% 0.012 0); --cfg-dk-zero: oklch(19% 0.01 0); --cfg-dk-pos: oklch(52% 0.17 0);">Evergreen</button>
+  <button type="button" aria-pressed="false" data-preset="--hue: 50; --chroma: 0.85; --cfg-radius: 12px; --cfg-lt-neg: oklch(87% 0.006 0); --cfg-lt-zero: oklch(98.5% 0.004 0); --cfg-lt-pos: oklch(52% 0.16 0); --cfg-dk-neg: oklch(8% 0.012 0); --cfg-dk-zero: oklch(21% 0.01 0); --cfg-dk-pos: oklch(55% 0.17 0);">Clay</button>
+  <button type="button" aria-pressed="false" data-preset="--hue: 335; --chroma: 0.85; --cfg-radius: 16px; --cfg-lt-neg: oklch(86% 0.006 0); --cfg-lt-zero: oklch(99% 0.004 0); --cfg-lt-pos: oklch(45% 0.16 0); --cfg-dk-neg: oklch(6% 0.012 0); --cfg-dk-zero: oklch(19% 0.01 0); --cfg-dk-pos: oklch(52% 0.17 0);">Plum</button>
+</div>
+<div class="l-row u-start">
+  <button type="button" aria-pressed="false" data-preset="--hue: 255; --chroma: 1.0; --cfg-radius: 8px; --cfg-lt-neg: oklch(86% 0.006 0); --cfg-lt-zero: oklch(100% 0.004 0); --cfg-lt-pos: oklch(50% 0.16 0); --cfg-dk-neg: oklch(4% 0.012 0); --cfg-dk-zero: oklch(18% 0.01 0); --cfg-dk-pos: oklch(52% 0.17 0);">Crisp</button>
+  <button type="button" aria-pressed="false" data-preset="--hue: 255; --chroma: 0.3; --cfg-radius: 2px; --cfg-lt-neg: oklch(90% 0.006 0); --cfg-lt-zero: oklch(100% 0.004 0); --cfg-lt-pos: oklch(25% 0.16 0); --cfg-dk-neg: oklch(0% 0.012 0); --cfg-dk-zero: oklch(10% 0.01 0); --cfg-dk-pos: oklch(45% 0.17 0);">Mono</button>
+  <button type="button" aria-pressed="false" data-preset="--hue: 255; --chroma: 2.0; --cfg-radius: 14px; --cfg-lt-neg: oklch(85% 0.006 0); --cfg-lt-zero: oklch(97% 0.004 0); --cfg-lt-pos: oklch(52% 0.16 0); --cfg-dk-neg: oklch(6% 0.012 0); --cfg-dk-zero: oklch(20% 0.01 0); --cfg-dk-pos: oklch(52% 0.17 0);">Vivid</button>
+  <button type="button" aria-pressed="false" data-preset="--hue: 255; --chroma: 0.8; --cfg-radius: 20px; --cfg-type-size: 1.05; --cfg-lt-neg: oklch(93% 0.006 0); --cfg-lt-zero: oklch(97% 0.004 0); --cfg-lt-pos: oklch(54% 0.16 0); --cfg-dk-neg: oklch(18% 0.012 0); --cfg-dk-zero: oklch(29% 0.01 0); --cfg-dk-pos: oklch(52% 0.17 0);">Soft</button>
+  <button type="button" aria-pressed="false" data-preset="--hue: 255; --chroma: 1.3; --cfg-radius: 0px; --cfg-type-size: 0.95; --cfg-lt-neg: oklch(72% 0.006 0); --cfg-lt-zero: oklch(100% 0.004 0); --cfg-lt-pos: oklch(36% 0.16 0); --cfg-dk-neg: oklch(1% 0.012 0); --cfg-dk-zero: oklch(12% 0.01 0); --cfg-dk-pos: oklch(48% 0.17 0);">Deep</button>
+  <button type="button" aria-pressed="false" data-preset="--hue: 255; --chroma: 0.55; --cfg-radius: 3px; --cfg-type-size: 1.1; --cfg-lt-neg: oklch(89% 0.006 0); --cfg-lt-zero: oklch(95% 0.004 0); --cfg-lt-pos: oklch(42% 0.16 0); --cfg-dk-neg: oklch(12% 0.012 0); --cfg-dk-zero: oklch(23% 0.01 0); --cfg-dk-pos: oklch(50% 0.17 0);">Paper</button>
+</div>
+<div class="l-row u-start">
+  <button type="button" aria-pressed="false" data-preset="--hue: 250; --chroma: 1; --cfg-radius: 4px; --cfg-font-ui: &quot;Inter&quot;, system-ui, sans-serif; --cfg-font-display: &quot;Inter&quot;, system-ui, sans-serif; --cfg-font-mono: &quot;JetBrains Mono&quot;, ui-monospace, monospace; --cfg-fg-ink-d: 0.31; --cfg-fg-ink-l: 0.88; --cfg-lt-neg:  oklch(95.5% 0.002 0); --cfg-lt-zero: oklch(100% 0 0); --cfg-lt-pos:  oklch(49% 0.15 0); --cfg-dk-neg:  oklch(16% 0 0); --cfg-dk-zero: oklch(21.5% 0 0); --cfg-dk-pos:  oklch(48% 0.15 0);" data-fonts="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">Notion-like</button>
+  <button type="button" aria-pressed="false" data-preset="--hue: 264; --chroma: 1; --cfg-radius: 0px; --cfg-type-size: 0.95; --cfg-font-ui: &quot;IBM Plex Sans&quot;, system-ui, sans-serif; --cfg-font-display: &quot;IBM Plex Sans&quot;, system-ui, sans-serif; --cfg-font-mono: &quot;IBM Plex Mono&quot;, ui-monospace, monospace; --cfg-fg-ink-d: 0.2; --cfg-fg-ink-l: 0.97; --cfg-fg-chr-d: 0.45; --cfg-fg-chr-l: 0.72; --cfg-fg-chroma: 0.22; --cfg-lt-neg:  oklch(96.5% 0 0);   --cfg-lt-zero: oklch(100% 0 0);  --cfg-lt-pos: oklch(53% 0.24 0); --cfg-lt-flip: 0.60; --cfg-dk-neg:  oklch(14% 0 0);     --cfg-dk-zero: oklch(20% 0 0);   --cfg-dk-pos: oklch(53% 0.24 0); --cfg-dk-flip: 0.85;" data-fonts="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300..700&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap">Carbon-like</button>
+  <button type="button" aria-pressed="false" data-preset="--hue: 296; --chroma: 1; --cfg-radius: 20px; --cfg-font-ui: &quot;Roboto&quot;, system-ui, sans-serif; --cfg-font-display: &quot;Roboto&quot;, system-ui, sans-serif; --cfg-font-mono: &quot;Roboto Mono&quot;, ui-monospace, monospace; --cfg-fg-ink-d: 0.21; --cfg-fg-ink-l: 0.91; --cfg-fg-chr-d: 0.48; --cfg-fg-chr-l: 0.83; --cfg-fg-chroma: 0.12; --cfg-lt-neg:  oklch(93% 0.018 0); --cfg-lt-zero: oklch(98.5% 0.012 0); --cfg-lt-pos: oklch(48% 0.13 0);  --cfg-lt-flip: 0.62; --cfg-dk-neg:  oklch(13% 0.012 0); --cfg-dk-zero: oklch(19% 0.014 0);   --cfg-dk-pos: oklch(83% 0.09 0);  --cfg-dk-flip: 0.70;" data-fonts="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">Material-like</button>
+  <button type="button" aria-pressed="false" data-preset="--hue: 276; --chroma: 1; --cfg-radius: 7px; --cfg-font-ui: &quot;Hanken Grotesk&quot;, system-ui, sans-serif; --cfg-font-display: &quot;Hanken Grotesk&quot;, system-ui, sans-serif; --cfg-font-mono: &quot;Source Code Pro&quot;, ui-monospace, monospace; --cfg-fg-ink-d: 0.27; --cfg-fg-ink-l: 0.95; --cfg-fg-chroma: 0.18; --cfg-lt-neg:  oklch(96% 0.012 0); --cfg-lt-zero: oklch(100% 0 0);    --cfg-lt-pos: oklch(55% 0.24 0); --cfg-dk-neg:  oklch(17% 0.045 0); --cfg-dk-zero: oklch(23.5% 0.05 0); --cfg-dk-pos: oklch(55% 0.22 0);" data-fonts="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&amp;family=Source+Code+Pro:wght@400;600&amp;display=swap">Stripe-like</button>
+  <button type="button" aria-pressed="false" data-preset="--hue: 55; --chroma: 1; --cfg-radius: 10px; --cfg-font-ui: &quot;DM Sans&quot;, system-ui, sans-serif; --cfg-font-display: &quot;DM Sans&quot;, system-ui, sans-serif; --cfg-font-mono: &quot;DM Mono&quot;, ui-monospace, monospace; --cfg-fg-ink-d: 0.24; --cfg-fg-ink-l: 0.93; --cfg-lt-neg:  oklch(91% 0.014 0); --cfg-lt-zero: oklch(98.5% 0.003 0); --cfg-lt-pos: oklch(45% 0.07 0); --cfg-dk-neg:  oklch(12% 0.004 0); --cfg-dk-zero: oklch(21% 0.016 0);  --cfg-dk-pos: oklch(50% 0.10 0);" data-fonts="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&amp;family=DM+Mono:wght@400;500&amp;display=swap">Stone</button>
+</div>
+</div>
+
 <h2 id="playground">Try it</h2>
 <div class="l-grid" style="--grid-min: 16rem;">
   <div class="c-card l-column">
@@ -53,12 +81,46 @@
     </div>
   </div>
 </div>
+<div class="l-grid" style="--grid-min: 16rem;">
+  <div class="c-card l-column">
+    <strong>The palette</strong>
+    <div class="l-grid" style="--grid-min: 4rem;">
+      <div class="u-bg" style="--bg: -1; --fg: -1; padding: 1lh 0.6em 0.2lh;"><small>−1</small></div>
+      <div class="u-bg" style="--bg: -0.5; --fg: -1; padding: 1lh 0.6em 0.2lh;"><small>−0.5</small></div>
+      <div class="u-bg" style="--bg: 0; --fg: -1; padding: 1lh 0.6em 0.2lh;"><small>0</small></div>
+      <div class="u-bg" style="--bg: 0.4; --fg: -1; padding: 1lh 0.6em 0.2lh;"><small>+0.4</small></div>
+      <div class="u-bg" style="--bg: 1; --fg: -1; padding: 1lh 0.6em 0.2lh;"><small>+1</small></div>
+    </div>
+    <div class="l-row u-start">
+      <span class="c-tag u-inf">Info</span>
+      <span class="c-tag u-suc">Paid</span>
+      <span class="c-tag u-wrn">Due</span>
+      <span class="c-tag u-dgr">Failed</span>
+    </div>
+    <p>Body text sits at <code>--fg: -1</code>, <span style="--fg: -0.6;">muted text at −0.6</span>, and <span style="--fg: 1;">accent ink at +1</span>.</p>
+  </div>
+  <form class="c-card l-column" onsubmit="return false">
+    <strong>New project</strong>
+    <label><span>Name</span><input value="Q3 launch"></label>
+    <label><span>Owner</span><input type="email" placeholder="you@example.com"></label>
+    <details>
+      <summary>Advanced options</summary>
+      <label><span>Region</span><select><option>EU (Frankfurt)</option><option>US East</option></select></label>
+      <label><span>Retention, days</span><input type="number" value="30"></label>
+      <label><input type="checkbox" checked> Require review before publish</label>
+    </details>
+    <div class="l-row u-start">
+      <button type="button">Cancel</button>
+      <button type="submit" class="x-pri">Create</button>
+    </div>
+  </form>
+</div>
 <dialog class="c-drawer c-drawer-right" id="theme-drawer" closedby="any" aria-label="A drawer">
   <div class="l-spread"><h3>A drawer</h3><button type="button" class="c-icon" aria-label="Close" commandfor="theme-drawer" command="close"><svg><use href="#i-x"/></svg></button></div>
   <p>It took <code>--cfg-motion</code> × 0.3s to arrive.</p>
 </dialog>
 
 <h2 id="css">Your theme</h2>
-<p>The settings you've moved, as a theme you can paste into your own stylesheet:</p>
-<pre><code class="css" data-knob-css>/* move a slider */</code></pre>
+<p>The preset you picked and the settings you've moved, as a theme you can paste into your own stylesheet:</p>
+<pre><code class="css" data-knob-css>/* pick a preset or move a slider */</code></pre>
 <p>That block is the whole theme. The <code>data-ui-*</code> attributes are shorthands for the same thing: <code>data-ui-motion="off"</code> is <code>--cfg-motion: 0</code>, <code>data-ui-radius="3"</code> is <code>--cfg-radius: 22px</code>, and <code>data-ui-theme="dark"</code> is <code>--cfg-dark: 1</code>. A theme can sit on any element instead of the root, and only the part inside it changes. All the settings are listed under <a href="color.html#settings">Settings and themes</a>.</p>

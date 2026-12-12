@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="styles.css">
+<style>
+ .sw{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+ .sw>div{padding:0.6lh 0.8em;min-block-size:3.2lh;display:flex;flex-direction:column;justify-content:space-between}
+ .sw small{opacity:1}
+ body{padding:1lh 1.2em;margin:0}
+</style></head>
+<body class="u-bg" style="--bg:0">
+<div class="l-column">
+<div class="l-spread"><h2 id="tname">Theme</h2><small id="fonts"></small></div>
+<strong>Surfaces: --bg from −1 to +1, ink --fg: −1</strong>
+<div class="sw">
+ <div class="u-bg" style="--bg:-1;--fg:-1"><b>−1</b><small>sunken</small></div>
+ <div class="u-bg" style="--bg:-0.5;--fg:-1"><b>−0.5</b><small>well</small></div>
+ <div class="u-bg" style="--bg:0;--fg:-1"><b>0</b><small>page</small></div>
+ <div class="u-bg" style="--bg:0.4;--fg:-1"><b>+0.4</b><small>tint</small></div>
+ <div class="u-bg" style="--bg:1;--fg:-1"><b>+1</b><small>primary</small></div>
+</div>
+<strong>Ink on the page: --fg from −1 to +1</strong>
+<div class="sw">
+ <div style="--fg:-1"><b>Aa −1</b><small>body ink</small></div>
+ <div style="--fg:-0.6"><b>Aa −0.6</b><small>muted</small></div>
+ <div style="--fg:-0.3"><b>Aa −0.3</b><small>faint</small></div>
+ <div style="--fg:0.6"><b>Aa +0.6</b><small>soft accent</small></div>
+ <div style="--fg:1"><b>Aa +1</b><small>accent ink</small></div>
+</div>
+<strong>Status and actions</strong>
+<div class="l-row u-start">
+ <button class="x-pri">Primary</button><button>Secondary</button><button aria-pressed="true">Pressed</button>
+ <button class="x-pri u-suc">Success</button><button class="x-pri u-wrn">Warning</button><button class="x-pri u-dgr">Danger</button>
+ <span class="c-tag u-inf">Info</span><span class="c-tag u-suc">Paid</span><span class="c-tag u-wrn">Due</span><span class="c-tag u-dgr">Failed</span>
+</div>
+<div class="l-grid" style="--grid-min:18rem">
+ <div class="c-card l-column"><h3>Quarterly report</h3><p>The quick brown fox jumps over the lazy dog. Numbers line up: <span class="u-num">1,284.50</span>.</p><code>const theme = "knobs only";</code></div>
+ <form class="c-card l-column" onsubmit="return false">
+  <h3>New project</h3>
+  <label><span>Name</span><input value="Q3 launch"></label>
+  <label><span>Owner</span><input type="email" placeholder="you@example.com"></label>
+  <details open>
+   <summary>Advanced options</summary>
+   <label><span>Region</span><select><option>EU (Frankfurt)</option><option>US East</option></select></label>
+   <label><span>Retention, days</span><input type="number" value="30"></label>
+   <label><input type="checkbox" checked> Require review before publish</label>
+  </details>
+  <div class="l-row u-start"><button type="button">Cancel</button><button class="x-pri">Create</button></div>
+ </form>
+</div>
+</div>
+<script>
+const cs=getComputedStyle(document.documentElement);
+document.getElementById('fonts').textContent=[cs.getPropertyValue('--cfg-font-ui'),cs.getPropertyValue('--cfg-font-mono')].map(s=>s.split(',')[0].replace(/"/g,'').trim()).join(' · ');
+</script>
+</body></html>
