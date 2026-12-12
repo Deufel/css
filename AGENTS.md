@@ -51,8 +51,10 @@ unlayered position makes the file's twelfth):
   blocks live in the product's own sheets (a file per block, served as one `blocks.css`) in this
   same layer.
 - `utility` the CLOSED helper list, late so a helper beats a block.
-- `exception` what overrides from outside: skins, radius, modes (print,
-  focus, view transitions).
+- `exception` what overrides from outside: modes (print, focus, view
+  transitions). Skins live in `theme`: a skin, a theme and every
+  `data-ui-*` setting attribute only assign `--cfg-*` values; the cores
+  derive everything from them on every element.
 - `state` THE STATE PAINT, once for everything (2026-12-10): native
   pseudo-classes and ARIA states move the knobs (`--state`, `--bg`,
   `--fg`, `--lift`, `--hue-lock`); a block keeps only its state GEOMETRY.
@@ -96,8 +98,10 @@ Colour is computed, never picked. You never write a hex.
 
 - THE THEME: the page's light or dark is `data-ui-theme="light|dark"` on
   `<html>` (unset follows the OS). `.u-dark` / `.u-light` make a local
-  pocket in the other theme (a dark band on a light page). Both set
-  `color-scheme`, so scrollbars, inputs, the select and the file button
+  pocket in the other theme (a dark band on a light page). Both set only
+  `--cfg-dark` (0/1; core.color mixes the light `--cfg-lt-*` and dark
+  `--cfg-dk-*` poles by it, on every element, so a pole moved anywhere
+  re-derives everything below) and `color-scheme`, so scrollbars, inputs, the select and the file button
   follow, the date and time inputs' calendar and clock icons too
   (re-checked 2026-12-11 in Chromium 158 at 3×: light on a dark pocket,
   dark on a light one, under either page theme).

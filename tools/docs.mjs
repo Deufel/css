@@ -35,6 +35,7 @@ const TREE = [
     ["color", "Colour"],
     ["type", "Type"],
     ["gates", "Display gates"],
+    ["theme", "Themes"],
   ]],
   ["Building", [
     ["shells", "Shells"],

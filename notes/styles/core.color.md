@@ -5,6 +5,15 @@ Every comment that was in `styles.css` inside `@layer core.color`, in source ord
 
 ## `:where(*)`
 
+Above `--_anchor-neg: color-mix(…)`:
+
+THE POLES, DERIVED HERE (2026-12-11): the live anchors, flip and
+st-neut are mixed from the light (--cfg-lt-*) and dark (--cfg-dk-*)
+banks by --cfg-dark, on every element. A theme, a skin, .u-dark or an
+inline style only moves cfg values; nothing in the theme layer resolves
+an anchor, so a pole moved on any element re-derives every surface and
+ink below it.
+
 Above `--_a-neg: oklch(from var(--_anchor-neg) l calc(c * var(--chroma)) var(--_h));`:
 
 anchors, re-hued live; --chroma is the mono multiplier

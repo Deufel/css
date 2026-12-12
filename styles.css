@@ -56,6 +56,12 @@
   :where(*) {
     --_h: var(--hue-lock, calc(var(--hue) + var(--hue-shift)));
 
+    --_anchor-neg:  color-mix(in oklch, var(--cfg-lt-neg),  var(--cfg-dk-neg)  calc(var(--cfg-dark) * 100%));
+    --_anchor-zero: color-mix(in oklch, var(--cfg-lt-zero), var(--cfg-dk-zero) calc(var(--cfg-dark) * 100%));
+    --_anchor-pos:  color-mix(in oklch, var(--cfg-lt-pos),  var(--cfg-dk-pos)  calc(var(--cfg-dark) * 100%));
+    --_flip:    calc(var(--cfg-lt-flip)    + (var(--cfg-dk-flip)    - var(--cfg-lt-flip))    * var(--cfg-dark));
+    --_st-neut: calc(var(--cfg-lt-st-neut) + (var(--cfg-dk-st-neut) - var(--cfg-lt-st-neut)) * var(--cfg-dark));
+
     --_a-neg:  oklch(from var(--_anchor-neg)  l calc(c * var(--chroma)) var(--_h));
     --_a-zero: oklch(from var(--_anchor-zero) l calc(c * var(--chroma)) var(--_h));
     --_a-pos:  oklch(from var(--_anchor-pos)  l calc(c * var(--chroma)) var(--_h));
@@ -111,6 +117,10 @@
     --_step: pow(var(--cfg-type-mid-ratio), var(--type));
 
     --_control-h: calc(var(--_font-size) * var(--cfg-control-lead) + 2px);
+
+    --_dur-fast: calc(var(--cfg-motion) * 0.12s);
+    --_dur:      calc(var(--cfg-motion) * 0.2s);
+    --_dur-slow: calc(var(--cfg-motion) * 0.3s);
 
     letter-spacing: clamp(-0.04em, calc(0.01em - var(--type) * 0.012em), 0.04em);
     line-height:    clamp(1.1, calc(1.5 - var(--type) * 0.075), 1.6);
@@ -453,9 +463,6 @@
     --cfg-dk-zero: oklch(22% 0.010 0);
     --cfg-dk-pos:  oklch(68% 0.170 0);
 
-    --_flip: var(--cfg-lt-flip); --_st-neut: var(--cfg-lt-st-neut);
-    --_anchor-neg: var(--cfg-lt-neg); --_anchor-zero: var(--cfg-lt-zero); --_anchor-pos: var(--cfg-lt-pos);
-
     --cfg-hue-suc: 145; --cfg-hue-inf: 255; --cfg-hue-wrn: 75; --cfg-hue-dgr: 25;
 
     color-scheme: light-dark;
@@ -464,19 +471,13 @@
   @media (prefers-color-scheme: dark) {
     :where(:root:not([data-ui-theme]):not(.u-light):not(.u-dark)) {
       color-scheme: dark; --cfg-dark: 1;
-      --_flip: var(--cfg-dk-flip); --_st-neut: var(--cfg-dk-st-neut);
-      --_anchor-neg: var(--cfg-dk-neg); --_anchor-zero: var(--cfg-dk-zero); --_anchor-pos: var(--cfg-dk-pos);
     }
   }
   :where(:root[data-ui-theme="dark"]), :where(.u-dark) {
     color-scheme: dark; --cfg-dark: 1;
-    --_flip: var(--cfg-dk-flip); --_st-neut: var(--cfg-dk-st-neut);
-    --_anchor-neg: var(--cfg-dk-neg); --_anchor-zero: var(--cfg-dk-zero); --_anchor-pos: var(--cfg-dk-pos);
   }
   :where(:root[data-ui-theme="light"]), :where(.u-light) {
     color-scheme: light; --cfg-dark: 0;
-    --_flip: var(--cfg-lt-flip); --_st-neut: var(--cfg-lt-st-neut);
-    --_anchor-neg: var(--cfg-lt-neg); --_anchor-zero: var(--cfg-lt-zero); --_anchor-pos: var(--cfg-lt-pos);
   }
 }
 
@@ -507,11 +508,11 @@
   :where([data-ui-size="xl"]) { --cfg-type-size: 1.35; }
   :where(svg[viewBox]) > :where(*) { --cfg-type-screen: var(--cfg-type-mid-vw); --cfg-type-size: 1; }
 
-  :where([data-ui-font="grotesk"])  { --cfg-font-ui:"Hanken Grotesk",system-ui,sans-serif; --cfg-font-display:"Hanken Grotesk",sans-serif; --cfg-font-mono:"Spline Sans Mono",ui-monospace,monospace; font-family:var(--cfg-font-ui); }
-  :where([data-ui-font="neo"])      { --cfg-font-ui:"Inter",system-ui,sans-serif; --cfg-font-display:"Inter",sans-serif; --cfg-font-mono:"JetBrains Mono",ui-monospace,monospace; font-family:var(--cfg-font-ui); }
-  :where([data-ui-font="serif"])    { --cfg-font-ui:"Newsreader",Georgia,serif; --cfg-font-display:"Newsreader",Georgia,serif; --cfg-font-mono:"Spline Sans Mono",ui-monospace,monospace; font-family:var(--cfg-font-ui); }
-  :where([data-ui-font="techno"])   { --cfg-font-ui:"Space Grotesk",system-ui,sans-serif; --cfg-font-display:"Space Grotesk",sans-serif; --cfg-font-mono:"Space Mono",ui-monospace,monospace; font-family:var(--cfg-font-ui); }
-  :where([data-ui-font="humanist"]) { --cfg-font-ui:"IBM Plex Sans",system-ui,sans-serif; --cfg-font-display:"IBM Plex Sans",sans-serif; --cfg-font-mono:"IBM Plex Mono",ui-monospace,monospace; font-family:var(--cfg-font-ui); }
+  :where([data-ui-font="grotesk"])  { --cfg-font-ui:"Hanken Grotesk",system-ui,sans-serif; --cfg-font-display:"Hanken Grotesk",sans-serif; --cfg-font-mono:"Spline Sans Mono",ui-monospace,monospace; }
+  :where([data-ui-font="neo"])      { --cfg-font-ui:"Inter",system-ui,sans-serif; --cfg-font-display:"Inter",sans-serif; --cfg-font-mono:"JetBrains Mono",ui-monospace,monospace; }
+  :where([data-ui-font="serif"])    { --cfg-font-ui:"Newsreader",Georgia,serif; --cfg-font-display:"Newsreader",Georgia,serif; --cfg-font-mono:"Spline Sans Mono",ui-monospace,monospace; }
+  :where([data-ui-font="techno"])   { --cfg-font-ui:"Space Grotesk",system-ui,sans-serif; --cfg-font-display:"Space Grotesk",sans-serif; --cfg-font-mono:"Space Mono",ui-monospace,monospace; }
+  :where([data-ui-font="humanist"]) { --cfg-font-ui:"IBM Plex Sans",system-ui,sans-serif; --cfg-font-display:"IBM Plex Sans",sans-serif; --cfg-font-mono:"IBM Plex Mono",ui-monospace,monospace; }
 }
 
 @layer theme {
@@ -533,6 +534,18 @@
   @media (pointer: coarse) and (display-mode: standalone) and (width >= 576px) and (height < 576px) {
     :where(:root) { --cfg-dock-inset: 0px; --cfg-dock-side: calc(var(--cfg-touch) + 0.5lh); }
   }
+  :where([data-ui-skin="carbon"]) {
+    --cfg-lt-neg: oklch(89% 0 0); --cfg-lt-zero: oklch(99.5% 0 0); --cfg-lt-pos: oklch(55.7% 0.243 0); --cfg-lt-flip: 0.60;
+    --cfg-dk-neg: oklch(11% 0 0); --cfg-dk-zero: oklch(20% 0 0);   --cfg-dk-pos: oklch(64.7% 0.189 0); --cfg-dk-flip: 0.85;
+    --cfg-fg-chr-d: 0.557; --cfg-fg-chr-l: 0.647; --cfg-fg-chroma: 0.21;
+    --cfg-radius: 0px;
+  }
+  :where([data-ui-skin="material"]) {
+    --cfg-lt-neg: oklch(87% 0.022 0); --cfg-lt-zero: oklch(98.4% 0.013 0); --cfg-lt-pos: oklch(49.6% 0.130 0); --cfg-lt-flip: 0.62;
+    --cfg-dk-neg: oklch(9% 0.015 0);  --cfg-dk-zero: oklch(18.7% 0.012 0); --cfg-dk-pos: oklch(83.5% 0.095 0); --cfg-dk-flip: 0.70;
+    --cfg-fg-chr-d: 0.496; --cfg-fg-chr-l: 0.835; --cfg-fg-chroma: 0.11;
+    --cfg-radius: 16px;
+  }
   :where([data-ui-radius="0"]) { --cfg-radius: 0px; }
   :where([data-ui-radius="1"]) { --cfg-radius: 6px; }
   :where([data-ui-radius="2"]) { --cfg-radius: 12px; }
@@ -543,15 +556,11 @@
   :where(:root:has([data-ui-motion="off"]))   { --cfg-motion: 0 }
   :where(:root:has([data-ui-motion="debug"])) { --cfg-motion: 10 }
   @media (prefers-reduced-motion: reduce) { :where(:root), :where([data-ui-motion]) { --cfg-motion: 0 } }
-  :where(:root, [data-ui-motion]) {
-    --_dur-fast: calc(var(--cfg-motion) * 0.12s);
-    --_dur:      calc(var(--cfg-motion) * 0.2s);
-    --_dur-slow: calc(var(--cfg-motion) * 0.3s);
-  }
 }
 
 @layer base {
-  :where(html) { font-family: var(--cfg-font-ui); font-size: 100%; }
+  :where(html) { font-size: 100%; }
+  :where(html, [data-ui-font]) { font-family: var(--cfg-font-ui); }
 
   :where(h1) { --type: 3 } :where(h2) { --type: 2 } :where(h3) { --type: 1 }
   :where(h4, h5, h6) { --type: 0; font-weight: 600; }
@@ -2286,22 +2295,6 @@
     & :where(thead th) { --bg: var(--canvas); }
   }
 
-  :where([data-ui-skin="carbon"]) {
-    --cfg-lt-neg: oklch(89% 0 0); --cfg-lt-zero: oklch(99.5% 0 0); --cfg-lt-pos: oklch(55.7% 0.243 0); --cfg-lt-flip: 0.60;
-    --cfg-dk-neg: oklch(11% 0 0); --cfg-dk-zero: oklch(20% 0 0);   --cfg-dk-pos: oklch(64.7% 0.189 0); --cfg-dk-flip: 0.85;
-    --cfg-fg-chr-d: 0.557; --cfg-fg-chr-l: 0.647; --cfg-fg-chroma: 0.21;
-    --cfg-radius: 0px;
-  }
-  :where([data-ui-skin="material"]) {
-    --cfg-lt-neg: oklch(87% 0.022 0); --cfg-lt-zero: oklch(98.4% 0.013 0); --cfg-lt-pos: oklch(49.6% 0.130 0); --cfg-lt-flip: 0.62;
-    --cfg-dk-neg: oklch(9% 0.015 0);  --cfg-dk-zero: oklch(18.7% 0.012 0); --cfg-dk-pos: oklch(83.5% 0.095 0); --cfg-dk-flip: 0.70;
-    --cfg-fg-chr-d: 0.496; --cfg-fg-chr-l: 0.835; --cfg-fg-chroma: 0.11;
-    --cfg-radius: 16px;
-  }
-  :where([data-ui-radius="0"]) { --cfg-radius: 0px; }
-  :where([data-ui-radius="1"]) { --cfg-radius: 6px; }
-  :where([data-ui-radius="2"]) { --cfg-radius: 12px; }
-  :where([data-ui-radius="3"]) { --cfg-radius: 22px; }
   :where([data-ui-card="lined"]) :where(.l-areas) > :where(.c-card) {
     --bg: inherit; --_surf: inherit; --_surf-bg: inherit;
     background-color: transparent; border: 0; border-radius: 0; padding: 0;

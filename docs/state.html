@@ -67,6 +67,7 @@
         <li><a href="color.html">Colour</a></li>
         <li><a href="type.html">Type</a></li>
         <li><a href="gates.html">Display gates</a></li>
+        <li><a href="theme.html">Themes</a></li>
       </ul>
     </li>
     <li><small>Building</small>
@@ -145,16 +146,9 @@
 <p>The "on this page" list on the right of this page marks the section in view as you scroll, with no script. It's a scroll-marker group (<code>scroll-target-group: auto</code>), and the link to the section in view matches <code>:target-current</code>. A browser that doesn't support it yet just shows a plain list.</p>
 
 <h2 id="motion">Motion</h2>
-<p>Every transition and animation takes its time from one of three durations:</p>
-<table>
-  <thead><tr><th>Duration</th><th>Value</th><th>For</th></tr></thead>
-  <tbody>
-    <tr><td><code>var(--_dur-fast)</code></td><td><code>--cfg-motion</code> × 0.12s</td><td>Small changes: a tab, a colour</td></tr>
-    <tr><td><code>var(--_dur)</code></td><td><code>--cfg-motion</code> × 0.2s</td><td>Most things</td></tr>
-    <tr><td><code>var(--_dur-slow)</code></td><td><code>--cfg-motion</code> × 0.3s</td><td>Something entering: a drawer, a dialog</td></tr>
-  </tbody>
-</table>
-<p>So one setting controls all motion. <code>--cfg-motion</code> is 1 by default, 0 when the person asks for reduced motion, and you can set it with <code>data-ui-motion="off"</code>, or <code>"debug"</code> to slow everything ten times while you work. A loop lasts a whole multiple of the slow duration.</p>
+<p>One setting controls all motion: <code>--cfg-motion</code>. It's 1 by default, 0 stops everything, and 10 makes it all ten times slower so you can watch it. It's 0 when the person asks for reduced motion. Set it in a theme, or on any element and everything inside follows.</p>
+<pre><code class="css">:root { --cfg-motion: 0.6; }</code></pre>
+<p><code>data-ui-motion="off"</code>, <code>"on"</code> and <code>"debug"</code> are short for 0, 1 and 10.</p>
 <figure class="b-example">
   <div>
     <div class="l-row u-start">
@@ -217,6 +211,7 @@
           <li><a href="color.html">Colour</a></li>
           <li><a href="type.html">Type</a></li>
           <li><a href="gates.html">Display gates</a></li>
+          <li><a href="theme.html">Themes</a></li>
         </ul>
       </li>
       <li><small>Building</small>

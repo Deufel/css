@@ -126,28 +126,6 @@ list. It keeps a paint (it has to occlude the rows passing under it);
 it simply paints the surface it is sitting on.
 
 
-## `:where([data-ui-skin="carbon"])`
-
-skins — the extremes the system lerps between, re-picked: the surface
-anchors per bank and the chromatic ink's poles (--fg: 1 lands on the
-skin's accent; the formula is the root's, unchanged)
-
-- On `--cfg-fg-chr-d: 0.557; --cfg-fg-chr-l: 0.647; --cfg-fg-chroma: 0.21;`: the chromatic ink's extremes: the skin's own accent
-
-## `:where([data-ui-skin="material"])`
-
-- On `--cfg-fg-chr-d: 0.496; --cfg-fg-chr-l: 0.835; --cfg-fg-chroma: 0.11;`: the chromatic ink's extremes: the skin's own accent
-
-## `:where([data-ui-radius="0"])`
-
-Above `:where([data-ui-radius="0"]) { --cfg-radius: 0px; }`:
-
-AN EXPLICIT CORNERS CHOICE OUTRANKS A SKIN'S DEFAULT (2026-09-29): the
-theme layer's [data-ui-radius] steps restated here, after the skins, so
-colour (the skin, the hue) and shape (the corners) are separate choices
-a person makes apart — a skin only proposes a radius.
-
-
 ## `:where([data-ui-card="lined"]) :where(.l-areas) > :where(.c-card)`
 
 THE LINED LOOK OF A CARD — A DEMONSTRATION (v3.4.0; Mike, 2026-11-12:
